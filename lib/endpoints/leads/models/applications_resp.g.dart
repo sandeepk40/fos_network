@@ -1,0 +1,75 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'applications_resp.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ApplicationsResp _$ApplicationsRespFromJson(Map<String, dynamic> json) =>
+    ApplicationsResp(
+      status: json['status'] as String,
+      lead: (json['data'] as List<dynamic>)
+          .map((e) => ApplicationsDetails.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      errorCode: json['errorCode'] as String? ?? "",
+      errorResponse: json['errorMessages'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorMessages'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ApplicationsRespToJson(ApplicationsResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.lead,
+      'errorCode': instance.errorCode,
+      'errorMessages': instance.errorResponse,
+    };
+
+ApplicationsDetails _$ApplicationsDetailsFromJson(Map<String, dynamic> json) =>
+    ApplicationsDetails(
+      leadId: json['leadId'] as String,
+      firstName: json['firstName'] as String?,
+      middleName: json['middleName'] as String?,
+      lastName: json['lastName'] as String?,
+      mobileNumber: json['mobileNumber'] as String,
+      constitution: json['constitution'] as String,
+      email: json['emailId'] as String?,
+      userid: json['userId'] as String,
+      applicantId: json['applicantId'] as String?,
+      leadStatus: json['leadStatus'] as String,
+      dealerCode: json['dealerCode'] as String,
+      assetCode: json['assetCode'] as String,
+      requestedLoanAmount: json['requestedLoanAmount'] as int,
+      applicationId: json['applicationId'] as String?,
+      applicationStatus: json['applicationStatus'] as String?,
+      applicationCreatedOn: json['applicationCreatedOn'] as int?,
+      createdAt: json['createdAt'] as int,
+      updatedAt: json['updatedAt'] as int,
+      contractType: json['contractType'] as String?,
+    );
+
+Map<String, dynamic> _$ApplicationsDetailsToJson(
+        ApplicationsDetails instance) =>
+    <String, dynamic>{
+      'leadId': instance.leadId,
+      'firstName': instance.firstName,
+      'middleName': instance.middleName,
+      'lastName': instance.lastName,
+      'mobileNumber': instance.mobileNumber,
+      'constitution': instance.constitution,
+      'emailId': instance.email,
+      'userId': instance.userid,
+      'applicantId': instance.applicantId,
+      'leadStatus': instance.leadStatus,
+      'dealerCode': instance.dealerCode,
+      'assetCode': instance.assetCode,
+      'requestedLoanAmount': instance.requestedLoanAmount,
+      'applicationId': instance.applicationId,
+      'applicationStatus': instance.applicationStatus,
+      'applicationCreatedOn': instance.applicationCreatedOn,
+      'createdAt': instance.createdAt,
+      'updatedAt': instance.updatedAt,
+      'contractType': instance.contractType,
+    };

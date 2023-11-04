@@ -1,0 +1,36 @@
+import "package:dio/dio.dart";
+import "package:retrofit/retrofit.dart";
+
+import "../leads/models/dedupe_details_resp.dart";
+import "../sanction/models/sanction_check_api_req.dart";
+import "models/insurance_add_ons/mls_get_resp.dart";
+import "models/insurance_add_ons/mls_req.dart";
+import "models/insurance_add_ons/mls_resp.dart";
+import "models/repayment/repayment_resp.dart";
+
+part "sanction_api.g.dart";
+
+@RestApi()
+abstract class SanctionApi {
+  factory SanctionApi(Dio dio) = _SanctionApi;
+
+  @POST("fos/api/v1/sanction")
+  Future<DedupeDetailsResp> sendSactionCheck(
+      @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq);
+
+  @POST("fos/api/v1/offers/{offerId}")
+  Future<DedupeDetailsResp> changeRequest(@Path("offerId") String offerId,
+      @Body() Map<String, dynamic> changeRequest);
+
+  @POST("offer/api/v1/offers/{offerId}/insurance")
+  Future<MlsResp> saveMlsFormData(
+      {@Path("offerId") required String offerId,
+      @Body() required MlsReq mlsReq});
+
+  @GET("offer/api/v1/offers/{offerId}/insurance")
+  Future<MlsGetResp> getMlsFormData({@Path("offerId") required String offerId});
+
+  @POST("offer/api/v1/offers/{offerId}/repayment")
+  Future<RepaymentResp> getRepaymentData(
+      {@Path("offerId") required String offerId});
+}

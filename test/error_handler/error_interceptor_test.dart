@@ -1,0 +1,92 @@
+import "package:dio/dio.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:http_mock_adapter/http_mock_adapter.dart";
+import "package:logger/logger.dart";
+import "package:network/error_handler/error_interceptor.dart";
+
+void main() {
+  late ErrorInterceptor errorInterceptor;
+  late Dio dio;
+  late DioAdapter dioAdapter;
+
+  const path = "https://dummyURL.com";
+
+  setUpAll(() {
+    WidgetsFlutterBinding.ensureInitialized();
+    Logger.setLoggerMock();
+    errorInterceptor = ErrorInterceptor();
+    dio = Dio(BaseOptions());
+    dio.interceptors.add(errorInterceptor);
+    dioAdapter = DioAdapter(dio: dio);
+  });
+
+  group("Interceptor Test for", () {
+    final data = {
+      "code": "E10001",
+      "messages": ["Invalid Request Body "]
+    };
+    setUp(() {
+      dioAdapter.onGet(
+        path,
+        (server) => server.reply(
+          400,
+          data,
+          delay: const Duration(seconds: 1),
+        ),
+      );
+    });
+
+    test("400 Bad Request", () async {
+      final response = await dio.get(path);
+      Response<dynamic> expectedResponse =
+          Response(requestOptions: RequestOptions(), data: data);
+      expect(response.data, expectedResponse.data);
+    });
+  });
+  group("Interceptor Test for", () {
+    final data = {
+      "code": "E10010",
+      "messages": ["Lead Already Exists in the database with the lead id"]
+    };
+    setUp(() {
+      dioAdapter.onGet(
+        path,
+        (server) => server.reply(
+          500,
+          data,
+          delay: const Duration(seconds: 1),
+        ),
+      );
+    });
+
+    test("500 Internal Server Error", () async {
+      final response = await dio.get(path);
+      Response<dynamic> expectedResponse =
+          Response(requestOptions: RequestOptions(), data: data);
+      expect(response.data, expectedResponse.data);
+    });
+  });
+
+  group("Interceptor Test for", () {
+    setUp(() {
+      dioAdapter.onGet(
+        path,
+        (server) => null,
+      );
+    });
+
+    test("Null Response", () async {
+      final response = await dio.get(path);
+      Response<dynamic> expectedResponse =
+          Response(requestOptions: RequestOptions(), data: {
+        "status": "interceptor error",
+        "errorResponse": {
+          "code": "0000",
+          "messages": ["No response received from Server"]
+        }
+      });
+      expect(response.data, expectedResponse.data);
+    });
+  });
+}

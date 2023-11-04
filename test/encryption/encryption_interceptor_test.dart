@@ -1,0 +1,101 @@
+import "package:dio/dio.dart";
+import "package:flutter/material.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:http_mock_adapter/http_mock_adapter.dart";
+import "package:logger/logger.dart";
+import "package:network/encryption/encryption_interceptor.dart";
+import "package:network/error_handler/error_interceptor.dart";
+
+import "rsa_keys.dart";
+
+void main() {
+  late EncryptionInterceptor encryptionInterceptor;
+  late Dio dio;
+  late DioAdapter dioAdapter;
+  const path = "https://dummyURL.com";
+
+  setUpAll(() {
+    WidgetsFlutterBinding.ensureInitialized();
+    Logger.setLoggerMock();
+    encryptionInterceptor = EncryptionInterceptor(rsaKey: PUBLIC_KEY_STRING);
+    dio = Dio(BaseOptions());
+    dio.interceptors.add(encryptionInterceptor);
+    dio.interceptors.add(ErrorInterceptor());
+    dioAdapter = DioAdapter(dio: dio, matcher: UrlRequestMatcher());
+  });
+
+  group("Interceptor Test for", () {
+    final data = {
+      "status": "success",
+      "responseEncryptedData":
+          "55755363664866447a4b45486868776f.AIASJhERt9X7av1cnfM9xvLJVDhDcNHXG2fL6K7fCJa+LRggq9EZbjpkVOXlzE2p"
+    };
+    final requestData = {"mpin": "1234"};
+    setUp(() {
+      dioAdapter.onGet(
+        path,
+        (server) => server.reply(
+          200,
+          data,
+          delay: const Duration(seconds: 1),
+        ),
+      );
+      dioAdapter.onPost(
+        path,
+        data: {
+          "requestEncryptedData":
+              " 7578387174777a36484e547668366241.cQQrCnXCHm8QzBY8J+1PPw=="
+        },
+        (server) => server.reply(
+          200,
+          data,
+          delay: const Duration(seconds: 1),
+        ),
+      );
+    });
+
+    test("crypto enabled", () {
+      final response = encryptionInterceptor.cryptoEnabled();
+      expect(response, true);
+    });
+
+    test("payload encryption get", () async {
+      final response = await dio.get(path, options: Options(extra: {}));
+      Response<dynamic> expectedResponse =
+          Response(requestOptions: RequestOptions(extra: {}), data: data);
+      expect(response.data, expectedResponse.data["responseEncryptedData"]);
+    });
+
+    test("payload encryption post", () async {
+      final response =
+          await dio.post(path, data: requestData, options: Options(extra: {}));
+      Response<dynamic> expectedResponse =
+          Response(requestOptions: RequestOptions(extra: {}), data: data);
+      expect(response.data, expectedResponse.data["responseEncryptedData"]);
+    });
+
+    test("decrypting error response", () async {
+      dioAdapter.onPost(
+        path,
+        data: {
+          "requestEncryptedData":
+              "7578387174777a36484e547668366241.cQQrCnXCHm8QzBY8J+1PPw=="
+        },
+        (server) => server.reply(
+          422,
+          data,
+          delay: const Duration(seconds: 1),
+        ),
+      );
+      final response = await dio.post(path,
+          data: requestData,
+          options:
+              Options(extra: {"aes-key": "36f692d5db9d611a233601f97cfffe15"}));
+      Response<dynamic> expectedResponse = Response(
+          requestOptions: RequestOptions(
+              extra: {"aes-key": "36f692d5db9d611a233601f97cfffe15"}),
+          data: data);
+      expect(response.data, expectedResponse.data);
+    });
+  });
+}

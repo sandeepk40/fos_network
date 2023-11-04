@@ -1,0 +1,44 @@
+import "package:dio/dio.dart";
+import "package:retrofit/http.dart";
+
+import "../consent/models/get_document_from_url_resp.dart";
+import "model/kyc_resp.dart";
+import "model/nsdl_resp.dart";
+import "model/ocr_req.dart";
+import "model/ocr_resp.dart";
+import "model/pan_resp.dart";
+
+part "kyc_api.g.dart";
+
+@RestApi()
+abstract class KycApi {
+  factory KycApi(Dio dio) = _KycApi;
+
+  @POST("kyc/api/v1/pan/verify")
+  Future<NsdlResp> getNSDLResponse(
+      {@Query("matchType") required String matchType,
+      @Body() required Map<String, dynamic> leadDetailsMap});
+
+  @POST("kyc/api/v1/documentScan")
+  Future<OCRResp> getOCRResponse({@Body() required OCRReq ocrReq});
+
+  @POST("kyc/api/v1/pan/save")
+  Future<PanResp> savePAN({@Body() required Map<String, dynamic> panDetails});
+
+  @POST("fos/api/v1/mkyc")
+  Future<KYCResp> sendKycData(@Body() Map<String, dynamic> kycDetailsMap);
+
+  @GET("{path}")
+  Future<GetUploadedDocumentResp> getKYCDocument(
+      {@Path("path") required String path});
+
+//TODO : pegasus - revisit CKYC
+// @POST("api/v1/l2d/kyc/{leadId}")
+// Future<KYCDetailsResp> sendKYCDetails(
+//     {@Path("leadId") required String leadId,
+//     @Body() required Map<String, dynamic> kycDetailsMap});
+//
+// @POST("api/v1/l2d/kyc/accept/{leadId}")
+// Future<KycAcceptResp> acceptKyc(
+//     @Path("leadId") String leadId, @Body() KycAcceptReq acceptReq);
+}

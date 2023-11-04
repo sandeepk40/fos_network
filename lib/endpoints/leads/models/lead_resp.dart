@@ -1,0 +1,781 @@
+import "package:json_annotation/json_annotation.dart";
+
+import "../../common/error_response.dart";
+
+part "lead_resp.g.dart";
+
+@JsonSerializable()
+class LeadResp {
+  @JsonKey(name: "status")
+  late String status;
+
+  @JsonKey(name: "data")
+  late LeadDetails lead;
+
+  @JsonKey(name: "errorCode")
+  late String errorCode;
+
+  @JsonKey(name: "errorMessages")
+  ErrorResponse? errorResponse;
+
+  LeadResp(
+      {required this.status,
+      required this.lead,
+      this.errorCode = "",
+      this.errorResponse});
+
+  factory LeadResp.fromJson(Map<String, dynamic> json) =>
+      _$LeadRespFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadRespToJson(this);
+}
+
+@JsonSerializable()
+class LeadDetails {
+  @JsonKey(name: "leadId")
+  final String leadId;
+
+  @JsonKey(name: "sapCode")
+  final String sapCode;
+
+  @JsonKey(name: "mobileNumber")
+  final String mobileNumber;
+
+  @JsonKey(name: "firstName")
+  final String firstName;
+
+  @JsonKey(name: "lastName")
+  final String lastName;
+
+  @JsonKey(name: "createdAt")
+  final int createdAt;
+
+  @JsonKey(name: "updatedAt")
+  final int updatedAt;
+
+  @JsonKey(name: "header")
+  final LeadHeaderCard headerCard;
+
+  @JsonKey(name: "stages")
+  final List<LeadPrimaryStages> stages;
+
+  @JsonKey(name: "customerUUID")
+  final String customerUUID;
+
+  @JsonKey(name: "applicationId")
+  final String applicationId;
+
+  @JsonKey(name: "applicantId")
+  final String applicantId;
+
+  @JsonKey(name: "coApplicants")
+  final List<CoApplicants> coApplicants;
+
+  @JsonKey(name: "guarantors")
+  late List<CoApplicants> guarantors;
+
+  LeadDetails(
+      {required this.leadId,
+      required this.sapCode,
+      required this.mobileNumber,
+      required this.firstName,
+      required this.lastName,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.headerCard,
+      required this.stages,
+      this.coApplicants = const [],
+      this.customerUUID = "",
+      required this.applicantId,
+      this.applicationId = "",
+      this.guarantors = const []});
+
+  factory LeadDetails.fromJson(Map<String, dynamic> json) =>
+      _$LeadDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadDetailsToJson(this);
+}
+
+@JsonSerializable()
+class LeadHeaderCard {
+  @JsonKey(name: "fullName")
+  final String fullName;
+
+  @JsonKey(name: "mobileNumber")
+  final String mobileNumber;
+
+  @JsonKey(name: "leadId")
+  final String leadId;
+
+  @JsonKey(name: "androidTellUri")
+  final String androidTellUri;
+
+  @JsonKey(name: "iosTellUri")
+  final String iOSTellUri;
+
+  @JsonKey(name: "whatsAppUri")
+  final String whatsAppUri;
+
+  LeadHeaderCard(
+      {required this.fullName,
+      required this.mobileNumber,
+      required this.leadId,
+      required this.androidTellUri,
+      required this.iOSTellUri,
+      required this.whatsAppUri});
+
+  factory LeadHeaderCard.fromJson(Map<String, dynamic> json) =>
+      _$LeadHeaderCardFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadHeaderCardToJson(this);
+}
+
+@JsonSerializable()
+class LeadPrimaryDetails {
+  @JsonKey(name: "stages")
+  final List<LeadPrimaryStages> stages;
+
+  LeadPrimaryDetails({required this.stages});
+
+  factory LeadPrimaryDetails.fromJson(Map<String, dynamic> json) =>
+      _$LeadPrimaryDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadPrimaryDetailsToJson(this);
+}
+
+@JsonSerializable()
+class SecondaryApplicant {
+  @JsonKey(name: "coApplicants")
+  final List<CoApplicants> coApplicants;
+
+  @JsonKey(name: "guarantors")
+  late List<CoApplicants> guarantors;
+
+  SecondaryApplicant({required this.coApplicants, this.guarantors = const []});
+
+  factory SecondaryApplicant.fromJson(Map<String, dynamic> json) =>
+      _$SecondaryApplicantFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SecondaryApplicantToJson(this);
+}
+
+@JsonSerializable()
+class CoApplicants {
+  @JsonKey(name: "mobileNumber")
+  final String mobileNumber;
+
+  @JsonKey(name: "firstName")
+  final String firstName;
+
+  @JsonKey(name: "lastName")
+  final String lastName;
+
+  @JsonKey(name: "middleName")
+  late String middleName;
+
+  @JsonKey(name: "applicantId")
+  final String applicantId;
+
+  CoApplicants(
+      {required this.mobileNumber,
+      required this.firstName,
+      required this.lastName,
+      required this.applicantId,
+      this.middleName = ""});
+
+  factory CoApplicants.fromJson(Map<String, dynamic> json) =>
+      _$CoApplicantsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CoApplicantsToJson(this);
+}
+
+@JsonSerializable()
+class Guarantors {
+  @JsonKey(name: "mobileNumber")
+  final String mobileNumber;
+
+  @JsonKey(name: "firstName")
+  final String firstName;
+
+  @JsonKey(name: "lastName")
+  final String lastName;
+
+  @JsonKey(name: "middleName")
+  late String middleName;
+
+  @JsonKey(name: "applicantId")
+  final String applicantId;
+
+  Guarantors(
+      {required this.mobileNumber,
+      required this.firstName,
+      required this.lastName,
+      required this.applicantId,
+      this.middleName = ""});
+
+  factory Guarantors.fromJson(Map<String, dynamic> json) =>
+      _$GuarantorsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GuarantorsToJson(this);
+}
+
+@JsonSerializable()
+class LeadPrimaryStages {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "subTitle")
+  final String subTitle;
+
+  @JsonKey(name: "stepperSubTitle")
+  final String stepperSubTitle;
+
+  @JsonKey(name: "iconTemplate")
+  final String iconTemplate;
+
+  @JsonKey(name: "status")
+  final String status;
+
+  @JsonKey(name: "subStages")
+  final List<LeadSubStages> subStages;
+
+  @JsonKey(name: "offerCardStages")
+  late List<LeadOfferCards> offerCardStages;
+
+  @JsonKey(name: "generationStatus")
+  late String generationStatus;
+
+  @JsonKey(name: "estampStatus")
+  late String estampStatus;
+
+  @JsonKey(name: "esignStatus")
+  late String esignStatus;
+
+  @JsonKey(name: "documents")
+  late List<DocumentCard> documents;
+
+  @JsonKey(name: "path")
+  late String path;
+
+  LeadPrimaryStages(
+      {required this.title,
+      required this.subTitle,
+      required this.stepperSubTitle,
+      required this.iconTemplate,
+      required this.status,
+      required this.subStages,
+      this.generationStatus = "",
+      this.estampStatus = "",
+      this.esignStatus = "",
+      this.path = "",
+      this.offerCardStages = const [],
+      this.documents = const []});
+
+  factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
+      _$LeadPrimaryStagesFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadPrimaryStagesToJson(this);
+}
+
+@JsonSerializable()
+class DocumentCard {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "templateType")
+  final String templateType;
+
+  @JsonKey(name: "bankAccounts")
+  late List<BankAccountDetails> bankAccounts;
+
+  @JsonKey(name: "documentURL")
+  late String documentURL;
+
+  @JsonKey(name: "mandatory")
+  late bool mandatory;
+
+  @JsonKey(name: "templateOption")
+  late List<TemplateOption> templateOption;
+
+  DocumentCard({
+    required this.title,
+    required this.templateType,
+    this.documentURL = "",
+    this.mandatory = false,
+    this.bankAccounts = const [],
+    this.templateOption = const [],
+  });
+
+  factory DocumentCard.fromJson(Map<String, dynamic> json) =>
+      _$DocumentCardFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DocumentCardToJson(this);
+}
+
+@JsonSerializable()
+class BankAccountDetails {
+  @JsonKey(name: "accountHolderName")
+  final String accountHolderName;
+
+  @JsonKey(name: "bankName")
+  final String bankName;
+
+  @JsonKey(name: "accountNumber")
+  final String accountNumber;
+
+  @JsonKey(name: "applicantId")
+  final String applicantId;
+
+  @JsonKey(name: "bankDetailId")
+  final String bankDetailId;
+
+  @JsonKey(name: "customerType")
+  final String customerType;
+
+  @JsonKey(name: "isApplicantDefault")
+  final bool isApplicantDefault;
+
+  BankAccountDetails(
+      {required this.accountHolderName,
+      required this.bankName,
+      required this.accountNumber,
+      required this.applicantId,
+      required this.bankDetailId,
+      required this.customerType,
+      required this.isApplicantDefault});
+
+  factory BankAccountDetails.fromJson(Map<String, dynamic> json) =>
+      _$BankAccountDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$BankAccountDetailsToJson(this);
+}
+
+@JsonSerializable()
+class TemplateOption {
+  @JsonKey(name: "type")
+  final String type;
+
+  TemplateOption({required this.type});
+
+  factory TemplateOption.fromJson(Map<String, dynamic> json) =>
+      _$TemplateOptionFromJson(json);
+
+  Map<String, dynamic> toJson() => _$TemplateOptionToJson(this);
+}
+
+@JsonSerializable()
+class LeadOfferCards {
+  @JsonKey(name: "cardTemplate")
+  final String cardTemplate;
+
+  @JsonKey(name: "jsonKey")
+  final String jsonKey;
+
+  @JsonKey(name: "data")
+  final List<OfferData> data;
+
+  LeadOfferCards(
+      {required this.cardTemplate, required this.jsonKey, required this.data});
+
+  factory LeadOfferCards.fromJson(Map<String, dynamic> json) =>
+      _$LeadOfferCardsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadOfferCardsToJson(this);
+}
+
+@JsonSerializable()
+class OfferData {
+  @JsonKey(name: "amountSanctioned")
+  final double amountSanctioned;
+
+  @JsonKey(name: "availUpto")
+  final double availUpto;
+
+  @JsonKey(name: "rate")
+  final double rate;
+
+  @JsonKey(name: "tenure")
+  final int tenure;
+
+  @JsonKey(name: "ltv")
+  final double ltv;
+
+  @JsonKey(name: "instalment")
+  late double instalment;
+
+  @JsonKey(name: "processingFee")
+  late double? processingFee;
+
+  @JsonKey(name: "documentationCharges")
+  late double? documentationCharges;
+
+  @JsonKey(name: "stampDutyFee")
+  late double? stampDutyFee;
+
+  @JsonKey(name: "assetCode")
+  late String? assetCode;
+
+  @JsonKey(name: "offerId")
+  final String? offerId;
+
+  OfferData(
+      {required this.amountSanctioned,
+      required this.availUpto,
+      required this.rate,
+      required this.tenure,
+      required this.ltv,
+      required this.instalment,
+      this.processingFee,
+      this.documentationCharges,
+      this.stampDutyFee,
+      this.assetCode,
+      this.offerId});
+
+  factory OfferData.fromJson(Map<String, dynamic> json) =>
+      _$OfferDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OfferDataToJson(this);
+}
+
+@JsonSerializable()
+class LeadSubStages {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "isEditable")
+  final bool isEditable;
+
+  @JsonKey(name: "jsonKey")
+  final String jsonKey;
+
+  @JsonKey(name: "fields")
+  final List<LeadFields> fields;
+
+  @JsonKey(name: "path")
+  late String path;
+
+  LeadSubStages(
+      {required this.title,
+      required this.isEditable,
+      required this.jsonKey,
+      this.path = "",
+      required this.fields});
+
+  factory LeadSubStages.fromJson(Map<String, dynamic> json) =>
+      _$LeadSubStagesFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadSubStagesToJson(this);
+}
+
+@JsonSerializable()
+class LeadFields {
+  @JsonKey(name: "fieldTemplate")
+  final String fieldTemplate;
+
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "isMandatory")
+  final bool isMandatory;
+
+  @JsonKey(name: "isEditable")
+  final bool isEditable;
+
+  @JsonKey(name: "jsonKey")
+  final String jsonKey;
+
+  @JsonKey(name: "subJsonKey")
+  late String subJsonKey;
+
+  @JsonKey(name: "type")
+  late String type;
+
+  @JsonKey(name: "subTitle")
+  late String subTitle;
+
+  @JsonKey(name: "prefix")
+  late String prefix;
+
+  @JsonKey(name: "value")
+  late String value;
+
+  @JsonKey(name: "fieldLength")
+  late int fieldLength;
+
+  @JsonKey(name: "fieldRules")
+  late List<String> fieldRules;
+
+  @JsonKey(name: "validation")
+  late String validation;
+
+  @JsonKey(name: "labelValueList")
+  late List<LabelModel> labelValueList;
+
+  @JsonKey(name: "options")
+  late List<Object> options = [];
+
+  @JsonKey(name: "defaultOption")
+  late Object? defaultOption;
+
+  @JsonKey(name: "subOptions")
+  late List<Object> subOptions = [];
+
+  @JsonKey(name: "defaultSubOption")
+  late Object? defaultSubOption;
+
+  @JsonKey(name: "masterCode")
+  late String masterCode = "";
+
+  @JsonKey(name: "isChecked")
+  late bool isChecked = false;
+
+  @JsonKey(name: "isVerified")
+  late bool isVerified = false;
+
+  @JsonKey(name: "suffixHelperText")
+  late String suffixHelperText = "";
+
+  @JsonKey(name: "iconTemplate")
+  late String iconTemplate;
+
+  @JsonKey(name: "tabs")
+  late List<LeadTabs> tabs;
+
+  @JsonKey(name: "addOns")
+  late List<LeadAddOn> addOns;
+
+  @JsonKey(name: "subJsonValue")
+  late SalesmanPayout? salesmanPayout;
+
+  LeadFields(
+      {required this.fieldTemplate,
+      required this.title,
+      required this.isMandatory,
+      required this.isEditable,
+      required this.jsonKey,
+      this.tabs = const [],
+      this.addOns = const [],
+      this.subJsonKey = "",
+      this.subTitle = "",
+      this.value = "",
+      this.fieldLength = 0,
+      this.validation = "",
+      this.labelValueList = const [],
+      this.type = "",
+      this.prefix = "",
+      this.fieldRules = const [],
+      this.options = const [],
+      this.defaultOption,
+      this.subOptions = const [],
+      this.defaultSubOption,
+      this.masterCode = "",
+      this.isChecked = false,
+      this.isVerified = false,
+      this.suffixHelperText = "",
+      this.iconTemplate = "",
+      this.salesmanPayout});
+
+  factory LeadFields.fromJson(Map<String, dynamic> json) =>
+      _$LeadFieldsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadFieldsToJson(this);
+}
+
+@JsonSerializable()
+class LeadTabs {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "isEditable")
+  final bool isEditable;
+
+  @JsonKey(name: "jsonKey")
+  final String jsonKey;
+
+  @JsonKey(name: "tabFields")
+  late List<LeadTabFields> tabFields;
+
+  LeadTabs(
+      {required this.title,
+      required this.isEditable,
+      required this.jsonKey,
+      this.tabFields = const []});
+
+  factory LeadTabs.fromJson(Map<String, dynamic> json) =>
+      _$LeadTabsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadTabsToJson(this);
+}
+
+@JsonSerializable()
+class LeadAddOn {
+  @JsonKey(name: "instrumentType")
+  final String type;
+
+  @JsonKey(name: "instrumentCost")
+  final String cost;
+
+  @JsonKey(name: "instrumentFinanceAmout")
+  final String financialAmount;
+
+  LeadAddOn(
+      {required this.type, required this.cost, required this.financialAmount});
+
+  factory LeadAddOn.fromJson(Map<String, dynamic> json) =>
+      _$LeadAddOnFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadAddOnToJson(this);
+}
+
+@JsonSerializable()
+class LabelModel {
+  @JsonKey(name: "name")
+  final String name;
+
+  @JsonKey(name: "amount")
+  final String amount;
+
+  LabelModel({required this.name, required this.amount});
+
+  factory LabelModel.fromJson(Map<String, dynamic> json) =>
+      _$LabelModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LabelModelToJson(this);
+}
+
+@JsonSerializable()
+class SalesmanPayout {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "maxPayout")
+  final String maxPayout;
+
+  @JsonKey(name: "salesmanList")
+  final List<Salesman> salesmanList;
+
+  SalesmanPayout(
+      {required this.title,
+      required this.maxPayout,
+      required this.salesmanList});
+
+  factory SalesmanPayout.fromJson(Map<String, dynamic> json) =>
+      _$SalesmanPayoutFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SalesmanPayoutToJson(this);
+}
+
+@JsonSerializable()
+class Salesman {
+  @JsonKey(name: "name")
+  final String name;
+
+  @JsonKey(name: "code")
+  final String code;
+
+  @JsonKey(name: "payoutAmount")
+  final int payoutAmount;
+
+  Salesman(
+      {required this.name, required this.code, required this.payoutAmount});
+
+  factory Salesman.fromJson(Map<String, dynamic> json) =>
+      _$SalesmanFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SalesmanToJson(this);
+}
+
+@JsonSerializable()
+class LeadTabFields {
+  @JsonKey(name: "fieldTemplate")
+  final String fieldTemplate;
+
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "isMandatory")
+  final bool isMandatory;
+
+  @JsonKey(name: "isEditable")
+  final bool isEditable;
+
+  @JsonKey(name: "jsonKey")
+  final String jsonKey;
+
+  @JsonKey(name: "subJsonKey")
+  late String subJsonKey;
+
+  @JsonKey(name: "type")
+  late String type;
+
+  @JsonKey(name: "subTitle")
+  late String subTitle;
+
+  @JsonKey(name: "prefix")
+  late String prefix;
+
+  @JsonKey(name: "value")
+  late String value;
+
+  @JsonKey(name: "fieldLength")
+  late int fieldLength;
+
+  @JsonKey(name: "fieldRules")
+  late List<String> fieldRules;
+
+  @JsonKey(name: "validation")
+  late String validation;
+
+  @JsonKey(name: "options")
+  late List<Object> options = [];
+
+  @JsonKey(name: "defaultOption")
+  late Object? defaultOption;
+
+  @JsonKey(name: "subOptions")
+  late List<Object> subOptions = [];
+
+  @JsonKey(name: "defaultSubOption")
+  late Object? defaultSubOption;
+
+  @JsonKey(name: "isChecked")
+  late bool isChecked = false;
+
+  @JsonKey(name: "isVerified")
+  late bool isVerified = false;
+
+  @JsonKey(name: "suffixHelperText")
+  late String suffixHelperText = "";
+
+  @JsonKey(name: "iconTemplate")
+  late String iconTemplate;
+
+  LeadTabFields({
+    required this.fieldTemplate,
+    required this.title,
+    required this.isMandatory,
+    required this.isEditable,
+    required this.jsonKey,
+    this.subJsonKey = "",
+    this.subTitle = "",
+    this.value = "",
+    this.fieldLength = 0,
+    this.validation = "",
+    this.type = "",
+    this.prefix = "",
+    this.fieldRules = const [],
+    this.options = const [],
+    this.defaultOption,
+    this.subOptions = const [],
+    this.defaultSubOption,
+    this.isChecked = false,
+    this.isVerified = false,
+    this.suffixHelperText = "",
+    this.iconTemplate = "",
+  });
+
+  factory LeadTabFields.fromJson(Map<String, dynamic> json) =>
+      _$LeadTabFieldsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadTabFieldsToJson(this);
+}

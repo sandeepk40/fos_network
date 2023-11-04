@@ -1,0 +1,102 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'customer_detail_resp.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CustomerDetailsResp _$CustomerDetailsRespFromJson(Map<String, dynamic> json) =>
+    CustomerDetailsResp(
+      status: json['status'] as String,
+      data: CustomerDetail.fromJson(json['data'] as Map<String, dynamic>),
+      errorCode: json['errorCode'] as String? ?? "",
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CustomerDetailsRespToJson(
+        CustomerDetailsResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.data,
+      'errorCode': instance.errorCode,
+      'errorResponse': instance.errorResponse,
+    };
+
+CustomerDetail _$CustomerDetailFromJson(Map<String, dynamic> json) =>
+    CustomerDetail(
+      customerId: json['customerId'] as String,
+      addresses: (json['addresses'] as List<dynamic>?)
+              ?.map((e) => Addresses.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      isPoliticallyExposed: json['isPoliticallyExposed'] as String,
+      salutation: json['salutation'] as String,
+      firstName: json['firstName'] as String,
+      middleName: json['middleName'] as String,
+      lastName: json['lastName'] as String,
+      dob: json['dob'] as String,
+      gender: json['gender'] as String,
+      nationality: json['nationality'] as String,
+      alternateMobileNumber: json['alternateMobileNumber'] as String,
+      emailId: json['emailId'] as String?,
+      mobileNumber: json['mobileNumber'] as String,
+      entityCode: json['entityCode'] as String,
+    );
+
+Map<String, dynamic> _$CustomerDetailToJson(CustomerDetail instance) =>
+    <String, dynamic>{
+      'customerId': instance.customerId,
+      'isPoliticallyExposed': instance.isPoliticallyExposed,
+      'salutation': instance.salutation,
+      'firstName': instance.firstName,
+      'middleName': instance.middleName,
+      'lastName': instance.lastName,
+      'dob': instance.dob,
+      'gender': instance.gender,
+      'nationality': instance.nationality,
+      'alternateMobileNumber': instance.alternateMobileNumber,
+      'emailId': instance.emailId,
+      'mobileNumber': instance.mobileNumber,
+      'entityCode': instance.entityCode,
+      'addresses': instance.addresses,
+    };
+
+Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
+      addressType: json['addressType'] as String,
+      addressLine1: json['addressLine1'] as String,
+      addressLine2: json['addressLine2'] as String,
+      addressLine3: json['addressLine3'] as String?,
+      pincode: json['pincode'] as String,
+      city: json['city'] as String,
+      taluka: json['taluka'] as String,
+      district: json['district'] as String,
+      state: json['state'] as String,
+      residenceOwnership: json['residenceOwnership'] as String?,
+      addressProofType: json['addressProofType'] as String?,
+      addressProofNumber: json['addressProofNumber'] as String?,
+      addressProofReferenceId: json['addressProofReferenceId'] as String?,
+      noOfYearsInCurrentResidence: json['noOfYearsInCurrentResidence'] as int?,
+      geoLocation: json['geoLocation'] as String?,
+    );
+
+Map<String, dynamic> _$AddressesToJson(Addresses instance) => <String, dynamic>{
+      'addressType': instance.addressType,
+      'addressLine1': instance.addressLine1,
+      'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
+      'pincode': instance.pincode,
+      'city': instance.city,
+      'taluka': instance.taluka,
+      'district': instance.district,
+      'state': instance.state,
+      'residenceOwnership': instance.residenceOwnership,
+      'addressProofType': instance.addressProofType,
+      'addressProofNumber': instance.addressProofNumber,
+      'addressProofReferenceId': instance.addressProofReferenceId,
+      'noOfYearsInCurrentResidence': instance.noOfYearsInCurrentResidence,
+      'geoLocation': instance.geoLocation,
+    };

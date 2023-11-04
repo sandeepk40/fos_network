@@ -1,0 +1,28 @@
+import "package:dio/dio.dart";
+import "package:retrofit/retrofit.dart";
+
+import "../common/document_get_resq.dart";
+import "models/generate_document_resp.dart";
+
+part "post_sanction_api.g.dart";
+
+@RestApi()
+abstract class PostSanctionAPI {
+  factory PostSanctionAPI(Dio dio) = _PostSanctionAPI;
+
+  @POST("backoffice/api/v1/generate-documents")
+  Future<GenerateDocumentResp> generateDocuments(
+      {@Body() required Map<String, dynamic> data});
+
+  @GET("backoffice/api/v1/documents/{path}")
+  Future<DocumentGetResp> getDocumentFromURL(
+      {@Path("path") required String path});
+
+  @POST("backoffice/api/v1/initiate-e-stamp")
+  Future<GenerateDocumentResp> initiateEStamp(
+      {@Body() required Map<String, dynamic> data});
+
+  @POST("backoffice/api/v1/initiate-e-sign")
+  Future<GenerateDocumentResp> initiateESign(
+      {@Body() required Map<String, dynamic> data});
+}
