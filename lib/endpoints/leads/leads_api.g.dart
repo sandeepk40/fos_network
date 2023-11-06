@@ -44,7 +44,7 @@ class _LeadsApi implements LeadsApi {
   @override
   Future<ApplicationsResp> fetchApplicationLists() async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'userId': userId};
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio
