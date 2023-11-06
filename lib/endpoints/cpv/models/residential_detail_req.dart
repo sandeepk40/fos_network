@@ -22,6 +22,23 @@ class ResidentialDetailReq {
       required this.residenceType,
       required this.residenceStability});
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ResidentialDetailReq &&
+          runtimeType == other.runtimeType &&
+          customerId == other.customerId &&
+          addressType == other.addressType &&
+          residenceType == other.residenceType &&
+          residenceStability == other.residenceStability;
+
+  @override
+  int get hashCode =>
+      customerId.hashCode ^
+      addressType.hashCode ^
+      residenceType.hashCode ^
+      residenceStability.hashCode;
+
   factory ResidentialDetailReq.fromJson(Map<String, dynamic> json) =>
       _$ResidentialDetailReqFromJson(json);
   Map<String, dynamic> toJson() => _$ResidentialDetailReqToJson(this);
