@@ -323,8 +323,8 @@ class BankAccountDetails {
   @JsonKey(name: "accountNumber")
   final String accountNumber;
 
-  @JsonKey(name: "applicantId")
-  final String applicantId;
+  @JsonKey(name: "customerId")
+  final String customerId;
 
   @JsonKey(name: "bankDetailId")
   final String bankDetailId;
@@ -339,7 +339,7 @@ class BankAccountDetails {
       {required this.accountHolderName,
       required this.bankName,
       required this.accountNumber,
-      required this.applicantId,
+      required this.customerId,
       required this.bankDetailId,
       required this.customerType,
       required this.isApplicantDefault});
