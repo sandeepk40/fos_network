@@ -30,8 +30,7 @@ abstract class LeadsApi {
   Future<LeadsResp> fetchLeads();
 
   @GET("fos/api/v1/leads")
-  Future<ApplicationsResp> fetchApplicationLists(
-      {@Query("userId") required String userId});
+  Future<ApplicationsResp> fetchApplicationLists();
 
   @GET("fos/api/v1/leads/{leadId}")
   Future<LeadResp> fetchLeadWithId(
