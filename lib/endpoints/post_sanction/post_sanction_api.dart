@@ -3,6 +3,7 @@ import "package:retrofit/retrofit.dart";
 
 import "../common/document_get_resq.dart";
 import "models/generate_document_resp.dart";
+import "models/mandate_resp.dart";
 
 part "post_sanction_api.g.dart";
 
@@ -24,5 +25,9 @@ abstract class PostSanctionAPI {
 
   @POST("backoffice/api/v1/initiate-e-sign")
   Future<GenerateDocumentResp> initiateESign(
+      {@Body() required Map<String, dynamic> data});
+
+  @POST("backoffice/api/v1/initiate-mandate")
+  Future<MandateResp> initiateMandate(
       {@Body() required Map<String, dynamic> data});
 }
