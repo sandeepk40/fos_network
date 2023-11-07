@@ -28,7 +28,7 @@ class DataResponse {
   @JsonKey(name: "messages")
   final List<String> messages;
 
-  DataResponse(this.messages);
+  DataResponse({required this.messages});
 
   factory DataResponse.fromJson(Map<String, dynamic> json) =>
       _$DataResponseFromJson(json);
