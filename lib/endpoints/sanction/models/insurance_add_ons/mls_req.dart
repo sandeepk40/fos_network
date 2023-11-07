@@ -6,6 +6,8 @@ part "mls_req.g.dart";
 class MlsReq {
   @JsonKey(name: "mls")
   late Mls? mls;
+
+  @JsonKey(name: "mas")
   late Mas? mas;
 
   MlsReq({required this.mls, required this.mas});
@@ -36,7 +38,7 @@ class Mas {
   late Policy policy;
 
   @JsonKey(name: "insured")
-  late Insured insured;
+  late List<MasInsured> insured;
 
   @JsonKey(name: "nominee")
   late Nominee nominee;
@@ -80,19 +82,6 @@ class Nominee {
       _$NomineeFromJson(json);
 
   Map<String, dynamic> toJson() => _$NomineeToJson(this);
-}
-
-@JsonSerializable()
-class Insured {
-  @JsonKey(name: "insuredList")
-  late List<MasInsured> insuredList;
-
-  Insured({required this.insuredList});
-
-  factory Insured.fromJson(Map<String, dynamic> json) =>
-      _$InsuredFromJson(json);
-
-  Map<String, dynamic> toJson() => _$InsuredToJson(this);
 }
 
 @JsonSerializable()

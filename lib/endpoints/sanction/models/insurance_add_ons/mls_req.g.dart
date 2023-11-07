@@ -32,7 +32,9 @@ Map<String, dynamic> _$MlsToJson(Mls instance) => <String, dynamic>{
 
 Mas _$MasFromJson(Map<String, dynamic> json) => Mas(
       policy: Policy.fromJson(json['policy'] as Map<String, dynamic>),
-      insured: Insured.fromJson(json['insured'] as Map<String, dynamic>),
+      insured: (json['insured'] as List<dynamic>)
+          .map((e) => MasInsured.fromJson(e as Map<String, dynamic>))
+          .toList(),
       nominee: Nominee.fromJson(json['nominee'] as Map<String, dynamic>),
       addInsuranceToLoan: json['addInsuranceToLoan'] as bool,
     );
@@ -56,16 +58,6 @@ Map<String, dynamic> _$NomineeToJson(Nominee instance) => <String, dynamic>{
       'gender': instance.gender,
       'relationWithApplicant': instance.relationWithApplicant,
       'dob': instance.dob,
-    };
-
-Insured _$InsuredFromJson(Map<String, dynamic> json) => Insured(
-      insuredList: (json['insuredList'] as List<dynamic>)
-          .map((e) => MasInsured.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
-
-Map<String, dynamic> _$InsuredToJson(Insured instance) => <String, dynamic>{
-      'insuredList': instance.insuredList,
     };
 
 MasInsured _$MasInsuredFromJson(Map<String, dynamic> json) => MasInsured(
