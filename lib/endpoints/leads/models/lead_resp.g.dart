@@ -191,13 +191,20 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
     };
 
 DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
-      title: json['title'] as String,
+      title: json['title'] as String? ?? "",
       templateType: json['templateType'] as String,
+      bankDetailId: json['bankDetailId'] as String? ?? "",
+      selectedOption: json['selectedOption'] as String? ?? "",
+      customerId: json['customerId'] as String? ?? "",
       documentURL: json['documentURL'] as String? ?? "",
       mandatory: json['mandatory'] as bool? ?? false,
       bankAccounts: (json['bankAccounts'] as List<dynamic>?)
               ?.map(
                   (e) => BankAccountDetails.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      mandateList: (json['mandate'] as List<dynamic>?)
+              ?.map((e) => MandateDetails.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
       templateOption: (json['templateOption'] as List<dynamic>?)
@@ -211,9 +218,40 @@ Map<String, dynamic> _$DocumentCardToJson(DocumentCard instance) =>
       'title': instance.title,
       'templateType': instance.templateType,
       'bankAccounts': instance.bankAccounts,
+      'selectedOption': instance.selectedOption,
+      'bankDetailId': instance.bankDetailId,
+      'customerId': instance.customerId,
+      'mandate': instance.mandateList,
       'documentURL': instance.documentURL,
       'mandatory': instance.mandatory,
       'templateOption': instance.templateOption,
+    };
+
+MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
+    MandateDetails(
+      title: json['title'] as String,
+      templateType: json['templateType'] as String,
+      subOptions: (json['subOptions'] as List<dynamic>)
+          .map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'templateType': instance.templateType,
+      'subOptions': instance.subOptions,
+    };
+
+SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(
+      title: json['title'] as String,
+      isEnabled: json['isEnabled'] as bool,
+    );
+
+Map<String, dynamic> _$SubOptionsToJson(SubOptions instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'isEnabled': instance.isEnabled,
     };
 
 BankAccountDetails _$BankAccountDetailsFromJson(Map<String, dynamic> json) =>

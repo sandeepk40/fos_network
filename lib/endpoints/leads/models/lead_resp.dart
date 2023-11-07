@@ -288,6 +288,18 @@ class DocumentCard {
   @JsonKey(name: "bankAccounts")
   late List<BankAccountDetails> bankAccounts;
 
+  @JsonKey(name: "selectedOption")
+  final String selectedOption;
+
+  @JsonKey(name: "bankDetailId")
+  final String bankDetailId;
+
+  @JsonKey(name: "customerId")
+  final String customerId;
+
+  @JsonKey(name: "mandate")
+  late List<MandateDetails> mandateList;
+
   @JsonKey(name: "documentURL")
   late String documentURL;
 
@@ -298,11 +310,15 @@ class DocumentCard {
   late List<TemplateOption> templateOption;
 
   DocumentCard({
-    required this.title,
+    this.title = "",
     required this.templateType,
+    this.bankDetailId = "",
+    this.selectedOption = "",
+    this.customerId = "",
     this.documentURL = "",
     this.mandatory = false,
     this.bankAccounts = const [],
+    this.mandateList = const [],
     this.templateOption = const [],
   });
 
@@ -310,6 +326,33 @@ class DocumentCard {
       _$DocumentCardFromJson(json);
 
   Map<String, dynamic> toJson() => _$DocumentCardToJson(this);
+}
+
+@JsonSerializable()
+class MandateDetails {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "templateType")
+  final String templateType;
+
+  @JsonKey(name: "subOptions")
+  final List<SubOptions> subOptions;
+
+  MandateDetails(
+      {required this.title,
+      required this.templateType,
+      required this.subOptions});
+}
+
+@JsonSerializable()
+class SubOptions {
+  @JsonKey(name: "title")
+  final String title;
+  @JsonKey(name: "isEnabled")
+  final bool isEnabled;
+
+  SubOptions({required this.title, required this.isEnabled});
 }
 
 @JsonSerializable()
