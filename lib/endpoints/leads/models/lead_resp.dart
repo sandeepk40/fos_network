@@ -251,6 +251,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "esignStatus")
   late String esignStatus;
 
+  @JsonKey(name: "subStatus")
+  late String subStatus;
+
   @JsonKey(name: "documents")
   late List<DocumentCard> documents;
 
@@ -264,6 +267,7 @@ class LeadPrimaryStages {
       required this.iconTemplate,
       required this.status,
       required this.subStages,
+      this.subStatus = "",
       this.generationStatus = "",
       this.estampStatus = "",
       this.esignStatus = "",

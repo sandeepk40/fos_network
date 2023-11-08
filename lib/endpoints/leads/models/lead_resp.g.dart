@@ -160,6 +160,7 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       subStages: (json['subStages'] as List<dynamic>)
           .map((e) => LeadSubStages.fromJson(e as Map<String, dynamic>))
           .toList(),
+      subStatus: json['subStatus'] as String? ?? "",
       generationStatus: json['generationStatus'] as String? ?? "",
       estampStatus: json['estampStatus'] as String? ?? "",
       esignStatus: json['esignStatus'] as String? ?? "",
@@ -186,6 +187,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'generationStatus': instance.generationStatus,
       'estampStatus': instance.estampStatus,
       'esignStatus': instance.esignStatus,
+      'subStatus': instance.subStatus,
       'documents': instance.documents,
       'path': instance.path,
     };
