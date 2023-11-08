@@ -346,7 +346,7 @@ class MandateDetails {
   MandateDetails(
       {required this.title,
       required this.templateType,
-      required this.subOptions});
+      this.subOptions = const []});
 
   factory MandateDetails.fromJson(Map<String, dynamic> json) =>
       _$MandateDetailsFromJson(json);

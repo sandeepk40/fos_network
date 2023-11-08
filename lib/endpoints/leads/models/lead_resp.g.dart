@@ -233,9 +233,10 @@ MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
     MandateDetails(
       title: json['title'] as String,
       templateType: json['templateType'] as String,
-      subOptions: (json['subOptions'] as List<dynamic>)
-          .map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      subOptions: (json['subOptions'] as List<dynamic>?)
+              ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
