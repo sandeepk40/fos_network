@@ -343,6 +343,11 @@ class MandateDetails {
       {required this.title,
       required this.templateType,
       required this.subOptions});
+
+  factory MandateDetails.fromJson(Map<String, dynamic> json) =>
+      _$MandateDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MandateDetailsToJson(this);
 }
 
 @JsonSerializable()
@@ -353,6 +358,11 @@ class SubOptions {
   final bool isEnabled;
 
   SubOptions({required this.title, required this.isEnabled});
+
+  factory SubOptions.fromJson(Map<String, dynamic> json) =>
+      _$SubOptionsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SubOptionsToJson(this);
 }
 
 @JsonSerializable()
