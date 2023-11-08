@@ -41,8 +41,11 @@ class GetUploadedDocumentData {
   @JsonKey(name: "content")
   late String content;
 
+  @JsonKey(name: "docIndex")
+  late String? docIndex;
+
   GetUploadedDocumentData(
-      {required this.name, required this.extension, required this.content});
+      {required this.name, required this.extension, required this.content, this.docIndex});
 
   factory GetUploadedDocumentData.fromJson(Map<String, dynamic> json) =>
       _$GetUploadedDocumentDataFromJson(json);

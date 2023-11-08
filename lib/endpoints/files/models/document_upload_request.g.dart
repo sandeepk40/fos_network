@@ -11,6 +11,7 @@ DocumentUploadRequest _$DocumentUploadRequestFromJson(
     DocumentUploadRequest(
       document: json['document'] as String,
       key: json['key'] as String,
+      docIdentifier: json['docIdentifier'] as String?,
     );
 
 Map<String, dynamic> _$DocumentUploadRequestToJson(
@@ -18,4 +19,5 @@ Map<String, dynamic> _$DocumentUploadRequestToJson(
     <String, dynamic>{
       'document': instance.document,
       'key': instance.key,
+      'docIdentifier': instance.docIdentifier,
     };

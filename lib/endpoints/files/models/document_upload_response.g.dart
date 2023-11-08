@@ -30,9 +30,11 @@ Map<String, dynamic> _$DocumentUploadResponseToJson(
 Data _$DataFromJson(Map<String, dynamic> json) => Data(
       documentId: json['documentId'] as String,
       key: json['key'] as String,
+      docIdentifier: json['docIdentifier'] as String?,
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'documentId': instance.documentId,
       'key': instance.key,
+      'docIdentifier': instance.docIdentifier,
     };

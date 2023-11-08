@@ -46,7 +46,10 @@ class Data {
   @JsonKey(name: "key")
   late String key;
 
-  Data({required this.documentId, required this.key});
+  @JsonKey(name: "docIdentifier")
+  late String? docIdentifier;
+
+  Data({required this.documentId, required this.key, this.docIdentifier});
 
   @override
   bool operator ==(Object other) =>
@@ -54,6 +57,7 @@ class Data {
       other is Data &&
           runtimeType == other.runtimeType &&
           documentId == other.documentId &&
+          docIdentifier == other.docIdentifier &&
           key == other.key;
 
   @override

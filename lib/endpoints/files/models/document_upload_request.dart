@@ -8,16 +8,19 @@ class DocumentUploadRequest {
   late String document;
   @JsonKey(name: "key")
   late String key;
+  @JsonKey(name: "docIdentifier")
+  late String? docIdentifier;
 
-  DocumentUploadRequest({required this.document, required this.key});
+  DocumentUploadRequest({required this.document, required this.key, this.docIdentifier});
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is DocumentUploadRequest &&
-          runtimeType == other.runtimeType &&
-          document == other.document &&
-          key == other.key;
+          other is DocumentUploadRequest &&
+              runtimeType == other.runtimeType &&
+              document == other.document &&
+              docIdentifier == other.docIdentifier &&
+              key == other.key;
 
   @override
   int get hashCode => document.hashCode ^ key.hashCode;
