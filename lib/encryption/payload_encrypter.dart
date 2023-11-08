@@ -63,7 +63,7 @@ class PayloadEncrypter {
         level: FOSLogLevel.info,
         module: "NETWORK",
         message:
-            "Payload size after encryption: ${encrypted.bytes.length / (1024 * 1024)} mb");
+            "Payload size after encryption: ${encrypted.base64.length / (1024 * 1024)} mb");
     return encrypted.base64;
   }
 
