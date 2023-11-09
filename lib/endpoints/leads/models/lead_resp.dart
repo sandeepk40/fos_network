@@ -363,10 +363,22 @@ class MandateDetails {
   @JsonKey(name: "subOptions")
   final List<SubOptions> subOptions;
 
+  @JsonKey(name: "isEditable")
+  late bool isEditable;
+
+  @JsonKey(name: "isMandatory")
+  late bool isMandatory;
+
+  @JsonKey(name: "value")
+  late String value;
+
   MandateDetails(
       {required this.title,
       required this.templateType,
-      this.subOptions = const []});
+      this.subOptions = const [],
+      this.isEditable = false,
+      this.isMandatory = false,
+      this.value = ""});
 
   factory MandateDetails.fromJson(Map<String, dynamic> json) =>
       _$MandateDetailsFromJson(json);

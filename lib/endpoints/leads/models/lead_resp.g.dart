@@ -256,6 +256,9 @@ MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
               ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      isEditable: json['isEditable'] as bool? ?? false,
+      isMandatory: json['isMandatory'] as bool? ?? false,
+      value: json['value'] as String? ?? "",
     );
 
 Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
@@ -263,6 +266,9 @@ Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
       'title': instance.title,
       'templateType': instance.templateType,
       'subOptions': instance.subOptions,
+      'isEditable': instance.isEditable,
+      'isMandatory': instance.isMandatory,
+      'value': instance.value,
     };
 
 SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(
