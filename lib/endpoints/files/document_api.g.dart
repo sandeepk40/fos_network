@@ -44,7 +44,8 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<DocumentDownloadResponse> downloadFile({required String path}) async {
+  Future<DocumentDownloadResponse> downloadFile(
+      {required String documentId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -57,7 +58,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              '${path}',
+              'customer/api/v1/documents/${documentId}',
               queryParameters: queryParameters,
               data: _data,
             )

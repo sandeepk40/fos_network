@@ -15,7 +15,7 @@ abstract class DocumentApi {
   Future<DocumentUploadResponse> uploadFile(
       @Body() DocumentUploadRequest imageUploadRequest);
 
-  @GET("{path}")
+  @GET("customer/api/v1/documents/{documentId}")
   Future<DocumentDownloadResponse> downloadFile(
-      {@Path("path") required String path});
+      {@Path("documentId") required String documentId});
 }
