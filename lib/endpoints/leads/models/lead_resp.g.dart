@@ -213,6 +213,20 @@ DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
               ?.map((e) => TemplateOption.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      selectedIndex: json['selectedIndex'] as int? ?? 0,
+      isEnabled: json['isEnabled'] as bool? ?? true,
+      optionLinksText: (json['optionLinksText'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      optionsLinksStatus: (json['optionsLinksStatus'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      optionsList: (json['optionsList'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$DocumentCardToJson(DocumentCard instance) =>
@@ -221,6 +235,11 @@ Map<String, dynamic> _$DocumentCardToJson(DocumentCard instance) =>
       'templateType': instance.templateType,
       'bankAccounts': instance.bankAccounts,
       'selectedOption': instance.selectedOption,
+      'selectedIndex': instance.selectedIndex,
+      'isEnabled': instance.isEnabled,
+      'optionLinksText': instance.optionLinksText,
+      'optionsLinksStatus': instance.optionsLinksStatus,
+      'optionsList': instance.optionsList,
       'bankDetailId': instance.bankDetailId,
       'customerId': instance.customerId,
       'mandate': instance.mandateList,

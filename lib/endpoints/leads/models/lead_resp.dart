@@ -295,6 +295,21 @@ class DocumentCard {
   @JsonKey(name: "selectedOption")
   final String selectedOption;
 
+  @JsonKey(name: "selectedIndex")
+  final int selectedIndex;
+
+  @JsonKey(name: "isEnabled")
+  final bool isEnabled;
+
+  @JsonKey(name: "optionLinksText")
+  final List<String> optionLinksText;
+
+  @JsonKey(name: "optionsLinksStatus")
+  final List<String> optionsLinksStatus;
+
+  @JsonKey(name: "optionsList")
+  final List<String> optionsList;
+
   @JsonKey(name: "bankDetailId")
   final String bankDetailId;
 
@@ -324,6 +339,11 @@ class DocumentCard {
     this.bankAccounts = const [],
     this.mandateList = const [],
     this.templateOption = const [],
+    this.selectedIndex = 0,
+    this.isEnabled = true,
+    this.optionLinksText = const [],
+    this.optionsLinksStatus = const [],
+    this.optionsList = const [],
   });
 
   factory DocumentCard.fromJson(Map<String, dynamic> json) =>
