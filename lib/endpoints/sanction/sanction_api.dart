@@ -9,6 +9,7 @@ import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
 import "models/repayment/repayment_resp.dart";
+import "models/sanction_offer_proceed_api_req.dart";
 
 part "sanction_api.g.dart";
 
@@ -36,6 +37,14 @@ abstract class SanctionApi {
   Future<RepaymentResp> getRepaymentData(
       {@Path("offerId") required String offerId});
 
+<<<<<<< Updated upstream
   @POST("fos/api/v1/no-offer/proceed")
   Future<NoOfferResp> noOfferRequest({@Body() required NoOfferReq noOfferReq});
+=======
+  @POST("fos/api/v1/offer/proceed")
+  Future<DedupeDetailsResp> selectOfferRequest(
+      { @Body() required OfferSelectReq selectReq}
+      );
+
+>>>>>>> Stashed changes
 }

@@ -144,26 +144,45 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+<<<<<<< Updated upstream
   Future<NoOfferResp> noOfferRequest({required NoOfferReq noOfferReq}) async {
+=======
+  Future<DedupeDetailsResp> selectOfferRequest(
+      {required OfferSelectReq selectReq}) async {
+>>>>>>> Stashed changes
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
+<<<<<<< Updated upstream
     _data.addAll(noOfferReq.toJson());
     final _result = await _dio
         .fetch<Map<String, dynamic>>(_setStreamType<NoOfferResp>(Options(
+=======
+    _data.addAll(selectReq.toJson());
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<DedupeDetailsResp>(Options(
+>>>>>>> Stashed changes
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
+<<<<<<< Updated upstream
               'fos/api/v1/no-offer/proceed',
+=======
+              'fos/api/v1/offer/proceed',
+>>>>>>> Stashed changes
               queryParameters: queryParameters,
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+<<<<<<< Updated upstream
     final value = NoOfferResp.fromJson(_result.data!);
+=======
+    final value = DedupeDetailsResp.fromJson(_result.data!);
+>>>>>>> Stashed changes
     return value;
   }
 
