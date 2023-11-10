@@ -37,14 +37,12 @@ abstract class SanctionApi {
   Future<RepaymentResp> getRepaymentData(
       {@Path("offerId") required String offerId});
 
-<<<<<<< Updated upstream
   @POST("fos/api/v1/no-offer/proceed")
   Future<NoOfferResp> noOfferRequest({@Body() required NoOfferReq noOfferReq});
-=======
+
   @POST("fos/api/v1/offer/proceed")
   Future<DedupeDetailsResp> selectOfferRequest(
       { @Body() required OfferSelectReq selectReq}
       );
 
->>>>>>> Stashed changes
 }
