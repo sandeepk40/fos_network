@@ -45,7 +45,10 @@ class GetUploadedDocumentData {
   late String? docIndex;
 
   GetUploadedDocumentData(
-      {required this.name, required this.extension, required this.content, this.docIndex});
+      {required this.name,
+      required this.extension,
+      required this.content,
+      this.docIndex});
 
   factory GetUploadedDocumentData.fromJson(Map<String, dynamic> json) =>
       _$GetUploadedDocumentDataFromJson(json);

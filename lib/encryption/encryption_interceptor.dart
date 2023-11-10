@@ -1,6 +1,5 @@
 import "package:dio/dio.dart";
 import "package:logger/logger.dart";
-
 import "../assets/constants.dart";
 import "payload_decrypter.dart";
 import "payload_encrypter.dart";
@@ -8,7 +7,7 @@ import "payload_encrypter.dart";
 class EncryptionInterceptor extends Interceptor {
   final String _rsaKey;
   final bool isEncryptionEnabled;
-  static const int maxLogDataSize = 50;
+  static const int maxLogDataSize = 500;
 
   EncryptionInterceptor(
       {required String rsaKey, this.isEncryptionEnabled = true})
@@ -25,10 +24,11 @@ class EncryptionInterceptor extends Interceptor {
         level: FOSLogLevel.info,
         module: "NETWORK",
         message: "===== Body (Un-Encrypted) =========");
+    dynamic logData = removeBase64DataForLogging(options.data);
     Logger.log(
-        level: FOSLogLevel.info,
+        level: FOSLogLevel.debug,
         module: "NETWORK",
-        message: "${options.data.toString()}");
+        message: "${logData.toString()}");
     if (cryptoEnabled()) {
       PayloadEncrypter payloadEncrypter = PayloadEncrypter(rsaKey: _rsaKey);
       options.extra[AES_KEY] = payloadEncrypter.unencryptedAESKey;
@@ -43,17 +43,9 @@ class EncryptionInterceptor extends Interceptor {
     }
 
     Logger.log(
-        level: FOSLogLevel.info,
-        module: "NETWORK",
-        message: "===== Body (Encrypted) =========");
-    Logger.log(
         level: FOSLogLevel.debug,
         module: "NETWORK",
         message: "Encryption keys: ${options.headers.toString()}");
-    Logger.log(
-        level: FOSLogLevel.info,
-        module: "NETWORK",
-        message: "Data:${options.data.toString()}");
     super.onRequest(options, handler);
   }
 
@@ -72,6 +64,11 @@ class EncryptionInterceptor extends Interceptor {
             module: "NETWORK",
             message: "Payload decryption successful");
       } catch (e) {
+        Logger.log(
+            level: FOSLogLevel.debug,
+            module: "NETWORK",
+            message:
+                "Payload decryption Failed with key: ${aesKey.toString()}");
         Logger.log(
             level: FOSLogLevel.error,
             module: "NETWORK",
@@ -100,10 +97,8 @@ class EncryptionInterceptor extends Interceptor {
     for (MapEntry entry in mapData.entries) {
       if (entry.value is String) {
         String value = entry.value;
-        if (value.length > maxLogDataSize &&
-            RegExp(r"^[a-zA-Z0-9+\r\n]+={0,2}$").hasMatch(value)) {
-          logData[entry.key] =
-              "Data size: ${value.length / (1024 * 1024)} mb";
+        if (value.length > maxLogDataSize) {
+          logData[entry.key] = "Data size ${value.length / (1024 * 1024)} mb";
         } else {
           logData[entry.key] = entry.value;
         }
