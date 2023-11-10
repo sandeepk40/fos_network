@@ -8,6 +8,7 @@ import "payload_encrypter.dart";
 class EncryptionInterceptor extends Interceptor {
   final String _rsaKey;
   final bool isEncryptionEnabled;
+  static const int maxLogDataSize = 50;
 
   EncryptionInterceptor(
       {required String rsaKey, this.isEncryptionEnabled = true})
@@ -79,5 +80,41 @@ class EncryptionInterceptor extends Interceptor {
       }
     }
     super.onResponse(response, handler);
+  }
+
+  dynamic removeBase64DataForLogging(dynamic data) {
+    if (data == null) {
+      return data;
+    }
+    try {
+      Map<dynamic, dynamic> mapData = Map<dynamic, dynamic>.from(data);
+      return removeBase64(mapData: mapData, logData: {});
+    } catch (_) {
+      return data;
+    }
+  }
+
+  Map<dynamic, dynamic> removeBase64(
+      {required Map<dynamic, dynamic> mapData,
+      required Map<dynamic, dynamic> logData}) {
+    for (MapEntry entry in mapData.entries) {
+      if (entry.value is String) {
+        String value = entry.value;
+        if (value.length > maxLogDataSize &&
+            RegExp(r"^[a-zA-Z0-9+\r\n]+={0,2}$").hasMatch(value)) {
+          logData[entry.key] =
+              "Data size: ${value.length / (1024 * 1024)} mb";
+        } else {
+          logData[entry.key] = entry.value;
+        }
+      }
+      // ^[a-zA-Z0-9+\r\n]+={0,2}$
+      if (entry.value is Map) {
+        Map<dynamic, dynamic> subData = {};
+        logData[entry.key] = subData;
+        removeBase64(mapData: entry.value, logData: subData);
+      }
+    }
+    return logData;
   }
 }

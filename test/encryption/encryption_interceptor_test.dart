@@ -1,3 +1,6 @@
+import "dart:convert";
+import "dart:io";
+
 import "package:dio/dio.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -97,5 +100,18 @@ void main() {
           data: data);
       expect(response.data, expectedResponse.data);
     });
+  });
+
+  test("Test removing the base64 data logic for null", () {
+    final data =  encryptionInterceptor.removeBase64DataForLogging(null);
+    expect(data, null);
+  });
+
+  test("Test removing the document base64 data from payload", () async {
+      final file =  File("test/resources/test_payload.json");
+      final String fileData = await file.readAsString();
+      final parsedJson = jsonDecode(fileData);
+      final data =  encryptionInterceptor.removeBase64DataForLogging(parsedJson);
+      expect(data != null, true);
   });
 }
