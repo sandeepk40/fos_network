@@ -2,6 +2,8 @@ import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../leads/models/dedupe_details_resp.dart";
+import "../leads/models/no_offer_req.dart";
+import "../leads/models/no_offer_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
 import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
@@ -33,4 +35,7 @@ abstract class SanctionApi {
   @POST("offer/api/v1/offers/{offerId}/repayment")
   Future<RepaymentResp> getRepaymentData(
       {@Path("offerId") required String offerId});
+
+  @POST("fos/api/v1/no-offer/proceed")
+  Future<NoOfferResp> noOfferRequest({@Body() required NoOfferReq noOfferReq});
 }

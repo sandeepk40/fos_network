@@ -143,6 +143,29 @@ class _SanctionApi implements SanctionApi {
     return value;
   }
 
+  @override
+  Future<InvalidType> noOfferRequest({required InvalidType noOfferReq}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = noOfferReq;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<InvalidType>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/no-offer/proceed',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = InvalidType.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
