@@ -144,13 +144,14 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<InvalidType> noOfferRequest({required InvalidType noOfferReq}) async {
+  Future<NoOfferResp> noOfferRequest({required NoOfferReq noOfferReq}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = noOfferReq;
+    final _data = <String, dynamic>{};
+    _data.addAll(noOfferReq.toJson());
     final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<InvalidType>(Options(
+        .fetch<Map<String, dynamic>>(_setStreamType<NoOfferResp>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -162,7 +163,7 @@ class _SanctionApi implements SanctionApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = InvalidType.fromJson(_result.data!);
+    final value = NoOfferResp.fromJson(_result.data!);
     return value;
   }
 
