@@ -42,7 +42,5 @@ abstract class SanctionApi {
 
   @POST("fos/api/v1/offer/proceed")
   Future<DedupeDetailsResp> selectOfferRequest(
-      { @Body() required OfferSelectReq selectReq}
-      );
-
+      {@Body() required OfferSelectReq selectReq});
 }

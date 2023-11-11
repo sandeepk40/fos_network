@@ -13,20 +13,18 @@ class OfferSelectReq {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is OfferSelectReq &&
-              runtimeType == other.runtimeType &&
-              applicationNumber == other.applicationNumber &&
-              offerId == other.offerId;
+      other is OfferSelectReq &&
+          runtimeType == other.runtimeType &&
+          applicationNumber == other.applicationNumber &&
+          offerId == other.offerId;
 
   @override
-  int get hashCode =>
-      applicationNumber.hashCode ^
-      offerId.hashCode;
+  int get hashCode => applicationNumber.hashCode ^ offerId.hashCode;
 
-  OfferSelectReq(
-      {required this.applicationNumber,
-        required this.offerId,
-      });
+  OfferSelectReq({
+    required this.applicationNumber,
+    required this.offerId,
+  });
 
   factory OfferSelectReq.fromJson(Map<String, dynamic> json) =>
       _$OfferSelectReqFromJson(json);
