@@ -142,6 +142,26 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
+  Future<void> proceed({required String applicationId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    await _dio.fetch<void>(_setStreamType<void>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'backoffice/api/v1/${applicationId}/disbursement/proceed',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+  }
+
+  @override
   Future<SaveDDEResponse> saveDDEDetails(
       {required Map<String, dynamic> data}) async {
     const _extra = <String, dynamic>{};
