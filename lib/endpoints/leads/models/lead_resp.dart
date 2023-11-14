@@ -325,6 +325,9 @@ class DocumentCard {
   @JsonKey(name: "mandatory")
   late bool mandatory;
 
+  @JsonKey(name: "status")
+  final String status;
+
   @JsonKey(name: "templateOption")
   late List<TemplateOption> templateOption;
 
@@ -336,6 +339,7 @@ class DocumentCard {
     this.customerId = "",
     this.documentURL = "",
     this.mandatory = false,
+    this.status = "",
     this.bankAccounts = const [],
     this.mandateList = const [],
     this.templateOption = const [],

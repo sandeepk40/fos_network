@@ -200,6 +200,7 @@ DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
       customerId: json['customerId'] as String? ?? "",
       documentURL: json['documentURL'] as String? ?? "",
       mandatory: json['mandatory'] as bool? ?? false,
+      status: json['status'] as String? ?? "",
       bankAccounts: (json['bankAccounts'] as List<dynamic>?)
               ?.map(
                   (e) => BankAccountDetails.fromJson(e as Map<String, dynamic>))
@@ -245,6 +246,7 @@ Map<String, dynamic> _$DocumentCardToJson(DocumentCard instance) =>
       'mandate': instance.mandateList,
       'documentURL': instance.documentURL,
       'mandatory': instance.mandatory,
+      'status': instance.status,
       'templateOption': instance.templateOption,
     };
 
