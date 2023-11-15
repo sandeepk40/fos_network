@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "document_meta_data.dart";
+
 part "document_upload_request.g.dart";
 
 @JsonSerializable()
@@ -10,9 +12,10 @@ class DocumentUploadRequest {
   late String key;
   @JsonKey(name: "docIdentifier")
   late String? docIdentifier;
+  @JsonKey(name: "docMetaData")
+  late DocumentMetaData? documentMetaData;
 
-  DocumentUploadRequest(
-      {required this.document, required this.key, this.docIdentifier});
+  DocumentUploadRequest({required this.document, required this.key, this.docIdentifier, this.documentMetaData});
 
   @override
   bool operator ==(Object other) =>
