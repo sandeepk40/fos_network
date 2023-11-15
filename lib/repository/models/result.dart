@@ -23,7 +23,7 @@ class Fail<T> extends Result<T> {
     if (errorResponse != null) {
       this.errorMessage = ErrorParser.parse(errorResponse);
     } else {
-      this.errorMessage = "Not Sure please debug";
+      this.errorMessage = "Technical error occurred";
     }
   }
 
