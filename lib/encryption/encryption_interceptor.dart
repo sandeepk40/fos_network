@@ -8,10 +8,13 @@ import "payload_encrypter.dart";
 class EncryptionInterceptor extends Interceptor {
   final String _rsaKey;
   final bool isEncryptionEnabled;
+  final FirebaseAnalytics analytics;
   static const int maxLogDataSize = 500;
-  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
   EncryptionInterceptor(
-      {required String rsaKey, this.isEncryptionEnabled = true})
+      {required String rsaKey,
+      this.isEncryptionEnabled = true,
+      required this.analytics})
       : _rsaKey = rsaKey {}
 
   bool cryptoEnabled() {
@@ -80,6 +83,7 @@ class EncryptionInterceptor extends Interceptor {
           "path": response.requestOptions.uri.toString(),
           "headers": response.requestOptions.headers.toString(),
           "http_status_code": response.statusCode,
+          "user_id": response.requestOptions.extra["USER_ID"],
           "error": e.toString()
         });
       }

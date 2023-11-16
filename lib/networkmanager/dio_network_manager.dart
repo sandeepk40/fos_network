@@ -1,5 +1,6 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 
 import "../authorization/authorization_interceptor.dart";
 import "../encryption/encryption_interceptor.dart";
@@ -43,8 +44,11 @@ class DioClient {
 
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
-        isEncryptionEnabled: isEncryptionEnabled, rsaKey: _rsaKey));
-    _dio.interceptors.add(ErrorInterceptor());
+        isEncryptionEnabled: isEncryptionEnabled,
+        rsaKey: _rsaKey,
+        analytics: FirebaseAnalytics.instance));
+    _dio.interceptors
+        .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
   }
 

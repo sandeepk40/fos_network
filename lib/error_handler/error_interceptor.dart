@@ -7,8 +7,11 @@ import "../encryption/payload_decrypter.dart";
 import "interceptor_error_response.dart";
 
 class ErrorInterceptor extends Interceptor {
+  final FirebaseAnalytics analytics;
+
   static int? getStatusCode;
-  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
+
+  ErrorInterceptor({required this.analytics});
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
@@ -48,7 +51,8 @@ class ErrorInterceptor extends Interceptor {
           "http_status_code": err.response?.statusCode,
           "headers": err.requestOptions.headers.toString(),
           "error": e.toString(),
-          "data": err.response?.data.toString()
+          "data": err.response?.data.toString(),
+          "user_id": err.requestOptions.extra["USER_ID"],
         });
       }
     }
@@ -67,6 +71,7 @@ class ErrorInterceptor extends Interceptor {
       "http_status_code": err.response?.statusCode,
       "headers": err.requestOptions.headers.toString(),
       "error_type": err.type.toString(),
+      "user_id": err.requestOptions.extra["USER_ID"],
       "data": err.response?.data.toString()
     });
     if (response == null || (response.data as Map).isEmpty) {

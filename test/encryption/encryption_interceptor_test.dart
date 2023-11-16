@@ -2,15 +2,19 @@ import "dart:convert";
 import "dart:io";
 
 import "package:dio/dio.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:http_mock_adapter/http_mock_adapter.dart";
 import "package:logger/logger.dart";
+import "package:mockito/annotations.dart";
 import "package:network/encryption/encryption_interceptor.dart";
 import "package:network/error_handler/error_interceptor.dart";
 
+import "encryption_interceptor_test.mocks.dart";
 import "rsa_keys.dart";
 
+@GenerateMocks([FirebaseAnalytics])
 void main() {
   late EncryptionInterceptor encryptionInterceptor;
   late Dio dio;
@@ -20,10 +24,11 @@ void main() {
   setUpAll(() {
     WidgetsFlutterBinding.ensureInitialized();
     Logger.setLoggerMock();
-    encryptionInterceptor = EncryptionInterceptor(rsaKey: PUBLIC_KEY_STRING);
+    encryptionInterceptor = EncryptionInterceptor(
+        rsaKey: PUBLIC_KEY_STRING, analytics: MockFirebaseAnalytics());
     dio = Dio(BaseOptions());
     dio.interceptors.add(encryptionInterceptor);
-    dio.interceptors.add(ErrorInterceptor());
+    dio.interceptors.add(ErrorInterceptor(analytics: MockFirebaseAnalytics()));
     dioAdapter = DioAdapter(dio: dio, matcher: UrlRequestMatcher());
   });
 

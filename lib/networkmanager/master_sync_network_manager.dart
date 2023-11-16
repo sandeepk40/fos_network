@@ -1,5 +1,6 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 
 import "../authorization/authorization_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
@@ -30,7 +31,8 @@ class MasterSyncDioClient {
     );
 
     _dio.interceptors.add(AuthorizationInterceptor());
-    _dio.interceptors.add(ErrorInterceptor());
+    _dio.interceptors
+        .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
   }
 

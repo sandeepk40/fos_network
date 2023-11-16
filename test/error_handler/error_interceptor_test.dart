@@ -5,6 +5,8 @@ import "package:http_mock_adapter/http_mock_adapter.dart";
 import "package:logger/logger.dart";
 import "package:network/error_handler/error_interceptor.dart";
 
+import "../encryption/encryption_interceptor_test.mocks.dart";
+
 void main() {
   late ErrorInterceptor errorInterceptor;
   late Dio dio;
@@ -15,7 +17,7 @@ void main() {
   setUpAll(() {
     WidgetsFlutterBinding.ensureInitialized();
     Logger.setLoggerMock();
-    errorInterceptor = ErrorInterceptor();
+    errorInterceptor = ErrorInterceptor(analytics: MockFirebaseAnalytics());
     dio = Dio(BaseOptions());
     dio.interceptors.add(errorInterceptor);
     dioAdapter = DioAdapter(dio: dio);

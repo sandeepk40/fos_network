@@ -23,12 +23,15 @@ class AuthorizationInterceptor extends Interceptor {
     if (options.extra[IS_AUTH_ENABLED] != false) {
       /// Read the access Token
       String? accessToken = await _apigeeAuth.accessToken;
+      String userId = await _storage.getItem(key: userID);
+      options.extra["USER_ID"] = userId;
+
       if (accessToken != null) {
         options.headers = {
           "Authorization": "Bearer $accessToken",
           "x-correlation-id": uuid.v4(),
           // TODO: to move it to consent api
-          "userId": await _storage.getItem(key: userID),
+          "userId": userId,
         };
       }
       if (options.method == "POST" &&
