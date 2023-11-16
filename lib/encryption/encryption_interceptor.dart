@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 import "package:logger/logger.dart";
 import "../assets/constants.dart";
 import "payload_decrypter.dart";
@@ -8,7 +9,7 @@ class EncryptionInterceptor extends Interceptor {
   final String _rsaKey;
   final bool isEncryptionEnabled;
   static const int maxLogDataSize = 500;
-
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
   EncryptionInterceptor(
       {required String rsaKey, this.isEncryptionEnabled = true})
       : _rsaKey = rsaKey {}
@@ -74,6 +75,13 @@ class EncryptionInterceptor extends Interceptor {
             module: "NETWORK",
             message:
                 "Payload decryption Failed on data: ${response.data.toString()}");
+        analytics
+            .logEvent(name: "NETWORK_SUCCESS_DECRYPTION_FAILED", parameters: {
+          "path": response.requestOptions.uri.toString(),
+          "headers": response.requestOptions.headers.toString(),
+          "http_status_code": response.statusCode,
+          "error": e.toString()
+        });
       }
     }
     super.onResponse(response, handler);

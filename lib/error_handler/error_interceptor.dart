@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 import "package:logger/logger.dart";
 
 import "../assets/constants.dart";
@@ -7,6 +8,7 @@ import "interceptor_error_response.dart";
 
 class ErrorInterceptor extends Interceptor {
   static int? getStatusCode;
+  static FirebaseAnalytics analytics = FirebaseAnalytics.instance;
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
@@ -19,7 +21,7 @@ class ErrorInterceptor extends Interceptor {
         level: FOSLogLevel.error,
         module: "NETWORK",
         message:
-            "${err.requestOptions.uri.toString()}, Status Code: ${err.response?.statusCode}");
+            "${err.requestOptions.uri.toString()},Error Type: ${err.type.toString()} Status Code: ${err.response?.statusCode}");
     Logger.log(
         level: FOSLogLevel.error,
         module: "NETWORK",
@@ -40,6 +42,14 @@ class ErrorInterceptor extends Interceptor {
             level: FOSLogLevel.error,
             module: "NETWORK",
             message: "Decrypted error response failed");
+        analytics
+            .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
+          "path": err.requestOptions.uri.toString(),
+          "http_status_code": err.response?.statusCode,
+          "headers": err.requestOptions.headers.toString(),
+          "error": e.toString(),
+          "data": err.response?.data.toString()
+        });
       }
     }
     if (err.type == DioExceptionType.receiveTimeout) {
@@ -52,6 +62,13 @@ class ErrorInterceptor extends Interceptor {
     if (errorResponse.isNotEmpty) {
       response?.data = errorResponse;
     }
+    analytics.logEvent(name: "NETWORK_API_FAILED", parameters: {
+      "path": err.requestOptions.uri.toString(),
+      "http_status_code": err.response?.statusCode,
+      "headers": err.requestOptions.headers.toString(),
+      "error_type": err.type.toString(),
+      "data": err.response?.data.toString()
+    });
     if (response == null || (response.data as Map).isEmpty) {
       handler.resolve(Response(
         requestOptions: RequestOptions(),
