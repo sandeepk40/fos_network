@@ -36,40 +36,40 @@ class CustomerDetail {
   final String customerId;
 
   @JsonKey(name: "isPoliticallyExposed")
-  final String isPoliticallyExposed;
+  final String? isPoliticallyExposed;
 
   @JsonKey(name: "salutation")
-  final String salutation;
+  final String? salutation;
 
   @JsonKey(name: "firstName")
-  final String firstName;
+  final String? firstName;
 
   @JsonKey(name: "middleName")
-  final String middleName;
+  final String? middleName;
 
   @JsonKey(name: "lastName")
-  final String lastName;
+  final String? lastName;
 
   @JsonKey(name: "dob")
-  final String dob;
+  final String? dob;
 
   @JsonKey(name: "gender")
-  final String gender;
+  final String? gender;
 
   @JsonKey(name: "nationality")
-  final String nationality;
+  final String? nationality;
 
   @JsonKey(name: "alternateMobileNumber")
-  final String alternateMobileNumber;
+  final String? alternateMobileNumber;
 
   @JsonKey(name: "emailId")
   final String? emailId;
 
   @JsonKey(name: "mobileNumber")
-  final String mobileNumber;
+  final String? mobileNumber;
 
   @JsonKey(name: "entityCode")
-  final String entityCode;
+  final String? entityCode;
 
   @JsonKey(name: "addresses")
   late List<Addresses> addresses;

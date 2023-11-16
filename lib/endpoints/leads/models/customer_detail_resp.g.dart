@@ -33,18 +33,18 @@ CustomerDetail _$CustomerDetailFromJson(Map<String, dynamic> json) =>
               ?.map((e) => Addresses.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-      isPoliticallyExposed: json['isPoliticallyExposed'] as String,
-      salutation: json['salutation'] as String,
-      firstName: json['firstName'] as String,
-      middleName: json['middleName'] as String,
-      lastName: json['lastName'] as String,
-      dob: json['dob'] as String,
-      gender: json['gender'] as String,
-      nationality: json['nationality'] as String,
-      alternateMobileNumber: json['alternateMobileNumber'] as String,
+      isPoliticallyExposed: json['isPoliticallyExposed'] as String?,
+      salutation: json['salutation'] as String?,
+      firstName: json['firstName'] as String?,
+      middleName: json['middleName'] as String?,
+      lastName: json['lastName'] as String?,
+      dob: json['dob'] as String?,
+      gender: json['gender'] as String?,
+      nationality: json['nationality'] as String?,
+      alternateMobileNumber: json['alternateMobileNumber'] as String?,
       emailId: json['emailId'] as String?,
-      mobileNumber: json['mobileNumber'] as String,
-      entityCode: json['entityCode'] as String,
+      mobileNumber: json['mobileNumber'] as String?,
+      entityCode: json['entityCode'] as String?,
     );
 
 Map<String, dynamic> _$CustomerDetailToJson(CustomerDetail instance) =>
