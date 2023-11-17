@@ -46,6 +46,33 @@ class _CpvApi implements CpvApi {
     return value;
   }
 
+  @override
+  Future<AccordionSaveResp> saveAccordion({
+    required String path,
+    required Map<String, dynamic> accordionDetailsMap,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(accordionDetailsMap);
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<AccordionSaveResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '${path}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = AccordionSaveResp.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

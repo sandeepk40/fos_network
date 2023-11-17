@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
+import "../common/accordion_save_resp.dart";
 import "models/residential_detail_req.dart";
 import "models/residential_detail_resp.dart";
 
@@ -13,4 +14,9 @@ abstract class CpvApi {
   Future<ResidentialDetailResp> saveResidentialDetail(
       {@Path("cpvId") String? cpvId,
       @Body() required ResidentialDetailReq changeRequest});
+
+  @POST("{path}")
+  Future<AccordionSaveResp> saveAccordion(
+      {@Path("path") required String path,
+      @Body() required Map<String, dynamic> accordionDetailsMap});
 }
