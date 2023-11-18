@@ -364,6 +364,12 @@ class MandateDetails {
   @JsonKey(name: "templateType")
   final String templateType;
 
+  @JsonKey(name: "tiles")
+  late List<TileDetails> tiles;
+
+  @JsonKey(name: "documentURL")
+  late String documentURL;
+
   @JsonKey(name: "subOptions")
   final List<SubOptions> subOptions;
 
@@ -382,12 +388,45 @@ class MandateDetails {
       this.subOptions = const [],
       this.isEditable = false,
       this.isMandatory = false,
-      this.value = ""});
+      this.value = "",
+      this.tiles = const [],
+      this.documentURL = ""});
 
   factory MandateDetails.fromJson(Map<String, dynamic> json) =>
       _$MandateDetailsFromJson(json);
 
   Map<String, dynamic> toJson() => _$MandateDetailsToJson(this);
+}
+
+@JsonSerializable()
+class TileDetails {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "templateType")
+  final String templateType;
+
+  @JsonKey(name: "subOptions")
+  final List<SubOptions> subOptions;
+
+  @JsonKey(name: "documentURL")
+  late String documentURL;
+
+  @JsonKey(name: "subtitle")
+  late String subtitle;
+
+  TileDetails({
+    required this.title,
+    required this.templateType,
+    this.subOptions = const [],
+    this.documentURL = "",
+    this.subtitle = "",
+  });
+
+  factory TileDetails.fromJson(Map<String, dynamic> json) =>
+      _$TileDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$TileDetailsToJson(this);
 }
 
 @JsonSerializable()

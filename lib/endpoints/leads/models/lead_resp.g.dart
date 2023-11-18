@@ -261,16 +261,43 @@ MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
       isEditable: json['isEditable'] as bool? ?? false,
       isMandatory: json['isMandatory'] as bool? ?? false,
       value: json['value'] as String? ?? "",
+      tiles: (json['tiles'] as List<dynamic>?)
+              ?.map((e) => TileDetails.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      documentURL: json['documentURL'] as String? ?? "",
     );
 
 Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
     <String, dynamic>{
       'title': instance.title,
       'templateType': instance.templateType,
+      'tiles': instance.tiles,
+      'documentURL': instance.documentURL,
       'subOptions': instance.subOptions,
       'isEditable': instance.isEditable,
       'isMandatory': instance.isMandatory,
       'value': instance.value,
+    };
+
+TileDetails _$TileDetailsFromJson(Map<String, dynamic> json) => TileDetails(
+      title: json['title'] as String,
+      templateType: json['templateType'] as String,
+      subOptions: (json['subOptions'] as List<dynamic>?)
+              ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      documentURL: json['documentURL'] as String? ?? "",
+      subtitle: json['subtitle'] as String? ?? "",
+    );
+
+Map<String, dynamic> _$TileDetailsToJson(TileDetails instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'templateType': instance.templateType,
+      'subOptions': instance.subOptions,
+      'documentURL': instance.documentURL,
+      'subtitle': instance.subtitle,
     };
 
 SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(

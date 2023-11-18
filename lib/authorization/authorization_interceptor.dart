@@ -23,7 +23,7 @@ class AuthorizationInterceptor extends Interceptor {
     if (options.extra[IS_AUTH_ENABLED] != false) {
       /// Read the access Token
       String? accessToken = await _apigeeAuth.accessToken;
-      String userId = await _storage.getItem(key: userID);
+      String? userId = await _storage.getItem(key: userID);
       options.extra["USER_ID"] = userId;
 
       if (accessToken != null) {
