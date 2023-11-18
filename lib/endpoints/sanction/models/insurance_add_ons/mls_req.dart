@@ -25,7 +25,10 @@ class Mls {
   @JsonKey(name: "addInsuranceToLoan")
   late bool addInsuranceToLoan;
 
-  Mls({required this.nominee, required this.addInsuranceToLoan});
+  @JsonKey(name: "premium")
+  late double? premium;
+
+  Mls({required this.nominee, required this.addInsuranceToLoan, this.premium});
 
   factory Mls.fromJson(Map<String, dynamic> json) => _$MlsFromJson(json);
 
@@ -46,11 +49,15 @@ class Mas {
   @JsonKey(name: "addInsuranceToLoan")
   late bool addInsuranceToLoan;
 
+  @JsonKey(name: "premium")
+  late double? premium;
+
   Mas(
       {required this.policy,
       required this.insured,
       required this.nominee,
-      required this.addInsuranceToLoan});
+      required this.addInsuranceToLoan,
+      this.premium});
 
   factory Mas.fromJson(Map<String, dynamic> json) => _$MasFromJson(json);
 
