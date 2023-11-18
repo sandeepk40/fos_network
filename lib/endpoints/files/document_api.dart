@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
+import "models/document_checklist_response.dart";
 import "models/document_download_response.dart";
 import "models/document_upload_request.dart";
 import "models/document_upload_response.dart";
@@ -18,4 +19,8 @@ abstract class DocumentApi {
   @GET("customer/api/v1/documents/{documentId}")
   Future<DocumentDownloadResponse> downloadFile(
       {@Path("documentId") required String documentId});
+
+  //TODO: WIP pegasus
+  @GET("call to doc service")
+  Future<DocumentCheckListResponse> fetchDocumentCheckList();
 }
