@@ -56,6 +56,9 @@ class GetUploadedDocumentsData {
   @JsonKey(name: "subCategory")
   late String? subCategory;
 
+  @JsonKey(name: "isEligibleForDeferral")
+  late bool? isEligibleForDeferral;
+
   GetUploadedDocumentsData(
       {required this.name,
       required this.extension,
@@ -64,7 +67,8 @@ class GetUploadedDocumentsData {
       required this.docId,
       required this.docImageName,
       this.category,
-      this.subCategory});
+      this.subCategory,
+      this.isEligibleForDeferral});
 
   factory GetUploadedDocumentsData.fromJson(Map<String, dynamic> json) =>
       _$GetUploadedDocumentsDataFromJson(json);

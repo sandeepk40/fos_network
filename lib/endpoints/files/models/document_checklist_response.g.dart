@@ -41,6 +41,7 @@ GetUploadedDocumentsData _$GetUploadedDocumentsDataFromJson(
       docImageName: json['docImageName'] as String,
       category: json['category'] as String?,
       subCategory: json['subCategory'] as String?,
+      isEligibleForDeferral: json['isEligibleForDeferral'] as bool?,
     );
 
 Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
@@ -54,4 +55,5 @@ Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
       'docImageName': instance.docImageName,
       'category': instance.category,
       'subCategory': instance.subCategory,
+      'isEligibleForDeferral': instance.isEligibleForDeferral,
     };
