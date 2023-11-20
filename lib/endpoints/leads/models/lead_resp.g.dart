@@ -261,6 +261,8 @@ MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
       isEditable: json['isEditable'] as bool? ?? false,
       isMandatory: json['isMandatory'] as bool? ?? false,
       value: json['value'] as String? ?? "",
+      minValue: json['minValue'] as String? ?? "",
+      maxValue: json['maxValue'] as String? ?? "",
       tiles: (json['tiles'] as List<dynamic>?)
               ?.map((e) => TileDetails.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -278,6 +280,8 @@ Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
       'isEditable': instance.isEditable,
       'isMandatory': instance.isMandatory,
       'value': instance.value,
+      'minValue': instance.minValue,
+      'maxValue': instance.maxValue,
     };
 
 TileDetails _$TileDetailsFromJson(Map<String, dynamic> json) => TileDetails(

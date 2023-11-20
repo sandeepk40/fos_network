@@ -382,6 +382,12 @@ class MandateDetails {
   @JsonKey(name: "value")
   late String value;
 
+  @JsonKey(name: "minValue")
+  late String minValue;
+
+  @JsonKey(name: "maxValue")
+  late String maxValue;
+
   MandateDetails(
       {required this.title,
       required this.templateType,
@@ -389,6 +395,8 @@ class MandateDetails {
       this.isEditable = false,
       this.isMandatory = false,
       this.value = "",
+      this.minValue = "",
+      this.maxValue = "",
       this.tiles = const [],
       this.documentURL = ""});
 
