@@ -68,7 +68,11 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<DocumentCheckListResponse> fetchDocumentCheckList() async {
+  Future<DocumentCheckListResponse> fetchDocumentCheckList({
+    required String leadId,
+    required String applicationId,
+    required String customerId,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -81,7 +85,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'call to doc service',
+              'document/api/v1/documents?leadId=${leadId}&applicationNo=${applicationId}&customerId=${customerId}',
               queryParameters: queryParameters,
               data: _data,
             )

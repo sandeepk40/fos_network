@@ -20,7 +20,11 @@ abstract class DocumentApi {
   Future<DocumentDownloadResponse> downloadFile(
       {@Path("documentId") required String documentId});
 
-  //TODO: WIP pegasus - endpoint and request pending
-  @GET("call to doc service")
-  Future<DocumentCheckListResponse> fetchDocumentCheckList();
+  @GET(
+      "document/api/v1/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
+  Future<DocumentCheckListResponse> fetchDocumentCheckList({
+    @Path("leadId") required String leadId,
+    @Path("applicationId") required String applicationId,
+    @Path("customerId") required String customerId,
+  });
 }
