@@ -242,43 +242,54 @@ class LeadPrimaryStages {
   @JsonKey(name: "offerCardStages")
   late List<LeadOfferCards> offerCardStages;
 
+  @JsonKey(name: "disbursement")
+  late Disbursement? disbursement;
+
+  @JsonKey(name: "path")
+  late String path;
+
+  LeadPrimaryStages({
+    required this.title,
+    required this.subTitle,
+    required this.stepperSubTitle,
+    required this.iconTemplate,
+    required this.status,
+    required this.subStages,
+    this.disbursement,
+    this.path = "",
+    this.offerCardStages = const [],
+  });
+
+  factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
+      _$LeadPrimaryStagesFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LeadPrimaryStagesToJson(this);
+}
+
+@JsonSerializable()
+class Disbursement {
   @JsonKey(name: "generationStatus")
   late String generationStatus;
 
   @JsonKey(name: "estampStatus")
   late String estampStatus;
 
-  @JsonKey(name: "esignStatus")
-  late String esignStatus;
-
-  @JsonKey(name: "subStatus")
-  late String subStatus;
+  @JsonKey(name: "disbursementStatus")
+  late String disbursementStatus;
 
   @JsonKey(name: "documents")
   late List<DocumentCard> documents;
 
-  @JsonKey(name: "path")
-  late String path;
-
-  LeadPrimaryStages(
-      {required this.title,
-      required this.subTitle,
-      required this.stepperSubTitle,
-      required this.iconTemplate,
-      required this.status,
-      required this.subStages,
-      this.subStatus = "",
+  Disbursement(
+      {this.disbursementStatus = "",
       this.generationStatus = "",
       this.estampStatus = "",
-      this.esignStatus = "",
-      this.path = "",
-      this.offerCardStages = const [],
       this.documents = const []});
 
-  factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
-      _$LeadPrimaryStagesFromJson(json);
+  factory Disbursement.fromJson(Map<String, dynamic> json) =>
+      _$DisbursementFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LeadPrimaryStagesToJson(this);
+  Map<String, dynamic> toJson() => _$DisbursementToJson(this);
 }
 
 @JsonSerializable()

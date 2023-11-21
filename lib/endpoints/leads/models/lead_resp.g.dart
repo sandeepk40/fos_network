@@ -160,17 +160,12 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       subStages: (json['subStages'] as List<dynamic>)
           .map((e) => LeadSubStages.fromJson(e as Map<String, dynamic>))
           .toList(),
-      subStatus: json['subStatus'] as String? ?? "",
-      generationStatus: json['generationStatus'] as String? ?? "",
-      estampStatus: json['estampStatus'] as String? ?? "",
-      esignStatus: json['esignStatus'] as String? ?? "",
+      disbursement: json['disbursement'] == null
+          ? null
+          : Disbursement.fromJson(json['disbursement'] as Map<String, dynamic>),
       path: json['path'] as String? ?? "",
       offerCardStages: (json['offerCardStages'] as List<dynamic>?)
               ?.map((e) => LeadOfferCards.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
-      documents: (json['documents'] as List<dynamic>?)
-              ?.map((e) => DocumentCard.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
     );
@@ -184,12 +179,26 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'status': instance.status,
       'subStages': instance.subStages,
       'offerCardStages': instance.offerCardStages,
+      'disbursement': instance.disbursement,
+      'path': instance.path,
+    };
+
+Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
+      disbursementStatus: json['disbursementStatus'] as String? ?? "",
+      generationStatus: json['generationStatus'] as String? ?? "",
+      estampStatus: json['estampStatus'] as String? ?? "",
+      documents: (json['documents'] as List<dynamic>?)
+              ?.map((e) => DocumentCard.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$DisbursementToJson(Disbursement instance) =>
+    <String, dynamic>{
       'generationStatus': instance.generationStatus,
       'estampStatus': instance.estampStatus,
-      'esignStatus': instance.esignStatus,
-      'subStatus': instance.subStatus,
+      'disbursementStatus': instance.disbursementStatus,
       'documents': instance.documents,
-      'path': instance.path,
     };
 
 DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
