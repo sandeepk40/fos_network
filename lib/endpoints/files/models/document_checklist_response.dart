@@ -32,30 +32,18 @@ class DocumentCheckListResponse {
 
 @JsonSerializable()
 class GetUploadedDocumentsData {
-  @JsonKey(name: "name")
-  late String name;
-
-  @JsonKey(name: "extension")
-  late String extension;
-
   @JsonKey(name: "content")
   late String content;
 
-  @JsonKey(name: "docId")
-  final String docId;
-
   @JsonKey(name: "docChecklistId")
-  final String docChecklistId;
+  final String docReferenceId;
 
   @JsonKey(name: "docImageName")
   final String docImageName;
 
   GetUploadedDocumentsData({
-    required this.name,
-    required this.extension,
     required this.content,
-    required this.docChecklistId,
-    required this.docId,
+    required this.docReferenceId,
     required this.docImageName,
   });
 
