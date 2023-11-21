@@ -1,3 +1,5 @@
+import "dart:async";
+
 import "package:flutter_test/flutter_test.dart";
 import "package:logger/logger.dart";
 import "package:network/encryption/payload_decrypter.dart";
@@ -20,6 +22,27 @@ void main() {
     final encryptedData = payloadEncrypter.encryptedPayload(payload: data);
     final decryptedData =
         payloadDecrypter.decryptPayload(payload: encryptedData);
+    expect(decryptedData, data);
+  });
+
+  test("test async decryption logic works as expected", () async {
+    //given
+    final data = {"id": 111, "name": "Hello", "city": "World!"};
+    final encryptedData = payloadEncrypter.encryptedPayload(payload: data);
+    Completer completer = Completer();
+    var decryptedData;
+
+    //when
+    payloadDecrypter.decryptPayload(
+        payload: encryptedData,
+        completion: (map) {
+          decryptedData = map;
+          completer.complete();
+        },
+        isAsync: true);
+    await completer.future;
+
+    //then
     expect(decryptedData, data);
   });
 }

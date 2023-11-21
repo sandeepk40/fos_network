@@ -60,13 +60,24 @@ class EncryptionInterceptor extends Interceptor {
       var aesKey = response.requestOptions.extra[AES_KEY];
       PayloadDecrypter payloadDecrypter = PayloadDecrypter(aesKey: aesKey);
       try {
-        final decryptedData =
-            payloadDecrypter.decryptPayload(payload: response.data);
+        bool isDocDownload =
+            response.requestOptions.path.contains("customer/api/v1/documents");
+        final decryptedData = payloadDecrypter.decryptPayload(
+            payload: response.data,
+            completion: (map) {
+              final decryptedData = map;
+              response.data = decryptedData;
+              super.onResponse(response, handler);
+            },
+            isAsync: isDocDownload);
         response.data = decryptedData;
         Logger.log(
             level: FOSLogLevel.info,
             module: "NETWORK",
             message: "Payload decryption successful");
+        if (isDocDownload == false) {
+          super.onResponse(response, handler);
+        }
       } catch (e) {
         Logger.log(
             level: FOSLogLevel.debug,
@@ -86,9 +97,9 @@ class EncryptionInterceptor extends Interceptor {
           "user_id": response.requestOptions.extra["USER_ID"],
           "error": e.toString()
         });
+        super.onResponse(response, handler);
       }
     }
-    super.onResponse(response, handler);
   }
 
   dynamic removeBase64DataForLogging(dynamic data) {
