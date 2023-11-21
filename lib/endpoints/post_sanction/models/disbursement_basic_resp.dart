@@ -2,10 +2,10 @@ import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
 
-part "generate_document_resp.g.dart";
+part "disbursement_basic_resp.g.dart";
 
 @JsonSerializable()
-class GenerateDocumentResp {
+class DisbursementBasicResp {
   @JsonKey(name: "status")
   late String status;
 
@@ -15,11 +15,11 @@ class GenerateDocumentResp {
   @JsonKey(name: "data")
   late String data;
 
-  GenerateDocumentResp(
+  DisbursementBasicResp(
       {required this.status, this.errorResponse, this.data = ""});
 
-  factory GenerateDocumentResp.fromJson(Map<String, dynamic> json) =>
-      _$GenerateDocumentRespFromJson(json);
+  factory DisbursementBasicResp.fromJson(Map<String, dynamic> json) =>
+      _$DisbursementBasicRespFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GenerateDocumentRespToJson(this);
+  Map<String, dynamic> toJson() => _$DisbursementBasicRespToJson(this);
 }

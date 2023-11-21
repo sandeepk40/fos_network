@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'generate_document_resp.dart';
+part of 'disbursement_basic_resp.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-GenerateDocumentResp _$GenerateDocumentRespFromJson(
+DisbursementBasicResp _$DisbursementBasicRespFromJson(
         Map<String, dynamic> json) =>
-    GenerateDocumentResp(
+    DisbursementBasicResp(
       status: json['status'] as String,
       errorResponse: json['errorResponse'] == null
           ? null
@@ -17,8 +17,8 @@ GenerateDocumentResp _$GenerateDocumentRespFromJson(
       data: json['data'] as String? ?? "",
     );
 
-Map<String, dynamic> _$GenerateDocumentRespToJson(
-        GenerateDocumentResp instance) =>
+Map<String, dynamic> _$DisbursementBasicRespToJson(
+        DisbursementBasicResp instance) =>
     <String, dynamic>{
       'status': instance.status,
       'errorResponse': instance.errorResponse,

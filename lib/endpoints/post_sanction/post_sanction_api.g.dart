@@ -19,7 +19,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
   String? baseUrl;
 
   @override
-  Future<GenerateDocumentResp> generateDocuments(
+  Future<DisbursementBasicResp> generateDocuments(
       {required Map<String, dynamic> data}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -27,7 +27,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final _data = <String, dynamic>{};
     _data.addAll(data);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<GenerateDocumentResp>(Options(
+        _setStreamType<DisbursementBasicResp>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -39,7 +39,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = GenerateDocumentResp.fromJson(_result.data!);
+    final value = DisbursementBasicResp.fromJson(_result.data!);
     return value;
   }
 
@@ -67,7 +67,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<GenerateDocumentResp> initiateEStamp(
+  Future<DisbursementBasicResp> initiateEStamp(
       {required Map<String, dynamic> data}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -75,7 +75,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final _data = <String, dynamic>{};
     _data.addAll(data);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<GenerateDocumentResp>(Options(
+        _setStreamType<DisbursementBasicResp>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -87,12 +87,12 @@ class _PostSanctionAPI implements PostSanctionAPI {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = GenerateDocumentResp.fromJson(_result.data!);
+    final value = DisbursementBasicResp.fromJson(_result.data!);
     return value;
   }
 
   @override
-  Future<GenerateDocumentResp> initiateESign(
+  Future<DisbursementBasicResp> initiateESign(
       {required Map<String, dynamic> data}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -100,7 +100,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final _data = <String, dynamic>{};
     _data.addAll(data);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<GenerateDocumentResp>(Options(
+        _setStreamType<DisbursementBasicResp>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -112,7 +112,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = GenerateDocumentResp.fromJson(_result.data!);
+    final value = DisbursementBasicResp.fromJson(_result.data!);
     return value;
   }
 
@@ -159,6 +159,31 @@ class _PostSanctionAPI implements PostSanctionAPI {
           data: _data,
         )
         .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+  }
+
+  @override
+  Future<DisbursementBasicResp> mandateProceed(
+      {required MandateProceedReq mandateProceedReq}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(mandateProceedReq.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DisbursementBasicResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'backoffice/api/v1/disbursement/mandate/proceed',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = DisbursementBasicResp.fromJson(_result.data!);
+    return value;
   }
 
   @override
