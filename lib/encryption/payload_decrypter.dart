@@ -6,6 +6,8 @@ import "package:encrypt/encrypt.dart";
 import "package:crypto/crypto.dart" as crypto;
 import "dart:isolate";
 
+import "package:flutter/cupertino.dart" as cupertino;
+
 class PayloadDecrypter {
   late String _aesKey;
 
@@ -33,7 +35,12 @@ class PayloadDecrypter {
     Encrypted encrypted = Encrypted.fromBase64(encryptedData);
     if (isAsync) {
       _decryptUsingIsolate(encrypted, iv, decrypter, (decrypted) {
-        completion?.call(json.decode(decrypted));
+        if (decrypted == "::ERROR::") {
+          cupertino.debugPrint("payload decrypt error from library");
+          completion?.call({});
+        } else {
+          completion?.call(json.decode(decrypted));
+        }
       });
       return null;
     } else {
@@ -66,8 +73,11 @@ class PayloadDecrypter {
     Encrypter decrypter = arguments[2] as Encrypter;
     SendPort sendPort = arguments[3] as SendPort;
 
-    final decrypted = decrypter.decrypt(encrypted, iv: iv);
-
-    sendPort.send(decrypted);
+    try {
+      final decrypted = decrypter.decrypt(encrypted, iv: iv);
+      sendPort.send(decrypted);
+    } catch (e) {
+      sendPort.send("::ERROR::");
+    }
   }
 }
