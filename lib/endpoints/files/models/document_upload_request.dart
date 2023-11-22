@@ -12,6 +12,8 @@ class DocumentUploadRequest {
   late String key;
   @JsonKey(name: "docIdentifier")
   late String? docIdentifier;
+  @JsonKey(name: "docRefId")
+  late String? docRefId;
   @JsonKey(name: "docMetaData")
   late DocumentMetaData? documentMetaData;
 
@@ -19,6 +21,7 @@ class DocumentUploadRequest {
       {required this.document,
       required this.key,
       this.docIdentifier,
+      this.docRefId,
       this.documentMetaData});
 
   @override
@@ -28,6 +31,7 @@ class DocumentUploadRequest {
           runtimeType == other.runtimeType &&
           document == other.document &&
           docIdentifier == other.docIdentifier &&
+          docRefId == other.docRefId &&
           key == other.key;
 
   @override

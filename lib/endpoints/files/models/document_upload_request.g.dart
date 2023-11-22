@@ -12,6 +12,7 @@ DocumentUploadRequest _$DocumentUploadRequestFromJson(
       document: json['document'] as String,
       key: json['key'] as String,
       docIdentifier: json['docIdentifier'] as String?,
+      docRefId: json['docRefId'] as String?,
       documentMetaData: json['docMetaData'] == null
           ? null
           : DocumentMetaData.fromJson(
@@ -24,5 +25,6 @@ Map<String, dynamic> _$DocumentUploadRequestToJson(
       'document': instance.document,
       'key': instance.key,
       'docIdentifier': instance.docIdentifier,
+      'docRefId': instance.docRefId,
       'docMetaData': instance.documentMetaData,
     };
