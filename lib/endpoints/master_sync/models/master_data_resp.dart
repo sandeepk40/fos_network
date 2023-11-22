@@ -79,7 +79,7 @@ class AssetMaster {
   @JsonKey(name: "cost")
   late double cost;
 
- @JsonKey(name: "isActive")
+  @JsonKey(name: "isActive")
   late bool isActive;
 
   AssetMaster({
