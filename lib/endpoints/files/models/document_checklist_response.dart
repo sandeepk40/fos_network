@@ -33,18 +33,18 @@ class DocumentCheckListResponse {
 @JsonSerializable()
 class GetUploadedDocumentsData {
   @JsonKey(name: "content")
-  late String content;
+  late String? content;
 
   @JsonKey(name: "docReferenceId")
   final String docReferenceId;
 
   @JsonKey(name: "docImageName")
-  final String docImageName;
+  final String? docImageName;
 
   GetUploadedDocumentsData({
     required this.content,
     required this.docReferenceId,
-    required this.docImageName,
+    this.docImageName,
   });
 
   factory GetUploadedDocumentsData.fromJson(Map<String, dynamic> json) =>
