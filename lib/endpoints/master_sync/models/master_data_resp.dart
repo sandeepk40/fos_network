@@ -71,16 +71,16 @@ class AssetMasterModel {
 @JsonSerializable()
 class AssetMaster {
   @JsonKey(name: "name")
-  late String? name;
+  late String name;
 
   @JsonKey(name: "code")
-  late String? code;
+  late String code;
 
   @JsonKey(name: "cost")
-  late double? cost;
+  late double cost;
 
  @JsonKey(name: "isActive")
-  late bool? isActive;
+  late bool isActive;
 
   AssetMaster({
     required this.name,
