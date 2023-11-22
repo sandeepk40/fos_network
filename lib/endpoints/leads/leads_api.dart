@@ -7,6 +7,7 @@ import "models/address_verification_resp.dart";
 import "models/applications_resp.dart";
 import "models/asset_details_req.dart";
 import "models/asset_details_resp.dart";
+import "models/cpv_req_model.dart";
 import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
 import "models/lead_resp.dart";
@@ -88,8 +89,8 @@ abstract class LeadsApi {
   Future<CustomerDetailsResp> getCustomerDetails(
       {@Path("customerId") required String customerId});
 
-  @POST("customer/api/v1/customer/{customerId}/cpv")
+  @POST("fos/api/v1/customer/{customerId}/cpv")
   Future<AddressVerificationResp> verifyCustomerAddress(
       {@Path("customerId") required String customerId,
-      @Body() required Data customerDetailsMap});
+      @Body() required CpvReqModel customerDetailsMap});
 }

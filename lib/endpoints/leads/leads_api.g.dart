@@ -377,7 +377,7 @@ class _LeadsApi implements LeadsApi {
   @override
   Future<AddressVerificationResp> verifyCustomerAddress({
     required String customerId,
-    required Data customerDetailsMap,
+    required CpvReqModel customerDetailsMap,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -392,7 +392,7 @@ class _LeadsApi implements LeadsApi {
     )
             .compose(
               _dio.options,
-              'customer/api/v1/customer/${customerId}/cpv',
+              'fos/api/v1/customer/${customerId}/cpv',
               queryParameters: queryParameters,
               data: _data,
             )
