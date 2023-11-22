@@ -38,9 +38,10 @@ abstract class PostSanctionAPI {
   @POST("backoffice/api/v1/{applicationId}/disbursement/proceed")
   Future<void> proceed({@Path("applicationId") required String applicationId});
 
-  @POST("backoffice/api/v1/disbursement/mandate/proceed")
+  @POST("backoffice/api/v1/{applicationId}/disbursement/mandate/proceed")
   Future<DisbursementBasicResp> mandateProceed(
-      {@Body() required MandateProceedReq mandateProceedReq});
+      {@Path("applicationId") required String applicationId,
+      @Body() required MandateProceedReq mandateProceedReq});
 
   @POST("backoffice/api/v1/documents/mandate/upload/{documentType}")
   Future<UploadMandateDocumentResp> uploadMandateDocument(

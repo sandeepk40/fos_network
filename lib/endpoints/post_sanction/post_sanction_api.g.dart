@@ -162,8 +162,10 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<DisbursementBasicResp> mandateProceed(
-      {required MandateProceedReq mandateProceedReq}) async {
+  Future<DisbursementBasicResp> mandateProceed({
+    required String applicationId,
+    required MandateProceedReq mandateProceedReq,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -177,7 +179,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     )
             .compose(
               _dio.options,
-              'backoffice/api/v1/disbursement/mandate/proceed',
+              'backoffice/api/v1/${applicationId}/disbursement/mandate/proceed',
               queryParameters: queryParameters,
               data: _data,
             )
