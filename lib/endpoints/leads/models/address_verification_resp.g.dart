@@ -41,6 +41,7 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
       assignedTo: json['assignedTo'] as String?,
       cpvId: json['cpvId'] as String?,
       cpvTaskStatus: json['cpvTaskStatus'] as String?,
+      isMandatory: json['isMandatory'] as bool?,
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
@@ -52,6 +53,7 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'assignedTo': instance.assignedTo,
       'cpvId': instance.cpvId,
       'cpvTaskStatus': instance.cpvTaskStatus,
+      'isMandatory': instance.isMandatory,
     };
 
 VerificationAddress _$VerificationAddressFromJson(Map<String, dynamic> json) =>

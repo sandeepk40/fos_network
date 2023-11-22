@@ -55,6 +55,8 @@ class Data {
   String? cpvId;
   @JsonKey(name: "cpvTaskStatus")
   String? cpvTaskStatus;
+  @JsonKey(name: "isMandatory")
+  bool? isMandatory;
 
   Data({
     this.entityType,
@@ -65,6 +67,7 @@ class Data {
     this.assignedTo,
     this.cpvId,
     this.cpvTaskStatus,
+    this.isMandatory,
   });
 
   @override
@@ -78,7 +81,8 @@ class Data {
           createdBy == other.createdBy &&
           assignedTo == other.assignedTo &&
           cpvId == other.cpvId &&
-          cpvTaskStatus == other.cpvTaskStatus;
+          cpvTaskStatus == other.cpvTaskStatus &&
+          isMandatory == other.isMandatory;
 
   @override
   int get hashCode =>
@@ -88,7 +92,8 @@ class Data {
       createdBy.hashCode ^
       assignedTo.hashCode ^
       cpvId.hashCode ^
-      cpvTaskStatus.hashCode;
+      cpvTaskStatus.hashCode ^
+      isMandatory.hashCode;
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 
