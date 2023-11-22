@@ -6,6 +6,8 @@ import "models/disbursement_basic_resp.dart";
 import "models/mandate_proceed_req.dart";
 import "models/mandate_resp.dart";
 import "models/save_dde_response.dart";
+import "models/upload_mandate_document_req.dart";
+import "models/upload_mandate_document_resp.dart";
 
 part "post_sanction_api.g.dart";
 
@@ -39,6 +41,11 @@ abstract class PostSanctionAPI {
   @POST("backoffice/api/v1/disbursement/mandate/proceed")
   Future<DisbursementBasicResp> mandateProceed(
       {@Body() required MandateProceedReq mandateProceedReq});
+
+  @POST("backoffice/api/v1/documents/mandate/upload/{documentType}")
+  Future<UploadMandateDocumentResp> uploadMandateDocument(
+      {@Path("documentType") required String documentType,
+      @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
 
   @POST("fos/api/v1/post-sanction/dde/proceed")
   Future<SaveDDEResponse> saveDDEDetails(
