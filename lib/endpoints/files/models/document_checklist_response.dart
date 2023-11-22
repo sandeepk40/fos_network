@@ -36,14 +36,14 @@ class GetUploadedDocumentsData {
   late String content;
 
   @JsonKey(name: "docChecklistId")
-  final String docReferenceId;
+  final String referenceId;
 
   @JsonKey(name: "docImageName")
   final String docImageName;
 
   GetUploadedDocumentsData({
     required this.content,
-    required this.docReferenceId,
+    required this.referenceId,
     required this.docImageName,
   });
 

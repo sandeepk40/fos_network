@@ -34,7 +34,7 @@ GetUploadedDocumentsData _$GetUploadedDocumentsDataFromJson(
         Map<String, dynamic> json) =>
     GetUploadedDocumentsData(
       content: json['content'] as String,
-      docReferenceId: json['docChecklistId'] as String,
+      referenceId: json['docChecklistId'] as String,
       docImageName: json['docImageName'] as String,
     );
 
@@ -42,6 +42,6 @@ Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
         GetUploadedDocumentsData instance) =>
     <String, dynamic>{
       'content': instance.content,
-      'docChecklistId': instance.docReferenceId,
+      'docChecklistId': instance.referenceId,
       'docImageName': instance.docImageName,
     };
