@@ -70,19 +70,23 @@ class AssetMasterModel {
 
 @JsonSerializable()
 class AssetMaster {
-  @JsonKey(name: "assetName")
-  late String name;
+  @JsonKey(name: "name")
+  late String? name;
 
-  @JsonKey(name: "assetCode")
-  late String code;
+  @JsonKey(name: "code")
+  late String? code;
 
-  @JsonKey(name: "assetCost")
-  late double cost;
+  @JsonKey(name: "cost")
+  late double? cost;
+
+ @JsonKey(name: "isActive")
+  late bool? isActive;
 
   AssetMaster({
     required this.name,
     required this.code,
     required this.cost,
+    required this.isActive,
   });
 
   factory AssetMaster.fromJson(Map<String, dynamic> json) =>

@@ -52,16 +52,18 @@ Map<String, dynamic> _$AssetMasterModelToJson(AssetMasterModel instance) =>
     };
 
 AssetMaster _$AssetMasterFromJson(Map<String, dynamic> json) => AssetMaster(
-      name: json['assetName'] as String,
-      code: json['assetCode'] as String,
-      cost: (json['assetCost'] as num).toDouble(),
+      name: json['name'] as String?,
+      code: json['code'] as String?,
+      cost: (json['cost'] as num?)?.toDouble(),
+      isActive: json['isActive'] as bool?,
     );
 
 Map<String, dynamic> _$AssetMasterToJson(AssetMaster instance) =>
     <String, dynamic>{
-      'assetName': instance.name,
-      'assetCode': instance.code,
-      'assetCost': instance.cost,
+      'name': instance.name,
+      'code': instance.code,
+      'cost': instance.cost,
+      'isActive': instance.isActive,
     };
 
 ZipcodeMaster _$ZipcodeMasterFromJson(Map<String, dynamic> json) =>
