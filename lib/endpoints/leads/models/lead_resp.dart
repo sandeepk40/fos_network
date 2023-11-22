@@ -18,11 +18,10 @@ class LeadResp {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  LeadResp(
-      {required this.status,
-      required this.lead,
-      this.errorCode = "",
-      this.errorResponse});
+  LeadResp({required this.status,
+    required this.lead,
+    this.errorCode = "",
+    this.errorResponse});
 
   factory LeadResp.fromJson(Map<String, dynamic> json) =>
       _$LeadRespFromJson(json);
@@ -74,21 +73,20 @@ class LeadDetails {
   @JsonKey(name: "guarantors")
   late List<CoApplicants> guarantors;
 
-  LeadDetails(
-      {required this.leadId,
-      required this.sapCode,
-      required this.mobileNumber,
-      required this.firstName,
-      required this.lastName,
-      required this.createdAt,
-      required this.updatedAt,
-      required this.headerCard,
-      required this.stages,
-      this.coApplicants = const [],
-      this.customerUUID = "",
-      required this.applicantId,
-      this.applicationId = "",
-      this.guarantors = const []});
+  LeadDetails({required this.leadId,
+    required this.sapCode,
+    required this.mobileNumber,
+    required this.firstName,
+    required this.lastName,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.headerCard,
+    required this.stages,
+    this.coApplicants = const [],
+    this.customerUUID = "",
+    required this.applicantId,
+    this.applicationId = "",
+    this.guarantors = const []});
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -116,13 +114,12 @@ class LeadHeaderCard {
   @JsonKey(name: "whatsAppUri")
   final String whatsAppUri;
 
-  LeadHeaderCard(
-      {required this.fullName,
-      required this.mobileNumber,
-      required this.leadId,
-      required this.androidTellUri,
-      required this.iOSTellUri,
-      required this.whatsAppUri});
+  LeadHeaderCard({required this.fullName,
+    required this.mobileNumber,
+    required this.leadId,
+    required this.androidTellUri,
+    required this.iOSTellUri,
+    required this.whatsAppUri});
 
   factory LeadHeaderCard.fromJson(Map<String, dynamic> json) =>
       _$LeadHeaderCardFromJson(json);
@@ -176,12 +173,11 @@ class CoApplicants {
   @JsonKey(name: "applicantId")
   final String applicantId;
 
-  CoApplicants(
-      {required this.mobileNumber,
-      required this.firstName,
-      required this.lastName,
-      required this.applicantId,
-      this.middleName = ""});
+  CoApplicants({required this.mobileNumber,
+    required this.firstName,
+    required this.lastName,
+    required this.applicantId,
+    this.middleName = ""});
 
   factory CoApplicants.fromJson(Map<String, dynamic> json) =>
       _$CoApplicantsFromJson(json);
@@ -206,12 +202,11 @@ class Guarantors {
   @JsonKey(name: "applicantId")
   final String applicantId;
 
-  Guarantors(
-      {required this.mobileNumber,
-      required this.firstName,
-      required this.lastName,
-      required this.applicantId,
-      this.middleName = ""});
+  Guarantors({required this.mobileNumber,
+    required this.firstName,
+    required this.lastName,
+    required this.applicantId,
+    this.middleName = ""});
 
   factory Guarantors.fromJson(Map<String, dynamic> json) =>
       _$GuarantorsFromJson(json);
@@ -280,11 +275,10 @@ class Disbursement {
   @JsonKey(name: "documents")
   late List<DocumentCard> documents;
 
-  Disbursement(
-      {this.disbursementStatus = "",
-      this.generationStatus = "",
-      this.estampStatus = "",
-      this.documents = const []});
+  Disbursement({this.disbursementStatus = "",
+    this.generationStatus = "",
+    this.estampStatus = "",
+    this.documents = const []});
 
   factory Disbursement.fromJson(Map<String, dynamic> json) =>
       _$DisbursementFromJson(json);
@@ -399,17 +393,16 @@ class MandateDetails {
   @JsonKey(name: "maxValue")
   late String maxValue;
 
-  MandateDetails(
-      {required this.title,
-      required this.templateType,
-      this.subOptions = const [],
-      this.isEditable = false,
-      this.isMandatory = false,
-      this.value = "",
-      this.minValue = "",
-      this.maxValue = "",
-      this.tiles = const [],
-      this.documentURL = ""});
+  MandateDetails({required this.title,
+    required this.templateType,
+    this.subOptions = const [],
+    this.isEditable = false,
+    this.isMandatory = false,
+    this.value = "",
+    this.minValue = "",
+    this.maxValue = "",
+    this.tiles = const [],
+    this.documentURL = ""});
 
   factory MandateDetails.fromJson(Map<String, dynamic> json) =>
       _$MandateDetailsFromJson(json);
@@ -434,12 +427,20 @@ class TileDetails {
   @JsonKey(name: "subtitle")
   late String subtitle;
 
+  @JsonKey(name: "documentType")
+  late String documentType;
+
+  @JsonKey(name: "documentFormat")
+  late String documentFormat;
+
   TileDetails({
     required this.title,
     required this.templateType,
     this.subOptions = const [],
     this.documentURL = "",
     this.subtitle = "",
+    this.documentType = "",
+    this.documentFormat = ""
   });
 
   factory TileDetails.fromJson(Map<String, dynamic> json) =>
@@ -486,14 +487,13 @@ class BankAccountDetails {
   @JsonKey(name: "isApplicantDefault")
   final bool isApplicantDefault;
 
-  BankAccountDetails(
-      {required this.accountHolderName,
-      required this.bankName,
-      required this.accountNumber,
-      required this.customerId,
-      required this.bankDetailId,
-      required this.customerType,
-      required this.isApplicantDefault});
+  BankAccountDetails({required this.accountHolderName,
+    required this.bankName,
+    required this.accountNumber,
+    required this.customerId,
+    required this.bankDetailId,
+    required this.customerType,
+    required this.isApplicantDefault});
 
   factory BankAccountDetails.fromJson(Map<String, dynamic> json) =>
       _$BankAccountDetailsFromJson(json);
@@ -569,18 +569,17 @@ class OfferData {
   @JsonKey(name: "offerId")
   final String? offerId;
 
-  OfferData(
-      {required this.amountSanctioned,
-      required this.availUpto,
-      required this.rate,
-      required this.tenure,
-      required this.ltv,
-      required this.instalment,
-      this.processingFee,
-      this.documentationCharges,
-      this.stampDutyFee,
-      this.assetCode,
-      this.offerId});
+  OfferData({required this.amountSanctioned,
+    required this.availUpto,
+    required this.rate,
+    required this.tenure,
+    required this.ltv,
+    required this.instalment,
+    this.processingFee,
+    this.documentationCharges,
+    this.stampDutyFee,
+    this.assetCode,
+    this.offerId});
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
       _$OfferDataFromJson(json);
@@ -605,12 +604,11 @@ class LeadSubStages {
   @JsonKey(name: "path")
   late String path;
 
-  LeadSubStages(
-      {required this.title,
-      required this.isEditable,
-      required this.jsonKey,
-      this.path = "",
-      required this.fields});
+  LeadSubStages({required this.title,
+    required this.isEditable,
+    required this.jsonKey,
+    this.path = "",
+    required this.fields});
 
   factory LeadSubStages.fromJson(Map<String, dynamic> json) =>
       _$LeadSubStagesFromJson(json);
@@ -698,33 +696,32 @@ class LeadFields {
   @JsonKey(name: "subJsonValue")
   late SalesmanPayout? salesmanPayout;
 
-  LeadFields(
-      {required this.fieldTemplate,
-      required this.title,
-      required this.isMandatory,
-      required this.isEditable,
-      required this.jsonKey,
-      this.tabs = const [],
-      this.addOns = const [],
-      this.subJsonKey = "",
-      this.subTitle = "",
-      this.value = "",
-      this.fieldLength = 0,
-      this.validation = "",
-      this.labelValueList = const [],
-      this.type = "",
-      this.prefix = "",
-      this.fieldRules = const [],
-      this.options = const [],
-      this.defaultOption,
-      this.subOptions = const [],
-      this.defaultSubOption,
-      this.masterCode = "",
-      this.isChecked = false,
-      this.isVerified = false,
-      this.suffixHelperText = "",
-      this.iconTemplate = "",
-      this.salesmanPayout});
+  LeadFields({required this.fieldTemplate,
+    required this.title,
+    required this.isMandatory,
+    required this.isEditable,
+    required this.jsonKey,
+    this.tabs = const [],
+    this.addOns = const [],
+    this.subJsonKey = "",
+    this.subTitle = "",
+    this.value = "",
+    this.fieldLength = 0,
+    this.validation = "",
+    this.labelValueList = const [],
+    this.type = "",
+    this.prefix = "",
+    this.fieldRules = const [],
+    this.options = const [],
+    this.defaultOption,
+    this.subOptions = const [],
+    this.defaultSubOption,
+    this.masterCode = "",
+    this.isChecked = false,
+    this.isVerified = false,
+    this.suffixHelperText = "",
+    this.iconTemplate = "",
+    this.salesmanPayout});
 
   factory LeadFields.fromJson(Map<String, dynamic> json) =>
       _$LeadFieldsFromJson(json);
@@ -746,11 +743,10 @@ class LeadTabs {
   @JsonKey(name: "tabFields")
   late List<LeadTabFields> tabFields;
 
-  LeadTabs(
-      {required this.title,
-      required this.isEditable,
-      required this.jsonKey,
-      this.tabFields = const []});
+  LeadTabs({required this.title,
+    required this.isEditable,
+    required this.jsonKey,
+    this.tabFields = const []});
 
   factory LeadTabs.fromJson(Map<String, dynamic> json) =>
       _$LeadTabsFromJson(json);
@@ -805,10 +801,9 @@ class SalesmanPayout {
   @JsonKey(name: "salesmanList")
   final List<Salesman> salesmanList;
 
-  SalesmanPayout(
-      {required this.title,
-      required this.maxPayout,
-      required this.salesmanList});
+  SalesmanPayout({required this.title,
+    required this.maxPayout,
+    required this.salesmanList});
 
   factory SalesmanPayout.fromJson(Map<String, dynamic> json) =>
       _$SalesmanPayoutFromJson(json);
