@@ -7,7 +7,7 @@ import "models/address_verification_resp.dart";
 import "models/applications_resp.dart";
 import "models/asset_details_req.dart";
 import "models/asset_details_resp.dart";
-import "models/cpv_req_model.dart";
+import 'models/cpv_req.dart';
 import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
 import "models/lead_resp.dart";
