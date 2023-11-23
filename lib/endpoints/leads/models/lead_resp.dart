@@ -399,6 +399,9 @@ class MandateDetails {
   @JsonKey(name: "maxValue")
   late String maxValue;
 
+  @JsonKey(name: "jsonKey")
+  late String jsonKey;
+
   MandateDetails(
       {required this.title,
       required this.templateType,
@@ -409,7 +412,8 @@ class MandateDetails {
       this.minValue = "",
       this.maxValue = "",
       this.tiles = const [],
-      this.documentURL = ""});
+      this.documentURL = "",
+      this.jsonKey = ""});
 
   factory MandateDetails.fromJson(Map<String, dynamic> json) =>
       _$MandateDetailsFromJson(json);

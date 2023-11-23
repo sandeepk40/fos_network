@@ -277,6 +277,7 @@ MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
               .toList() ??
           const [],
       documentURL: json['documentURL'] as String? ?? "",
+      jsonKey: json['jsonKey'] as String? ?? "",
     );
 
 Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
@@ -291,6 +292,7 @@ Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
       'value': instance.value,
       'minValue': instance.minValue,
       'maxValue': instance.maxValue,
+      'jsonKey': instance.jsonKey,
     };
 
 TileDetails _$TileDetailsFromJson(Map<String, dynamic> json) => TileDetails(
