@@ -31,6 +31,16 @@ class UploadMandateDocumentData {
 
   UploadMandateDocumentData({required this.dmsIdentifier});
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UploadMandateDocumentData &&
+          runtimeType == other.runtimeType &&
+          dmsIdentifier == other.dmsIdentifier;
+
+  @override
+  int get hashCode => dmsIdentifier.hashCode;
+
   factory UploadMandateDocumentData.fromJson(Map<String, dynamic> json) =>
       _$UploadMandateDocumentDataFromJson(json);
 

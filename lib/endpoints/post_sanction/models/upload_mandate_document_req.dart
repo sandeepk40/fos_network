@@ -15,6 +15,17 @@ class UploadMandateDocumentReq {
     required this.content,
   });
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UploadMandateDocumentReq &&
+          runtimeType == other.runtimeType &&
+          applicationId == other.applicationId &&
+          content == other.content;
+
+  @override
+  int get hashCode => applicationId.hashCode ^ content.hashCode;
+
   factory UploadMandateDocumentReq.fromJson(Map<String, dynamic> json) =>
       _$UploadMandateDocumentReqFromJson(json);
 
