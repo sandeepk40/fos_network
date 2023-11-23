@@ -68,6 +68,30 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
+  Future<DocumentDownloadResponse> genericDownloadFile(
+      {required String documentId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DocumentDownloadResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'document/api/v1/documents/${documentId}/download',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = DocumentDownloadResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<DocumentCheckListResponse> fetchDocumentCheckList({
     required String leadId,
     required String applicationId,

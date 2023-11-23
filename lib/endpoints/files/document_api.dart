@@ -20,6 +20,10 @@ abstract class DocumentApi {
   Future<DocumentDownloadResponse> downloadFile(
       {@Path("documentId") required String documentId});
 
+  @GET("document/api/v1/documents/{documentId}/download")
+  Future<DocumentDownloadResponse> genericDownloadFile(
+      {@Path("documentId") required String documentId});
+
   @GET(
       "document/api/v1/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
   Future<DocumentCheckListResponse> fetchDocumentCheckList({

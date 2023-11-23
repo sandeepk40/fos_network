@@ -61,7 +61,8 @@ class EncryptionInterceptor extends Interceptor {
       PayloadDecrypter payloadDecrypter = PayloadDecrypter(aesKey: aesKey);
       try {
         bool isDocDownload =
-            response.requestOptions.path.contains("customer/api/v1/documents");
+            response.requestOptions.path.contains("/api/v1/documents") &&
+                response.requestOptions.method == "GET";
         final decryptedData = payloadDecrypter.decryptPayload(
             payload: response.data,
             completion: (map) {
