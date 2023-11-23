@@ -216,6 +216,33 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
+  Future<UploadMandateDocumentResp> uploadMandateDocumentAch({
+    required String documentId,
+    required UploadMandateDocumentReq uploadMandateDocumentReq,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(uploadMandateDocumentReq.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<UploadMandateDocumentResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'backoffice/api/v1/documents/${documentId}/mandate/upload/ach',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = UploadMandateDocumentResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<SaveDDEResponse> saveDDEDetails(
       {required Map<String, dynamic> data}) async {
     const _extra = <String, dynamic>{};

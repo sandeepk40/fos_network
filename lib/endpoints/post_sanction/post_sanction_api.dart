@@ -48,6 +48,11 @@ abstract class PostSanctionAPI {
       {@Path("documentType") required String documentType,
       @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
 
+  @POST("backoffice/api/v1/documents/{documentId}/mandate/upload/ach")
+  Future<UploadMandateDocumentResp> uploadMandateDocumentAch(
+      {@Path("documentId") required String documentId,
+      @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
+
   @POST("fos/api/v1/post-sanction/dde/proceed")
   Future<SaveDDEResponse> saveDDEDetails(
       {@Body() required Map<String, dynamic> data});
