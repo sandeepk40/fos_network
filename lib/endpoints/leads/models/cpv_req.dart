@@ -18,10 +18,13 @@ class CpvReqModel {
   final String assignedTo;
   @JsonKey(name: "isMandatory")
   final bool isMandatory;
+  @JsonKey(name: "originOfRequest")
+  final String? originOfRequest;
 
   CpvReqModel({
     required this.entityType,
     required this.name,
+    this.originOfRequest,
     required this.mobileNumber,
     required this.verificationAddress,
     required this.createdBy,

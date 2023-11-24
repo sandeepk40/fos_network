@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 import "../common/accordion_save_resp.dart";
+import "models/cpv_wavier_resp.dart";
 import "models/residential_detail_req.dart";
 import "models/residential_detail_resp.dart";
 
@@ -19,4 +20,8 @@ abstract class CpvApi {
   Future<AccordionSaveResp> saveAccordion(
       {@Path("path") required String path,
       @Body() required Map<String, dynamic> accordionDetailsMap});
+
+  @GET("fos/api/v1/applications/{applicationId}/cpv")
+  Future<CpvWavierResponse> getCpcWavierStatus(
+      {@Path("applicationId") String? applicationId});
 }

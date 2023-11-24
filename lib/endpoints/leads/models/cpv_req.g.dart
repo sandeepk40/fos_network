@@ -9,6 +9,7 @@ part of 'cpv_req.dart';
 CpvReqModel _$CpvReqModelFromJson(Map<String, dynamic> json) => CpvReqModel(
       entityType: json['entityType'] as String,
       name: json['name'] as String,
+      originOfRequest: json['originOfRequest'] as String?,
       mobileNumber: json['mobileNumber'] as String,
       verificationAddress: VerificationAddressReq.fromJson(
           json['verificationAddress'] as Map<String, dynamic>),
@@ -26,6 +27,7 @@ Map<String, dynamic> _$CpvReqModelToJson(CpvReqModel instance) =>
       'createdBy': instance.createdBy,
       'assignedTo': instance.assignedTo,
       'isMandatory': instance.isMandatory,
+      'originOfRequest': instance.originOfRequest,
     };
 
 VerificationAddressReq _$VerificationAddressReqFromJson(
