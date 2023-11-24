@@ -15,14 +15,14 @@ class DocumentUploadRequest {
   @JsonKey(name: "docRefId")
   late String? docRefId;
   @JsonKey(name: "docMetaData")
-  late DocumentMetaData? documentMetaData;
+  late DocumentMetaData? docMetaData;
 
   DocumentUploadRequest(
       {required this.document,
       required this.key,
       this.docIdentifier,
       this.docRefId,
-      this.documentMetaData});
+      this.docMetaData});
 
   @override
   bool operator ==(Object other) =>
