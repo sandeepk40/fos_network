@@ -19,61 +19,6 @@ class _CpvApi implements CpvApi {
   String? baseUrl;
 
   @override
-  Future<ResidentialDetailResp> saveResidentialDetail({
-    String? cpvId,
-    required ResidentialDetailReq changeRequest,
-  }) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(changeRequest.toJson());
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ResidentialDetailResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'customer/api/v1/cpv/${cpvId}/residentialDetails',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ResidentialDetailResp.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<AccordionSaveResp> saveAccordion({
-    required String path,
-    required Map<String, dynamic> accordionDetailsMap,
-  }) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(accordionDetailsMap);
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<AccordionSaveResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              '${path}',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = AccordionSaveResp.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
   Future<CpvWavierResponse> getCpcWavierStatus({String? applicationId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -94,6 +39,29 @@ class _CpvApi implements CpvApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = CpvWavierResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<LeadPrimaryStages> getCpvForm({required String cpvId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<LeadPrimaryStages>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/sdui/cpv/${cpvId}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = LeadPrimaryStages.fromJson(_result.data!);
     return value;
   }
 
