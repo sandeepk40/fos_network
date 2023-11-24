@@ -5,16 +5,16 @@ part "outcome_req.g.dart";
 @JsonSerializable()
 class OutcomeReqModel {
   @JsonKey(name: "cpvOutcome")
-  late String outcomeOption;
+  final String outcomeOption;
 
   @JsonKey(name: "fiRemarks")
-  late String fiRemarks;
+  final String fiRemarks;
 
   @JsonKey(name: "personMet")
-  late String nameofPersonMet;
+  final String nameofPersonMet;
 
   @JsonKey(name: "relation")
-  late String relationshipofPerson;
+  final String relationshipofPerson;
 
   OutcomeReqModel({
     required this.outcomeOption,
