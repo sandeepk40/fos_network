@@ -168,7 +168,9 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
               ?.map((e) => LeadOfferCards.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-    );
+    )..breStatus = json['breStatus'] == null
+        ? null
+        : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
     <String, dynamic>{
@@ -177,9 +179,10 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'stepperSubTitle': instance.stepperSubTitle,
       'iconTemplate': instance.iconTemplate,
       'status': instance.status,
+      'disbursement': instance.disbursement,
       'subStages': instance.subStages,
       'offerCardStages': instance.offerCardStages,
-      'disbursement': instance.disbursement,
+      'breStatus': instance.breStatus,
       'path': instance.path,
     };
 
@@ -631,4 +634,16 @@ Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
       'isVerified': instance.isVerified,
       'suffixHelperText': instance.suffixHelperText,
       'iconTemplate': instance.iconTemplate,
+    };
+
+BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
+      title: json['title'] as String? ?? "",
+      subTitle: json['subTitle'] as String? ?? "",
+      status: json['status'] as String? ?? "",
+    );
+
+Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
+      'title': instance.title,
+      'subTitle': instance.subTitle,
+      'status': instance.status,
     };

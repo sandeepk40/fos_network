@@ -236,14 +236,17 @@ class LeadPrimaryStages {
   @JsonKey(name: "status")
   final String status;
 
+   @JsonKey(name: "disbursement")
+  late Disbursement? disbursement;
+
   @JsonKey(name: "subStages")
   final List<LeadSubStages> subStages;
 
   @JsonKey(name: "offerCardStages")
   late List<LeadOfferCards> offerCardStages;
 
-  @JsonKey(name: "disbursement")
-  late Disbursement? disbursement;
+  @JsonKey(name: "breStatus")
+  late BreStatus? breStatus;
 
   @JsonKey(name: "path")
   late String path;
@@ -940,4 +943,31 @@ class LeadTabFields {
       _$LeadTabFieldsFromJson(json);
 
   Map<String, dynamic> toJson() => _$LeadTabFieldsToJson(this);
+}
+
+
+@JsonSerializable()
+class BreStatus {
+
+
+  @JsonKey(name: "title")
+  late String title;
+
+  @JsonKey(name: "subTitle")
+  late String subTitle;
+
+  @JsonKey(name: "status")
+  late String status;
+
+
+  BreStatus({
+   this.title = "",
+    this.subTitle = "",
+    this.status = "",
+  });
+
+  factory BreStatus.fromJson(Map<String, dynamic> json) =>
+      _$BreStatusFromJson(json);
+
+  Map<String, dynamic> toJson() => _$BreStatusToJson(this);
 }
