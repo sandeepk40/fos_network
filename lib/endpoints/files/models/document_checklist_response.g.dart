@@ -33,8 +33,8 @@ Map<String, dynamic> _$DocumentCheckListResponseToJson(
 GetUploadedDocumentsData _$GetUploadedDocumentsDataFromJson(
         Map<String, dynamic> json) =>
     GetUploadedDocumentsData(
-      content: json['content'] as String?,
       docReferenceId: json['docReferenceId'] as String,
+      docId: json['docId'] as String?,
       docImageName: json['docImageName'] as String?,
       extension: json['extension'] as String?,
     );
@@ -42,8 +42,8 @@ GetUploadedDocumentsData _$GetUploadedDocumentsDataFromJson(
 Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
         GetUploadedDocumentsData instance) =>
     <String, dynamic>{
-      'content': instance.content,
       'docReferenceId': instance.docReferenceId,
       'docImageName': instance.docImageName,
       'extension': instance.extension,
+      'docId': instance.docId,
     };
