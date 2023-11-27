@@ -236,7 +236,7 @@ class LeadPrimaryStages {
   @JsonKey(name: "status")
   final String status;
 
-   @JsonKey(name: "disbursement")
+  @JsonKey(name: "disbursement")
   late Disbursement? disbursement;
 
   @JsonKey(name: "subStages")
@@ -945,11 +945,8 @@ class LeadTabFields {
   Map<String, dynamic> toJson() => _$LeadTabFieldsToJson(this);
 }
 
-
 @JsonSerializable()
 class BreStatus {
-
-
   @JsonKey(name: "title")
   late String title;
 
@@ -959,9 +956,8 @@ class BreStatus {
   @JsonKey(name: "status")
   late String status;
 
-
   BreStatus({
-   this.title = "",
+    this.title = "",
     this.subTitle = "",
     this.status = "",
   });
