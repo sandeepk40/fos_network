@@ -19,7 +19,7 @@ void main() {
           accessTokenExpiryInMs: accessTokenExpiryInMs,
           refreshToken: "refreshToken",
           refreshTokenExpiryInMs: refreshTokenExpiryInMs);
-      expect(apigeeAuthModel.isAccessTokenValid, true);
+      expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), true);
       expect(apigeeAuthModel.isRefreshTokenValid, true);
       expect(apigeeAuthModel.accessTokenExpiryInMsSinceEpoch,
           accessTokenExpiryInMs);
@@ -30,16 +30,19 @@ void main() {
     test("has invalid accessToken but valid refreshToken", () {
       ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromSecureStorage(
           accessToken: "accessToken",
-          accessTokenExpiryInMs:
-              DateTime.now().millisecondsSinceEpoch.toString(),
+          accessTokenExpiryInMs: DateTime.now()
+              .add(Duration(seconds: 200))
+              .millisecondsSinceEpoch
+              .toString(),
           refreshToken: "refreshToken",
           refreshTokenExpiryInMs: DateTime.now()
               .add(Duration(days: 1))
               .millisecondsSinceEpoch
               .toString());
-      expect(apigeeAuthModel.isAccessTokenValid, false);
+      expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), false);
       expect(apigeeAuthModel.isRefreshTokenValid, true);
     });
+
     test("has invalid accessToken and refreshToken", () {
       ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromSecureStorage(
           accessToken: "accessToken",
@@ -48,7 +51,7 @@ void main() {
           refreshToken: "refreshToken",
           refreshTokenExpiryInMs:
               DateTime.now().millisecondsSinceEpoch.toString());
-      expect(apigeeAuthModel.isAccessTokenValid, false);
+      expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), false);
       expect(apigeeAuthModel.isRefreshTokenValid, false);
     });
   });
@@ -83,7 +86,7 @@ void main() {
   test("Apigee auth model finds no token in storage", () {
     ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.noTokenInSecureStorage();
 
-    expect(apigeeAuthModel.isAccessTokenValid, false);
+    expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), false);
     expect(apigeeAuthModel.isRefreshTokenValid, false);
     expect(apigeeAuthModel.accessToken, "");
     expect(DateUtils.dateOnly(apigeeAuthModel.accessTokenExpiry),

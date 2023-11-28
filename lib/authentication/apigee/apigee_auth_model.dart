@@ -1,3 +1,5 @@
+import "package:get/utils.dart";
+
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 
 class ApigeeAuthModel {
@@ -43,8 +45,13 @@ class ApigeeAuthModel {
     refreshTokenExpiry = DateTime.now().add(Duration(days: -365));
   }
 
-  bool get isAccessTokenValid {
-    return (DateTime.now().compareTo(accessTokenExpiry) < 0);
+  bool isAccessTokenValid({required int expiryBuffer}) {
+    int tokenExpiryTimeStamp = accessTokenExpiry.millisecondsSinceEpoch ~/
+        Duration.millisecondsPerSecond;
+    int nowTimeStamp =
+        DateTime.now().millisecondsSinceEpoch ~/ Duration.millisecondsPerSecond;
+    int diff = tokenExpiryTimeStamp - nowTimeStamp;
+    return diff > expiryBuffer;
   }
 
   bool get isRefreshTokenValid {

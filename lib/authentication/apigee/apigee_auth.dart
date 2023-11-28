@@ -25,6 +25,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   final String _clientId;
   final String _clientSecret;
   final String _hostName;
+  final String _authExpiryBuffer;
   final ApigeeAuthStorage _apigeeAuthStorage;
   final Storage _sharedPreference;
   late Dio _dio;
@@ -33,6 +34,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
       : _apigeeAuthStorage = ApigeeAuthStorageImpl(Storage.secureManager),
         _clientId = Config.manager.get(ConfigKeys.clientId),
         _clientSecret = Config.manager.get(ConfigKeys.clientSecret),
+        _authExpiryBuffer =
+            Config.manager.get(ConfigKeys.authTokenExpiryBuffer),
         _hostName = Config.manager.get(ConfigKeys.apigeeHostName),
         _sharedPreference = Storage.localManager {
     final baseOptions = BaseOptions(baseUrl: _hostName);
@@ -104,7 +107,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
   @override
   Future<bool> get isLoggedIn async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    if (apigeeAuthModel.isAccessTokenValid) {
+    int expiryBuffer = int.parse(_authExpiryBuffer);
+    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: expiryBuffer)) {
       return true;
     }
     if (apigeeAuthModel.isRefreshTokenValid) {
@@ -125,7 +129,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
   @override
   Future<String?> get accessToken async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    if (apigeeAuthModel.isAccessTokenValid) {
+    int expiryBuffer = int.parse(_authExpiryBuffer);
+    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: expiryBuffer)) {
       return apigeeAuthModel.accessToken;
     }
     if (apigeeAuthModel.isRefreshTokenValid) {
@@ -220,8 +225,14 @@ class ApigeeAuthImpl implements ApigeeAuth {
   }
 
   @visibleForTesting
-  ApigeeAuthImpl.fromTest(this._apigeeAuthStorage, this._clientId,
-      this._clientSecret, this._hostName, this._sharedPreference, this._dio) {
+  ApigeeAuthImpl.fromTest(
+      this._apigeeAuthStorage,
+      this._clientId,
+      this._clientSecret,
+      this._hostName,
+      this._sharedPreference,
+      this._dio,
+      this._authExpiryBuffer) {
     ApigeeAuthImpl();
   }
 }

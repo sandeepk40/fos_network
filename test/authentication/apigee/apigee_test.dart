@@ -70,7 +70,7 @@ void main() {
     ApigeeAuthStorageImpl apigeeAuthStorageImpl =
         ApigeeAuthStorageImpl(secureStorage);
     apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-        "_clientSecret", "_hostName", secureStorage, dio);
+        "_clientSecret", "_hostName", secureStorage, dio, "300");
   });
 
   tearDownAll(() async {
@@ -252,7 +252,7 @@ void main() {
           ApigeeAuthStorageImpl(secureStorage);
 
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio);
+          "_clientSecret", "_hostName", secureStorage, dio, "300");
       final result = await apigeeAuth.isLoggedIn;
       expect(result, true);
     });
@@ -273,7 +273,7 @@ void main() {
           ApigeeAuthStorageImpl(secureStorage);
 
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio);
+          "_clientSecret", "_hostName", secureStorage, dio, "300");
       final result = await apigeeAuth.isLoggedIn;
       expect(result, true);
     });
@@ -340,7 +340,7 @@ void main() {
           ApigeeAuthStorageImpl(secureStorage);
 
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio);
+          "_clientSecret", "_hostName", secureStorage, dio, "300");
       final result = await apigeeAuth.accessToken;
       expect(result, "SomeAccessToken");
     });
@@ -361,7 +361,7 @@ void main() {
           ApigeeAuthStorageImpl(secureStorage);
 
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio);
+          "_clientSecret", "_hostName", secureStorage, dio, "300");
       final result = await apigeeAuth.accessToken;
       expect(result, "someRandomAccessToken");
     });
@@ -402,7 +402,7 @@ void main() {
           ApigeeAuthStorageImpl(secureStorage);
 
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio);
+          "_clientSecret", "_hostName", secureStorage, dio, "300");
       final result = await apigeeAuth.accessToken;
       expect(result, null);
     });
