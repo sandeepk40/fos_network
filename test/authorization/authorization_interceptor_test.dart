@@ -72,7 +72,6 @@ void main() {
         "Authorization": "Bearer ",
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
-        "userId": "123"
       };
       Response<dynamic> expectedResponse =
           Response(requestOptions: RequestOptions(), data: data);
@@ -97,7 +96,6 @@ void main() {
         "Authorization": "Bearer ",
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
-        "userId": "123"
       };
       final response = await dio.get(path, options: Options(extra: {}));
       Response<dynamic> expectedResponse =

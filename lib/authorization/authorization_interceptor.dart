@@ -30,8 +30,6 @@ class AuthorizationInterceptor extends Interceptor {
         options.headers = {
           "Authorization": "Bearer $accessToken",
           "x-correlation-id": uuid.v4(),
-          // TODO: to move it to consent api
-          "userId": userId,
         };
       }
       if (options.method == "POST" &&
