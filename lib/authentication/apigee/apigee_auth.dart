@@ -163,6 +163,22 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
     _dio.options.headers = headers;
 
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "NETWORK",
+        message: "============== API CALL REQUEST ==============");
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "NETWORK",
+        message: _dio.options.baseUrl + _url(TokenMethod.regenerate));
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "NETWORK",
+        message: "Headers: ${_dio.options.headers.toString()}");
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "NETWORK",
+        message: "Post Data: ${data.toString()}");
     try {
       final response =
           await _dio.post(_url(TokenMethod.regenerate), data: data);
