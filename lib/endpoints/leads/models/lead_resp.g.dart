@@ -168,6 +168,9 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
               ?.map((e) => LeadOfferCards.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      noOfferData: json['noOfferData'] == null
+          ? null
+          : NoOfferData.fromJson(json['noOfferData'] as Map<String, dynamic>),
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
@@ -182,6 +185,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'disbursement': instance.disbursement,
       'subStages': instance.subStages,
       'offerCardStages': instance.offerCardStages,
+      'noOfferData': instance.noOfferData,
       'breStatus': instance.breStatus,
       'path': instance.path,
     };

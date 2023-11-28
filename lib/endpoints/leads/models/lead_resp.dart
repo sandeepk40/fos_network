@@ -1,4 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
+import "package:network/endpoints/leads/models/no_offer_data.dart";
 
 import "../../common/error_response.dart";
 
@@ -245,23 +246,26 @@ class LeadPrimaryStages {
   @JsonKey(name: "offerCardStages")
   late List<LeadOfferCards> offerCardStages;
 
+  @JsonKey(name: "noOfferData")
+  late NoOfferData? noOfferData;
+
   @JsonKey(name: "breStatus")
   late BreStatus? breStatus;
 
   @JsonKey(name: "path")
   late String path;
 
-  LeadPrimaryStages({
-    required this.title,
-    required this.subTitle,
-    required this.stepperSubTitle,
-    required this.iconTemplate,
-    required this.status,
-    required this.subStages,
-    this.disbursement,
-    this.path = "",
-    this.offerCardStages = const [],
-  });
+  LeadPrimaryStages(
+      {required this.title,
+      required this.subTitle,
+      required this.stepperSubTitle,
+      required this.iconTemplate,
+      required this.status,
+      required this.subStages,
+      this.disbursement,
+      this.path = "",
+      this.offerCardStages = const [],
+      this.noOfferData});
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);

@@ -1,0 +1,36 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'no_offer_data.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+NoOfferData _$NoOfferDataFromJson(Map<String, dynamic> json) => NoOfferData(
+      json['maxAvailAmount'] as String?,
+      (json['noOfferDocList'] as List<dynamic>)
+          .map((e) => NoOfferDocument.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$NoOfferDataToJson(NoOfferData instance) =>
+    <String, dynamic>{
+      'maxAvailAmount': instance.maxAvailAmount,
+      'noOfferDocList': instance.noOfferDocList,
+    };
+
+NoOfferDocument _$NoOfferDocumentFromJson(Map<String, dynamic> json) =>
+    NoOfferDocument(
+      json['refId'] as String?,
+      json['docName'] as String?,
+      json['period'] as String?,
+      json['status'] as String?,
+    );
+
+Map<String, dynamic> _$NoOfferDocumentToJson(NoOfferDocument instance) =>
+    <String, dynamic>{
+      'refId': instance.refId,
+      'docName': instance.docName,
+      'period': instance.period,
+      'status': instance.status,
+    };
