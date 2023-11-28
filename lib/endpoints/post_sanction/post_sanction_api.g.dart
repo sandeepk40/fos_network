@@ -142,23 +142,26 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<void> proceed({required String applicationId}) async {
+  Future<DisbursementBasicResp> proceed({required String applicationId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    await _dio.fetch<void>(_setStreamType<void>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DisbursementBasicResp>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/${applicationId}/disbursement/proceed',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+            .compose(
+              _dio.options,
+              'backoffice/api/v1/${applicationId}/disbursement/proceed',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = DisbursementBasicResp.fromJson(_result.data!);
+    return value;
   }
 
   @override
@@ -239,6 +242,33 @@ class _PostSanctionAPI implements PostSanctionAPI {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = UploadMandateDocumentResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<DisbursementBasicResp> uploadManualDocuments({
+    required String documentId,
+    required UploadMandateDocumentReq uploadMandateDocumentReq,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(uploadMandateDocumentReq.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DisbursementBasicResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'backoffice/api/v1/documents/${documentId}/manual-sign',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = DisbursementBasicResp.fromJson(_result.data!);
     return value;
   }
 

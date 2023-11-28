@@ -36,7 +36,8 @@ abstract class PostSanctionAPI {
       {@Body() required Map<String, dynamic> data});
 
   @POST("backoffice/api/v1/{applicationId}/disbursement/proceed")
-  Future<void> proceed({@Path("applicationId") required String applicationId});
+  Future<DisbursementBasicResp> proceed(
+      {@Path("applicationId") required String applicationId});
 
   @POST("backoffice/api/v1/{applicationId}/disbursement/mandate/proceed")
   Future<DisbursementBasicResp> mandateProceed(
@@ -50,6 +51,11 @@ abstract class PostSanctionAPI {
 
   @POST("backoffice/api/v1/documents/{documentId}/mandate/upload/ach")
   Future<UploadMandateDocumentResp> uploadMandateDocumentAch(
+      {@Path("documentId") required String documentId,
+      @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
+
+  @POST("backoffice/api/v1/documents/{documentId}/manual-sign")
+  Future<DisbursementBasicResp> uploadManualDocuments(
       {@Path("documentId") required String documentId,
       @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
 
