@@ -5,6 +5,7 @@ import "models/document_checklist_response.dart";
 import "models/document_download_response.dart";
 import "models/document_upload_request.dart";
 import "models/document_upload_response.dart";
+import "models/file_upload_request.dart";
 
 part "document_api.g.dart";
 
@@ -31,4 +32,7 @@ abstract class DocumentApi {
     @Path("applicationId") required String applicationId,
     @Path("customerId") required String customerId,
   });
+
+  @POST("document/api/v1/documents/upload")
+  Future<String> uploadDocument(@Body() FileUploadRequest uploadRequest);
 }
