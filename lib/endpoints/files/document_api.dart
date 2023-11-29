@@ -6,6 +6,7 @@ import "models/document_download_response.dart";
 import "models/document_upload_request.dart";
 import "models/document_upload_response.dart";
 import "models/file_upload_request.dart";
+import "models/loan_status_response.dart";
 
 part "document_api.g.dart";
 
@@ -35,4 +36,8 @@ abstract class DocumentApi {
 
   @POST("document/api/v1/documents/upload")
   Future<String> uploadDocument(@Body() FileUploadRequest uploadRequest);
+
+  @GET("loan/api/v1/applications/{applicationId}/status")
+  Future<LoanStatusResponse> getLoanStageStatus(
+      {@Path("applicationId") required String applicationId});
 }

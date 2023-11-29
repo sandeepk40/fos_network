@@ -1,0 +1,39 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'loan_status_response.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+LoanStatusResponse _$LoanStatusResponseFromJson(Map<String, dynamic> json) =>
+    LoanStatusResponse(
+      status: json['status'] as String,
+      errorCode: json['errorCode'] as String? ?? "",
+      errorResponse: json['errorMessages'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorMessages'] as Map<String, dynamic>),
+      data:
+          LoanStatusResponseData.fromJson(json['data'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$LoanStatusResponseToJson(LoanStatusResponse instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'errorCode': instance.errorCode,
+      'errorMessages': instance.errorResponse,
+      'data': instance.data,
+    };
+
+LoanStatusResponseData _$LoanStatusResponseDataFromJson(
+        Map<String, dynamic> json) =>
+    LoanStatusResponseData(
+      applicationStatus: json['applicationStatus'] as String,
+    );
+
+Map<String, dynamic> _$LoanStatusResponseDataToJson(
+        LoanStatusResponseData instance) =>
+    <String, dynamic>{
+      'applicationStatus': instance.applicationStatus,
+    };
