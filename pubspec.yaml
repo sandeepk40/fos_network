@@ -30,15 +30,15 @@ dependencies:
   storage:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-storage.git
-      ref: main
+      version: 1.0.0
   config:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-config.git
-      ref: main
+      version: 1.0.1
   logger:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-logger.git
-      ref: main
+      version: 1.0.0
 
   # Internal dependency
 #  storage: 0.0.1
