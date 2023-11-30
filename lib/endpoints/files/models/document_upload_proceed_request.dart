@@ -21,6 +21,11 @@ class DocumentUploadProceedRequest {
       required this.leadId,
       required this.customerUUID,
       required this.renamedDocuments});
+
+  factory DocumentUploadProceedRequest.fromJson(Map<String, dynamic> json) =>
+      _$DocumentUploadProceedRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DocumentUploadProceedRequestToJson(this);
 }
 
 @JsonSerializable()
@@ -32,4 +37,9 @@ class RenameDocumentsRequest {
   late String documentName;
 
   RenameDocumentsRequest({required this.docId, required this.documentName});
+
+  factory RenameDocumentsRequest.fromJson(Map<String, dynamic> json) =>
+      _$RenameDocumentsRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RenameDocumentsRequestToJson(this);
 }
