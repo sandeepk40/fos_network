@@ -78,6 +78,7 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
       residenceOwnership: json['residenceOwnership'] as String?,
       addressProofType: json['addressProofType'] as String?,
       addressProofNumber: json['addressProofNumber'] as String?,
+      cpvStatus: json['cpvStatus'] as String?,
       addressProofReferenceId: json['addressProofReferenceId'] as String?,
       noOfYearsInCurrentResidence: json['noOfYearsInCurrentResidence'] as int?,
       geoLocation: json['geoLocation'] as String?,
@@ -99,4 +100,5 @@ Map<String, dynamic> _$AddressesToJson(Addresses instance) => <String, dynamic>{
       'addressProofReferenceId': instance.addressProofReferenceId,
       'noOfYearsInCurrentResidence': instance.noOfYearsInCurrentResidence,
       'geoLocation': instance.geoLocation,
+      'cpvStatus': instance.cpvStatus,
     };

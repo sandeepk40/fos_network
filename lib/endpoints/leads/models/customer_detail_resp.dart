@@ -143,6 +143,9 @@ class Addresses {
   @JsonKey(name: "geoLocation")
   final String? geoLocation;
 
+  @JsonKey(name: "cpvStatus")
+  final String? cpvStatus;
+
   Addresses(
       {required this.addressType,
       required this.addressLine1,
@@ -156,6 +159,7 @@ class Addresses {
       this.residenceOwnership,
       this.addressProofType,
       this.addressProofNumber,
+      this.cpvStatus,
       this.addressProofReferenceId,
       this.noOfYearsInCurrentResidence,
       this.geoLocation});
