@@ -3,10 +3,12 @@ import "package:retrofit/retrofit.dart";
 
 import "models/document_checklist_response.dart";
 import "models/document_download_response.dart";
+import "models/document_upload_proceed_request.dart";
 import "models/document_upload_request.dart";
 import "models/document_upload_response.dart";
 import "models/file_upload_request.dart";
 import "models/loan_status_response.dart";
+import "models/file_upload_response.dart";
 
 part "document_api.g.dart";
 
@@ -34,10 +36,15 @@ abstract class DocumentApi {
     @Path("customerId") required String customerId,
   });
 
-  @POST("document/api/v1/documents/upload")
-  Future<String> uploadDocument(@Body() FileUploadRequest uploadRequest);
-
   @GET("loan/api/v1/applications/{applicationId}/status")
   Future<LoanStatusResponse> getLoanStageStatus(
       {@Path("applicationId") required String applicationId});
+
+  @POST("document/api/v1/documents/upload")
+  Future<FileUploadResponse> uploadDocument(
+      @Body() FileUploadRequest uploadRequest);
+
+  @POST("/api/v1/post-sanction/doc-upload/proceed")
+  Future<FileUploadResponse> docUploadProceed(
+      @Body() DocumentUploadProceedRequest uploadRequest);
 }

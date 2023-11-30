@@ -119,25 +119,51 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<String> uploadDocument(FileUploadRequest uploadRequest) async {
+  Future<FileUploadResponse> uploadDocument(
+      FileUploadRequest uploadRequest) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(uploadRequest.toJson());
-    final _result = await _dio.fetch<String>(_setStreamType<String>(Options(
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<FileUploadResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
-        .compose(
-          _dio.options,
-          'document/api/v1/documents/upload',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = _result.data!;
+            .compose(
+              _dio.options,
+              'document/api/v1/documents/upload',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = FileUploadResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<FileUploadResponse> docUploadProceed(
+      DocumentUploadProceedRequest uploadRequest) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = uploadRequest;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<FileUploadResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/v1/post-sanction/doc-upload/proceed',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = FileUploadResponse.fromJson(_result.data!);
     return value;
   }
 
