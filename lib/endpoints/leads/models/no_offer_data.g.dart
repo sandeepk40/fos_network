@@ -7,10 +7,11 @@ part of 'no_offer_data.dart';
 // **************************************************************************
 
 NoOfferData _$NoOfferDataFromJson(Map<String, dynamic> json) => NoOfferData(
-      json['maxAvailAmount'] as String?,
-      (json['noOfferDocList'] as List<dynamic>)
-          .map((e) => NoOfferDocument.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      maxAvailAmount: json['maxAvailAmount'] as String?,
+      noOfferDocList: (json['noOfferDocList'] as List<dynamic>?)
+              ?.map((e) => NoOfferDocument.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$NoOfferDataToJson(NoOfferData instance) =>

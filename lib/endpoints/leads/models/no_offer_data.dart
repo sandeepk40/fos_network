@@ -10,7 +10,7 @@ class NoOfferData {
   @JsonKey(name: "noOfferDocList")
   List<NoOfferDocument> noOfferDocList = [];
 
-  NoOfferData(this.maxAvailAmount, this.noOfferDocList);
+  NoOfferData({this.maxAvailAmount, this.noOfferDocList = const []});
 
   Map<String, dynamic> toJson() => _$NoOfferDataToJson(this);
 
