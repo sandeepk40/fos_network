@@ -32,7 +32,10 @@ class NoOfferDocument {
   @JsonKey(name: "status")
   String? status;
 
-  NoOfferDocument(this.refId, this.docName, this.period, this.status);
+  @JsonKey(name: "isMandatory")
+  bool? isMandatory;
+
+  NoOfferDocument(this.refId, this.docName, this.period, this.status, this.isMandatory);
 
   Map<String, dynamic> toJson() => _$NoOfferDocumentToJson(this);
 
