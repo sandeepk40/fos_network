@@ -173,7 +173,8 @@ class _DocumentApi implements DocumentApi {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = uploadRequest;
+    final _data = <String, dynamic>{};
+    _data.addAll(uploadRequest.toJson());
     final _result = await _dio
         .fetch<Map<String, dynamic>>(_setStreamType<FileUploadResponse>(Options(
       method: 'POST',
