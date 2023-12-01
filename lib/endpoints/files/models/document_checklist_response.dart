@@ -32,6 +32,9 @@ class DocumentCheckListResponse {
 
 @JsonSerializable()
 class GetUploadedDocumentsData {
+  @JsonKey(name: "content")
+  late String? content;
+
   @JsonKey(name: "docReferenceId")
   final String docReferenceId;
 
