@@ -255,6 +255,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "path")
   late String path;
 
+  @JsonKey(name: "doIssuance")
+  late DoIssuance? doIssuance;
+
   LeadPrimaryStages(
       {required this.title,
       required this.subTitle,
@@ -265,7 +268,8 @@ class LeadPrimaryStages {
       this.disbursement,
       this.path = "",
       this.offerCardStages = const [],
-      this.noOfferData});
+      this.noOfferData,
+      this.doIssuance});
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
@@ -297,6 +301,61 @@ class Disbursement {
       _$DisbursementFromJson(json);
 
   Map<String, dynamic> toJson() => _$DisbursementToJson(this);
+}
+
+@JsonSerializable()
+class DoIssuance {
+  @JsonKey(name: "fieldsList")
+  late List<FieldsList> fieldsList;
+
+  DoIssuance({this.fieldsList = const []});
+
+  factory DoIssuance.fromJson(Map<String, dynamic> json) =>
+      _$DoIssuanceFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DoIssuanceToJson(this);
+}
+
+@JsonSerializable()
+class FieldsList {
+  @JsonKey(name: "title")
+  final String title;
+
+  @JsonKey(name: "templateType")
+  final String templateType;
+
+  @JsonKey(name: "subTitle")
+  final String subTitle;
+
+  @JsonKey(name: "selectedIndex")
+  final int selectedIndex;
+
+  @JsonKey(name: "isDealerTaEnabled")
+  final bool isDealerTaEnabled;
+
+  @JsonKey(name: "isEnabled")
+  final bool isEnabled;
+
+  @JsonKey(name: "optionsList")
+  final List<String> optionsList;
+
+  @JsonKey(name: "comment")
+  final String comment;
+
+  FieldsList(
+      {this.title = "",
+      required this.templateType,
+      this.subTitle = "",
+      this.selectedIndex = 0,
+      this.isDealerTaEnabled = false,
+      this.isEnabled = false,
+      this.optionsList = const [],
+      this.comment = ""});
+
+  factory FieldsList.fromJson(Map<String, dynamic> json) =>
+      _$FieldsListFromJson(json);
+
+  Map<String, dynamic> toJson() => _$FieldsListToJson(this);
 }
 
 @JsonSerializable()

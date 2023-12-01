@@ -171,6 +171,9 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       noOfferData: json['noOfferData'] == null
           ? null
           : NoOfferData.fromJson(json['noOfferData'] as Map<String, dynamic>),
+      doIssuance: json['doIssuance'] == null
+          ? null
+          : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
@@ -188,6 +191,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'noOfferData': instance.noOfferData,
       'breStatus': instance.breStatus,
       'path': instance.path,
+      'doIssuance': instance.doIssuance,
     };
 
 Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
@@ -206,6 +210,44 @@ Map<String, dynamic> _$DisbursementToJson(Disbursement instance) =>
       'estampStatus': instance.estampStatus,
       'disbursementStatus': instance.disbursementStatus,
       'documents': instance.documents,
+    };
+
+DoIssuance _$DoIssuanceFromJson(Map<String, dynamic> json) => DoIssuance(
+      fieldsList: (json['fieldsList'] as List<dynamic>?)
+              ?.map((e) => FieldsList.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$DoIssuanceToJson(DoIssuance instance) =>
+    <String, dynamic>{
+      'fieldsList': instance.fieldsList,
+    };
+
+FieldsList _$FieldsListFromJson(Map<String, dynamic> json) => FieldsList(
+      title: json['title'] as String? ?? "",
+      templateType: json['templateType'] as String,
+      subTitle: json['subTitle'] as String? ?? "",
+      selectedIndex: json['selectedIndex'] as int? ?? 0,
+      isDealerTaEnabled: json['isDealerTaEnabled'] as bool? ?? false,
+      isEnabled: json['isEnabled'] as bool? ?? false,
+      optionsList: (json['optionsList'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      comment: json['comment'] as String? ?? "",
+    );
+
+Map<String, dynamic> _$FieldsListToJson(FieldsList instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'templateType': instance.templateType,
+      'subTitle': instance.subTitle,
+      'selectedIndex': instance.selectedIndex,
+      'isDealerTaEnabled': instance.isDealerTaEnabled,
+      'isEnabled': instance.isEnabled,
+      'optionsList': instance.optionsList,
+      'comment': instance.comment,
     };
 
 DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
