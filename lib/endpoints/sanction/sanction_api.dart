@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
+import "../leads/models/change_request_resp.dart";
 import "../leads/models/dedupe_details_resp.dart";
 import "../leads/models/no_offer_req.dart";
 import "../leads/models/no_offer_resp.dart";
@@ -21,8 +22,10 @@ abstract class SanctionApi {
   Future<DedupeDetailsResp> sendSactionCheck(
       @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq);
 
-  @POST("fos/api/v1/offers/{offerId}")
-  Future<DedupeDetailsResp> changeRequest(@Path("offerId") String offerId,
+  @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
+  Future<ChangeRequestResp> changeRequest(
+      @Path("offerId") String offerId,
+      @Path("applicationId") String applicationId,
       @Body() Map<String, dynamic> changeRequest);
 
   @POST("offer/api/v1/offers/{offerId}/insurance")
