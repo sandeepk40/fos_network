@@ -16,6 +16,9 @@ DocumentUploadProceedRequest _$DocumentUploadProceedRequestFromJson(
           .map(
               (e) => RenameDocumentsRequest.fromJson(e as Map<String, dynamic>))
           .toList(),
+      deletedDocuments: (json['deletedDocuments'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
     );
 
 Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
@@ -25,6 +28,7 @@ Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
       'leadId': instance.leadId,
       'customerUUID': instance.customerUUID,
       'renamedDocuments': instance.renamedDocuments,
+      'deletedDocuments': instance.deletedDocuments,
     };
 
 RenameDocumentsRequest _$RenameDocumentsRequestFromJson(

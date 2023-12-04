@@ -16,11 +16,15 @@ class DocumentUploadProceedRequest {
   @JsonKey(name: "renamedDocuments")
   final List<RenameDocumentsRequest> renamedDocuments;
 
+  @JsonKey(name: "deletedDocuments")
+  final List<String> deletedDocuments;
+
   DocumentUploadProceedRequest(
       {required this.applicationId,
       required this.leadId,
       required this.customerUUID,
-      required this.renamedDocuments});
+      required this.renamedDocuments,
+      required this.deletedDocuments});
 
   factory DocumentUploadProceedRequest.fromJson(Map<String, dynamic> json) =>
       _$DocumentUploadProceedRequestFromJson(json);
