@@ -47,7 +47,9 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
               ?.map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-    );
+    )..sentBackHeader = (json['sentBackHeader'] as List<dynamic>?)
+        ?.map((e) => SentBackHeader.fromJson(e as Map<String, dynamic>))
+        .toList();
 
 Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
     <String, dynamic>{
@@ -65,6 +67,7 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'applicantId': instance.applicantId,
       'coApplicants': instance.coApplicants,
       'guarantors': instance.guarantors,
+      'sentBackHeader': instance.sentBackHeader,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -131,6 +134,22 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'lastName': instance.lastName,
       'middleName': instance.middleName,
       'applicantId': instance.applicantId,
+    };
+
+SentBackHeader _$SentBackHeaderFromJson(Map<String, dynamic> json) =>
+    SentBackHeader(
+      label: json['label'] as String,
+      date: json['date'] as String,
+      path: json['path'] as String,
+      jsonKey: json['jsonKey'] as String,
+    );
+
+Map<String, dynamic> _$SentBackHeaderToJson(SentBackHeader instance) =>
+    <String, dynamic>{
+      'label': instance.label,
+      'date': instance.date,
+      'path': instance.path,
+      'jsonKey': instance.jsonKey,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(

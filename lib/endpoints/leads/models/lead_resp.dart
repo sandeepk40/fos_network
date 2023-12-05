@@ -1,5 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
-import "package:network/endpoints/leads/models/no_offer_data.dart";
+import "no_offer_data.dart";
 
 import "../../common/error_response.dart";
 
@@ -74,6 +74,9 @@ class LeadDetails {
 
   @JsonKey(name: "guarantors")
   late List<CoApplicants> guarantors;
+
+  @JsonKey(name: "sentBackHeader")
+  List<SentBackHeader>? sentBackHeader;
 
   LeadDetails(
       {required this.leadId,
@@ -188,6 +191,33 @@ class CoApplicants {
       _$CoApplicantsFromJson(json);
 
   Map<String, dynamic> toJson() => _$CoApplicantsToJson(this);
+}
+
+@JsonSerializable()
+class SentBackHeader {
+  @JsonKey(name: "label")
+  final String label;
+
+  @JsonKey(name: "date")
+  final String date;
+
+  @JsonKey(name: "path")
+  final String path;
+
+  @JsonKey(name: "jsonKey")
+  final String jsonKey;
+
+  SentBackHeader({
+    required this.label,
+    required this.date,
+    required this.path,
+    required this.jsonKey,
+  });
+
+  factory SentBackHeader.fromJson(Map<String, dynamic> json) =>
+      _$SentBackHeaderFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SentBackHeaderToJson(this);
 }
 
 @JsonSerializable()
