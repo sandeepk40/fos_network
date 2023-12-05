@@ -18,10 +18,12 @@ abstract class Result<T> {
 
 class Fail<T> extends Result<T> {
   late String? errorMessage;
+  late String? errorCode;
   late int? getHttpStatusCode = ErrorInterceptor.getStatusCode;
   Fail(ErrorResponse? errorResponse) : super._(Status.Failure) {
     if (errorResponse != null) {
       this.errorMessage = ErrorParser.parse(errorResponse);
+      this.errorCode = errorResponse.code;
     } else {
       this.errorMessage = "Technical error occurred";
     }
