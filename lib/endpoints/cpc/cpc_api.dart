@@ -10,6 +10,5 @@ abstract class CPCApi {
   factory CPCApi(Dio dio) = _CPCApi;
 
   @GET("{path}")
-  Future<CPCRemarksResp> getCPCRemarks(
-      {@Path("path") required String path});
+  Future<CPCRemarksResp> getCPCRemarks({@Path("path") required String path});
 }

@@ -18,7 +18,11 @@ class CPCRemarksResp {
   @JsonKey(name: "data")
   late CPCResponseData data;
 
-  CPCRemarksResp({required this.status, this.errorCode, this.errorResponse, required this.data});
+  CPCRemarksResp(
+      {required this.status,
+      this.errorCode,
+      this.errorResponse,
+      required this.data});
 
   factory CPCRemarksResp.fromJson(Map<String, dynamic> json) =>
       _$CPCRemarksRespFromJson(json);
