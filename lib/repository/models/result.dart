@@ -18,7 +18,7 @@ abstract class Result<T> {
 
 class Fail<T> extends Result<T> {
   late String? errorMessage;
-  late String? errorCode;
+  String? errorCode;
   late int? getHttpStatusCode = ErrorInterceptor.getStatusCode;
   Fail(ErrorResponse? errorResponse) : super._(Status.Failure) {
     if (errorResponse != null) {
