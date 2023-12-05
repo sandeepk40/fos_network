@@ -29,11 +29,11 @@ Map<String, dynamic> _$UploadMandateDocumentRespToJson(
 UploadMandateDocumentData _$UploadMandateDocumentDataFromJson(
         Map<String, dynamic> json) =>
     UploadMandateDocumentData(
-      dmsIdentifier: json['dmsIdentifier'] as String,
+      dmsIdentifier: json['docIdentifier'] as String,
     );
 
 Map<String, dynamic> _$UploadMandateDocumentDataToJson(
         UploadMandateDocumentData instance) =>
     <String, dynamic>{
-      'dmsIdentifier': instance.dmsIdentifier,
+      'docIdentifier': instance.dmsIdentifier,
     };

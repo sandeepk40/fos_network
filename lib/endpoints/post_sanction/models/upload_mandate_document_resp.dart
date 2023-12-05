@@ -26,7 +26,7 @@ class UploadMandateDocumentResp {
 
 @JsonSerializable()
 class UploadMandateDocumentData {
-  @JsonKey(name: "dmsIdentifier")
+  @JsonKey(name: "docIdentifier")
   late String dmsIdentifier;
 
   UploadMandateDocumentData({required this.dmsIdentifier});
