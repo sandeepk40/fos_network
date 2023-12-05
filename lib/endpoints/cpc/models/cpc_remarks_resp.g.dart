@@ -1,0 +1,53 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'cpc_remarks_resp.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CPCRemarksResp _$CPCRemarksRespFromJson(Map<String, dynamic> json) =>
+    CPCRemarksResp(
+      status: json['status'] as String,
+      errorCode: json['errorCode'] as String?,
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+      data: CPCResponseData.fromJson(json['data'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CPCRemarksRespToJson(CPCRemarksResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'errorCode': instance.errorCode,
+      'errorResponse': instance.errorResponse,
+      'data': instance.data,
+    };
+
+CPCResponseData _$CPCResponseDataFromJson(Map<String, dynamic> json) =>
+    CPCResponseData(
+      cpcRemarks:
+          CPCRemarks.fromJson(json['cpcRemarks'] as Map<String, dynamic>),
+      date: json['date'] as String,
+    );
+
+Map<String, dynamic> _$CPCResponseDataToJson(CPCResponseData instance) =>
+    <String, dynamic>{
+      'cpcRemarks': instance.cpcRemarks,
+      'date': instance.date,
+    };
+
+CPCRemarks _$CPCRemarksFromJson(Map<String, dynamic> json) => CPCRemarks(
+      postSanction: (json['postSanction'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
+      dedupe:
+          (json['dedupe'] as List<dynamic>).map((e) => e as String).toList(),
+    );
+
+Map<String, dynamic> _$CPCRemarksToJson(CPCRemarks instance) =>
+    <String, dynamic>{
+      'postSanction': instance.postSanction,
+      'dedupe': instance.dedupe,
+    };
