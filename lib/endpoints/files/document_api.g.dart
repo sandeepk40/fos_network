@@ -169,7 +169,7 @@ class _DocumentApi implements DocumentApi {
 
   @override
   Future<FileUploadResponse> docUploadProceed(
-      DocumentUploadProceedRequest uploadRequest) async {
+      {required DocumentUploadProceedRequest uploadRequest}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -183,7 +183,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              '/api/v1/post-sanction/doc-upload/proceed',
+              'fos/api/v1/post-sanction/doc-upload/proceed',
               queryParameters: queryParameters,
               data: _data,
             )

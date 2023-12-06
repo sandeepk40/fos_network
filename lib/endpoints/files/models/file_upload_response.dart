@@ -10,13 +10,13 @@ class FileUploadResponse {
   late String status;
 
   @JsonKey(name: "errorCode")
-  late String errorCode;
+  late String? errorCode;
 
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  String data;
+  String? data;
 
   FileUploadResponse(
       {required this.status,

@@ -14,7 +14,7 @@ FileUploadResponse _$FileUploadResponseFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorMessages'] as Map<String, dynamic>),
-      data: json['data'] as String,
+      data: json['data'] as String?,
     );
 
 Map<String, dynamic> _$FileUploadResponseToJson(FileUploadResponse instance) =>

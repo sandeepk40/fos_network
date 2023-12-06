@@ -44,7 +44,7 @@ abstract class DocumentApi {
   Future<FileUploadResponse> uploadDocument(
       @Body() FileUploadRequest uploadRequest);
 
-  @POST("/api/v1/post-sanction/doc-upload/proceed")
+  @POST("fos/api/v1/post-sanction/doc-upload/proceed")
   Future<FileUploadResponse> docUploadProceed(
-      @Body() DocumentUploadProceedRequest uploadRequest);
+      {@Body() required DocumentUploadProceedRequest uploadRequest});
 }
