@@ -59,7 +59,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'customer/api/v1/document/upload',
+              'customer/api/v1/documents/upload',
               queryParameters: queryParameters,
               data: _data,
             )

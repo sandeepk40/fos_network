@@ -20,7 +20,7 @@ abstract class DocumentApi {
   Future<DocumentUploadResponse> uploadFileForOffersData(
       @Body() DocumentUploadRequest imageUploadRequest);
 
-  @POST("customer/api/v1/document/upload")
+  @POST("customer/api/v1/documents/upload")
   Future<DocumentUploadResponse> uploadFileForCustomerData(
       @Body() DocumentUploadRequest imageUploadRequest);
 
