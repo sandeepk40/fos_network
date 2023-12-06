@@ -19,7 +19,7 @@ class _DocumentApi implements DocumentApi {
   String? baseUrl;
 
   @override
-  Future<DocumentUploadResponse> uploadFile(
+  Future<DocumentUploadResponse> uploadFileForOffersData(
       DocumentUploadRequest imageUploadRequest) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -35,6 +35,31 @@ class _DocumentApi implements DocumentApi {
             .compose(
               _dio.options,
               'offer/api/v1/document/upload',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = DocumentUploadResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<DocumentUploadResponse> uploadFileForCustomerData(
+      DocumentUploadRequest imageUploadRequest) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(imageUploadRequest.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DocumentUploadResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'customer/api/v1/document/upload',
               queryParameters: queryParameters,
               data: _data,
             )

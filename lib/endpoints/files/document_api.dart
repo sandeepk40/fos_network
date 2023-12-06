@@ -17,7 +17,11 @@ abstract class DocumentApi {
   factory DocumentApi(Dio dio) = _DocumentApi;
 
   @POST("offer/api/v1/document/upload")
-  Future<DocumentUploadResponse> uploadFile(
+  Future<DocumentUploadResponse> uploadFileForOffersData(
+      @Body() DocumentUploadRequest imageUploadRequest);
+
+  @POST("customer/api/v1/document/upload")
+  Future<DocumentUploadResponse> uploadFileForCustomerData(
       @Body() DocumentUploadRequest imageUploadRequest);
 
   @GET("customer/api/v1/documents/{documentId}")
