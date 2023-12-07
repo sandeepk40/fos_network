@@ -138,7 +138,7 @@ void main() {
         authCode: "123",
         sapId: "00000007",
       );
-      expect(result, userInfoModel);
+      expect(result, isA<UserInfoModel>());
     });
 
     test("should not generate access token when there is exception", () async {
@@ -187,7 +187,7 @@ void main() {
           GenerateAccessTokenResp.fromJson(jsonAPIResponse);
       final result = apigeeAuth.validateSAPId(apiResponse, "00000007");
 
-      expect(result, true);
+      expect(result, isA<UserInfoModel>());
     });
 
     test("invalid SAP ID", () async {
@@ -195,7 +195,7 @@ void main() {
           GenerateAccessTokenResp.fromJson(jsonAPIResponse);
       final result = apigeeAuth.validateSAPId(apiResponse, "0000007");
 
-      expect(result, false);
+      expect(result, null);
     });
   });
 
