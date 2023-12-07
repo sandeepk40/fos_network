@@ -55,17 +55,10 @@ void main() {
     await createBox("mm-fsl_local");
     dio = Dio(BaseOptions());
     userInfoModel = UserInfoModel(
-        email: "hello@Example.com",
-        name: "ITS JAMES BOND",
-        sub: "00000007",
-        atHash: "t89GMXmffZQDHh1ieKqpFg",
-        iss: "https://someRandomURL.com",
-        jti: "d9ff7c84-3959-46cc-92b2-8be57abea0cd",
-        nonce: "39415064-0dde-4471-8d77-49669da0415c",
-        preferredUsername: "00000007",
-        sId: "4524c76f-eba4-48f2-bdcd-b4bbdcd2238e",
-        uniqueName: "6451821112cb39f207a94bc2",
-        upn: "0000000007");
+      email: "hello@Example.com",
+      name: "ITS JAMES BOND",
+      sub: "00000007",
+    );
     dioAdapter = DioAdapter(dio: dio);
     dotenv.testLoad(
         fileInput:
