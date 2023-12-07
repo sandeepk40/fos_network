@@ -19,29 +19,6 @@ class _LeadsApi implements LeadsApi {
   String? baseUrl;
 
   @override
-  Future<LeadsResp> fetchLeads() async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<LeadsResp>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'lead/api/v1/leads',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = LeadsResp.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
   Future<ApplicationsResp> fetchApplicationLists() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

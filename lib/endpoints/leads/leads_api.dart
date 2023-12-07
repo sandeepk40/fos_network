@@ -7,11 +7,10 @@ import "models/address_verification_resp.dart";
 import "models/applications_resp.dart";
 import "models/asset_details_req.dart";
 import "models/asset_details_resp.dart";
-import 'models/cpv_req.dart';
+import "models/cpv_req.dart";
 import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
 import "models/lead_resp.dart";
-import "models/leads_resp.dart";
 import "models/registration_req.dart";
 import "models/registration_resp.dart";
 import "models/sanction_details_resp.dart";
@@ -27,16 +26,8 @@ part "leads_api.g.dart";
 abstract class LeadsApi {
   factory LeadsApi(Dio dio) = _LeadsApi;
 
-  @GET("lead/api/v1/leads")
-  Future<LeadsResp> fetchLeads();
-
   @GET("fos/api/v1/leads")
   Future<ApplicationsResp> fetchApplicationLists();
-
-  @GET("fos/api/v1/leads/{leadId}")
-  Future<LeadResp> fetchLeadWithId(
-      {@Path("leadId") required String leadId,
-      @Query("mobileNumber") required String mobileNumber});
 
   @GET("fos/api/v1/sdui/leads/{leadId}/applicants/{applicantId}")
   Future<LeadResp> serverDrivenConsent(

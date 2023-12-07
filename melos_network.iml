@@ -23,8 +23,8 @@
     </content>
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="Dart SDK" level="project" />
-    <orderEntry type="library" name="Dart Packages" level="project" />
     <orderEntry type="library" name="Flutter Plugins" level="project" />
+    <orderEntry type="library" name="Dart Packages" level="project" />
   </component>
   <component name="SonarLintModuleSettings">
     <option name="uniqueId" value="c135d9ce-a8e7-4314-834e-7c2200d1aab1" />
