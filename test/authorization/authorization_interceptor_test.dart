@@ -9,6 +9,7 @@ import "package:logger/logger.dart";
 import "package:mockito/annotations.dart";
 import "package:mockito/mockito.dart";
 import "package:network/authentication/apigee/apigee_auth.dart";
+import "package:network/authentication/model/user_info_model.dart";
 import "package:network/authorization/authorization_interceptor.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
@@ -109,13 +110,12 @@ void main() {
 class MockApigeeAuth implements ApigeeAuth {
   @override
   Future<String?> get accessToken => Future.value("");
-
-  @override
-  Future<bool> generateAccessToken(
-      {required String authCode, required String sapId}) {
-    return Future.value(true);
-  }
-
   @override
   Future<bool> get isLoggedIn => Future.value(true);
+
+  @override
+  Future<UserInfoModel> generateAccessToken(
+      {required String authCode, required String sapId}) {
+    return Future.value(UserInfoModel(email: "", name: "", sub: ""));
+  }
 }

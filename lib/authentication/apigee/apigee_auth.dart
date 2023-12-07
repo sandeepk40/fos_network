@@ -6,9 +6,9 @@ import "package:flutter/material.dart";
 import "package:jwt_decoder/jwt_decoder.dart";
 import "package:logger/logger.dart";
 import "package:storage/storage.dart";
-
 import "../../assets/constants.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
+import "../model/user_info_model.dart";
 import "apigee_auth_model.dart";
 import "apigee_auth_storage.dart";
 
@@ -17,8 +17,10 @@ abstract class ApigeeAuth {
 
   Future<String?> get accessToken;
 
-  Future<bool> generateAccessToken(
-      {required String authCode, required String sapId});
+  Future<UserInfoModel?> generateAccessToken({
+    required String authCode,
+    required String sapId,
+  });
 }
 
 class ApigeeAuthImpl implements ApigeeAuth {
@@ -29,7 +31,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   final ApigeeAuthStorage _apigeeAuthStorage;
   final Storage _sharedPreference;
   late Dio _dio;
-
+  late UserInfoModel userInfoModel;
   ApigeeAuthImpl()
       : _apigeeAuthStorage = ApigeeAuthStorageImpl(Storage.secureManager),
         _clientId = Config.manager.get(ConfigKeys.clientId),
@@ -40,68 +42,6 @@ class ApigeeAuthImpl implements ApigeeAuth {
         _sharedPreference = Storage.localManager {
     final baseOptions = BaseOptions(baseUrl: _hostName);
     _dio = Dio(baseOptions);
-  }
-
-  @override
-  Future<bool> generateAccessToken(
-      {required String authCode, required String sapId}) async {
-    final headers = {
-      "Accept": "application/json",
-      "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": "Basic $_authKey"
-    };
-
-    final data = {
-      "grant_type": "authorization_code",
-      "code": authCode,
-      "redirect_uri": "mffos://login-callback"
-    };
-
-    _dio.options.headers = headers;
-    Logger.log(
-        level: FOSLogLevel.info,
-        module: "NETWORK",
-        message: "============== API CALL REQUEST ==============");
-    Logger.log(
-        level: FOSLogLevel.debug,
-        module: "AUTH",
-        message: "URL: ${_dio.options.headers.toString()}");
-    Logger.log(
-        level: FOSLogLevel.debug,
-        module: "AUTH",
-        message:
-            "URL: ${_url(TokenMethod.generate).toString()}, Headers: ${_dio.options.headers.toString()}, Post Data: ${data.toString()}");
-    try {
-      final response = await _dio.post(_url(TokenMethod.generate), data: data);
-      final apiResponse =
-          GenerateAccessTokenResp.fromJson(json.decode(response.data));
-
-      final result = _validateSAPId(apiResponse, sapId);
-      if (result) {
-        await _apigeeAuthStorage.saveTokens(
-            apigeeAuthModel:
-                ApigeeAuthModel.fromAPIResponse(apiResponse: apiResponse));
-
-        /// Storing the SapId in local storage
-        await _sharedPreference.setItem(key: userID, value: sapId);
-      }
-      Logger.log(
-          level: FOSLogLevel.info,
-          module: "NETWORK",
-          message: "============== API CALL RESPONSE ==============");
-      Logger.log(
-          level: FOSLogLevel.info,
-          module: "NETWORK",
-          message: "Response Status code: ${response.statusCode}");
-      return result;
-    } on Exception catch (e) {
-      Logger.log(
-          level: FOSLogLevel.error,
-          module: "AUTH",
-          message: "Exception while generating SAP Code: ${e.toString()}");
-    }
-
-    return false;
   }
 
   @override
@@ -195,12 +135,22 @@ class ApigeeAuthImpl implements ApigeeAuth {
     return null;
   }
 
-  bool _validateSAPId(
+  UserInfoModel? _validateSAPId(
       GenerateAccessTokenResp apiResponse, String uiGeneratedSAPId) {
-    Map<String, dynamic>? decodedToken =
-        JwtDecoder.tryDecode(apiResponse.idToken);
-    final serverReturnedSAPId = decodedToken?["sub"];
-    return serverReturnedSAPId == uiGeneratedSAPId;
+    final Map<String, dynamic>? decodedToken = decodeTokenUsingId(apiResponse);
+    if (decodedToken != null && decodedToken.isNotEmpty) {
+      final serverReturnedSAPId = decodedToken["sub"];
+      if (serverReturnedSAPId == uiGeneratedSAPId) {
+        final model = UserInfoModel.fromJson(decodedToken);
+        return model;
+      }
+    }
+    return null;
+  }
+
+  Map<String, dynamic>? decodeTokenUsingId(
+      GenerateAccessTokenResp apiResponse) {
+    return JwtDecoder.tryDecode(apiResponse.idToken);
   }
 
   String get _authKey {
@@ -223,7 +173,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   }
 
   @visibleForTesting
-  bool validateSAPId(
+  UserInfoModel? validateSAPId(
       GenerateAccessTokenResp apiResponse, String uiGeneratedSAPId) {
     return _validateSAPId(apiResponse, uiGeneratedSAPId);
   }
@@ -250,5 +200,67 @@ class ApigeeAuthImpl implements ApigeeAuth {
       this._dio,
       this._authExpiryBuffer) {
     ApigeeAuthImpl();
+  }
+
+  @override
+  Future<UserInfoModel?> generateAccessToken(
+      {required String authCode, required String sapId}) async {
+    final headers = {
+      "Accept": "application/json",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Authorization": "Basic $_authKey"
+    };
+
+    final data = {
+      "grant_type": "authorization_code",
+      "code": authCode,
+      "redirect_uri": "mffos://login-callback"
+    };
+
+    _dio.options.headers = headers;
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "NETWORK",
+        message: "============== API CALL REQUEST ==============");
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "AUTH",
+        message: "URL: ${_dio.options.headers.toString()}");
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "AUTH",
+        message:
+            "URL: ${_url(TokenMethod.generate).toString()}, Headers: ${_dio.options.headers.toString()}, Post Data: ${data.toString()}");
+    try {
+      final response = await _dio.post(_url(TokenMethod.generate), data: data);
+      final apiResponse =
+          GenerateAccessTokenResp.fromJson(json.decode(response.data));
+
+      final UserInfoModel? result = _validateSAPId(apiResponse, sapId);
+      if (result != null) {
+        await _apigeeAuthStorage.saveTokens(
+            apigeeAuthModel:
+                ApigeeAuthModel.fromAPIResponse(apiResponse: apiResponse));
+
+        /// Storing the SapId in local storage
+        await _sharedPreference.setItem(key: userID, value: sapId);
+      }
+      Logger.log(
+          level: FOSLogLevel.info,
+          module: "NETWORK",
+          message: "============== API CALL RESPONSE ==============");
+      Logger.log(
+          level: FOSLogLevel.info,
+          module: "NETWORK",
+          message: "Response Status code: ${response.statusCode}");
+      return result;
+    } on Exception catch (e) {
+      Logger.log(
+          level: FOSLogLevel.error,
+          module: "AUTH",
+          message: "Exception while generating SAP Code: ${e.toString()}");
+    }
+
+    return null;
   }
 }
