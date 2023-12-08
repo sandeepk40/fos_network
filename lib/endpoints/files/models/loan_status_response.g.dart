@@ -14,8 +14,10 @@ LoanStatusResponse _$LoanStatusResponseFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorMessages'] as Map<String, dynamic>),
-      data:
-          LoanStatusResponseData.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : LoanStatusResponseData.fromJson(
+              json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$LoanStatusResponseToJson(LoanStatusResponse instance) =>

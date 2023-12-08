@@ -194,7 +194,7 @@ class _DocumentApi implements DocumentApi {
 
   @override
   Future<FileUploadResponse> docUploadProceed(
-      {required DocumentUploadProceedRequest uploadRequest}) async {
+      DocumentUploadProceedRequest uploadRequest) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};

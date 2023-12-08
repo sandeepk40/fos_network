@@ -16,13 +16,13 @@ class LoanStatusResponse {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  final LoanStatusResponseData data;
+  final LoanStatusResponseData? data;
 
   LoanStatusResponse(
       {required this.status,
       this.errorCode = "",
       this.errorResponse,
-      required this.data});
+      this.data});
 
   factory LoanStatusResponse.fromJson(Map<String, dynamic> json) =>
       _$LoanStatusResponseFromJson(json);
