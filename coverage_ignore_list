@@ -1,7 +1,8 @@
-*.g.dart
+*g.dart
 *_resp.dart
 *_req.dart
 *_android.dart
 *_ios.dart
 *_info.dart
-constants.dart
+*constants.dart
+

@@ -13,17 +13,6 @@ class UserInfoModel {
   @JsonKey(name: "sub")
   String? sub;
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UserInfoModel &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          email == other.email &&
-          sub == other.sub;
-
-  @override
-  int get hashCode => name.hashCode ^ email.hashCode ^ sub.hashCode;
   UserInfoModel({
     this.name,
     this.email,
