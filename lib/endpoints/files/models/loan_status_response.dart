@@ -35,10 +35,35 @@ class LoanStatusResponseData {
   @JsonKey(name: "applicationStatus")
   final String applicationStatus;
 
-  LoanStatusResponseData({required this.applicationStatus});
+  @JsonKey(name: "customerStatusResponse")
+  final List<CustomerStatus> customerStatus;
+
+  LoanStatusResponseData({
+    required this.applicationStatus,
+    required this.customerStatus,
+  });
 
   factory LoanStatusResponseData.fromJson(Map<String, dynamic> json) =>
       _$LoanStatusResponseDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$LoanStatusResponseDataToJson(this);
+}
+
+@JsonSerializable()
+class CustomerStatus {
+  @JsonKey(name: "customerId")
+  late final String customerId;
+
+  @JsonKey(name: "customerStatus")
+  late final String customerStatus;
+
+  CustomerStatus({
+    required this.customerId,
+    required this.customerStatus,
+  });
+
+  factory CustomerStatus.fromJson(Map<String, dynamic> json) =>
+      _$CustomerStatusFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerStatusToJson(this);
 }

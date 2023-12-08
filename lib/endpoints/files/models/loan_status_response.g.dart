@@ -32,10 +32,26 @@ LoanStatusResponseData _$LoanStatusResponseDataFromJson(
         Map<String, dynamic> json) =>
     LoanStatusResponseData(
       applicationStatus: json['applicationStatus'] as String,
+      customerStatus: (json['customerStatusResponse'] as List<dynamic>)
+          .map((e) => CustomerStatus.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$LoanStatusResponseDataToJson(
         LoanStatusResponseData instance) =>
     <String, dynamic>{
       'applicationStatus': instance.applicationStatus,
+      'customerStatusResponse': instance.customerStatus,
+    };
+
+CustomerStatus _$CustomerStatusFromJson(Map<String, dynamic> json) =>
+    CustomerStatus(
+      customerId: json['customerId'] as String,
+      customerStatus: json['customerStatus'] as String,
+    );
+
+Map<String, dynamic> _$CustomerStatusToJson(CustomerStatus instance) =>
+    <String, dynamic>{
+      'customerId': instance.customerId,
+      'customerStatus': instance.customerStatus,
     };
