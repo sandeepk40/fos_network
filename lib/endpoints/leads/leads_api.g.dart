@@ -42,32 +42,6 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
-  Future<LeadResp> fetchLeadWithId({
-    required String leadId,
-    required String mobileNumber,
-  }) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'mobileNumber': mobileNumber};
-    final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
-    final _result =
-        await _dio.fetch<Map<String, dynamic>>(_setStreamType<LeadResp>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'fos/api/v1/leads/${leadId}',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = LeadResp.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
   Future<LeadResp> serverDrivenConsent({
     required String leadId,
     required String applicantType,
