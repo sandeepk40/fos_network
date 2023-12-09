@@ -76,7 +76,7 @@ class LeadDetails {
   late List<CoApplicants> guarantors;
 
   @JsonKey(name: "sentBackHeader")
-  List<SentBackHeader>? sentBackHeader;
+  List<NudgeHeader>? nudgeHeader;
 
   LeadDetails(
       {required this.leadId,
@@ -194,7 +194,7 @@ class CoApplicants {
 }
 
 @JsonSerializable()
-class SentBackHeader {
+class NudgeHeader {
   @JsonKey(name: "label")
   final String label;
 
@@ -207,17 +207,15 @@ class SentBackHeader {
   @JsonKey(name: "jsonKey")
   final String jsonKey;
 
-  SentBackHeader({
-    required this.label,
-    required this.date,
-    required this.path,
-    required this.jsonKey,
-  });
+  @JsonKey(name: "stage")
+  final String stage;
 
-  factory SentBackHeader.fromJson(Map<String, dynamic> json) =>
-      _$SentBackHeaderFromJson(json);
+  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage);
 
-  Map<String, dynamic> toJson() => _$SentBackHeaderToJson(this);
+  factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
+      _$NudgeHeaderFromJson(json);
+
+  Map<String, dynamic> toJson() => _$NudgeHeaderToJson(this);
 }
 
 @JsonSerializable()
