@@ -1,9 +1,9 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
-import "../common/accordion_save_resp.dart";
 import "../files/models/document_checklist_response.dart";
 import "models/cpv_wavier_resp.dart";
 import "../leads/models/lead_resp.dart";
+import "models/submit_cpv_resp.dart";
 
 part "cpv_api.g.dart";
 
@@ -26,5 +26,12 @@ abstract class CpvApi {
     @Path("leadId") required String leadId,
     @Path("applicationId") required String applicationId,
     @Path("customerId") required String customerId,
+  });
+
+  @POST("fos/api/v1/cpv/{cpvId}/status/{status}")
+  Future<SubmitCpvResp> completeCpv({
+    @Path("cpvId") required String cpvId,
+    @Path("status") required String status,
+    @Body() required Map<String, dynamic> body,
   });
 }
