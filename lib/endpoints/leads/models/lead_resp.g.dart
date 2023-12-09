@@ -459,6 +459,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       stampDutyFee: (json['stampDutyFee'] as num?)?.toDouble(),
       assetCode: json['assetCode'] as String?,
       offerId: json['offerId'] as String?,
+      emiDueDate: json['emiDueDate'] as String?,
     );
 
 Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
@@ -473,6 +474,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'stampDutyFee': instance.stampDutyFee,
       'assetCode': instance.assetCode,
       'offerId': instance.offerId,
+      'emiDueDate': instance.emiDueDate,
     };
 
 LeadSubStages _$LeadSubStagesFromJson(Map<String, dynamic> json) =>

@@ -674,6 +674,9 @@ class OfferData {
   @JsonKey(name: "offerId")
   final String? offerId;
 
+  @JsonKey(name: "emiDueDate")
+  final String? emiDueDate;
+
   OfferData(
       {required this.amountSanctioned,
       required this.availUpto,
@@ -685,7 +688,8 @@ class OfferData {
       this.documentationCharges,
       this.stampDutyFee,
       this.assetCode,
-      this.offerId});
+      this.offerId,
+      this.emiDueDate});
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
       _$OfferDataFromJson(json);
