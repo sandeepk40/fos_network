@@ -75,7 +75,7 @@ class LeadDetails {
   @JsonKey(name: "guarantors")
   late List<CoApplicants> guarantors;
 
-  @JsonKey(name: "sentBackHeader")
+  @JsonKey(name: "nudgeHeader")
   List<NudgeHeader>? nudgeHeader;
 
   LeadDetails(
@@ -199,10 +199,10 @@ class NudgeHeader {
   final String label;
 
   @JsonKey(name: "date")
-  final String date;
+  final String? date;
 
   @JsonKey(name: "path")
-  final String path;
+  final String? path;
 
   @JsonKey(name: "jsonKey")
   final String jsonKey;

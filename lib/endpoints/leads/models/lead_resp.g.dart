@@ -47,7 +47,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
               ?.map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-    )..nudgeHeader = (json['sentBackHeader'] as List<dynamic>?)
+    )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
 
@@ -67,7 +67,7 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'applicantId': instance.applicantId,
       'coApplicants': instance.coApplicants,
       'guarantors': instance.guarantors,
-      'sentBackHeader': instance.nudgeHeader,
+      'nudgeHeader': instance.nudgeHeader,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -138,8 +138,8 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['label'] as String,
-      json['date'] as String,
-      json['path'] as String,
+      json['date'] as String?,
+      json['path'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String,
     );
