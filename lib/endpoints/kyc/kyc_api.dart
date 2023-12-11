@@ -2,6 +2,8 @@ import "package:dio/dio.dart";
 import "package:retrofit/http.dart";
 
 import "../consent/models/get_document_from_url_resp.dart";
+import "model/kyc_accept_resp.dart";
+import "model/kyc_loan_application_req.dart";
 import "model/kyc_resp.dart";
 import "model/nsdl_resp.dart";
 import "model/ocr_req.dart";
@@ -27,6 +29,10 @@ abstract class KycApi {
 
   @POST("fos/api/v1/mkyc")
   Future<KYCResp> sendKycData(@Body() Map<String, dynamic> kycDetailsMap);
+
+  @POST("fos/api/v1/ekyc")
+  Future<KycAcceptResp> sendEKycData(
+      @Body() KycLoanApplicationReq eKycDetailsMap);
 
   @GET("{path}")
   Future<GetUploadedDocumentResp> getKYCDocument(

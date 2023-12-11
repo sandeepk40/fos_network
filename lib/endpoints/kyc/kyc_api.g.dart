@@ -118,6 +118,31 @@ class _KycApi implements KycApi {
   }
 
   @override
+  Future<KycAcceptResp> sendEKycData(
+      KycLoanApplicationReq eKycDetailsMap) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(eKycDetailsMap.toJson());
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<KycAcceptResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/ekyc',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = KycAcceptResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<GetUploadedDocumentResp> getKYCDocument({required String path}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
