@@ -208,7 +208,7 @@ class NudgeHeader {
   final String jsonKey;
 
   @JsonKey(name: "stage")
-  final String stage;
+  final String? stage;
 
   NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage);
 
