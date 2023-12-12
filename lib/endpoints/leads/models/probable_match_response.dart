@@ -1,7 +1,35 @@
 import "dart:core";
 
 import "package:json_annotation/json_annotation.dart";
+
+import "../../common/error_response.dart";
 part "probable_match_response.g.dart";
+
+@JsonSerializable()
+class ProbableMatchResp {
+  @JsonKey(name: "status")
+  late String status;
+
+  @JsonKey(name: "data")
+  final ProbableMatchModel? data;
+
+  @JsonKey(name: "errorCode")
+  late String errorCode;
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+  ProbableMatchResp(
+      {this.data,
+        required this.status,
+        this.errorCode = "",
+        this.errorResponse});
+
+  factory ProbableMatchResp.fromJson(Map<String, dynamic> json) =>
+      _$ProbableMatchRespFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ProbableMatchRespToJson(this);
+}
 
 @JsonSerializable()
 class ProbableMatchModel {

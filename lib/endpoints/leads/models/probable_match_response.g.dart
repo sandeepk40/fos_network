@@ -6,6 +6,27 @@ part of 'probable_match_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+ProbableMatchResp _$ProbableMatchRespFromJson(Map<String, dynamic> json) =>
+    ProbableMatchResp(
+      data: json['data'] == null
+          ? null
+          : ProbableMatchModel.fromJson(json['data'] as Map<String, dynamic>),
+      status: json['status'] as String,
+      errorCode: json['errorCode'] as String? ?? "",
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ProbableMatchRespToJson(ProbableMatchResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.data,
+      'errorCode': instance.errorCode,
+      'errorResponse': instance.errorResponse,
+    };
+
 ProbableMatchModel _$ProbableMatchModelFromJson(Map<String, dynamic> json) =>
     ProbableMatchModel(
       json['matchCount'] as String,
