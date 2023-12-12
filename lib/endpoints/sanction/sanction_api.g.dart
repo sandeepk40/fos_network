@@ -193,6 +193,33 @@ class _SanctionApi implements SanctionApi {
     return value;
   }
 
+  @override
+  Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches({
+    required String customerId,
+    required SelectedMatchesRequest selectedMatchesRequest,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(selectedMatchesRequest.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<SelectedMatchesResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'customer/api/v1/customers/${customerId}/dedupe/selectedMatches',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = SelectedMatchesResponse.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

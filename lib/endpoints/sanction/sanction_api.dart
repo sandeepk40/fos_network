@@ -9,6 +9,8 @@ import "../sanction/models/sanction_check_api_req.dart";
 import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
+import "models/probable_match/selected_matches_request.dart";
+import "models/probable_match/selected_matches_response.dart";
 import "models/repayment/repayment_resp.dart";
 import "models/sanction_offer_proceed_api_req.dart";
 
@@ -46,4 +48,9 @@ abstract class SanctionApi {
   @POST("fos/api/v1/offer/proceed")
   Future<DedupeDetailsResp> selectOfferRequest(
       {@Body() required OfferSelectReq selectReq});
+
+  @POST("customer/api/v1/customers/{customerId}/dedupe/selectedMatches")
+  Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches(
+      {@Path("customerId") required String customerId,
+      @Body() required SelectedMatchesRequest selectedMatchesRequest});
 }

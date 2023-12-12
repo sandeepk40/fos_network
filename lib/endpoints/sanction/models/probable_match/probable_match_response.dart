@@ -2,7 +2,8 @@ import "dart:core";
 
 import "package:json_annotation/json_annotation.dart";
 
-import "../../common/error_response.dart";
+import "../../../common/error_response.dart";
+
 part "probable_match_response.g.dart";
 
 @JsonSerializable()
@@ -19,11 +20,24 @@ class ProbableMatchResp {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProbableMatchResp &&
+          runtimeType == other.runtimeType &&
+          data == other.data &&
+          errorCode == other.errorCode &&
+          errorResponse == other.errorResponse &&
+          status == other.status;
+
+  @override
+  int get hashCode => data.hashCode ^ errorResponse.hashCode ^ status.hashCode;
+
   ProbableMatchResp(
       {this.data,
-        required this.status,
-        this.errorCode = "",
-        this.errorResponse});
+      required this.status,
+      this.errorCode = "",
+      this.errorResponse});
 
   factory ProbableMatchResp.fromJson(Map<String, dynamic> json) =>
       _$ProbableMatchRespFromJson(json);
@@ -34,21 +48,21 @@ class ProbableMatchResp {
 @JsonSerializable()
 class ProbableMatchModel {
   @JsonKey(name: "matchCount")
-  final String matchCount;
+  final String? matchCount;
   @JsonKey(name: "customerName")
-  final String customerName;
+  final String? customerName;
   @JsonKey(name: "applicationId")
-  final String applicationId;
+  final String? applicationId;
   @JsonKey(name: "fatherName")
-  final String fatherName;
+  final String? fatherName;
   @JsonKey(name: "dob")
-  final String dob;
+  final String? dob;
   @JsonKey(name: "pan")
-  final String pan;
+  final String? pan;
   @JsonKey(name: "permanentAddress")
-  final String permanentAddress;
+  final String? permanentAddress;
   @JsonKey(name: "communicationAddress")
-  final String communicationAddress;
+  final String? communicationAddress;
   @JsonKey(name: "customerMatchResponses")
   final List<CustomerMatch> customerMatchResponses;
 
@@ -100,51 +114,51 @@ class ProbableMatchModel {
 @JsonSerializable()
 class CustomerMatch {
   @JsonKey(name: "id")
-  final String id;
+  final String? id;
   @JsonKey(name: "entityName")
-  final String entityName;
+  final String? entityName;
   @JsonKey(name: "entityType")
-  final String entityType;
+  final String? entityType;
   @JsonKey(name: "clusterId")
-  final String clusterId;
+  final String? clusterId;
   @JsonKey(name: "fatherName")
-  final String fatherName;
+  final String? fatherName;
   @JsonKey(name: "dob")
-  final String dob;
+  final String? dob;
   @JsonKey(name: "matchType")
-  final String matchType;
+  final String? matchType;
   @JsonKey(name: "contractNumber")
-  final String contractNumber;
+  final String? contractNumber;
   @JsonKey(name: "customerId")
-  final String customerId;
+  final String? customerId;
   @JsonKey(name: "pan")
-  final String pan;
+  final String? pan;
   @JsonKey(name: "permanentAddress")
-  final String permanentAddress;
+  final String? permanentAddress;
   @JsonKey(name: "numberOfCustomerMatch")
-  final String numberOfCustomerMatch;
+  final String? numberOfCustomerMatch;
   @JsonKey(name: "totalMatchCount")
-  final String totalMatchCount;
+  final String? totalMatchCount;
   @JsonKey(name: "branch")
-  final String branch;
+  final String? branch;
   @JsonKey(name: "state")
-  final String state;
+  final String? state;
   @JsonKey(name: "npa")
-  final String npa;
+  final String? npa;
   @JsonKey(name: "contractStatus")
-  final String contractStatus;
+  final String? contractStatus;
   @JsonKey(name: "totalReceivable")
-  final String totalReceivable;
+  final String? totalReceivable;
   @JsonKey(name: "outstandingAmount")
-  final String outstandingAmount;
+  final String? outstandingAmount;
   @JsonKey(name: "ageing")
-  final String ageing;
+  final String? ageing;
   @JsonKey(name: "maxAgeTenure")
-  final String maxAgeTenure;
+  final String? maxAgeTenure;
   @JsonKey(name: "delinquencyFlag")
   final bool delinquencyFlag;
   @JsonKey(name: "dedupeType")
-  final String dedupeType;
+  final String? dedupeType;
 
   CustomerMatch(
       this.id,
