@@ -38,17 +38,17 @@ class ProbableMatchModel {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is ProbableMatchModel &&
-              runtimeType == other.runtimeType &&
-              matchCount == other.matchCount &&
-              customerName == other.customerName &&
-              fatherName == other.fatherName &&
-              dob == other.dob &&
-              pan == other.pan &&
-              permanentAddress == other.permanentAddress &&
-              communicationAddress == other.communicationAddress &&
-              customerMatchResponses == other.customerMatchResponses &&
-              applicationId == other.applicationId;
+      other is ProbableMatchModel &&
+          runtimeType == other.runtimeType &&
+          matchCount == other.matchCount &&
+          customerName == other.customerName &&
+          fatherName == other.fatherName &&
+          dob == other.dob &&
+          pan == other.pan &&
+          permanentAddress == other.permanentAddress &&
+          communicationAddress == other.communicationAddress &&
+          customerMatchResponses == other.customerMatchResponses &&
+          applicationId == other.applicationId;
 
   @override
   int get hashCode =>
@@ -146,31 +146,31 @@ class CustomerMatch {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is CustomerMatch &&
-              runtimeType == other.runtimeType &&
-              id == other.id &&
-              branch == other.branch &&
-              state == other.state &&
-              npa == other.npa &&
-              contractStatus == other.contractStatus &&
-              dedupeType == other.dedupeType &&
-              ageing == other.ageing &&
-              delinquencyFlag == other.delinquencyFlag &&
-              maxAgeTenure == other.maxAgeTenure &&
-              totalReceivable == other.totalReceivable &&
-              outstandingAmount == other.outstandingAmount &&
-              entityName == other.entityName &&
-              entityType == other.entityType &&
-              clusterId == other.clusterId &&
-              fatherName == other.fatherName &&
-              dob == other.dob &&
-              pan == other.pan &&
-              customerId == other.customerId &&
-              totalMatchCount == other.totalMatchCount &&
-              numberOfCustomerMatch == other.numberOfCustomerMatch &&
-              permanentAddress == other.permanentAddress &&
-              contractNumber == other.contractNumber &&
-              matchType == other.matchType;
+      other is CustomerMatch &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          branch == other.branch &&
+          state == other.state &&
+          npa == other.npa &&
+          contractStatus == other.contractStatus &&
+          dedupeType == other.dedupeType &&
+          ageing == other.ageing &&
+          delinquencyFlag == other.delinquencyFlag &&
+          maxAgeTenure == other.maxAgeTenure &&
+          totalReceivable == other.totalReceivable &&
+          outstandingAmount == other.outstandingAmount &&
+          entityName == other.entityName &&
+          entityType == other.entityType &&
+          clusterId == other.clusterId &&
+          fatherName == other.fatherName &&
+          dob == other.dob &&
+          pan == other.pan &&
+          customerId == other.customerId &&
+          totalMatchCount == other.totalMatchCount &&
+          numberOfCustomerMatch == other.numberOfCustomerMatch &&
+          permanentAddress == other.permanentAddress &&
+          contractNumber == other.contractNumber &&
+          matchType == other.matchType;
 
   @override
   int get hashCode =>
