@@ -53,19 +53,22 @@ class ProofOfIdentity {
 @JsonSerializable(includeIfNull: false)
 class ProofOfAddress {
   final String type;
+  final CustomerInfo? customerInfo;
   final String poaNumber;
   final String? poaDocument;
   final String? poaValidity;
   final String? dob;
   final bool? isOsv;
 
-  ProofOfAddress(
-      {required this.type,
-      required this.poaNumber,
-      this.poaValidity,
-      this.poaDocument,
-      this.isOsv,
-      this.dob});
+  ProofOfAddress({
+    required this.type,
+    this.customerInfo,
+    required this.poaNumber,
+    this.poaValidity,
+    this.poaDocument,
+    this.isOsv,
+    this.dob,
+  });
 
   factory ProofOfAddress.fromJson(Map<String, dynamic> json) =>
       _$ProofOfAddressFromJson(json);

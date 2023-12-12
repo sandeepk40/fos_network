@@ -63,6 +63,9 @@ Map<String, dynamic> _$ProofOfIdentityToJson(ProofOfIdentity instance) {
 ProofOfAddress _$ProofOfAddressFromJson(Map<String, dynamic> json) =>
     ProofOfAddress(
       type: json['type'] as String,
+      customerInfo: json['customerInfo'] == null
+          ? null
+          : CustomerInfo.fromJson(json['customerInfo'] as Map<String, dynamic>),
       poaNumber: json['poaNumber'] as String,
       poaValidity: json['poaValidity'] as String?,
       poaDocument: json['poaDocument'] as String?,
@@ -73,7 +76,6 @@ ProofOfAddress _$ProofOfAddressFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) {
   final val = <String, dynamic>{
     'type': instance.type,
-    'poaNumber': instance.poaNumber,
   };
 
   void writeNotNull(String key, dynamic value) {
@@ -82,6 +84,8 @@ Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) {
     }
   }
 
+  writeNotNull('customerInfo', instance.customerInfo);
+  val['poaNumber'] = instance.poaNumber;
   writeNotNull('poaDocument', instance.poaDocument);
   writeNotNull('poaValidity', instance.poaValidity);
   writeNotNull('dob', instance.dob);
