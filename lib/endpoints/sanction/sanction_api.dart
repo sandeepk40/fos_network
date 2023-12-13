@@ -11,6 +11,8 @@ import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
+import "models/repayment/generate_repayment_schedule_req.dart";
+import "models/repayment/generate_repayment_schedule_resp.dart";
 import "models/repayment/repayment_resp.dart";
 import "models/sanction_offer_proceed_api_req.dart";
 
@@ -53,4 +55,11 @@ abstract class SanctionApi {
   Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches(
       {@Path("customerId") required String customerId,
       @Body() required SelectedMatchesRequest selectedMatchesRequest});
+
+  @POST("/api/v1/offers/{offerId}/repayment-schedule/generate")
+  Future<GenerateRepaymentScheduleResp> generateRepaymentSchedule(
+      {@Path("offerId")
+          required String offerId,
+      @Body()
+          required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
 }

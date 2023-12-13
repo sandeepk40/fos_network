@@ -1,0 +1,58 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'generate_repayment_schedule_resp.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+GenerateRepaymentScheduleResp _$GenerateRepaymentScheduleRespFromJson(
+        Map<String, dynamic> json) =>
+    GenerateRepaymentScheduleResp(
+      status: json['status'] as String,
+      data: json['data'] == null
+          ? null
+          : Data.fromJson(json['data'] as Map<String, dynamic>),
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$GenerateRepaymentScheduleRespToJson(
+        GenerateRepaymentScheduleResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.data,
+      'errorResponse': instance.errorResponse,
+    };
+
+Data _$DataFromJson(Map<String, dynamic> json) => Data(
+      totalAmount: (json['totalAmount'] as num?)?.toDouble(),
+      repaymentScheduleDetails:
+          (json['repaymentScheduleDetails'] as List<dynamic>)
+              .map((e) =>
+                  RepaymentScheduleDetail.fromJson(e as Map<String, dynamic>))
+              .toList(),
+    );
+
+Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+      'totalAmount': instance.totalAmount,
+      'repaymentScheduleDetails': instance.repaymentScheduleDetails,
+    };
+
+RepaymentScheduleDetail _$RepaymentScheduleDetailFromJson(
+        Map<String, dynamic> json) =>
+    RepaymentScheduleDetail(
+      installmentNo: json['installmentNo'] as int,
+      installmentDate: json['installmentDate'] as String,
+      installmentAmount: json['installmentAmount'] as String,
+    );
+
+Map<String, dynamic> _$RepaymentScheduleDetailToJson(
+        RepaymentScheduleDetail instance) =>
+    <String, dynamic>{
+      'installmentNo': instance.installmentNo,
+      'installmentDate': instance.installmentDate,
+      'installmentAmount': instance.installmentAmount,
+    };
