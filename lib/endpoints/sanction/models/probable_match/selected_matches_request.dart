@@ -17,9 +17,9 @@ class SelectedMatchesRequest {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is SelectedMatchesRequest &&
-              runtimeType == other.runtimeType &&
-              selectedCustomerMatches == other.selectedCustomerMatches;
+      other is SelectedMatchesRequest &&
+          runtimeType == other.runtimeType &&
+          selectedCustomerMatches == other.selectedCustomerMatches;
 
   @override
   int get hashCode => selectedCustomerMatches.hashCode;

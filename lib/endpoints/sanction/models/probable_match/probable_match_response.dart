@@ -12,7 +12,7 @@ class ProbableMatchResp {
   late String status;
 
   @JsonKey(name: "data")
-  final ProbableMatchModel? data;
+  final ProbableMatch? data;
 
   @JsonKey(name: "errorCode")
   late String errorCode;
@@ -46,7 +46,7 @@ class ProbableMatchResp {
 }
 
 @JsonSerializable()
-class ProbableMatchModel {
+class ProbableMatch {
   @JsonKey(name: "matchCount")
   final String? matchCount;
   @JsonKey(name: "customerName")
@@ -63,10 +63,10 @@ class ProbableMatchModel {
   final String? permanentAddress;
   @JsonKey(name: "communicationAddress")
   final String? communicationAddress;
-  @JsonKey(name: "customerMatchResponses")
-  final List<CustomerMatch> customerMatchResponses;
+  @JsonKey(name: "dedupeMatches")
+  final List<DedupeMatch> dedupeMatches;
 
-  ProbableMatchModel(
+  ProbableMatch(
       this.matchCount,
       this.customerName,
       this.applicationId,
@@ -75,12 +75,12 @@ class ProbableMatchModel {
       this.pan,
       this.permanentAddress,
       this.communicationAddress,
-      this.customerMatchResponses);
+      this.dedupeMatches);
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ProbableMatchModel &&
+      other is ProbableMatch &&
           runtimeType == other.runtimeType &&
           matchCount == other.matchCount &&
           customerName == other.customerName &&
@@ -89,7 +89,7 @@ class ProbableMatchModel {
           pan == other.pan &&
           permanentAddress == other.permanentAddress &&
           communicationAddress == other.communicationAddress &&
-          customerMatchResponses == other.customerMatchResponses &&
+          dedupeMatches == other.dedupeMatches &&
           applicationId == other.applicationId;
 
   @override
@@ -101,18 +101,18 @@ class ProbableMatchModel {
       pan.hashCode ^
       dob.hashCode ^
       permanentAddress.hashCode ^
-      customerMatchResponses.hashCode ^
+      dedupeMatches.hashCode ^
       applicationId.hashCode ^
       communicationAddress.hashCode;
 
-  factory ProbableMatchModel.fromJson(Map<String, dynamic> json) =>
-      _$ProbableMatchModelFromJson(json);
+  factory ProbableMatch.fromJson(Map<String, dynamic> json) =>
+      _$ProbableMatchFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ProbableMatchModelToJson(this);
+  Map<String, dynamic> toJson() => _$ProbableMatchToJson(this);
 }
 
 @JsonSerializable()
-class CustomerMatch {
+class DedupeMatch {
   @JsonKey(name: "id")
   final String? id;
   @JsonKey(name: "entityName")
@@ -160,7 +160,7 @@ class CustomerMatch {
   @JsonKey(name: "dedupeType")
   final String? dedupeType;
 
-  CustomerMatch(
+  DedupeMatch(
       this.id,
       this.entityName,
       this.entityType,
@@ -188,7 +188,7 @@ class CustomerMatch {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is CustomerMatch &&
+      other is DedupeMatch &&
           runtimeType == other.runtimeType &&
           id == other.id &&
           branch == other.branch &&
@@ -239,8 +239,8 @@ class CustomerMatch {
       totalMatchCount.hashCode ^
       permanentAddress.hashCode;
 
-  factory CustomerMatch.fromJson(Map<String, dynamic> json) =>
-      _$CustomerMatchFromJson(json);
+  factory DedupeMatch.fromJson(Map<String, dynamic> json) =>
+      _$DedupeMatchFromJson(json);
 
-  Map<String, dynamic> toJson() => _$CustomerMatchToJson(this);
+  Map<String, dynamic> toJson() => _$DedupeMatchToJson(this);
 }

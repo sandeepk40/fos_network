@@ -10,7 +10,7 @@ ProbableMatchResp _$ProbableMatchRespFromJson(Map<String, dynamic> json) =>
     ProbableMatchResp(
       data: json['data'] == null
           ? null
-          : ProbableMatchModel.fromJson(json['data'] as Map<String, dynamic>),
+          : ProbableMatch.fromJson(json['data'] as Map<String, dynamic>),
       status: json['status'] as String,
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorResponse'] == null
@@ -27,8 +27,8 @@ Map<String, dynamic> _$ProbableMatchRespToJson(ProbableMatchResp instance) =>
       'errorResponse': instance.errorResponse,
     };
 
-ProbableMatchModel _$ProbableMatchModelFromJson(Map<String, dynamic> json) =>
-    ProbableMatchModel(
+ProbableMatch _$ProbableMatchFromJson(Map<String, dynamic> json) =>
+    ProbableMatch(
       json['matchCount'] as String?,
       json['customerName'] as String?,
       json['applicationId'] as String?,
@@ -37,12 +37,12 @@ ProbableMatchModel _$ProbableMatchModelFromJson(Map<String, dynamic> json) =>
       json['pan'] as String?,
       json['permanentAddress'] as String?,
       json['communicationAddress'] as String?,
-      (json['customerMatchResponses'] as List<dynamic>)
-          .map((e) => CustomerMatch.fromJson(e as Map<String, dynamic>))
+      (json['dedupeMatches'] as List<dynamic>)
+          .map((e) => DedupeMatch.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
-Map<String, dynamic> _$ProbableMatchModelToJson(ProbableMatchModel instance) =>
+Map<String, dynamic> _$ProbableMatchToJson(ProbableMatch instance) =>
     <String, dynamic>{
       'matchCount': instance.matchCount,
       'customerName': instance.customerName,
@@ -52,11 +52,10 @@ Map<String, dynamic> _$ProbableMatchModelToJson(ProbableMatchModel instance) =>
       'pan': instance.pan,
       'permanentAddress': instance.permanentAddress,
       'communicationAddress': instance.communicationAddress,
-      'customerMatchResponses': instance.customerMatchResponses,
+      'dedupeMatches': instance.dedupeMatches,
     };
 
-CustomerMatch _$CustomerMatchFromJson(Map<String, dynamic> json) =>
-    CustomerMatch(
+DedupeMatch _$DedupeMatchFromJson(Map<String, dynamic> json) => DedupeMatch(
       json['id'] as String?,
       json['entityName'] as String?,
       json['entityType'] as String?,
@@ -82,7 +81,7 @@ CustomerMatch _$CustomerMatchFromJson(Map<String, dynamic> json) =>
       json['dedupeType'] as String?,
     );
 
-Map<String, dynamic> _$CustomerMatchToJson(CustomerMatch instance) =>
+Map<String, dynamic> _$DedupeMatchToJson(DedupeMatch instance) =>
     <String, dynamic>{
       'id': instance.id,
       'entityName': instance.entityName,
