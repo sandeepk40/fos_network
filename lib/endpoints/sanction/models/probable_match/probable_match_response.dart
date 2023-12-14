@@ -2,8 +2,6 @@ import "dart:core";
 
 import "package:json_annotation/json_annotation.dart";
 
-import "../../../common/error_response.dart";
-
 part "probable_match_response.g.dart";
 
 @JsonSerializable()
