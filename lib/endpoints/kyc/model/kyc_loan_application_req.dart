@@ -91,6 +91,7 @@ class PanDetails {
 
 @JsonSerializable()
 class CustomerInfo {
+  final String token;
   final String name;
   final String gender;
   final String dob;
@@ -98,7 +99,8 @@ class CustomerInfo {
   final String address;
 
   CustomerInfo(
-      {required this.name,
+      {required this.token,
+      required this.name,
       required this.gender,
       required this.dob,
       required this.pinCode,
