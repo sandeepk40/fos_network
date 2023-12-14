@@ -7,45 +7,6 @@ import "../../../common/error_response.dart";
 part "probable_match_response.g.dart";
 
 @JsonSerializable()
-class ProbableMatchResp {
-  @JsonKey(name: "status")
-  late String status;
-
-  @JsonKey(name: "data")
-  final ProbableMatch? data;
-
-  @JsonKey(name: "errorCode")
-  late String errorCode;
-
-  @JsonKey(name: "errorResponse")
-  ErrorResponse? errorResponse;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProbableMatchResp &&
-          runtimeType == other.runtimeType &&
-          data == other.data &&
-          errorCode == other.errorCode &&
-          errorResponse == other.errorResponse &&
-          status == other.status;
-
-  @override
-  int get hashCode => data.hashCode ^ errorResponse.hashCode ^ status.hashCode;
-
-  ProbableMatchResp(
-      {this.data,
-      required this.status,
-      this.errorCode = "",
-      this.errorResponse});
-
-  factory ProbableMatchResp.fromJson(Map<String, dynamic> json) =>
-      _$ProbableMatchRespFromJson(json);
-
-  Map<String, dynamic> toJson() => _$ProbableMatchRespToJson(this);
-}
-
-@JsonSerializable()
 class ProbableMatch {
   @JsonKey(name: "matchCount")
   final String? matchCount;
