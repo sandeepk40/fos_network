@@ -6,6 +6,7 @@ import "../leads/models/dedupe_details_resp.dart";
 import "../leads/models/no_offer_req.dart";
 import "../leads/models/no_offer_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
+import "models/deviations_and_conditions/deviations_resp.dart";
 import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
@@ -62,4 +63,8 @@ abstract class SanctionApi {
           required String offerId,
       @Body()
           required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
+
+  @GET("")
+  Future<DeviationResp> getDeviation(
+      {@Path("offerId") required String offerId});
 }
