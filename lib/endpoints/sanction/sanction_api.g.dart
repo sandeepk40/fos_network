@@ -211,7 +211,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              'customer/api/v1/customers/${customerId}/dedupe/selectedMatches',
+              'customer/api/v1/customers/${customerId}/dedupe/select',
               queryParameters: queryParameters,
               data: _data,
             )
