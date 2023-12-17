@@ -48,6 +48,7 @@ ApplicationsDetails _$ApplicationsDetailsFromJson(Map<String, dynamic> json) =>
       createdAt: json['createdAt'] as int,
       updatedAt: json['updatedAt'] as int,
       contractType: json['contractType'] as String?,
+      vertical: json['vertical'] as String?,
       fiIndicator: json['fiIndicator'] as bool?,
     );
 
@@ -73,5 +74,6 @@ Map<String, dynamic> _$ApplicationsDetailsToJson(
       'createdAt': instance.createdAt,
       'updatedAt': instance.updatedAt,
       'contractType': instance.contractType,
+      'vertical': instance.vertical,
       'fiIndicator': instance.fiIndicator,
     };
