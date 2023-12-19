@@ -57,7 +57,7 @@ abstract class SanctionApi {
       {@Path("customerId") required String customerId,
       @Body() required SelectedMatchesRequest selectedMatchesRequest});
 
-  @POST("/api/v1/offers/{offerId}/repayment-schedule/generate")
+  @POST("offer/api/v1/offers/{offerId}/repayment-schedule/generate")
   Future<GenerateRepaymentScheduleResp> generateRepaymentSchedule(
       {@Path("offerId")
           required String offerId,

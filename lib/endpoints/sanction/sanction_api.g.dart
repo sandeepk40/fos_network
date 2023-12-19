@@ -238,7 +238,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              '/api/v1/offers/${offerId}/repayment-schedule/generate',
+              'offer/api/v1/offers/${offerId}/repayment-schedule/generate',
               queryParameters: queryParameters,
               data: _data,
             )
