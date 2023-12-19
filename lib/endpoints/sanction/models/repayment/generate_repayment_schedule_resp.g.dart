@@ -29,11 +29,12 @@ Map<String, dynamic> _$GenerateRepaymentScheduleRespToJson(
 
 Data _$DataFromJson(Map<String, dynamic> json) => Data(
       totalAmount: (json['totalAmount'] as num?)?.toDouble(),
-      repaymentScheduleDetails:
-          (json['repaymentScheduleDetails'] as List<dynamic>)
-              .map((e) =>
+      repaymentScheduleDetails: (json['repaymentScheduleDetails']
+                  as List<dynamic>?)
+              ?.map((e) =>
                   RepaymentScheduleDetail.fromJson(e as Map<String, dynamic>))
-              .toList(),
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{

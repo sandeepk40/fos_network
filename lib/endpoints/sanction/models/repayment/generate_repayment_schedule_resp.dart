@@ -32,7 +32,7 @@ class Data {
 
   Data({
     this.totalAmount,
-    required this.repaymentScheduleDetails,
+    this.repaymentScheduleDetails = const [],
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
