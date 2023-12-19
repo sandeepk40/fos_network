@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
 
-part 'do_issuance_basic_resp.g.dart';
+part "do_issuance_basic_resp.g.dart";
 
 @JsonSerializable()
 class DoIssuanceBasicResp {

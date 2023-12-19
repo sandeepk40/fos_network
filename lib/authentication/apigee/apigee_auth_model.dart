@@ -1,4 +1,3 @@
-import "package:get/utils.dart";
 
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 
