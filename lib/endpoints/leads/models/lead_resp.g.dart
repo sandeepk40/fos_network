@@ -464,6 +464,12 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       cpvObject: json['cpv'] == null
           ? null
           : CpvObject.fromJson(json['cpv'] as Map<String, dynamic>),
+      offerDeviations: (json['offerDeviations'] as List<dynamic>?)
+          ?.map((e) => DeviationsData.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      offerConditions: (json['offerConditions'] as List<dynamic>?)
+          ?.map((e) => ConditionsData.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
@@ -481,6 +487,8 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'emiDueDate': instance.emiDueDate,
       'cpvWaiver': instance.cpvWaiver,
       'cpv': instance.cpvObject,
+      'offerDeviations': instance.offerDeviations,
+      'offerConditions': instance.offerConditions,
     };
 
 CpvObject _$CpvObjectFromJson(Map<String, dynamic> json) => CpvObject(
@@ -730,4 +738,40 @@ Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
       'title': instance.title,
       'subTitle': instance.subTitle,
       'status': instance.status,
+    };
+
+DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
+    DeviationsData(
+      json['referStatus'] as String,
+      json['deviationCode'] as String,
+      json['deviationDescription'] as String,
+      json['deviationAuthority'] as String,
+      json['remarks'] as String?,
+      (json['docId'] as List<dynamic>?)?.map((e) => e as String).toList(),
+    );
+
+Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
+    <String, dynamic>{
+      'referStatus': instance.referStatus,
+      'deviationCode': instance.deviationCode,
+      'deviationDescription': instance.deviationDescription,
+      'deviationAuthority': instance.deviationAuthority,
+      'remarks': instance.remarks,
+      'docId': instance.docId,
+    };
+
+ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>
+    ConditionsData(
+      json['conditionKey'] as String,
+      json['conditionValue'] as String,
+      json['remarks'] as String?,
+      (json['docId'] as List<dynamic>?)?.map((e) => e as String).toList(),
+    );
+
+Map<String, dynamic> _$ConditionsDataToJson(ConditionsData instance) =>
+    <String, dynamic>{
+      'conditionKey': instance.conditionKey,
+      'conditionValue': instance.conditionValue,
+      'remarks': instance.remarks,
+      'docId': instance.docId,
     };

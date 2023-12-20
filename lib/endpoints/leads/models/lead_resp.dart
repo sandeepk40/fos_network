@@ -683,6 +683,12 @@ class OfferData {
   @JsonKey(name: "cpv")
   final CpvObject? cpvObject;
 
+  @JsonKey(name: "offerDeviations")
+  late List<DeviationsData>? offerDeviations;
+
+  @JsonKey(name: "offerConditions")
+  late List<ConditionsData>? offerConditions;
+
   OfferData(
       {required this.amountSanctioned,
       required this.availUpto,
@@ -697,7 +703,9 @@ class OfferData {
       this.offerId,
       this.emiDueDate,
       this.cpvWaiver,
-      this.cpvObject});
+      this.cpvObject,
+      this.offerDeviations,
+      this.offerConditions});
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
       _$OfferDataFromJson(json);
@@ -1085,4 +1093,53 @@ class BreStatus {
       _$BreStatusFromJson(json);
 
   Map<String, dynamic> toJson() => _$BreStatusToJson(this);
+}
+
+@JsonSerializable()
+class DeviationsData {
+  @JsonKey(name: "referStatus")
+  late String referStatus;
+  @JsonKey(name: "deviationCode")
+  late String deviationCode;
+  @JsonKey(name: "deviationDescription")
+  late String deviationDescription;
+  @JsonKey(name: "deviationAuthority")
+  late String deviationAuthority;
+  @JsonKey(name: "remarks")
+  late String? remarks;
+  @JsonKey(name: "docId")
+  late List<String>? docId;
+
+  DeviationsData(
+      this.referStatus,
+      this.deviationCode,
+      this.deviationDescription,
+      this.deviationAuthority,
+      this.remarks,
+      this.docId);
+
+  factory DeviationsData.fromJson(Map<String, dynamic> json) =>
+      _$DeviationsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeviationsDataToJson(this);
+}
+
+@JsonSerializable()
+class ConditionsData {
+  @JsonKey(name: "conditionKey")
+  late String conditionKey;
+  @JsonKey(name: "conditionValue")
+  late String conditionValue;
+  @JsonKey(name: "remarks")
+  late String? remarks;
+  @JsonKey(name: "docId")
+  late List<String>? docId;
+
+  ConditionsData(
+      this.conditionKey, this.conditionValue, this.remarks, this.docId);
+
+  factory ConditionsData.fromJson(Map<String, dynamic> json) =>
+      _$ConditionsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ConditionsDataToJson(this);
 }
