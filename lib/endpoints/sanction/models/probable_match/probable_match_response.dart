@@ -98,22 +98,6 @@ class DedupeMatch {
   final String? numberOfCustomerMatch;
   @JsonKey(name: "totalMatchCount")
   final String? totalMatchCount;
-  @JsonKey(name: "branch")
-  final String? branch;
-  @JsonKey(name: "state")
-  final String? state;
-  @JsonKey(name: "npa")
-  final String? npa;
-  @JsonKey(name: "contractStatus")
-  final String? contractStatus;
-  @JsonKey(name: "totalReceivable")
-  final String? totalReceivable;
-  @JsonKey(name: "outstandingAmount")
-  final String? outstandingAmount;
-  @JsonKey(name: "ageing")
-  final String? ageing;
-  @JsonKey(name: "maxAgeTenure")
-  final String? maxAgeTenure;
   @JsonKey(name: "delinquencyFlag")
   final bool delinquencyFlag;
   @JsonKey(name: "dedupeType")
@@ -133,14 +117,6 @@ class DedupeMatch {
       this.permanentAddress,
       this.numberOfCustomerMatch,
       this.totalMatchCount,
-      this.branch,
-      this.state,
-      this.npa,
-      this.contractStatus,
-      this.totalReceivable,
-      this.outstandingAmount,
-      this.ageing,
-      this.maxAgeTenure,
       this.delinquencyFlag,
       this.dedupeType);
 
@@ -150,16 +126,6 @@ class DedupeMatch {
       other is DedupeMatch &&
           runtimeType == other.runtimeType &&
           id == other.id &&
-          branch == other.branch &&
-          state == other.state &&
-          npa == other.npa &&
-          contractStatus == other.contractStatus &&
-          dedupeType == other.dedupeType &&
-          ageing == other.ageing &&
-          delinquencyFlag == other.delinquencyFlag &&
-          maxAgeTenure == other.maxAgeTenure &&
-          totalReceivable == other.totalReceivable &&
-          outstandingAmount == other.outstandingAmount &&
           entityName == other.entityName &&
           entityType == other.entityType &&
           clusterId == other.clusterId &&
@@ -176,20 +142,12 @@ class DedupeMatch {
   @override
   int get hashCode =>
       id.hashCode ^
-      branch.hashCode ^
       fatherName.hashCode ^
-      npa.hashCode ^
-      contractStatus.hashCode ^
-      maxAgeTenure.hashCode ^
       clusterId.hashCode ^
       entityType.hashCode ^
       entityName.hashCode ^
-      outstandingAmount.hashCode ^
-      totalReceivable.hashCode ^
       delinquencyFlag.hashCode ^
-      ageing.hashCode ^
       dedupeType.hashCode ^
-      state.hashCode ^
       dob.hashCode ^
       pan.hashCode ^
       matchType.hashCode ^
