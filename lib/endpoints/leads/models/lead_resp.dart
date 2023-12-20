@@ -677,6 +677,12 @@ class OfferData {
   @JsonKey(name: "emiDueDate")
   final String? emiDueDate;
 
+  @JsonKey(name: "cpvWaiver")
+  final bool? cpvWaiver;
+
+  @JsonKey(name: "cpv")
+  final CpvObject? cpvObject;
+
   OfferData(
       {required this.amountSanctioned,
       required this.availUpto,
@@ -689,12 +695,30 @@ class OfferData {
       this.stampDutyFee,
       this.assetCode,
       this.offerId,
-      this.emiDueDate});
+      this.emiDueDate,
+      this.cpvWaiver,
+      this.cpvObject});
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
       _$OfferDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$OfferDataToJson(this);
+}
+
+@JsonSerializable()
+class CpvObject {
+  @JsonKey(name: "status")
+  final String? status;
+
+  @JsonKey(name: "outcome")
+  final String? outcome;
+
+  CpvObject({this.status, this.outcome});
+
+  factory CpvObject.fromJson(Map<String, dynamic> json) =>
+      _$CpvObjectFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CpvObjectToJson(this);
 }
 
 @JsonSerializable()

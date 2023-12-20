@@ -460,6 +460,10 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       assetCode: json['assetCode'] as String?,
       offerId: json['offerId'] as String?,
       emiDueDate: json['emiDueDate'] as String?,
+      cpvWaiver: json['cpvWaiver'] as bool?,
+      cpvObject: json['cpv'] == null
+          ? null
+          : CpvObject.fromJson(json['cpv'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
@@ -475,6 +479,18 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'assetCode': instance.assetCode,
       'offerId': instance.offerId,
       'emiDueDate': instance.emiDueDate,
+      'cpvWaiver': instance.cpvWaiver,
+      'cpv': instance.cpvObject,
+    };
+
+CpvObject _$CpvObjectFromJson(Map<String, dynamic> json) => CpvObject(
+      status: json['status'] as String?,
+      outcome: json['outcome'] as String?,
+    );
+
+Map<String, dynamic> _$CpvObjectToJson(CpvObject instance) => <String, dynamic>{
+      'status': instance.status,
+      'outcome': instance.outcome,
     };
 
 LeadSubStages _$LeadSubStagesFromJson(Map<String, dynamic> json) =>
