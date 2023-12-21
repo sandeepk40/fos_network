@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/files/models/document_defer_response.dart";
 import "package:retrofit/retrofit.dart";
 
 import "models/document_checklist_response.dart";
@@ -51,4 +52,8 @@ abstract class DocumentApi {
   @POST("fos/api/v1/post-sanction/doc-upload/proceed")
   Future<FileUploadResponse> docUploadProceed(
       @Body() DocumentUploadProceedRequest uploadRequest);
+
+  @GET("document/api/v1/lead/{leadId}/defer-docs")
+  Future<DocumentDeferResponse> getDeferDocument(
+      {@Path("leadId") required String leadId});
 }

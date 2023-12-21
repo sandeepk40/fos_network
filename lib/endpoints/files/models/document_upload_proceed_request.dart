@@ -19,12 +19,16 @@ class DocumentUploadProceedRequest {
   @JsonKey(name: "deletedDocuments")
   final List<String> deletedDocuments;
 
+  @JsonKey(name: "deferredDocuments")
+  final List<DeferredDocumentsRequest>? deferredDocuments;
+
   DocumentUploadProceedRequest(
       {required this.applicationId,
       required this.leadId,
       required this.customerUUID,
       required this.renamedDocuments,
-      required this.deletedDocuments});
+      required this.deletedDocuments,
+      this.deferredDocuments});
 
   factory DocumentUploadProceedRequest.fromJson(Map<String, dynamic> json) =>
       _$DocumentUploadProceedRequestFromJson(json);
@@ -46,4 +50,38 @@ class RenameDocumentsRequest {
       _$RenameDocumentsRequestFromJson(json);
 
   Map<String, dynamic> toJson() => _$RenameDocumentsRequestToJson(this);
+}
+
+@JsonSerializable()
+class DeferredDocumentsRequest {
+  @JsonKey(name: "deferralTillDate")
+  late String deferralTillDate;
+
+  @JsonKey(name: "docReferenceId")
+  late String docReferenceId;
+
+  @JsonKey(name: "reason")
+  late String reason;
+
+  @JsonKey(name: "comments")
+  late String comments;
+
+  @JsonKey(name: "approval")
+  late String approval;
+
+  @JsonKey(name: "countOfPdcsUploaded")
+  late String? countOfPdcUploaded;
+
+  DeferredDocumentsRequest(
+      {required this.deferralTillDate,
+      required this.docReferenceId,
+      required this.reason,
+      required this.comments,
+      required this.approval,
+      this.countOfPdcUploaded});
+
+  factory DeferredDocumentsRequest.fromJson(Map<String, dynamic> json) =>
+      _$DeferredDocumentsRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeferredDocumentsRequestToJson(this);
 }

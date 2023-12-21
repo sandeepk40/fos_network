@@ -19,6 +19,10 @@ DocumentUploadProceedRequest _$DocumentUploadProceedRequestFromJson(
       deletedDocuments: (json['deletedDocuments'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
+      deferredDocuments: (json['deferredDocuments'] as List<dynamic>?)
+          ?.map((e) =>
+              DeferredDocumentsRequest.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
@@ -29,6 +33,7 @@ Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
       'customerUUID': instance.customerUUID,
       'renamedDocuments': instance.renamedDocuments,
       'deletedDocuments': instance.deletedDocuments,
+      'deferredDocuments': instance.deferredDocuments,
     };
 
 RenameDocumentsRequest _$RenameDocumentsRequestFromJson(
@@ -43,4 +48,26 @@ Map<String, dynamic> _$RenameDocumentsRequestToJson(
     <String, dynamic>{
       'docId': instance.docId,
       'documentName': instance.documentName,
+    };
+
+DeferredDocumentsRequest _$DeferredDocumentsRequestFromJson(
+        Map<String, dynamic> json) =>
+    DeferredDocumentsRequest(
+      deferralTillDate: json['deferralTillDate'] as String,
+      docReferenceId: json['docReferenceId'] as String,
+      reason: json['reason'] as String,
+      comments: json['comments'] as String,
+      approval: json['approval'] as String,
+      countOfPdcUploaded: json['countOfPdcsUploaded'] as String?,
+    );
+
+Map<String, dynamic> _$DeferredDocumentsRequestToJson(
+        DeferredDocumentsRequest instance) =>
+    <String, dynamic>{
+      'deferralTillDate': instance.deferralTillDate,
+      'docReferenceId': instance.docReferenceId,
+      'reason': instance.reason,
+      'comments': instance.comments,
+      'approval': instance.approval,
+      'countOfPdcsUploaded': instance.countOfPdcUploaded,
     };
