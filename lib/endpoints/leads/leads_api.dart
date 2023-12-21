@@ -95,15 +95,12 @@ abstract class LeadsApi {
       {@Path("customerId") required String customerId,
       @Body() required CpvReqModel customerDetailsMap});
 
-<<<<<<< Updated upstream
   @GET("loan/api/v1/applications/{applicationId}/status")
   Future<LoanStatusResponse> getLoanStageStatus(
       {@Path("applicationId") required String applicationId});
-=======
+
   @POST("offer/api/v1/executeBre")
   Future<ExecuteBreOfferResp> executeBre(
   { @Query("applicationId") required String applicationId,
     @Query("offerId") required String offerId});
-
->>>>>>> Stashed changes
 }

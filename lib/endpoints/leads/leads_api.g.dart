@@ -353,7 +353,6 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
-<<<<<<< Updated upstream
   Future<LoanStatusResponse> getLoanStageStatus(
       {required String applicationId}) async {
     const _extra = <String, dynamic>{};
@@ -363,7 +362,21 @@ class _LeadsApi implements LeadsApi {
     final _result = await _dio
         .fetch<Map<String, dynamic>>(_setStreamType<LoanStatusResponse>(Options(
       method: 'GET',
-=======
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'loan/api/v1/applications/${applicationId}/status',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = LoanStatusResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ExecuteBreOfferResp> executeBre({
     required String applicationId,
     required String offerId,
@@ -378,26 +391,17 @@ class _LeadsApi implements LeadsApi {
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<ExecuteBreOfferResp>(Options(
       method: 'POST',
->>>>>>> Stashed changes
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-<<<<<<< Updated upstream
-              'loan/api/v1/applications/${applicationId}/status',
-=======
               'offer/api/v1/executeBre',
->>>>>>> Stashed changes
               queryParameters: queryParameters,
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-<<<<<<< Updated upstream
-    final value = LoanStatusResponse.fromJson(_result.data!);
-=======
     final value = ExecuteBreOfferResp.fromJson(_result.data!);
->>>>>>> Stashed changes
     return value;
   }
 

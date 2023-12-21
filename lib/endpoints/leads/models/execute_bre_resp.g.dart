@@ -9,7 +9,9 @@ part of 'execute_bre_resp.dart';
 ExecuteBreOfferResp _$ExecuteBreOfferRespFromJson(Map<String, dynamic> json) =>
     ExecuteBreOfferResp(
       status: json['status'] as String,
-      data: OfferDataList.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : OfferDataList.fromJson(json['data'] as Map<String, dynamic>),
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
