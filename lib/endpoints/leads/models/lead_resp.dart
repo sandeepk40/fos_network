@@ -1,7 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
-import "no_offer_data.dart";
 
 import "../../common/error_response.dart";
+import "no_offer_data.dart";
 
 part "lead_resp.g.dart";
 
@@ -806,6 +806,9 @@ class LeadFields {
   @JsonKey(name: "options")
   late List<Object> options = [];
 
+  @JsonKey(name: "dynamicOptions")
+  late List<SubOptions> dynamicOptions = [];
+
   @JsonKey(name: "defaultOption")
   late Object? defaultOption;
 
@@ -857,6 +860,7 @@ class LeadFields {
       this.prefix = "",
       this.fieldRules = const [],
       this.options = const [],
+      this.dynamicOptions = const [],
       this.defaultOption,
       this.subOptions = const [],
       this.defaultSubOption,

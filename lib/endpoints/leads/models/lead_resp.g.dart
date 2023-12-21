@@ -554,6 +554,10 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
               ?.map((e) => e as Object)
               .toList() ??
           const [],
+      dynamicOptions: (json['dynamicOptions'] as List<dynamic>?)
+              ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
       defaultOption: json['defaultOption'],
       subOptions: (json['subOptions'] as List<dynamic>?)
               ?.map((e) => e as Object)
@@ -588,6 +592,7 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'validation': instance.validation,
       'labelValueList': instance.labelValueList,
       'options': instance.options,
+      'dynamicOptions': instance.dynamicOptions,
       'defaultOption': instance.defaultOption,
       'subOptions': instance.subOptions,
       'defaultSubOption': instance.defaultSubOption,
