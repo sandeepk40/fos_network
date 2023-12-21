@@ -47,7 +47,7 @@ class RepaymentScheduleDetail {
   @JsonKey(name: "installmentDate")
   String installmentDate;
   @JsonKey(name: "installmentAmount")
-  String installmentAmount;
+  double installmentAmount;
 
   RepaymentScheduleDetail({
     required this.installmentNo,

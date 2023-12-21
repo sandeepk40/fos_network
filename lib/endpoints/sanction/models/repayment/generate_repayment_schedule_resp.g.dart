@@ -47,7 +47,7 @@ RepaymentScheduleDetail _$RepaymentScheduleDetailFromJson(
     RepaymentScheduleDetail(
       installmentNo: json['installmentNo'] as int,
       installmentDate: json['installmentDate'] as String,
-      installmentAmount: json['installmentAmount'] as String,
+      installmentAmount: (json['installmentAmount'] as num).toDouble(),
     );
 
 Map<String, dynamic> _$RepaymentScheduleDetailToJson(
