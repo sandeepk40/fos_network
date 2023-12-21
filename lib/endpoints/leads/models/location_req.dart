@@ -19,13 +19,12 @@ class LocationReq {
   @JsonKey(name: "visitStatus")
   late String visitStatus;
 
-
   LocationReq(
       {required this.lat,
-        required this.long,
-        required this.eventType,
-        required this.locationId,
-        required this.visitStatus});
+      required this.long,
+      required this.eventType,
+      required this.locationId,
+      required this.visitStatus});
 
   factory LocationReq.fromJson(Map<String, dynamic> json) =>
       _$LocationReqFromJson(json);
@@ -35,13 +34,13 @@ class LocationReq {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is LocationReq &&
-              runtimeType == other.runtimeType &&
-              lat == other.lat &&
-              long == other.long &&
-              eventType == other.eventType &&
-              locationId == other.locationId &&
-              visitStatus == other.visitStatus;
+      other is LocationReq &&
+          runtimeType == other.runtimeType &&
+          lat == other.lat &&
+          long == other.long &&
+          eventType == other.eventType &&
+          locationId == other.locationId &&
+          visitStatus == other.visitStatus;
 
   @override
   int get hashCode =>

@@ -13,18 +13,17 @@ class ExecuteBreReq {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is ExecuteBreReq &&
-              runtimeType == other.runtimeType &&
-              applicationId == other.applicationId &&
-              offerId == other.offerId;
+      other is ExecuteBreReq &&
+          runtimeType == other.runtimeType &&
+          applicationId == other.applicationId &&
+          offerId == other.offerId;
 
   @override
   int get hashCode => applicationId.hashCode ^ offerId.hashCode;
 
   //Added this to check contents in test
 
-  ExecuteBreReq(
-      {required this.applicationId, required this.offerId});
+  ExecuteBreReq({required this.applicationId, required this.offerId});
 
   factory ExecuteBreReq.fromJson(Map<String, dynamic> json) =>
       _$ExecuteBreReqFromJson(json);

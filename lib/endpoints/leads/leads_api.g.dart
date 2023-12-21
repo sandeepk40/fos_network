@@ -148,6 +148,34 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
+  Future<LocationResp> postUserLocation({
+    required String userId,
+    required LocationReq locationReq,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'userId': userId};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    _data.addAll(locationReq.toJson());
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<LocationResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'path',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = LocationResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<CreateCustomerResp> createSecondaryApplicant({
     required String leadId,
     required CreateCustomerReq customerReq,

@@ -54,8 +54,8 @@ abstract class LeadsApi {
       @Body() required Map<String, dynamic> accordionDetailsMap});
 
   @POST("path")
-  Future<LocationResp> postUserLocation({
-      @Header("userId") required String userId,
+  Future<LocationResp> postUserLocation(
+      {@Header("userId") required String userId,
       @Body() LocationReq locationReq});
 
   @POST("lead/api/v1/leads/{leadId}/applicants")
@@ -101,6 +101,6 @@ abstract class LeadsApi {
 
   @POST("offer/api/v1/executeBre")
   Future<ExecuteBreOfferResp> executeBre(
-  { @Query("applicationId") required String applicationId,
-    @Query("offerId") required String offerId});
+      {@Query("applicationId") required String applicationId,
+      @Query("offerId") required String offerId});
 }

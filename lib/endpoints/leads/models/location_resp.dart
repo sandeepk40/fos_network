@@ -11,7 +11,6 @@ class LocationResp {
   @JsonKey(name: "errorCode")
   late String errorCode;
 
-
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
@@ -21,5 +20,4 @@ class LocationResp {
       _$LocationRespFromJson(json);
 
   Map<String, dynamic> toJson() => _$LocationRespToJson(this);
-
 }

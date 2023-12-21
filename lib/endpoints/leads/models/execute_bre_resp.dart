@@ -1,11 +1,9 @@
-
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
 import "lead_resp.dart";
 
 part "execute_bre_resp.g.dart";
-
 
 @JsonSerializable()
 class ExecuteBreOfferResp {
@@ -18,9 +16,7 @@ class ExecuteBreOfferResp {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-
-  ExecuteBreOfferResp(
-      {required this.status,this.data, this.errorResponse});
+  ExecuteBreOfferResp({required this.status, this.data, this.errorResponse});
 
   factory ExecuteBreOfferResp.fromJson(Map<String, dynamic> json) =>
       _$ExecuteBreOfferRespFromJson(json);
@@ -35,7 +31,8 @@ class OfferDataList {
 
   OfferDataList({required this.offerList});
 
-  factory OfferDataList.fromJson(Map<String, dynamic> json) => _$OfferDataListFromJson(json);
+  factory OfferDataList.fromJson(Map<String, dynamic> json) =>
+      _$OfferDataListFromJson(json);
 
   Map<String, dynamic> toJson() => _$OfferDataListToJson(this);
 }
