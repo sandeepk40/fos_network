@@ -16,6 +16,7 @@ ProbableMatch _$ProbableMatchFromJson(Map<String, dynamic> json) =>
       json['pan'] as String?,
       json['permanentAddress'] as String?,
       json['communicationAddress'] as String?,
+      json['comment'] as String?,
       (json['dedupeMatches'] as List<dynamic>)
           .map((e) => DedupeMatch.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -31,6 +32,7 @@ Map<String, dynamic> _$ProbableMatchToJson(ProbableMatch instance) =>
       'pan': instance.pan,
       'permanentAddress': instance.permanentAddress,
       'communicationAddress': instance.communicationAddress,
+      'comment': instance.comment,
       'dedupeMatches': instance.dedupeMatches,
     };
 
@@ -49,6 +51,7 @@ DedupeMatch _$DedupeMatchFromJson(Map<String, dynamic> json) => DedupeMatch(
       json['numberOfCustomerMatch'] as String?,
       json['totalMatchCount'] as String?,
       json['delinquencyFlag'] as bool,
+      json['isSelected'] as bool?,
       json['dedupeType'] as String?,
     );
 
@@ -69,4 +72,5 @@ Map<String, dynamic> _$DedupeMatchToJson(DedupeMatch instance) =>
       'totalMatchCount': instance.totalMatchCount,
       'delinquencyFlag': instance.delinquencyFlag,
       'dedupeType': instance.dedupeType,
+      'isSelected': instance.isSelected,
     };

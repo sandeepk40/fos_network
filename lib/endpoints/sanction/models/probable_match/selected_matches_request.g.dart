@@ -13,10 +13,12 @@ SelectedMatchesRequest _$SelectedMatchesRequestFromJson(
           (json['selectedCustomerMatches'] as List<dynamic>)
               .map((e) => e as String)
               .toList(),
+      comment: json['comment'] as String,
     );
 
 Map<String, dynamic> _$SelectedMatchesRequestToJson(
         SelectedMatchesRequest instance) =>
     <String, dynamic>{
       'selectedCustomerMatches': instance.selectedCustomerMatches,
+      'comment': instance.comment,
     };

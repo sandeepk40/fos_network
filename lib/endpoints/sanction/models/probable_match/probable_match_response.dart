@@ -22,6 +22,8 @@ class ProbableMatch {
   final String? permanentAddress;
   @JsonKey(name: "communicationAddress")
   final String? communicationAddress;
+  @JsonKey(name: "comment")
+  String? comment;
   @JsonKey(name: "dedupeMatches")
   final List<DedupeMatch> dedupeMatches;
 
@@ -34,6 +36,7 @@ class ProbableMatch {
       this.pan,
       this.permanentAddress,
       this.communicationAddress,
+      this.comment,
       this.dedupeMatches);
 
   @override
@@ -49,6 +52,7 @@ class ProbableMatch {
           permanentAddress == other.permanentAddress &&
           communicationAddress == other.communicationAddress &&
           dedupeMatches == other.dedupeMatches &&
+          comment == other.comment &&
           applicationId == other.applicationId;
 
   @override
@@ -62,6 +66,7 @@ class ProbableMatch {
       permanentAddress.hashCode ^
       dedupeMatches.hashCode ^
       applicationId.hashCode ^
+      comment.hashCode ^
       communicationAddress.hashCode;
 
   factory ProbableMatch.fromJson(Map<String, dynamic> json) =>
@@ -102,6 +107,8 @@ class DedupeMatch {
   final bool delinquencyFlag;
   @JsonKey(name: "dedupeType")
   final String? dedupeType;
+  @JsonKey(name: "isSelected")
+  final bool? isSelected;
 
   DedupeMatch(
       this.id,
@@ -118,6 +125,7 @@ class DedupeMatch {
       this.numberOfCustomerMatch,
       this.totalMatchCount,
       this.delinquencyFlag,
+      this.isSelected,
       this.dedupeType);
 
   @override
@@ -137,6 +145,7 @@ class DedupeMatch {
           numberOfCustomerMatch == other.numberOfCustomerMatch &&
           permanentAddress == other.permanentAddress &&
           contractNumber == other.contractNumber &&
+          isSelected == other.isSelected &&
           matchType == other.matchType;
 
   @override
@@ -147,6 +156,7 @@ class DedupeMatch {
       entityType.hashCode ^
       entityName.hashCode ^
       delinquencyFlag.hashCode ^
+      isSelected.hashCode ^
       dedupeType.hashCode ^
       dob.hashCode ^
       pan.hashCode ^

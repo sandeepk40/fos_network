@@ -7,7 +7,11 @@ class SelectedMatchesRequest {
   @JsonKey(name: "selectedCustomerMatches")
   final List<String> selectedCustomerMatches;
 
-  SelectedMatchesRequest({required this.selectedCustomerMatches});
+  @JsonKey(name: "comment")
+  final String comment;
+
+  SelectedMatchesRequest(
+      {required this.selectedCustomerMatches, required this.comment});
 
   factory SelectedMatchesRequest.fromJson(Map<String, dynamic> json) =>
       _$SelectedMatchesRequestFromJson(json);
