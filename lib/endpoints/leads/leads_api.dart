@@ -53,10 +53,10 @@ abstract class LeadsApi {
       {@Path("path") required String path,
       @Body() required Map<String, dynamic> accordionDetailsMap});
 
-  @POST("path")
-  Future<LocationResp> postUserLocation(
-      {@Header("userId") required String userId,
-      @Body() LocationReq locationReq});
+  // @POST("path")
+  // Future<LocationResp> postUserLocation(
+  //     {@Header("userId") required String userId,
+  //     @Body() LocationReq locationReq});
 
   @POST("lead/api/v1/leads/{leadId}/applicants")
   Future<CreateCustomerResp> createSecondaryApplicant(
