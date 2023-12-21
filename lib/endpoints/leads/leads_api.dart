@@ -12,6 +12,8 @@ import "models/cpv_req.dart";
 import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
 import "models/lead_resp.dart";
+import "models/location_req.dart";
+import "models/location_resp.dart";
 import "models/registration_req.dart";
 import "models/registration_resp.dart";
 import "models/sanction_details_resp.dart";
@@ -48,6 +50,11 @@ abstract class LeadsApi {
   Future<AccordionSaveResp> saveAccordion(
       {@Path("path") required String path,
       @Body() required Map<String, dynamic> accordionDetailsMap});
+
+  @POST("path")
+  Future<LocationResp> postUserLocation({
+      @Header("userId") required String userId,
+      @Body() LocationReq locationReq});
 
   @POST("lead/api/v1/leads/{leadId}/applicants")
   Future<CreateCustomerResp> createSecondaryApplicant(
