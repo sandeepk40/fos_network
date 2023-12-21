@@ -51,7 +51,7 @@ DedupeMatch _$DedupeMatchFromJson(Map<String, dynamic> json) => DedupeMatch(
       json['numberOfCustomerMatch'] as String?,
       json['totalMatchCount'] as String?,
       json['delinquencyFlag'] as bool,
-      json['isSelected'] as bool?,
+      json['selected'] as bool?,
       json['dedupeType'] as String?,
     );
 
@@ -72,5 +72,5 @@ Map<String, dynamic> _$DedupeMatchToJson(DedupeMatch instance) =>
       'totalMatchCount': instance.totalMatchCount,
       'delinquencyFlag': instance.delinquencyFlag,
       'dedupeType': instance.dedupeType,
-      'isSelected': instance.isSelected,
+      'selected': instance.selected,
     };

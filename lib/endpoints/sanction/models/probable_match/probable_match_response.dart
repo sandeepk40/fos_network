@@ -107,8 +107,8 @@ class DedupeMatch {
   final bool delinquencyFlag;
   @JsonKey(name: "dedupeType")
   final String? dedupeType;
-  @JsonKey(name: "isSelected")
-  final bool? isSelected;
+  @JsonKey(name: "selected")
+  final bool? selected;
 
   DedupeMatch(
       this.id,
@@ -125,7 +125,7 @@ class DedupeMatch {
       this.numberOfCustomerMatch,
       this.totalMatchCount,
       this.delinquencyFlag,
-      this.isSelected,
+      this.selected,
       this.dedupeType);
 
   @override
@@ -145,7 +145,7 @@ class DedupeMatch {
           numberOfCustomerMatch == other.numberOfCustomerMatch &&
           permanentAddress == other.permanentAddress &&
           contractNumber == other.contractNumber &&
-          isSelected == other.isSelected &&
+          selected == other.selected &&
           matchType == other.matchType;
 
   @override
@@ -156,7 +156,7 @@ class DedupeMatch {
       entityType.hashCode ^
       entityName.hashCode ^
       delinquencyFlag.hashCode ^
-      isSelected.hashCode ^
+      selected.hashCode ^
       dedupeType.hashCode ^
       dob.hashCode ^
       pan.hashCode ^
