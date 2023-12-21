@@ -3,6 +3,7 @@ import "package:retrofit/retrofit.dart";
 
 import "../common/accordion_save_resp.dart";
 import "../common/document_get_resq.dart";
+import "../files/models/loan_status_response.dart";
 import "models/address_verification_resp.dart";
 import "models/applications_resp.dart";
 import "models/asset_details_req.dart";
@@ -84,4 +85,8 @@ abstract class LeadsApi {
   Future<AddressVerificationResp> verifyCustomerAddress(
       {@Path("customerId") required String customerId,
       @Body() required CpvReqModel customerDetailsMap});
+
+  @GET("loan/api/v1/applications/{applicationId}/status")
+  Future<LoanStatusResponse> getLoanStageStatus(
+      {@Path("applicationId") required String applicationId});
 }
