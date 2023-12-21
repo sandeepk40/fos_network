@@ -11,6 +11,8 @@ import "models/asset_details_resp.dart";
 import "models/cpv_req.dart";
 import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
+import "models/execute_bre_req.dart";
+import "models/execute_bre_resp.dart";
 import "models/lead_resp.dart";
 import "models/location_req.dart";
 import "models/location_resp.dart";
@@ -93,7 +95,15 @@ abstract class LeadsApi {
       {@Path("customerId") required String customerId,
       @Body() required CpvReqModel customerDetailsMap});
 
+<<<<<<< Updated upstream
   @GET("loan/api/v1/applications/{applicationId}/status")
   Future<LoanStatusResponse> getLoanStageStatus(
       {@Path("applicationId") required String applicationId});
+=======
+  @POST("offer/api/v1/executeBre")
+  Future<ExecuteBreOfferResp> executeBre(
+  { @Query("applicationId") required String applicationId,
+    @Query("offerId") required String offerId});
+
+>>>>>>> Stashed changes
 }
