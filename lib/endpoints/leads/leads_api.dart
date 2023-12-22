@@ -11,7 +11,6 @@ import "models/asset_details_resp.dart";
 import "models/cpv_req.dart";
 import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
-import "models/execute_bre_req.dart";
 import "models/execute_bre_resp.dart";
 import "models/lead_resp.dart";
 import "models/location_req.dart";
@@ -103,4 +102,9 @@ abstract class LeadsApi {
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
+
+@POST("collections/v1/conveyance/record-conveyance")
+Future<LocationResp> postUserLocation(
+    {@Header("userId") required String userId,
+    @Body() LocationReq locationReq});
 }
