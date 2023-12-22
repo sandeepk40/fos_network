@@ -103,8 +103,9 @@ abstract class LeadsApi {
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
 
-@POST("collections/v1/conveyance/record-conveyance")
-Future<LocationResp> postUserLocation(
-    {@Header("userId") required String userId,
-    @Body() LocationReq locationReq});
+//TODO Interface method was commented but this was missed out not sure why so commenting to unblock the build
+// @POST("collections/v1/conveyance/record-conveyance")
+// Future<LocationResp> postUserLocation(
+//     {@Header("userId") required String userId,
+//     @Body() LocationReq locationReq});
 }
