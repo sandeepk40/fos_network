@@ -4,14 +4,19 @@ part "selected_matches_request.g.dart";
 
 @JsonSerializable()
 class SelectedMatchesRequest {
-  @JsonKey(name: "selectedCustomerMatches")
-  final List<String> selectedCustomerMatches;
+  @JsonKey(name: "applicationId")
+  String applicationId;
 
-  @JsonKey(name: "comment")
-  final String comment;
+  @JsonKey(name: "customerId")
+  String customerId;
+
+  @JsonKey(name: "posidexRequest")
+  PosidexRequest posidexRequest;
 
   SelectedMatchesRequest(
-      {required this.selectedCustomerMatches, required this.comment});
+      {required this.applicationId,
+      required this.customerId,
+      required this.posidexRequest});
 
   factory SelectedMatchesRequest.fromJson(Map<String, dynamic> json) =>
       _$SelectedMatchesRequestFromJson(json);
@@ -23,7 +28,36 @@ class SelectedMatchesRequest {
       identical(this, other) ||
       other is SelectedMatchesRequest &&
           runtimeType == other.runtimeType &&
-          selectedCustomerMatches == other.selectedCustomerMatches;
+          applicationId == other.applicationId &&
+          customerId == other.customerId;
+
+  @override
+  int get hashCode => posidexRequest.hashCode;
+}
+
+@JsonSerializable()
+class PosidexRequest {
+  @JsonKey(name: "selectedCustomerMatches")
+  final List<String> selectedCustomerMatches;
+
+  @JsonKey(name: "comment")
+  final String comment;
+
+  PosidexRequest(
+      {required this.selectedCustomerMatches, required this.comment});
+
+  factory PosidexRequest.fromJson(Map<String, dynamic> json) =>
+      _$PosidexRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PosidexRequestToJson(this);
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PosidexRequest &&
+          runtimeType == other.runtimeType &&
+          selectedCustomerMatches == other.selectedCustomerMatches &&
+          comment == other.comment;
 
   @override
   int get hashCode => selectedCustomerMatches.hashCode;

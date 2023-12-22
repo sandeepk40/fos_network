@@ -194,10 +194,8 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches({
-    required String customerId,
-    required SelectedMatchesRequest selectedMatchesRequest,
-  }) async {
+  Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches(
+      {required SelectedMatchesRequest selectedMatchesRequest}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -211,7 +209,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              'customer/api/v1/customers/${customerId}/dedupe/select',
+              'fos/api/v1/sanction/dedupe/proceed',
               queryParameters: queryParameters,
               data: _data,
             )
