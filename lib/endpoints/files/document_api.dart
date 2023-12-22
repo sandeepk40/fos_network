@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:network/endpoints/files/models/document_defer_response.dart";
+import "models/document_defer_response.dart";
 import "package:retrofit/retrofit.dart";
 
 import "models/document_checklist_response.dart";
@@ -7,6 +7,8 @@ import "models/document_download_response.dart";
 import "models/document_upload_proceed_request.dart";
 import "models/document_upload_request.dart";
 import "models/document_upload_response.dart";
+import "models/file_rename_request.dart";
+import "models/file_rename_response.dart";
 import "models/file_upload_request.dart";
 import "models/loan_status_response.dart";
 import "models/file_upload_response.dart";
@@ -59,4 +61,9 @@ abstract class DocumentApi {
   @GET("document/api/v1/lead/{leadId}/defer-docs")
   Future<DocumentDeferResponse> getDeferDocument(
       {@Path("leadId") required String leadId});
+
+  @POST("document/api/v1/documents/{documentId}")
+  Future<FileRenameResponse> renameDocument(
+      @Path("documentId") String documentId,
+      @Body() FileRenameRequest renameRequest);
 }
