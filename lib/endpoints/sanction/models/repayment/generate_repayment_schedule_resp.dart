@@ -27,7 +27,7 @@ class Data {
   @JsonKey(name: "totalAmount")
   double? totalAmount;
 
-  @JsonKey(name: "repaymentScheduleDetails")
+  @JsonKey(name: "installmentDetails")
   List<RepaymentScheduleDetail> repaymentScheduleDetails;
 
   Data({
