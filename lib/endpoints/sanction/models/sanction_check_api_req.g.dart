@@ -12,6 +12,7 @@ SanctionCheckDetailsReq _$SanctionCheckDetailsReqFromJson(
       leadId: json['leadId'] as String,
       applicationId: json['applicationId'] as String,
       customerId: json['customerId'] as String,
+      dedupeFlag: json['dedupeFlag'] as bool? ?? false,
       customerType: json['customerType'] as String,
     );
 
@@ -22,4 +23,5 @@ Map<String, dynamic> _$SanctionCheckDetailsReqToJson(
       'applicationId': instance.applicationId,
       'customerId': instance.customerId,
       'customerType': instance.customerType,
+      'dedupeFlag': instance.dedupeFlag,
     };
