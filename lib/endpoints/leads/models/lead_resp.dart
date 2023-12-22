@@ -963,17 +963,13 @@ class SalesmanPayout {
 
 @JsonSerializable()
 class Salesman {
-  @JsonKey(name: "name")
-  final String name;
-
   @JsonKey(name: "code")
   final String code;
 
   @JsonKey(name: "payoutAmount")
   final int payoutAmount;
 
-  Salesman(
-      {required this.name, required this.code, required this.payoutAmount});
+  Salesman({required this.code, required this.payoutAmount});
 
   factory Salesman.fromJson(Map<String, dynamic> json) =>
       _$SalesmanFromJson(json);

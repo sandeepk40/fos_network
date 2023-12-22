@@ -663,13 +663,11 @@ Map<String, dynamic> _$SalesmanPayoutToJson(SalesmanPayout instance) =>
     };
 
 Salesman _$SalesmanFromJson(Map<String, dynamic> json) => Salesman(
-      name: json['name'] as String,
       code: json['code'] as String,
       payoutAmount: json['payoutAmount'] as int,
     );
 
 Map<String, dynamic> _$SalesmanToJson(Salesman instance) => <String, dynamic>{
-      'name': instance.name,
       'code': instance.code,
       'payoutAmount': instance.payoutAmount,
     };
