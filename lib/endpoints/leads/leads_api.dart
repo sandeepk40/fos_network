@@ -103,8 +103,8 @@ abstract class LeadsApi {
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
 
-@POST("collections/v1/conveyance/record-conveyance")
-Future<LocationResp> postUserLocation(
-    {@Header("userId") required String userId,
-    @Body() LocationReq locationReq});
+  @POST("collections/v1/conveyance/record-conveyance")
+  Future<LocationResp> postUserLocation(
+      {@Header("userId") required String userId,
+      @Body() required LocationReq locationReq});
 }
