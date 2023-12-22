@@ -1,7 +1,9 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
+import "models/add_comments_resp.dart";
 import "models/cpc_remarks_resp.dart";
+import "models/sentback_comments_req.dart";
 
 part "cpc_api.g.dart";
 
@@ -11,4 +13,9 @@ abstract class CPCApi {
 
   @GET("{path}")
   Future<CPCRemarksResp> getCPCRemarks({@Path("path") required String path});
+
+  @POST("api/v1/applications/{applicationId}/comments")
+  Future<AddCommentsResp> postSentBackComments(
+      {@Path("applicationId") required String applicationId,
+      @Body() required SentbackCommentsReq commentsBody});
 }
