@@ -51,10 +51,9 @@ abstract class SanctionApi {
   Future<DedupeDetailsResp> selectOfferRequest(
       {@Body() required OfferSelectReq selectReq});
 
-  @POST("customer/api/v1/customers/{customerId}/dedupe/select")
+  @POST("fos/api/v1/sanction/dedupe/proceed")
   Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches(
-      {@Path("customerId") required String customerId,
-      @Body() required SelectedMatchesRequest selectedMatchesRequest});
+      {@Body() required SelectedMatchesRequest selectedMatchesRequest});
 
   @POST("offer/api/v1/offers/{offerId}/repayment-schedule/generate")
   Future<GenerateRepaymentScheduleResp> generateRepaymentSchedule(

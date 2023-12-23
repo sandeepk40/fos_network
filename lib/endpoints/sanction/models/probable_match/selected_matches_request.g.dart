@@ -9,6 +9,22 @@ part of 'selected_matches_request.dart';
 SelectedMatchesRequest _$SelectedMatchesRequestFromJson(
         Map<String, dynamic> json) =>
     SelectedMatchesRequest(
+      applicationId: json['applicationId'] as String,
+      customerId: json['customerId'] as String,
+      posidexRequest: PosidexRequest.fromJson(
+          json['posidexRequest'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$SelectedMatchesRequestToJson(
+        SelectedMatchesRequest instance) =>
+    <String, dynamic>{
+      'applicationId': instance.applicationId,
+      'customerId': instance.customerId,
+      'posidexRequest': instance.posidexRequest,
+    };
+
+PosidexRequest _$PosidexRequestFromJson(Map<String, dynamic> json) =>
+    PosidexRequest(
       selectedCustomerMatches:
           (json['selectedCustomerMatches'] as List<dynamic>)
               .map((e) => e as String)
@@ -16,8 +32,7 @@ SelectedMatchesRequest _$SelectedMatchesRequestFromJson(
       comment: json['comment'] as String,
     );
 
-Map<String, dynamic> _$SelectedMatchesRequestToJson(
-        SelectedMatchesRequest instance) =>
+Map<String, dynamic> _$PosidexRequestToJson(PosidexRequest instance) =>
     <String, dynamic>{
       'selectedCustomerMatches': instance.selectedCustomerMatches,
       'comment': instance.comment,
