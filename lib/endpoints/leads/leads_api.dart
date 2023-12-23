@@ -106,5 +106,5 @@ abstract class LeadsApi {
 @POST("collections/v1/conveyance/record-conveyance")
 Future<LocationResp> postUserLocation(
     {@Header("userId") required String userId,
-    @Body() LocationReq locationReq});
+    @Body() required LocationReq locationReq});
 }
