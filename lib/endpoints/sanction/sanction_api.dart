@@ -6,6 +6,7 @@ import "../leads/models/dedupe_details_resp.dart";
 import "../leads/models/no_offer_req.dart";
 import "../leads/models/no_offer_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
+import "models/deviations_and_conditions_change_req.dart";
 import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
@@ -30,7 +31,7 @@ abstract class SanctionApi {
   Future<ChangeRequestResp> changeRequest(
       @Path("offerId") String offerId,
       @Path("applicationId") String applicationId,
-      @Body() Map<String, dynamic> changeRequest);
+      @Body() DeviationsAndCondtionsChangeReq request);
 
   @POST("offer/api/v1/offers/{offerId}/insurance")
   Future<MlsResp> saveMlsFormData(

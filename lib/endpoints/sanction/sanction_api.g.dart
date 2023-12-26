@@ -47,13 +47,13 @@ class _SanctionApi implements SanctionApi {
   Future<ChangeRequestResp> changeRequest(
     String offerId,
     String applicationId,
-    Map<String, dynamic> changeRequest,
+    DeviationsAndCondtionsChangeReq request,
   ) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(changeRequest);
+    _data.addAll(request.toJson());
     final _result = await _dio
         .fetch<Map<String, dynamic>>(_setStreamType<ChangeRequestResp>(Options(
       method: 'POST',
