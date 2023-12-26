@@ -42,7 +42,7 @@ abstract class KycApi {
 
   @POST("kyc/api/v1/documentMask")
   Future<MaskedAadhaarResp> maskAadhaarDocument(
-      {@Body() required MaskAadhaarReq maskAadhaarReq});
+      {@Body() required MaskAadhaarReq? maskAadhaarReq});
 
 //TODO : pegasus - revisit CKYC
 // @POST("api/v1/l2d/kyc/{leadId}")

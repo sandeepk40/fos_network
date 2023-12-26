@@ -167,12 +167,13 @@ class _KycApi implements KycApi {
 
   @override
   Future<MaskedAadhaarResp> maskAadhaarDocument(
-      {required MaskAadhaarReq maskAadhaarReq}) async {
+      {MaskAadhaarReq? maskAadhaarReq}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(maskAadhaarReq.toJson());
+    _data.addAll(maskAadhaarReq?.toJson() ?? <String, dynamic>{});
     final _result = await _dio
         .fetch<Map<String, dynamic>>(_setStreamType<MaskedAadhaarResp>(Options(
       method: 'POST',
