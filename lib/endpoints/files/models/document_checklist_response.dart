@@ -47,11 +47,15 @@ class GetUploadedDocumentsData {
   @JsonKey(name: "docId")
   final String? docId;
 
+  @JsonKey(name: "isCPCSendBack")
+  final bool? isCPCSendBack;
+
   GetUploadedDocumentsData(
       {required this.docReferenceId,
       required this.docId,
       this.docImageName,
-      this.extension});
+      this.extension,
+      this.isCPCSendBack});
 
   factory GetUploadedDocumentsData.fromJson(Map<String, dynamic> json) =>
       _$GetUploadedDocumentsDataFromJson(json);

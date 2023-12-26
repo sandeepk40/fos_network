@@ -699,6 +699,7 @@ LeadTabFields _$LeadTabFieldsFromJson(Map<String, dynamic> json) =>
               ?.map((e) => e as Object)
               .toList() ??
           const [],
+      masterCode: json['masterCode'] as String? ?? "",
       defaultSubOption: json['defaultSubOption'],
       isChecked: json['isChecked'] as bool? ?? false,
       isVerified: json['isVerified'] as bool? ?? false,
@@ -723,6 +724,7 @@ Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
       'validation': instance.validation,
       'options': instance.options,
       'defaultOption': instance.defaultOption,
+      'masterCode': instance.masterCode,
       'subOptions': instance.subOptions,
       'defaultSubOption': instance.defaultSubOption,
       'isChecked': instance.isChecked,

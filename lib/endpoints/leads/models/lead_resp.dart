@@ -1024,6 +1024,9 @@ class LeadTabFields {
   @JsonKey(name: "defaultOption")
   late Object? defaultOption;
 
+  @JsonKey(name: "masterCode")
+  late String masterCode = "";
+
   @JsonKey(name: "subOptions")
   late List<Object> subOptions = [];
 
@@ -1059,6 +1062,7 @@ class LeadTabFields {
     this.options = const [],
     this.defaultOption,
     this.subOptions = const [],
+    this.masterCode = "",
     this.defaultSubOption,
     this.isChecked = false,
     this.isVerified = false,
