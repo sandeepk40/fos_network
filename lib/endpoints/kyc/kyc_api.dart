@@ -5,6 +5,8 @@ import "../consent/models/get_document_from_url_resp.dart";
 import "model/kyc_accept_resp.dart";
 import "model/kyc_loan_application_req.dart";
 import "model/kyc_resp.dart";
+import "model/mask_aadhaar_req.dart";
+import "model/masked_aadhaar_resp.dart";
 import "model/nsdl_resp.dart";
 import "model/ocr_req.dart";
 import "model/ocr_resp.dart";
@@ -37,6 +39,10 @@ abstract class KycApi {
   @GET("{path}")
   Future<GetUploadedDocumentResp> getKYCDocument(
       {@Path("path") required String path});
+
+  @POST("kyc/api/v1/documentMask")
+  Future<MaskedAadhaarResp> maskAadhaarDocument(
+      {@Body() required MaskAadhaarReq maskAadhaarReq});
 
 //TODO : pegasus - revisit CKYC
 // @POST("api/v1/l2d/kyc/{leadId}")
