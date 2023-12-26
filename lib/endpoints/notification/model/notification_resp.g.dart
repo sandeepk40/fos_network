@@ -41,6 +41,7 @@ Datum _$DatumFromJson(Map<String, dynamic> json) => Datum(
       isRead: json['isRead'] as bool,
       isActionAble: json['isActionAble'] as bool,
       timeElapsed: json['timeElapsed'] as String,
+      userId: json['userId'] as String,
     );
 
 Map<String, dynamic> _$DatumToJson(Datum instance) => <String, dynamic>{
@@ -59,4 +60,5 @@ Map<String, dynamic> _$DatumToJson(Datum instance) => <String, dynamic>{
       'isRead': instance.isRead,
       'isActionAble': instance.isActionAble,
       'timeElapsed': instance.timeElapsed,
+      'userId': instance.userId
     };

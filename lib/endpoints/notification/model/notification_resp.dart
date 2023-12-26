@@ -28,6 +28,8 @@ class NotificationResp {
 
 @JsonSerializable()
 class Datum {
+  @JsonKey(name: "userId")
+  final String userId;
   @JsonKey(name: "notificationId")
   final String notificationId;
   @JsonKey(name: "leadId")
@@ -60,6 +62,7 @@ class Datum {
   final String timeElapsed;
 
   Datum({
+    required this.userId,
     required this.notificationId,
     required this.leadId,
     required this.applicantId,
