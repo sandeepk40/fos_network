@@ -35,7 +35,7 @@ class ErrorInterceptor extends Interceptor {
         errorResponse = PayloadDecrypter(
                     aesKey: err.requestOptions.extra[AES_KEY])
                 .decryptPayload(
-                    payload: err.response?.data?["responseEncryptedData"]) ??
+                    payload: err.response?.data?["responseEncryptedData"] ?? "") ??
             {};
         Logger.log(
             level: FOSLogLevel.error,
