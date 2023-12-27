@@ -109,6 +109,8 @@ class DedupeMatch {
   final String? dedupeType;
   @JsonKey(name: "selected")
   final bool? selected;
+  @JsonKey(name: "exposure")
+  final List<Exposure>? exposure;
 
   DedupeMatch(
       this.id,
@@ -125,6 +127,7 @@ class DedupeMatch {
       this.numberOfCustomerMatch,
       this.totalMatchCount,
       this.delinquencyFlag,
+      this.exposure,
       this.selected,
       this.dedupeType);
 
@@ -146,6 +149,7 @@ class DedupeMatch {
           permanentAddress == other.permanentAddress &&
           contractNumber == other.contractNumber &&
           selected == other.selected &&
+          exposure == other.exposure &&
           matchType == other.matchType;
 
   @override
@@ -164,10 +168,71 @@ class DedupeMatch {
       contractNumber.hashCode ^
       numberOfCustomerMatch.hashCode ^
       totalMatchCount.hashCode ^
+      exposure.hashCode ^
       permanentAddress.hashCode;
 
   factory DedupeMatch.fromJson(Map<String, dynamic> json) =>
       _$DedupeMatchFromJson(json);
 
   Map<String, dynamic> toJson() => _$DedupeMatchToJson(this);
+}
+
+@JsonSerializable()
+class Exposure {
+  @JsonKey(name: "branch")
+  final String? branch;
+  @JsonKey(name: "state")
+  final String? state;
+  @JsonKey(name: "npa")
+  final String? npa;
+  @JsonKey(name: "contractStatus")
+  final String? contractStatus;
+  @JsonKey(name: "totalReceivable")
+  final String? totalReceivable;
+  @JsonKey(name: "outstandingAmount")
+  final String? outstandingAmount;
+  @JsonKey(name: "ageing")
+  final String? ageing;
+  @JsonKey(name: "maxAgeTenure")
+  final String? maxAgeTenure;
+
+  Exposure(
+      this.branch,
+      this.state,
+      this.npa,
+      this.contractStatus,
+      this.totalReceivable,
+      this.outstandingAmount,
+      this.ageing,
+      this.maxAgeTenure);
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Exposure &&
+          runtimeType == other.runtimeType &&
+          branch == other.branch &&
+          state == other.state &&
+          npa == other.npa &&
+          contractStatus == other.contractStatus &&
+          outstandingAmount == other.outstandingAmount &&
+          totalReceivable == other.totalReceivable &&
+          maxAgeTenure == other.maxAgeTenure &&
+          ageing == other.ageing;
+
+  @override
+  int get hashCode =>
+      branch.hashCode ^
+      state.hashCode ^
+      npa.hashCode ^
+      totalReceivable.hashCode ^
+      outstandingAmount.hashCode ^
+      ageing.hashCode ^
+      maxAgeTenure.hashCode ^
+      contractStatus.hashCode;
+
+  factory Exposure.fromJson(Map<String, dynamic> json) =>
+      _$ExposureFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ExposureToJson(this);
 }

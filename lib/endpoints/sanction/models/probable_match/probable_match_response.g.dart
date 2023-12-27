@@ -51,6 +51,9 @@ DedupeMatch _$DedupeMatchFromJson(Map<String, dynamic> json) => DedupeMatch(
       json['numberOfCustomerMatch'] as String?,
       json['totalMatchCount'] as String?,
       json['delinquencyFlag'] as bool,
+      (json['exposure'] as List<dynamic>?)
+          ?.map((e) => Exposure.fromJson(e as Map<String, dynamic>))
+          .toList(),
       json['selected'] as bool?,
       json['dedupeType'] as String?,
     );
@@ -73,4 +76,27 @@ Map<String, dynamic> _$DedupeMatchToJson(DedupeMatch instance) =>
       'delinquencyFlag': instance.delinquencyFlag,
       'dedupeType': instance.dedupeType,
       'selected': instance.selected,
+      'exposure': instance.exposure,
+    };
+
+Exposure _$ExposureFromJson(Map<String, dynamic> json) => Exposure(
+      json['branch'] as String?,
+      json['state'] as String?,
+      json['npa'] as String?,
+      json['contractStatus'] as String?,
+      json['totalReceivable'] as String?,
+      json['outstandingAmount'] as String?,
+      json['ageing'] as String?,
+      json['maxAgeTenure'] as String?,
+    );
+
+Map<String, dynamic> _$ExposureToJson(Exposure instance) => <String, dynamic>{
+      'branch': instance.branch,
+      'state': instance.state,
+      'npa': instance.npa,
+      'contractStatus': instance.contractStatus,
+      'totalReceivable': instance.totalReceivable,
+      'outstandingAmount': instance.outstandingAmount,
+      'ageing': instance.ageing,
+      'maxAgeTenure': instance.maxAgeTenure,
     };
