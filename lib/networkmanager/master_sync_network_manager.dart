@@ -17,16 +17,16 @@ class MasterSyncDioClient {
 
   MasterSyncDioClient._internal() {
     var cfg = Config.manager;
-    late String baseUrl;
+    final String baseUrl =
+        cfg.getStringConfig(key: ConfigKeys.staticMasterBaseUrl);
 
-    baseUrl = cfg.get(ConfigKeys.staticMasterBaseUrl);
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
         connectTimeout: Duration(
-            milliseconds: int.parse(cfg.get(ConfigKeys.connectTimeOut))),
+            milliseconds: cfg.getIntConfig(key: ConfigKeys.connectTimeOut)),
         receiveTimeout: Duration(
-            milliseconds: int.parse(cfg.get(ConfigKeys.receiveTimeOut))),
+            milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
 

@@ -19,12 +19,15 @@ class SSOAuthImpl implements SSOAuth {
   @override
   Future<Uri> launchURL() async {
     var uuid = Uuid();
-    final clientId = _config.get(ConfigKeys.clientId);
-    final redirectUri = _config.get(ConfigKeys.loginRedirectUri);
-    final state = _config.get(ConfigKeys.loginState);
-    final nonce = uuid.v4();
-    final url = _config.get(ConfigKeys.apigeeUatHostName);
-    final endpoint = _config.get(ConfigKeys.apigeeEndPoint);
+    final String clientId = _config.getStringConfig(key: ConfigKeys.clientId);
+    final String redirectUri =
+        _config.getStringConfig(key: ConfigKeys.loginRedirectUri);
+    final String state = _config.getStringConfig(key: ConfigKeys.loginState);
+    final String nonce = uuid.v4();
+    final String url =
+        _config.getStringConfig(key: ConfigKeys.apigeeUatHostName);
+    final String endpoint =
+        _config.getStringConfig(key: ConfigKeys.apigeeEndPoint);
 
     final ssoUrl = Uri.https(
       url,

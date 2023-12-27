@@ -35,7 +35,7 @@ dependencies:
   config:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-config.git
-      version: 1.0.1
+      version: 1.0.2
   logger:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-logger.git

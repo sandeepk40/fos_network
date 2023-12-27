@@ -2,7 +2,6 @@ import "dart:io";
 
 import "package:dio/dio.dart";
 import "package:flutter/material.dart";
-import "package:flutter_dotenv/flutter_dotenv.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:http_mock_adapter/http_mock_adapter.dart";
 import "package:logger/logger.dart";
@@ -33,9 +32,6 @@ void main() {
     const testMockAuth = "./test/authorization";
     initHiveUsingPath(testMockAuth);
     await createBox("mm-fsl_local");
-    dotenv.testLoad(
-        fileInput:
-            File("test/authentication/apigee/test.env").readAsStringSync());
     storage = MockStorage();
     uuid = MockUuid();
     authorizationInterceptor =

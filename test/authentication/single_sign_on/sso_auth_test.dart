@@ -1,6 +1,5 @@
 import "dart:io";
 
-import "package:flutter_dotenv/flutter_dotenv.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:network/authentication/single_sign_on/sso_auth.dart";
 
@@ -11,9 +10,6 @@ void main() {
 
   setUpAll(() {
     ssoAuth = SSOAuthImpl();
-    dotenv.testLoad(
-        fileInput: File("test/authentication/single_sign_on/test.env")
-            .readAsStringSync());
   });
 
   test("should generate correct launch url", () async {
@@ -22,7 +18,7 @@ void main() {
     int len = url.length;
     final urlWithoutNonce = url.substring(0, len - 36);
     final expectedURL =
-        "https://www.example.com/path/sub_path/v1/authorize?client_id=SOME_CLIENT_ID&redirect_uri=myApp%3A%2F%2Fsuccess-callback&response_type=code&state=login_state&scope=openid%2Bprofile%2Boffline_access&nonce=";
+        "https://api-uat.mmfsl.com/oauth/oidc/v1/authorize?client_id=sample_client_id&redirect_uri=mffos%3D%2F%2Flogin-callback&response_type=code&state=430qmnt&scope=openid%2Bprofile%2Boffline_access&nonce=";
     expect(urlWithoutNonce, expectedURL);
   });
 

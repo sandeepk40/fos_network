@@ -27,18 +27,21 @@ class ApigeeAuthImpl implements ApigeeAuth {
   final String _clientId;
   final String _clientSecret;
   final String _hostName;
-  final String _authExpiryBuffer;
+  final int _authExpiryBuffer;
   final ApigeeAuthStorage _apigeeAuthStorage;
   final Storage _sharedPreference;
   late Dio _dio;
   late UserInfoModel userInfoModel;
+
   ApigeeAuthImpl()
       : _apigeeAuthStorage = ApigeeAuthStorageImpl(Storage.secureManager),
-        _clientId = Config.manager.get(ConfigKeys.clientId),
-        _clientSecret = Config.manager.get(ConfigKeys.clientSecret),
+        _clientId = Config.manager.getStringConfig(key: ConfigKeys.clientId),
+        _clientSecret =
+            Config.manager.getStringConfig(key: ConfigKeys.clientSecret),
         _authExpiryBuffer =
-            Config.manager.get(ConfigKeys.authTokenExpiryBuffer),
-        _hostName = Config.manager.get(ConfigKeys.apigeeHostName),
+            Config.manager.getIntConfig(key: ConfigKeys.authTokenExpiryBuffer),
+        _hostName =
+            Config.manager.getStringConfig(key: ConfigKeys.apigeeHostName),
         _sharedPreference = Storage.localManager {
     final baseOptions = BaseOptions(baseUrl: _hostName);
     _dio = Dio(baseOptions);
@@ -47,8 +50,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   @override
   Future<bool> get isLoggedIn async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    int expiryBuffer = int.parse(_authExpiryBuffer);
-    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: expiryBuffer)) {
+    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: _authExpiryBuffer)) {
       return true;
     }
     if (apigeeAuthModel.isRefreshTokenValid) {
@@ -69,8 +71,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   @override
   Future<String?> get accessToken async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    int expiryBuffer = int.parse(_authExpiryBuffer);
-    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: expiryBuffer)) {
+    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: _authExpiryBuffer)) {
       return apigeeAuthModel.accessToken;
     }
     if (apigeeAuthModel.isRefreshTokenValid) {
