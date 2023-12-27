@@ -12,7 +12,7 @@ class NotificationResp {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  List<Datum>? data;
+  List<NotificationData>? data;
 
   NotificationResp({
     required this.status,
@@ -27,7 +27,7 @@ class NotificationResp {
 }
 
 @JsonSerializable()
-class Datum {
+class NotificationData {
   @JsonKey(name: "userId")
   final String userId;
   @JsonKey(name: "notificationId")
@@ -61,7 +61,7 @@ class Datum {
   @JsonKey(name: "timeElapsed")
   final String timeElapsed;
 
-  Datum({
+  NotificationData({
     required this.userId,
     required this.notificationId,
     required this.leadId,
@@ -80,7 +80,7 @@ class Datum {
     required this.timeElapsed,
   });
 
-  factory Datum.fromJson(Map<String, dynamic> json) => _$DatumFromJson(json);
+  factory NotificationData.fromJson(Map<String, dynamic> json) => _$NotificationDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DatumToJson(this);
+  Map<String, dynamic> toJson() => _$NotificationDataToJson(this);
 }

@@ -10,7 +10,7 @@ NotificationResp _$NotificationRespFromJson(Map<String, dynamic> json) =>
     NotificationResp(
       status: json['status'] as String,
       data: (json['data'] as List<dynamic>?)
-          ?.map((e) => Datum.fromJson(e as Map<String, dynamic>))
+          ?.map((e) => NotificationData.fromJson(e as Map<String, dynamic>))
           .toList(),
       errorResponse: json['errorResponse'] == null
           ? null
@@ -25,7 +25,8 @@ Map<String, dynamic> _$NotificationRespToJson(NotificationResp instance) =>
       'data': instance.data,
     };
 
-Datum _$DatumFromJson(Map<String, dynamic> json) => Datum(
+NotificationData _$NotificationDataFromJson(Map<String, dynamic> json) =>
+    NotificationData(
       userId: json['userId'] as String,
       notificationId: json['notificationId'] as String,
       leadId: json['leadId'] as String,
@@ -44,7 +45,8 @@ Datum _$DatumFromJson(Map<String, dynamic> json) => Datum(
       timeElapsed: json['timeElapsed'] as String,
     );
 
-Map<String, dynamic> _$DatumToJson(Datum instance) => <String, dynamic>{
+Map<String, dynamic> _$NotificationDataToJson(NotificationData instance) =>
+    <String, dynamic>{
       'userId': instance.userId,
       'notificationId': instance.notificationId,
       'leadId': instance.leadId,
