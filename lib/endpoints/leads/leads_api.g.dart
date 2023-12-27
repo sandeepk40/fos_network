@@ -424,7 +424,7 @@ class _LeadsApi implements LeadsApi {
     )
             .compose(
               _dio.options,
-              'Path',
+              'conveyance/record-conveyance',
               queryParameters: queryParameters,
               data: _data,
             )

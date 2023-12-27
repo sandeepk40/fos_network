@@ -26,6 +26,7 @@ Map<String, dynamic> _$NotificationRespToJson(NotificationResp instance) =>
     };
 
 Datum _$DatumFromJson(Map<String, dynamic> json) => Datum(
+      userId: json['userId'] as String,
       notificationId: json['notificationId'] as String,
       leadId: json['leadId'] as String,
       applicantId: json['applicantId'] as String,
@@ -41,10 +42,10 @@ Datum _$DatumFromJson(Map<String, dynamic> json) => Datum(
       isRead: json['isRead'] as bool,
       isActionAble: json['isActionAble'] as bool,
       timeElapsed: json['timeElapsed'] as String,
-      userId: json['userId'] as String,
     );
 
 Map<String, dynamic> _$DatumToJson(Datum instance) => <String, dynamic>{
+      'userId': instance.userId,
       'notificationId': instance.notificationId,
       'leadId': instance.leadId,
       'applicantId': instance.applicantId,
@@ -60,5 +61,4 @@ Map<String, dynamic> _$DatumToJson(Datum instance) => <String, dynamic>{
       'isRead': instance.isRead,
       'isActionAble': instance.isActionAble,
       'timeElapsed': instance.timeElapsed,
-      'userId': instance.userId
     };
