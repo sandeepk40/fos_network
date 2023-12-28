@@ -405,34 +405,6 @@ class _LeadsApi implements LeadsApi {
     return value;
   }
 
-  @override
-  Future<LocationResp> postUserLocation({
-    required String userId,
-    required LocationReq locationReq,
-  }) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{r'userId': userId};
-    _headers.removeWhere((k, v) => v == null);
-    final _data = <String, dynamic>{};
-    _data.addAll(locationReq.toJson());
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<LocationResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'conveyance/record-conveyance',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = LocationResp.fromJson(_result.data!);
-    return value;
-  }
-
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
