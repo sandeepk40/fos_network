@@ -529,7 +529,7 @@ class TileDetails {
   @JsonKey(name: "documentURL")
   late String documentURL;
 
-  @JsonKey(name: "subtitle")
+  @JsonKey(name: "subTitle")
   late String subtitle;
 
   @JsonKey(name: "documentType")
