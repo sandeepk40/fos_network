@@ -16,6 +16,8 @@ import "models/probable_match/selected_matches_response.dart";
 import "models/repayment/generate_repayment_schedule_req.dart";
 import "models/repayment/generate_repayment_schedule_resp.dart";
 import "models/repayment/repayment_resp.dart";
+import "models/reset_sanction_status_req.dart";
+import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
 import "models/user_application_details_res.dart";
 
@@ -76,5 +78,10 @@ abstract class SanctionApi {
   @GET("loan/api/v1/applications/{applicationId}")
   Future<UserApplicationDetailsResp> getUserApplicationDetails({
     @Path("applicationId") required String applicationId,
+  });
+
+  @POST("fos/api/v1/sanction/reset")
+  Future<ResetSanctionStatusRes> resetSanctionStatus({
+    @Body() required ResetSanctionStatusReq resetSanctionStatusReq,
   });
 }
