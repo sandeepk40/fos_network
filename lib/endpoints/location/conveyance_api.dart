@@ -10,7 +10,7 @@ part "conveyance_api.g.dart";
 abstract class LocationApi {
   factory LocationApi(Dio dio) = _LocationApi;
 
-  @POST("conveyance/record-conveyance")
+  @POST("conveyance/pushvisitData")
   Future<LocationResp> postUserLocation(
       {@Header("userId") required String userId,
       @Body() required LocationReq locationReq});
