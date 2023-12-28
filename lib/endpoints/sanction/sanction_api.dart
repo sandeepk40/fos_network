@@ -17,6 +17,7 @@ import "models/repayment/generate_repayment_schedule_req.dart";
 import "models/repayment/generate_repayment_schedule_resp.dart";
 import "models/repayment/repayment_resp.dart";
 import "models/sanction_offer_proceed_api_req.dart";
+import "models/user_application_details_res.dart";
 
 part "sanction_api.g.dart";
 
@@ -71,4 +72,9 @@ abstract class SanctionApi {
   @POST("offer/api/v1/offers/select?offerId={offerId}")
   Future<OfferSelectSaveResp> saveSelectOfferId(
       {@Path("offerId") required String id});
+
+  @GET("loan/api/v1/applications/{applicationId}")
+  Future<UserApplicationDetailsResp> getUserApplicationDetails({
+    @Path("applicationId") required String applicationId,
+  });
 }
