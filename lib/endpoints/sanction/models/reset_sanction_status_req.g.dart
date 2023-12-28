@@ -1,0 +1,21 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'reset_sanction_status_req.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ResetSanctionStatusReq _$ResetSanctionStatusReqFromJson(
+        Map<String, dynamic> json) =>
+    ResetSanctionStatusReq(
+      applicationId: json['applicationId'] as String,
+      customerId: json['customerId'] as String,
+    );
+
+Map<String, dynamic> _$ResetSanctionStatusReqToJson(
+        ResetSanctionStatusReq instance) =>
+    <String, dynamic>{
+      'applicationId': instance.applicationId,
+      'customerId': instance.customerId,
+    };
