@@ -74,6 +74,7 @@ class _SanctionApi implements SanctionApi {
   @override
   Future<MlsResp> saveMlsFormData({
     required String offerId,
+    required String applicationId,
     required MlsReq mlsReq,
   }) async {
     const _extra = <String, dynamic>{};
@@ -89,7 +90,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              'offer/api/v1/offers/${offerId}/insurance',
+              'fos/api/v1/application/${applicationId}/offer/${offerId}/insurance',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -118,6 +119,29 @@ class _SanctionApi implements SanctionApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = MlsGetResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<EmiDetailsResp> getEmiDetails({required String applicationId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'applicationId': applicationId};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<EmiDetailsResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'offer/api/v1/offers/repayment-schedule/emi-details',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = EmiDetailsResp.fromJson(_result.data!);
     return value;
   }
 

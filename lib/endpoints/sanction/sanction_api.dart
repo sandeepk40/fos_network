@@ -13,6 +13,7 @@ import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
+import "models/repayment/emi_details_resp.dart";
 import "models/repayment/generate_repayment_schedule_req.dart";
 import "models/repayment/generate_repayment_schedule_resp.dart";
 import "models/repayment/repayment_resp.dart";
@@ -37,13 +38,18 @@ abstract class SanctionApi {
       @Path("applicationId") String applicationId,
       @Body() DeviationsAndCondtionsChangeReq request);
 
-  @POST("offer/api/v1/offers/{offerId}/insurance")
+  @POST("fos/api/v1/application/{applicationId}/offer/{offerId}/insurance")
   Future<MlsResp> saveMlsFormData(
       {@Path("offerId") required String offerId,
+      @Path("applicationId") required String applicationId,
       @Body() required MlsReq mlsReq});
 
   @GET("offer/api/v1/offers/{offerId}/insurance")
   Future<MlsGetResp> getMlsFormData({@Path("offerId") required String offerId});
+
+  @GET("offer/api/v1/offers/repayment-schedule/emi-details")
+  Future<EmiDetailsResp> getEmiDetails(
+      {@Query("applicationId") required String applicationId});
 
   @POST("offer/api/v1/offers/{offerId}/repayment")
   Future<RepaymentResp> getRepaymentData(
