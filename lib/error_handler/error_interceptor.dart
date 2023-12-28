@@ -32,11 +32,12 @@ class ErrorInterceptor extends Interceptor {
             "${err.requestOptions.uri.toString()}, Response Code: ${err.response?.data.toString()}");
     if (err.requestOptions.extra[AES_KEY] != null) {
       try {
-        errorResponse = PayloadDecrypter(
-                    aesKey: err.requestOptions.extra[AES_KEY])
-                .decryptPayload(
-                    payload: err.response?.data?["responseEncryptedData"] ?? "") ??
-            {};
+        errorResponse =
+            PayloadDecrypter(aesKey: err.requestOptions.extra[AES_KEY])
+                    .decryptPayload(
+                        payload: err.response?.data?["responseEncryptedData"] ??
+                            "") ??
+                {};
         Logger.log(
             level: FOSLogLevel.error,
             module: "NETWORK",

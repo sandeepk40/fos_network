@@ -67,8 +67,8 @@ abstract class SanctionApi {
   @GET("customer/api/v1/customers/{customerId}/dedupe")
   Future<DedupeDetailsResp> getProbableMatches(
       {@Path("customerId") required String customerId});
-  
+
   @POST("offer/api/v1/offers/select?offerId={offerId}")
   Future<OfferSelectSaveResp> saveSelectOfferId(
-  {@Path("offerId") required String id});
+      {@Path("offerId") required String id});
 }

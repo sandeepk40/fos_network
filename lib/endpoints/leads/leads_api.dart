@@ -102,5 +102,4 @@ abstract class LeadsApi {
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
-
 }

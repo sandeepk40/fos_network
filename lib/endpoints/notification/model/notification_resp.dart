@@ -80,7 +80,8 @@ class NotificationData {
     required this.timeElapsed,
   });
 
-  factory NotificationData.fromJson(Map<String, dynamic> json) => _$NotificationDataFromJson(json);
+  factory NotificationData.fromJson(Map<String, dynamic> json) =>
+      _$NotificationDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$NotificationDataToJson(this);
 }

@@ -1,4 +1,3 @@
-
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
@@ -6,7 +5,7 @@ import "../../common/error_response.dart";
 part "offer_select_save_resp.g.dart";
 
 @JsonSerializable()
-class OfferSelectSaveResp{
+class OfferSelectSaveResp {
   @JsonKey(name: "status")
   late String status;
 
