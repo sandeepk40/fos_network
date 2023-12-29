@@ -25,88 +25,89 @@ class ApplicationsResp {
 
   factory ApplicationsResp.fromJson(Map<String, dynamic> json) =>
       _$ApplicationsRespFromJson(json);
+
   Map<String, dynamic> toJson() => _$ApplicationsRespToJson(this);
 }
 
 @JsonSerializable()
 class ApplicationsDetails {
   @JsonKey(name: "leadId")
-  final String leadId;
+  String? leadId;
 
   @JsonKey(name: "firstName")
-  final String? firstName;
+  String? firstName;
 
   @JsonKey(name: "middleName")
-  final String? middleName;
+  String? middleName;
 
   @JsonKey(name: "lastName")
-  final String? lastName;
+  String? lastName;
 
   @JsonKey(name: "mobileNumber")
-  final String mobileNumber;
+  String? mobileNumber;
 
   @JsonKey(name: "constitution")
-  final String constitution;
+  String? constitution;
 
   @JsonKey(name: "emailId")
-  final String? email;
+  String? email;
 
   @JsonKey(name: "userId")
-  final String userid;
+  String? userid;
 
   @JsonKey(name: "applicantId")
-  final String? applicantId;
+  String? applicantId;
 
   @JsonKey(name: "leadStatus")
-  final String leadStatus;
+  String? leadStatus;
 
   @JsonKey(name: "dealerCode")
-  final String dealerCode;
+  String? dealerCode;
 
   @JsonKey(name: "assetCode")
-  final String assetCode;
+  String? assetCode;
 
   @JsonKey(name: "requestedLoanAmount")
-  final int requestedLoanAmount;
+  int? requestedLoanAmount;
 
   @JsonKey(name: "applicationId")
-  final String? applicationId;
+  String? applicationId;
 
   @JsonKey(name: "applicationStatus")
-  final String? applicationStatus;
+  String? applicationStatus;
 
   @JsonKey(name: "applicationCreatedOn")
-  final int? applicationCreatedOn;
+  int? applicationCreatedOn;
 
   @JsonKey(name: "createdAt")
-  final int createdAt;
+  int? createdAt;
 
   @JsonKey(name: "updatedAt")
-  final int updatedAt;
+  int? updatedAt;
 
   @JsonKey(name: "contractType")
-  final String? contractType;
+  String? contractType;
 
   @JsonKey(name: "vertical")
-  final String? vertical;
+  String? vertical;
 
   @JsonKey(name: "fiIndicator")
-  final bool? fiIndicator;
+  bool? fiIndicator;
 
   ApplicationsDetails({
-    required this.leadId,
-    required this.firstName,
-    required this.middleName,
-    required this.lastName,
-    required this.mobileNumber,
-    required this.constitution,
-    required this.email,
-    required this.userid,
-    required this.applicantId,
-    required this.leadStatus,
-    required this.dealerCode,
-    required this.assetCode,
-    required this.requestedLoanAmount,
+    this.leadId,
+    this.firstName,
+    this.middleName,
+    this.lastName,
+    this.mobileNumber,
+    this.constitution,
+    this.email,
+    this.userid,
+    this.applicantId,
+    this.leadStatus,
+    this.dealerCode,
+    this.assetCode,
+    this.requestedLoanAmount,
     this.applicationId,
     this.applicationStatus,
     this.applicationCreatedOn,
@@ -119,5 +120,6 @@ class ApplicationsDetails {
 
   factory ApplicationsDetails.fromJson(Map<String, dynamic> json) =>
       _$ApplicationsDetailsFromJson(json);
+
   Map<String, dynamic> toJson() => _$ApplicationsDetailsToJson(this);
 }
