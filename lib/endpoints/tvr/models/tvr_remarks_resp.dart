@@ -40,7 +40,7 @@ class TVRRemarks {
   late List<String> notVerified;
 
   @JsonKey(name: "applicantId")
-  late String applicantId;
+  late String? applicantId;
 
   TVRRemarks({required this.notVerified, required this.applicantId});
 

@@ -36,7 +36,7 @@ TVRRemarks _$TVRRemarksFromJson(Map<String, dynamic> json) => TVRRemarks(
       notVerified: (json['notVerified'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
-      applicantId: json['applicantId'] ?? "" as String,
+      applicantId: json['applicantId'] as String?,
     );
 
 Map<String, dynamic> _$TVRRemarksToJson(TVRRemarks instance) =>
