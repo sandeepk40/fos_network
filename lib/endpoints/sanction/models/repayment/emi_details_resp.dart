@@ -1,4 +1,3 @@
-
 import "package:json_annotation/json_annotation.dart";
 
 import "../../../common/error_response.dart";
@@ -14,12 +13,10 @@ class EmiDetailsResp {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  EmiDetailsResp(
-      {required this.status, this.data, this.errorResponse});
+  EmiDetailsResp({required this.status, this.data, this.errorResponse});
 
   factory EmiDetailsResp.fromJson(Map<String, dynamic> json) =>
       _$EmiDetailsRespFromJson(json);
-
 
   Map<String, dynamic> toJson() => _$EmiDetailsRespToJson(this);
 }
@@ -89,7 +86,8 @@ class DataResp {
     required this.installmentType,
   });
 
-  factory DataResp.fromJson(Map<String, dynamic> json) => _$DataRespFromJson(json);
+  factory DataResp.fromJson(Map<String, dynamic> json) =>
+      _$DataRespFromJson(json);
 
   Map<String, dynamic> toJson() => _$DataRespToJson(this);
 }

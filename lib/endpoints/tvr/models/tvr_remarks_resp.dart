@@ -1,23 +1,16 @@
-
-
-
 import "package:json_annotation/json_annotation.dart";
 
 part "tvr_remarks_resp.g.dart";
-
 
 @JsonSerializable()
 class TVRRemarksResp {
   @JsonKey(name: "status")
   late String status;
 
-
   @JsonKey(name: "data")
   late TVRResponseData data;
 
-  TVRRemarksResp(
-      {required this.status,
-      required this.data});
+  TVRRemarksResp({required this.status, required this.data});
 
   factory TVRRemarksResp.fromJson(Map<String, dynamic> json) =>
       _$TVRRemarksRespFromJson(json);
@@ -32,7 +25,6 @@ class TVRResponseData {
 
   @JsonKey(name: "date")
   late String date;
-
 
   TVRResponseData({required this.tvrRemarks, required this.date});
 
