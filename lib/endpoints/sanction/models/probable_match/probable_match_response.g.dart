@@ -88,6 +88,7 @@ Exposure _$ExposureFromJson(Map<String, dynamic> json) => Exposure(
       json['outstandingAmount'] as String?,
       json['ageing'] as String?,
       json['maxAgeTenure'] as String?,
+      json['contractNumber'] as String?,
     );
 
 Map<String, dynamic> _$ExposureToJson(Exposure instance) => <String, dynamic>{
@@ -99,4 +100,5 @@ Map<String, dynamic> _$ExposureToJson(Exposure instance) => <String, dynamic>{
       'outstandingAmount': instance.outstandingAmount,
       'ageing': instance.ageing,
       'maxAgeTenure': instance.maxAgeTenure,
+      'contractNumber': instance.contractNumber,
     };

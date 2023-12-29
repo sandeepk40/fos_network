@@ -195,6 +195,8 @@ class Exposure {
   final String? ageing;
   @JsonKey(name: "maxAgeTenure")
   final String? maxAgeTenure;
+  @JsonKey(name: "contractNumber")
+  final String? contractNumber;
 
   Exposure(
       this.branch,
@@ -204,7 +206,8 @@ class Exposure {
       this.totalReceivable,
       this.outstandingAmount,
       this.ageing,
-      this.maxAgeTenure);
+      this.maxAgeTenure,
+      this.contractNumber);
 
   @override
   bool operator ==(Object other) =>
