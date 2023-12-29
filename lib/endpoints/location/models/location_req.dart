@@ -5,10 +5,10 @@ part "location_req.g.dart";
 @JsonSerializable()
 class LocationReq {
   @JsonKey(name: "longitude")
-  late double long;
+  late double longitude;
 
   @JsonKey(name: "latitude")
-  late double lat;
+  late double latitude;
 
   @JsonKey(name: "eventType")
   late String eventType;
@@ -20,8 +20,8 @@ class LocationReq {
   late String visitStatus;
 
   LocationReq(
-      {required this.lat,
-      required this.long,
+      {required this.latitude,
+      required this.longitude,
       required this.eventType,
       required this.locationId,
       required this.visitStatus});
@@ -36,16 +36,16 @@ class LocationReq {
       identical(this, other) ||
       other is LocationReq &&
           runtimeType == other.runtimeType &&
-          lat == other.lat &&
-          long == other.long &&
+          latitude == other.latitude &&
+          longitude == other.longitude &&
           eventType == other.eventType &&
           locationId == other.locationId &&
           visitStatus == other.visitStatus;
 
   @override
   int get hashCode =>
-      lat.hashCode ^
-      long.hashCode ^
+      latitude.hashCode ^
+      longitude.hashCode ^
       eventType.hashCode ^
       visitStatus.hashCode ^
       locationId.hashCode;

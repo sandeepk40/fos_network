@@ -7,8 +7,8 @@ part of 'location_req.dart';
 // **************************************************************************
 
 LocationReq _$LocationReqFromJson(Map<String, dynamic> json) => LocationReq(
-      lat: (json['latitude'] as num).toDouble(),
-      long: (json['longitude'] as num).toDouble(),
+      latitude: (json['latitude'] as num).toDouble(),
+      longitude: (json['longitude'] as num).toDouble(),
       eventType: json['eventType'] as String,
       locationId: json['locationId'] as int,
       visitStatus: json['visitStatus'] as String,
@@ -16,8 +16,8 @@ LocationReq _$LocationReqFromJson(Map<String, dynamic> json) => LocationReq(
 
 Map<String, dynamic> _$LocationReqToJson(LocationReq instance) =>
     <String, dynamic>{
-      'longitude': instance.long,
-      'latitude': instance.lat,
+      'longitude': instance.longitude,
+      'latitude': instance.latitude,
       'eventType': instance.eventType,
       'locationId': instance.locationId,
       'visitStatus': instance.visitStatus,

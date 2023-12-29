@@ -19,7 +19,7 @@ class _LocationApi implements LocationApi {
   String? baseUrl;
 
   @override
-  Future<LocationResp> postUserLocation({
+  Future<LocationResponse> postUserLocation({
     required String userId,
     required LocationReq locationReq,
   }) async {
@@ -30,7 +30,7 @@ class _LocationApi implements LocationApi {
     final _data = <String, dynamic>{};
     _data.addAll(locationReq.toJson());
     final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<LocationResp>(Options(
+        .fetch<Map<String, dynamic>>(_setStreamType<LocationResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -42,7 +42,7 @@ class _LocationApi implements LocationApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = LocationResp.fromJson(_result.data!);
+    final value = LocationResponse.fromJson(_result.data!);
     return value;
   }
 

@@ -4,7 +4,7 @@ import "../../common/error_response.dart";
 part "location_resp.g.dart";
 
 @JsonSerializable()
-class LocationResp {
+class LocationResponse {
   @JsonKey(name: "status")
   late String status;
 
@@ -14,10 +14,10 @@ class LocationResp {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  LocationResp({required this.status, this.errorCode = "", this.errorResponse});
+  LocationResponse({required this.status, this.errorCode = "", this.errorResponse});
 
-  factory LocationResp.fromJson(Map<String, dynamic> json) =>
-      _$LocationRespFromJson(json);
+  factory LocationResponse.fromJson(Map<String, dynamic> json) =>
+      _$LocationResponseFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LocationRespToJson(this);
+  Map<String, dynamic> toJson() => _$LocationResponseToJson(this);
 }

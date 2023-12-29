@@ -11,7 +11,7 @@ abstract class LocationApi {
   factory LocationApi(Dio dio) = _LocationApi;
 
   @POST("conveyance/pushvisitData")
-  Future<LocationResp> postUserLocation(
+  Future<LocationResponse> postUserLocation(
       {@Header("userId") required String userId,
       @Body() required LocationReq locationReq});
 }

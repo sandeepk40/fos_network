@@ -6,7 +6,8 @@ part of 'location_resp.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-LocationResp _$LocationRespFromJson(Map<String, dynamic> json) => LocationResp(
+LocationResponse _$LocationResponseFromJson(Map<String, dynamic> json) =>
+    LocationResponse(
       status: json['status'] as String,
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorMessages'] == null
@@ -15,7 +16,7 @@ LocationResp _$LocationRespFromJson(Map<String, dynamic> json) => LocationResp(
               json['errorMessages'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$LocationRespToJson(LocationResp instance) =>
+Map<String, dynamic> _$LocationResponseToJson(LocationResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
       'errorCode': instance.errorCode,
