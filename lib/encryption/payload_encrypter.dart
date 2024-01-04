@@ -5,9 +5,10 @@ import "dart:typed_data";
 import "package:basic_utils/basic_utils.dart";
 import "package:convert/convert.dart";
 import "package:crypto/crypto.dart" as crypto;
+import "package:encrypt/encrypt.dart" as encrypt;
 import "package:encrypt/encrypt.dart";
+import "package:flutter/material.dart";
 import "package:logger/logger.dart";
-import "package:meta/meta.dart";
 import "package:pointycastle/asymmetric/pkcs1.dart";
 import "package:pointycastle/asymmetric/rsa.dart";
 
@@ -55,8 +56,8 @@ class PayloadEncrypter {
       newAesKey = newAesKey + res[i];
     }
 
-    Key key = Key.fromUtf8(newAesKey);
-    final encrypter = Encrypter(AES(key, mode: AESMode.cbc));
+    encrypt.Key key = encrypt.Key.fromUtf8(newAesKey);
+    final encrypter = encrypt.Encrypter(AES(key, mode: AESMode.cbc));
     String jsonString = json.encode(payload);
     final encrypted = encrypter.encrypt(jsonString, iv: _iv);
     Logger.log(

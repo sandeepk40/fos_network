@@ -17,7 +17,7 @@ class DioClient {
   static late Dio _dio;
 
   factory DioClient() {
-    if (_dioClient == null) _dioClient = DioClient._internal();
+    _dioClient ??= DioClient._internal();
     return _dioClient!;
   }
 

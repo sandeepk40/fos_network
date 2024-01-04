@@ -74,7 +74,7 @@ void main() {
     setUp(() {
       dioAdapter.onGet(
         path,
-        (server) => null,
+        (server) => {},
       );
     });
 

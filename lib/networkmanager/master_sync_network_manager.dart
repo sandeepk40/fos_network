@@ -11,7 +11,7 @@ class MasterSyncDioClient {
   static late Dio _dio;
 
   factory MasterSyncDioClient() {
-    if (_dioClient == null) _dioClient = MasterSyncDioClient._internal();
+    _dioClient ??= MasterSyncDioClient._internal();
     return _dioClient!;
   }
 

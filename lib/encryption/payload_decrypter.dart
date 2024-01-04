@@ -1,11 +1,10 @@
 import "dart:convert";
+import "dart:isolate";
 import "dart:typed_data";
 
 import "package:convert/convert.dart";
-import "package:encrypt/encrypt.dart";
 import "package:crypto/crypto.dart" as crypto;
-import "dart:isolate";
-
+import "package:encrypt/encrypt.dart";
 import "package:flutter/cupertino.dart" as cupertino;
 
 class PayloadDecrypter {

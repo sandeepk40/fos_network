@@ -1,8 +1,9 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
+
 import "../files/models/document_checklist_response.dart";
-import "models/cpv_wavier_resp.dart";
 import "../leads/models/lead_resp.dart";
+import "models/cpv_wavier_resp.dart";
 import "models/submit_cpv_resp.dart";
 
 part "cpv_api.g.dart";

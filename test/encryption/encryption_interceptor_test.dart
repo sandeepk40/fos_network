@@ -25,7 +25,7 @@ void main() {
     WidgetsFlutterBinding.ensureInitialized();
     Logger.setLoggerMock();
     encryptionInterceptor = EncryptionInterceptor(
-        rsaKey: PUBLIC_KEY_STRING, analytics: MockFirebaseAnalytics());
+        rsaKey: publicKeyString, analytics: MockFirebaseAnalytics());
     dio = Dio(BaseOptions());
     dio.interceptors.add(encryptionInterceptor);
     dio.interceptors.add(ErrorInterceptor(analytics: MockFirebaseAnalytics()));

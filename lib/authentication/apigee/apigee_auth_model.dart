@@ -8,15 +8,13 @@ class ApigeeAuthModel {
   late DateTime refreshTokenExpiry;
 
   ApigeeAuthModel.fromSecureStorage(
-      {required String accessToken,
+      {required this.accessToken,
       required String accessTokenExpiryInMs,
-      required String refreshToken,
+      required this.refreshToken,
       required String refreshTokenExpiryInMs}) {
-    this.accessToken = accessToken;
     accessTokenExpiry =
         DateTime.fromMillisecondsSinceEpoch(int.parse(accessTokenExpiryInMs));
     ;
-    this.refreshToken = refreshToken;
     refreshTokenExpiry =
         DateTime.fromMillisecondsSinceEpoch(int.parse(refreshTokenExpiryInMs));
     ;

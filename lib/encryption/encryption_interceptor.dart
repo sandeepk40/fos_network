@@ -15,7 +15,7 @@ class EncryptionInterceptor extends Interceptor {
       {required String rsaKey,
       this.isEncryptionEnabled = true,
       required this.analytics})
-      : _rsaKey = rsaKey {}
+      : _rsaKey = rsaKey;
 
   bool cryptoEnabled() {
     return isEncryptionEnabled;
@@ -32,7 +32,7 @@ class EncryptionInterceptor extends Interceptor {
     Logger.log(
         level: FOSLogLevel.debug,
         module: "NETWORK",
-        message: "${logData.toString()}");
+        message: logData.toString());
     if (cryptoEnabled()) {
       PayloadEncrypter payloadEncrypter = PayloadEncrypter(rsaKey: _rsaKey);
       options.extra[AES_KEY] = payloadEncrypter.unencryptedAESKey;

@@ -12,7 +12,7 @@ void main() {
   late PayloadDecrypter payloadDecrypter;
   setUpAll(() {
     Logger.setLoggerMock();
-    payloadEncrypter = PayloadEncrypter(rsaKey: PUBLIC_KEY_STRING);
+    payloadEncrypter = PayloadEncrypter(rsaKey: publicKeyString);
     payloadDecrypter =
         PayloadDecrypter(aesKey: payloadEncrypter.unencryptedAESKey);
   });
@@ -30,7 +30,7 @@ void main() {
     final data = {"id": 111, "name": "Hello", "city": "World!"};
     final encryptedData = payloadEncrypter.encryptedPayload(payload: data);
     Completer completer = Completer();
-    var decryptedData;
+    Map<dynamic, dynamic> decryptedData = {};
 
     //when
     payloadDecrypter.decryptPayload(

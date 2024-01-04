@@ -1,7 +1,7 @@
 import "dart:convert";
 
 import "package:basic_utils/basic_utils.dart";
-import "package:crypto/crypto.dart" as Crypto;
+import "package:crypto/crypto.dart" as crypto;
 import "package:encrypt/encrypt.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:logger/logger.dart";
@@ -13,7 +13,7 @@ void main() {
   late PayloadEncrypter payloadEncrypter;
   setUpAll(() {
     Logger.setLoggerMock();
-    payloadEncrypter = PayloadEncrypter(rsaKey: PUBLIC_KEY_STRING);
+    payloadEncrypter = PayloadEncrypter(rsaKey: publicKeyString);
   });
 
   group("AES Generation Test works", () {
@@ -57,7 +57,7 @@ void main() {
     late PublicKey testKeyPublic;
     setUp(() {
       final pem =
-          "-----BEGIN RSA PUBLIC KEY-----\n$PUBLIC_KEY_STRING\n-----END RSA PUBLIC KEY-----";
+          "-----BEGIN RSA PUBLIC KEY-----\n$publicKeyString\n-----END RSA PUBLIC KEY-----";
       testKeyPublic = CryptoUtils.rsaPublicKeyFromPem(pem);
     });
     test("matches the object type", () {
@@ -76,7 +76,7 @@ void main() {
     String newAesKey = "";
     String encryptedDataExpected = "";
     setUpAll(() {
-      final Crypto.Digest aesDigest = Crypto.sha256
+      final crypto.Digest aesDigest = crypto.sha256
           .convert(utf8.encode(payloadEncrypter.unencryptedAESKey));
       final res = aesDigest.toString();
       for (int i = 0; i < 32; i++) {

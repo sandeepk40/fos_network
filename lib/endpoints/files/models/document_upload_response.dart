@@ -35,9 +35,8 @@ class DocumentUploadResponse {
   Map<String, dynamic> toJson() => _$DocumentUploadResponseToJson(this);
 }
 
-/**
- * Can be edited as sealed class once dart is updated to version 3
- **/
+/// Can be edited as sealed class once dart is updated to version 3
+///
 @JsonSerializable()
 class Data {
   @JsonKey(name: "documentId")

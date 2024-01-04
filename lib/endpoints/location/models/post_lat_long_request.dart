@@ -21,10 +21,10 @@ class PostLatLongRequest {
 
   PostLatLongRequest(
       {required this.lat,
-        required this.long,
-        required this.eventType,
-        required this.locationId,
-        required this.visitStatus});
+      required this.long,
+      required this.eventType,
+      required this.locationId,
+      required this.visitStatus});
 
   factory PostLatLongRequest.fromJson(Map<String, dynamic> json) =>
       _$PostLatLongRequestFromJson(json);
@@ -34,13 +34,13 @@ class PostLatLongRequest {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is PostLatLongRequest &&
-              runtimeType == other.runtimeType &&
-              lat == other.lat &&
-              long== other.long &&
-              eventType == other.eventType &&
-              locationId == other.locationId &&
-              visitStatus == other.visitStatus;
+      other is PostLatLongRequest &&
+          runtimeType == other.runtimeType &&
+          lat == other.lat &&
+          long == other.long &&
+          eventType == other.eventType &&
+          locationId == other.locationId &&
+          visitStatus == other.visitStatus;
 
   @override
   int get hashCode =>

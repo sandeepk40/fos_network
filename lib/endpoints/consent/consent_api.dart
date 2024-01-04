@@ -1,9 +1,9 @@
 import "package:dio/dio.dart";
 import "package:retrofit/http.dart";
 
-import "models/get_document_from_url_resp.dart";
 import "models/consent_link_resp.dart";
 import "models/consent_manual_resp.dart";
+import "models/get_document_from_url_resp.dart";
 
 part "consent_api.g.dart";
 
