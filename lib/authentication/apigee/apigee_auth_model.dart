@@ -14,10 +14,8 @@ class ApigeeAuthModel {
       required String refreshTokenExpiryInMs}) {
     accessTokenExpiry =
         DateTime.fromMillisecondsSinceEpoch(int.parse(accessTokenExpiryInMs));
-    ;
     refreshTokenExpiry =
         DateTime.fromMillisecondsSinceEpoch(int.parse(refreshTokenExpiryInMs));
-    ;
   }
 
   ApigeeAuthModel.fromAPIResponse(
