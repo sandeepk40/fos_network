@@ -41,7 +41,8 @@ class ErrorInterceptor extends Interceptor {
         Logger.log(
             level: FOSLogLevel.error,
             module: "NETWORK",
-            message: "Decrypted error response successful");
+            message:
+                "Decrypted error response successful, Response data: ${errorResponse.toString()}");
       } catch (e) {
         Logger.log(
             level: FOSLogLevel.error,
