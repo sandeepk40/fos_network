@@ -97,14 +97,23 @@ class CustomerInfo {
   final String dob;
   final String pinCode;
   final String address;
+  final String? code;
+  final String? ts;
+  final String? txn;
+  final String? photo;
 
-  CustomerInfo(
-      {required this.token,
-      required this.name,
-      required this.gender,
-      required this.dob,
-      required this.pinCode,
-      required this.address});
+  CustomerInfo({
+    required this.token,
+    required this.name,
+    required this.gender,
+    required this.dob,
+    required this.pinCode,
+    required this.address,
+    this.txn,
+    this.code,
+    this.ts,
+    this.photo,
+  });
 
   factory CustomerInfo.fromJson(Map<String, dynamic> json) =>
       _$CustomerInfoFromJson(json);

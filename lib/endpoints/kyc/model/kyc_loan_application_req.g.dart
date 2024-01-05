@@ -119,6 +119,10 @@ CustomerInfo _$CustomerInfoFromJson(Map<String, dynamic> json) => CustomerInfo(
       dob: json['dob'] as String,
       pinCode: json['pinCode'] as String,
       address: json['address'] as String,
+      txn: json['txn'] as String?,
+      code: json['code'] as String?,
+      ts: json['ts'] as String?,
+      photo: json['photo'] as String?,
     );
 
 Map<String, dynamic> _$CustomerInfoToJson(CustomerInfo instance) =>
@@ -129,4 +133,8 @@ Map<String, dynamic> _$CustomerInfoToJson(CustomerInfo instance) =>
       'dob': instance.dob,
       'pinCode': instance.pinCode,
       'address': instance.address,
+      'code': instance.code,
+      'ts': instance.ts,
+      'txn': instance.txn,
+      'photo': instance.photo,
     };
