@@ -737,12 +737,14 @@ BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
       title: json['title'] as String? ?? "",
       subTitle: json['subTitle'] as String? ?? "",
       status: json['status'] as String? ?? "",
+      breNumber: json['breNumber'] as int?,
     );
 
 Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
       'title': instance.title,
       'subTitle': instance.subTitle,
       'status': instance.status,
+      'breNumber': instance.breNumber,
     };
 
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>

@@ -1087,10 +1087,15 @@ class BreStatus {
   @JsonKey(name: "status")
   late String status;
 
+  @JsonKey(name: "breNumber")
+  late int? breNumber;
+
+
   BreStatus({
     this.title = "",
     this.subTitle = "",
     this.status = "",
+    this.breNumber
   });
 
   factory BreStatus.fromJson(Map<String, dynamic> json) =>
