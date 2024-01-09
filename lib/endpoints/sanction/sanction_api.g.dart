@@ -47,13 +47,13 @@ class _SanctionApi implements SanctionApi {
   Future<ChangeRequestResp> changeRequest(
     String offerId,
     String applicationId,
-    DeviationsAndCondtionsChangeReq request,
+    Map<String, dynamic> request,
   ) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(request.toJson());
+    _data.addAll(request);
     final _result = await _dio
         .fetch<Map<String, dynamic>>(_setStreamType<ChangeRequestResp>(Options(
       method: 'POST',
@@ -68,6 +68,34 @@ class _SanctionApi implements SanctionApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = ChangeRequestResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<DeviationsAndCondtionsResponse> submitDeviationsAndConditions(
+    String offerId,
+    String applicationId,
+    DeviationsAndConditionsReq request,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DeviationsAndCondtionsResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/applications/${applicationId}/offers/${offerId}/deviation-conditions',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = DeviationsAndCondtionsResponse.fromJson(_result.data!);
     return value;
   }
 

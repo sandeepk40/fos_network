@@ -1,28 +1,22 @@
 import "package:json_annotation/json_annotation.dart";
 
-part "deviations_and_conditions_change_req.g.dart";
+part "deviations_and_conditions_req.g.dart";
 
 @JsonSerializable()
-class DeviationsAndCondtionsChangeReq {
-  @JsonKey(name: "changeRequest")
-  late Map<String, dynamic> changeRequest;
-
+class DeviationsAndConditionsReq {
   @JsonKey(name: "deviationRequests")
   late List<DeviationsReq> deviationRequests;
 
   @JsonKey(name: "conditionRequests")
   late List<ConditionsReq> conditionRequests;
 
-  DeviationsAndCondtionsChangeReq(
-      {required this.changeRequest,
-      required this.deviationRequests,
-      required this.conditionRequests});
+  DeviationsAndConditionsReq(
+      {required this.deviationRequests, required this.conditionRequests});
 
-  factory DeviationsAndCondtionsChangeReq.fromJson(Map<String, dynamic> json) =>
-      _$DeviationsAndCondtionsChangeReqFromJson(json);
+  factory DeviationsAndConditionsReq.fromJson(Map<String, dynamic> json) =>
+      _$DeviationsAndConditionsReqFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$DeviationsAndCondtionsChangeReqToJson(this);
+  Map<String, dynamic> toJson() => _$DeviationsAndConditionsReqToJson(this);
 }
 
 @JsonSerializable()

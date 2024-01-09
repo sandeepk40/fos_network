@@ -1,15 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'deviations_and_conditions_change_req.dart';
+part of 'deviations_and_conditions_req.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-DeviationsAndCondtionsChangeReq _$DeviationsAndCondtionsChangeReqFromJson(
+DeviationsAndConditionsReq _$DeviationsAndConditionsReqFromJson(
         Map<String, dynamic> json) =>
-    DeviationsAndCondtionsChangeReq(
-      changeRequest: json['changeRequest'] as Map<String, dynamic>,
+    DeviationsAndConditionsReq(
       deviationRequests: (json['deviationRequests'] as List<dynamic>)
           .map((e) => DeviationsReq.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -18,10 +17,9 @@ DeviationsAndCondtionsChangeReq _$DeviationsAndCondtionsChangeReqFromJson(
           .toList(),
     );
 
-Map<String, dynamic> _$DeviationsAndCondtionsChangeReqToJson(
-        DeviationsAndCondtionsChangeReq instance) =>
+Map<String, dynamic> _$DeviationsAndConditionsReqToJson(
+        DeviationsAndConditionsReq instance) =>
     <String, dynamic>{
-      'changeRequest': instance.changeRequest,
       'deviationRequests': instance.deviationRequests,
       'conditionRequests': instance.conditionRequests,
     };
