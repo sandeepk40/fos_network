@@ -14,6 +14,7 @@ FileUploadRequest _$FileUploadRequestFromJson(Map<String, dynamic> json) =>
       customerUUId: json['customerUUId'] as String?,
       applicationId: json['applicationId'] as String?,
       leadId: json['leadId'] as String?,
+      applicantId: json['applicantId'] as String?,
     );
 
 Map<String, dynamic> _$FileUploadRequestToJson(FileUploadRequest instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$FileUploadRequestToJson(FileUploadRequest instance) =>
       'customerUUId': instance.customerUUId,
       'applicationId': instance.applicationId,
       'leadId': instance.leadId,
+      'applicantId': instance.applicantId,
     };

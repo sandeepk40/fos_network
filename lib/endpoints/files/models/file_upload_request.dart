@@ -22,13 +22,18 @@ class FileUploadRequest {
   @JsonKey(name: "leadId")
   late String? leadId;
 
-  FileUploadRequest(
-      {required this.content,
-      required this.documentName,
-      required this.documentReference,
-      required this.customerUUId,
-      required this.applicationId,
-      required this.leadId});
+  @JsonKey(name: "applicantId")
+  late String? applicantId;
+
+  FileUploadRequest({
+    required this.content,
+    required this.documentName,
+    required this.documentReference,
+    required this.customerUUId,
+    required this.applicationId,
+    required this.leadId,
+    this.applicantId,
+  });
 
   factory FileUploadRequest.fromJson(Map<String, dynamic> json) =>
       _$FileUploadRequestFromJson(json);
