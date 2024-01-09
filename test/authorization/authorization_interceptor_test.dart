@@ -112,4 +112,15 @@ class MockApigeeAuth implements ApigeeAuth {
       {required String authCode, required String sapId}) {
     return Future.value(UserInfoModel(email: "", name: "", sub: ""));
   }
+
+  @override
+  Future<void> revokeAccessToken() async {
+    return;
+
+  }
+
+  @override
+  Future<void> revokeRefreshToken() async{
+    return;
+  }
 }

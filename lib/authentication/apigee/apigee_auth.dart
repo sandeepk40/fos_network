@@ -6,6 +6,7 @@ import "package:flutter/material.dart";
 import "package:jwt_decoder/jwt_decoder.dart";
 import "package:logger/logger.dart";
 import "package:storage/storage.dart";
+
 import "../../assets/constants.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 import "../model/user_info_model.dart";
@@ -16,6 +17,10 @@ abstract class ApigeeAuth {
   Future<bool> get isLoggedIn;
 
   Future<String?> get accessToken;
+
+  Future<void> revokeAccessToken();
+
+  Future<void> revokeRefreshToken();
 
   Future<UserInfoModel?> generateAccessToken({
     required String authCode,
@@ -263,5 +268,15 @@ class ApigeeAuthImpl implements ApigeeAuth {
     }
 
     return null;
+  }
+
+  @override
+  Future<void> revokeAccessToken() async {
+    /// TODO - API Call
+  }
+
+  @override
+  Future<void> revokeRefreshToken() async {
+    /// TODO - API Call
   }
 }
