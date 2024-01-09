@@ -1,0 +1,17 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'uw_approval_res.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+UwApprovalRes _$UwApprovalResFromJson(Map<String, dynamic> json) =>
+    UwApprovalRes(
+      status: json['status'] as String?,
+    );
+
+Map<String, dynamic> _$UwApprovalResToJson(UwApprovalRes instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+    };

@@ -22,6 +22,7 @@ import "models/reset_sanction_status_req.dart";
 import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
 import "models/user_application_details_res.dart";
+import "models/uw_approval_res.dart";
 
 part "sanction_api.g.dart";
 
@@ -97,5 +98,10 @@ abstract class SanctionApi {
   @POST("fos/api/v1/sanction/reset")
   Future<ResetSanctionStatusRes> resetSanctionStatus({
     @Body() required ResetSanctionStatusReq resetSanctionStatusReq,
+  });
+
+  @POST("fos/api/v1/application/{applicationId}/uw-approval")
+  Future<UwApprovalRes> uwApproval({
+    @Path("applicationId") required String applicationId,
   });
 }

@@ -680,6 +680,9 @@ class OfferData {
   @JsonKey(name: "cpvWaiver")
   final bool? cpvWaiver;
 
+  @JsonKey(name: "uwApprovalStatus")
+  final bool? uwApprovalStatus;
+
   @JsonKey(name: "cpv")
   final CpvObject? cpvObject;
 
@@ -703,6 +706,7 @@ class OfferData {
       this.offerId,
       this.emiDueDate,
       this.cpvWaiver,
+      this.uwApprovalStatus,
       this.cpvObject,
       this.offerDeviations,
       this.offerConditions});
@@ -1090,13 +1094,8 @@ class BreStatus {
   @JsonKey(name: "breNumber")
   late int? breNumber;
 
-
-  BreStatus({
-    this.title = "",
-    this.subTitle = "",
-    this.status = "",
-    this.breNumber
-  });
+  BreStatus(
+      {this.title = "", this.subTitle = "", this.status = "", this.breNumber});
 
   factory BreStatus.fromJson(Map<String, dynamic> json) =>
       _$BreStatusFromJson(json);
