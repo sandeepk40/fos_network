@@ -116,11 +116,10 @@ class MockApigeeAuth implements ApigeeAuth {
   @override
   Future<void> revokeAccessToken() async {
     return;
-
   }
 
   @override
-  Future<void> revokeRefreshToken() async{
+  Future<void> revokeRefreshToken() async {
     return;
   }
 }

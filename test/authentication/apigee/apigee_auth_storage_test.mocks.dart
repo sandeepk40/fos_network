@@ -82,13 +82,4 @@ class MockStorage extends _i1.Mock implements _i2.Storage {
         ),
         returnValueForMissingStub: null,
       );
-
-  @override
-  _i3.Future<bool> getIsLogin() => (super.noSuchMethod(
-        Invocation.method(
-          #getIsLogin,
-          [],
-        ),
-        returnValue: _i3.Future<bool>.value(false),
-      ) as _i3.Future<bool>);
 }
