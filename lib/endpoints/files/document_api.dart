@@ -12,6 +12,7 @@ import "models/file_rename_response.dart";
 import "models/file_upload_request.dart";
 import "models/file_upload_response.dart";
 import "models/loan_status_response.dart";
+import "models/mandatory_documents_response.dart";
 
 part "document_api.g.dart";
 
@@ -66,4 +67,10 @@ abstract class DocumentApi {
   Future<FileRenameResponse> renameDocument(
       @Path("documentId") String documentId,
       @Body() FileRenameRequest renameRequest);
+
+  @GET(
+      "fos/api/v1/mandatory-docs?applicationId={applicationId}&customerId={customerId}")
+  Future<MandatoryDocumentsResponse> getMandatoryDocuments(
+      {@Path("applicationId") required String applicationId,
+      @Path("customerId") required String customerId});
 }
