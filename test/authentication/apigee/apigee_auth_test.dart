@@ -187,7 +187,7 @@ void main() {
     });
     test("should return a valid Generate URL Path", () async {
       final result = apigeeAuth.url(TokenMethod.revoke);
-      expect(result, "/oauth/oidc/v1/revoke");
+      expect(result, "/oauth/oidc/v1/revokeToken");
     });
     test("should return a valid Generate URL Path", () async {
       final result = apigeeAuth.url(TokenMethod.validate);
@@ -403,6 +403,28 @@ void main() {
           "_clientSecret", "_hostName", secureStorage, dio, 300);
       final result = await apigeeAuth.accessToken;
       expect(result, null);
+    });
+  });
+
+  group("test for revoking token", () {
+    test("when refresh token is revoked", () async {
+      ApigeeAuthStorageImpl apigeeAuthStorageImpl =
+          ApigeeAuthStorageImpl(secureStorage);
+
+      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
+          "_clientSecret", "_hostName", secureStorage, dio, 300);
+
+      await apigeeAuth.revokeRefreshToken();
+    });
+
+    test("when access token is revoked", () async {
+      ApigeeAuthStorageImpl apigeeAuthStorageImpl =
+          ApigeeAuthStorageImpl(secureStorage);
+
+      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
+          "_clientSecret", "_hostName", secureStorage, dio, 300);
+
+      await apigeeAuth.revokeAccessToken();
     });
   });
 }

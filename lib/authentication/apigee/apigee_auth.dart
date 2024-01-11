@@ -270,13 +270,36 @@ class ApigeeAuthImpl implements ApigeeAuth {
     return null;
   }
 
+  Future<void> _revokeToken(String token) async {
+    final headers = {
+      "Accept": "application/json",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Authorization": "Basic $_authKey"
+    };
+
+    final data = {"token": token};
+
+    _dio.options.headers = headers;
+
+    try {
+      await _dio.post(_url(TokenMethod.revoke), data: data);
+    } on Exception catch (e) {
+      Logger.log(
+          level: FOSLogLevel.error,
+          module: "AUTH",
+          message: "Exception is in revoking Token ->: ${e.toString()}");
+    }
+  }
+
   @override
   Future<void> revokeAccessToken() async {
-    /// TODO - API Call
+    ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
+    await _revokeToken(apigeeAuthModel.accessToken);
   }
 
   @override
   Future<void> revokeRefreshToken() async {
-    /// TODO - API Call
+    ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
+    await _revokeToken(apigeeAuthModel.refreshToken);
   }
 }
