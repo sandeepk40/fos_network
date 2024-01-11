@@ -32,10 +32,10 @@ class MandatoryDocument {
   @JsonKey(name: "docRefId")
   late String documentRefId;
 
-  @JsonKey(name: "uploadStatus")
-  late bool uploadStatus;
+  @JsonKey(name: "isUploaded")
+  late bool isUploaded;
 
-  MandatoryDocument({required this.documentRefId, required this.uploadStatus});
+  MandatoryDocument({required this.documentRefId, required this.isUploaded});
 
   factory MandatoryDocument.fromJson(Map<String, dynamic> json) =>
       _$MandatoryDocumentFromJson(json);
