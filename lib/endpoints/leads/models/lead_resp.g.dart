@@ -140,6 +140,7 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['label'] as String,
       json['date'] as String?,
       json['path'] as String?,
+      json['caseHistoryPath'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String?,
     );
@@ -149,6 +150,7 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'label': instance.label,
       'date': instance.date,
       'path': instance.path,
+      'caseHistoryPath': instance.caseHistoryPath,
       'jsonKey': instance.jsonKey,
       'stage': instance.stage,
     };
