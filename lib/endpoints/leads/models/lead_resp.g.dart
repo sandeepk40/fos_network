@@ -573,6 +573,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       isVerified: json['isVerified'] as bool? ?? false,
       suffixHelperText: json['suffixHelperText'] as String? ?? "",
       iconTemplate: json['iconTemplate'] as String? ?? "",
+      docId: json['docId'] as String? ?? "",
       salesmanPayout: json['subJsonValue'] == null
           ? null
           : SalesmanPayout.fromJson(
@@ -608,6 +609,7 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'tabs': instance.tabs,
       'addOns': instance.addOns,
       'subJsonValue': instance.salesmanPayout,
+      'docId': instance.docId,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(

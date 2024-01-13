@@ -850,6 +850,9 @@ class LeadFields {
   @JsonKey(name: "subJsonValue")
   late SalesmanPayout? salesmanPayout;
 
+  @JsonKey(name: "docId")
+  late String docId = "";
+
   LeadFields(
       {required this.fieldTemplate,
       required this.title,
@@ -877,6 +880,7 @@ class LeadFields {
       this.isVerified = false,
       this.suffixHelperText = "",
       this.iconTemplate = "",
+      this.docId = "",
       this.salesmanPayout});
 
   factory LeadFields.fromJson(Map<String, dynamic> json) =>
