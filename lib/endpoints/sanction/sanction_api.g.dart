@@ -221,11 +221,14 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<DedupeDetailsResp> selectOfferRequest(
-      {required OfferSelectReq selectReq}) async {
+  Future<DedupeDetailsResp> selectOfferRequest({
+    required String userId,
+    required OfferSelectReq selectReq,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'userId': userId};
+    _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(selectReq.toJson());
     final _result = await _dio

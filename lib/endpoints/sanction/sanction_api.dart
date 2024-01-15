@@ -68,8 +68,10 @@ abstract class SanctionApi {
   Future<NoOfferResp> noOfferRequest({@Body() required NoOfferReq noOfferReq});
 
   @POST("fos/api/v1/offer/proceed")
-  Future<DedupeDetailsResp> selectOfferRequest(
-      {@Body() required OfferSelectReq selectReq});
+  Future<DedupeDetailsResp> selectOfferRequest({
+    @Header("userId") required String userId,
+    @Body() required OfferSelectReq selectReq,
+  });
 
   @POST("fos/api/v1/sanction/dedupe/proceed")
   Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches(
