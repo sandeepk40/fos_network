@@ -30,10 +30,11 @@ CaseHistoryItem _$CaseHistoryItemFromJson(Map<String, dynamic> json) =>
     CaseHistoryItem(
       checkpoint: json['checkpoint'] as String,
       status: json['status'] as String,
-      dateTime: json['dateTime'] as String,
-      user: json['user'] as String,
-      comments:
-          (json['comments'] as List<dynamic>).map((e) => e as String).toList(),
+      dateTime: json['dateTime'] as String?,
+      user: json['user'] as String?,
+      comments: (json['comments'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
     );
 
 Map<String, dynamic> _$CaseHistoryItemToJson(CaseHistoryItem instance) =>

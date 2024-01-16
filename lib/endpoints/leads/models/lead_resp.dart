@@ -69,6 +69,9 @@ class LeadDetails {
   @JsonKey(name: "applicantId")
   final String applicantId;
 
+  @JsonKey(name: "caseHistoryPath")
+  final String? caseHistoryPath;
+
   @JsonKey(name: "coApplicants")
   final List<CoApplicants> coApplicants;
 
@@ -86,6 +89,7 @@ class LeadDetails {
       required this.lastName,
       required this.createdAt,
       required this.updatedAt,
+      required this.caseHistoryPath,
       required this.headerCard,
       required this.stages,
       this.coApplicants = const [],
@@ -204,17 +208,13 @@ class NudgeHeader {
   @JsonKey(name: "path")
   final String? path;
 
-  @JsonKey(name: "caseHistoryPath")
-  final String? caseHistoryPath;
-
   @JsonKey(name: "jsonKey")
   final String jsonKey;
 
   @JsonKey(name: "stage")
   final String? stage;
 
-  NudgeHeader(this.label, this.date, this.path, this.caseHistoryPath,
-      this.jsonKey, this.stage);
+  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage);
 
   factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
       _$NudgeHeaderFromJson(json);

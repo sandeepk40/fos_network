@@ -39,13 +39,13 @@ class CaseHistoryItem {
   late String status;
 
   @JsonKey(name: "dateTime")
-  late String dateTime;
+  late String? dateTime;
 
   @JsonKey(name: "user")
-  late String user;
+  late String? user;
 
   @JsonKey(name: "comments")
-  late List<String> comments;
+  late List<String>? comments;
 
   CaseHistoryItem(
       {required this.checkpoint,

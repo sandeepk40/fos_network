@@ -31,6 +31,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       lastName: json['lastName'] as String,
       createdAt: json['createdAt'] as int,
       updatedAt: json['updatedAt'] as int,
+      caseHistoryPath: json['caseHistoryPath'] as String?,
       headerCard:
           LeadHeaderCard.fromJson(json['header'] as Map<String, dynamic>),
       stages: (json['stages'] as List<dynamic>)
@@ -65,6 +66,7 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'customerUUID': instance.customerUUID,
       'applicationId': instance.applicationId,
       'applicantId': instance.applicantId,
+      'caseHistoryPath': instance.caseHistoryPath,
       'coApplicants': instance.coApplicants,
       'guarantors': instance.guarantors,
       'nudgeHeader': instance.nudgeHeader,
@@ -140,7 +142,6 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['label'] as String,
       json['date'] as String?,
       json['path'] as String?,
-      json['caseHistoryPath'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String?,
     );
@@ -150,7 +151,6 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'label': instance.label,
       'date': instance.date,
       'path': instance.path,
-      'caseHistoryPath': instance.caseHistoryPath,
       'jsonKey': instance.jsonKey,
       'stage': instance.stage,
     };
