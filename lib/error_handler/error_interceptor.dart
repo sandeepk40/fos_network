@@ -48,6 +48,18 @@ class ErrorInterceptor extends Interceptor {
             level: FOSLogLevel.error,
             module: "NETWORK",
             message: "Decrypted error response failed");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "NETWORK",
+            message:
+                "ENCRYPTED RESPONSE BODY: ${err.response?.data?["responseEncryptedData"]}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "NETWORK",
+            message: "AES KEY: ${err.requestOptions.extra[AES_KEY]}");
+
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
           "path": err.requestOptions.uri.toString(),
