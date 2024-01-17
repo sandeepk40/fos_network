@@ -69,8 +69,10 @@ abstract class DocumentApi {
       @Body() FileRenameRequest renameRequest);
 
   @GET(
-      "fos/api/v1/mandatory-docs?applicationId={applicationId}&customerId={customerId}")
-  Future<MandatoryDocumentsResponse> getMandatoryDocuments(
-      {@Path("applicationId") required String applicationId,
-      @Path("customerId") required String customerId});
+      "fos/api/v1/mandatory-docs?applicationId={applicationId}&customerId={customerId}&leadId={leadId}")
+  Future<MandatoryDocumentsResponse> getMandatoryDocuments({
+    @Path("applicationId") required String applicationId,
+    @Path("customerId") required String customerId,
+    @Path("leadId") required String leadId,
+  });
 }

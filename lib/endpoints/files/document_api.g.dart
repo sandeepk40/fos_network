@@ -295,6 +295,7 @@ class _DocumentApi implements DocumentApi {
   Future<MandatoryDocumentsResponse> getMandatoryDocuments({
     required String applicationId,
     required String customerId,
+    required String leadId,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -308,7 +309,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/mandatory-docs?applicationId=${applicationId}&customerId=${customerId}',
+              'fos/api/v1/mandatory-docs?applicationId=${applicationId}&customerId=${customerId}&leadId=${leadId}',
               queryParameters: queryParameters,
               data: _data,
             )
