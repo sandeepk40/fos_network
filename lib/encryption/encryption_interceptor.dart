@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:logger/logger.dart";
+
 import "../assets/constants.dart";
 import "payload_decrypter.dart";
 import "payload_encrypter.dart";
@@ -36,6 +37,7 @@ class EncryptionInterceptor extends Interceptor {
     if (cryptoEnabled()) {
       PayloadEncrypter payloadEncrypter = PayloadEncrypter(rsaKey: _rsaKey);
       options.extra[AES_KEY] = payloadEncrypter.unencryptedAESKey;
+      options.extra[unencryptedPayload] = logData;
       options.headers[X_ENCRYPTION_KEY] = payloadEncrypter.encryptedAESKey;
 
       if (options.data.runtimeType != Null) {
@@ -85,11 +87,19 @@ class EncryptionInterceptor extends Interceptor {
             module: "NETWORK",
             message:
                 "Payload decryption Failed with key: ${aesKey.toString()}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "NETWORK",
+            message:
+                "UNENCRYPTED REQUEST BODY: ${response.requestOptions.extra[unencryptedPayload]}");
+
         Logger.log(
             level: FOSLogLevel.error,
             module: "NETWORK",
             message:
                 "Payload decryption Failed on data: ${response.data.toString()}");
+
         analytics
             .logEvent(name: "NETWORK_SUCCESS_DECRYPTION_FAILED", parameters: {
           "path": response.requestOptions.uri.toString(),

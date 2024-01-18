@@ -14,6 +14,7 @@ const String accessTokenKey = "ACCESS_TOKEN";
 const String refreshTokenKey = "REFRESH_TOKEN";
 const String accessTokenExpiryInMsKey = "ACCESS_TOKEN_EXPIRY";
 const String refreshTokenExpiryInMsKey = "REFRESH_TOKEN_EXPIRY";
+const String unencryptedPayload = "unencryptedPayload";
 const String X_ENCRYPTION_KEY = "x-encryption-key";
 const String AES_KEY = "aes-key";
 const String IS_ENCRYPTION_ENABLED = "IS_ENCRYPTION_ENABLED";

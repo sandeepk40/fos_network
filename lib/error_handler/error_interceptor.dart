@@ -60,6 +60,12 @@ class ErrorInterceptor extends Interceptor {
             module: "NETWORK",
             message: "AES KEY: ${err.requestOptions.extra[AES_KEY]}");
 
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "NETWORK",
+            message:
+                "UNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
+
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
           "path": err.requestOptions.uri.toString(),
