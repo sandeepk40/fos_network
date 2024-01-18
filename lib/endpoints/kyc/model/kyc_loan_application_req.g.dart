@@ -95,7 +95,6 @@ Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) {
 
 PanDetails _$PanDetailsFromJson(Map<String, dynamic> json) => PanDetails(
       panNumber: json['panNumber'] as String?,
-      panDocument: json['panDocument'] as String?,
     );
 
 Map<String, dynamic> _$PanDetailsToJson(PanDetails instance) {
@@ -108,7 +107,6 @@ Map<String, dynamic> _$PanDetailsToJson(PanDetails instance) {
   }
 
   writeNotNull('panNumber', instance.panNumber);
-  writeNotNull('panDocument', instance.panDocument);
   return val;
 }
 

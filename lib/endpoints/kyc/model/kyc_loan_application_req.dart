@@ -79,9 +79,8 @@ class ProofOfAddress {
 @JsonSerializable(includeIfNull: false)
 class PanDetails {
   final String? panNumber;
-  final String? panDocument;
 
-  PanDetails({this.panNumber, this.panDocument});
+  PanDetails({this.panNumber});
 
   factory PanDetails.fromJson(Map<String, dynamic> json) =>
       _$PanDetailsFromJson(json);
