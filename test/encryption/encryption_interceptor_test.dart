@@ -8,9 +8,11 @@ import "package:flutter_test/flutter_test.dart";
 import "package:http_mock_adapter/http_mock_adapter.dart";
 import "package:logger/logger.dart";
 import "package:mockito/annotations.dart";
+import "package:mockito/mockito.dart";
 import "package:network/encryption/encryption_interceptor.dart";
 import "package:network/error_handler/error_interceptor.dart";
 
+import "../authorization/authorization_interceptor_test.mocks.dart";
 import "encryption_interceptor_test.mocks.dart";
 import "rsa_keys.dart";
 
@@ -19,6 +21,7 @@ void main() {
   late EncryptionInterceptor encryptionInterceptor;
   late Dio dio;
   late DioAdapter dioAdapter;
+  late MockApigeeAuth apigeeAuth;
   const path = "https://dummyURL.com";
 
   setUpAll(() {
@@ -28,7 +31,9 @@ void main() {
         rsaKey: publicKeyString, analytics: MockFirebaseAnalytics());
     dio = Dio(BaseOptions());
     dio.interceptors.add(encryptionInterceptor);
-    dio.interceptors.add(ErrorInterceptor(analytics: MockFirebaseAnalytics()));
+    apigeeAuth = MockApigeeAuth();
+    dio.interceptors.add(ErrorInterceptor.fromTest(
+        apigeeAuth: apigeeAuth, analytics: MockFirebaseAnalytics()));
     dioAdapter = DioAdapter(dio: dio, matcher: UrlRequestMatcher());
   });
 
@@ -83,6 +88,9 @@ void main() {
     });
 
     test("decrypting error response", () async {
+      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
+      when(apigeeAuth.accessTokenExpiry)
+          .thenAnswer((value) => Future.value(""));
       dioAdapter.onPost(
         path,
         data: {

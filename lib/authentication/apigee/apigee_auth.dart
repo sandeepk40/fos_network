@@ -18,6 +18,8 @@ abstract class ApigeeAuth {
 
   Future<String?> get accessToken;
 
+  Future<String?> get accessTokenExpiry;
+
   Future<void> revokeAccessToken();
 
   Future<void> revokeRefreshToken();
@@ -87,11 +89,23 @@ class ApigeeAuthImpl implements ApigeeAuth {
             ApigeeAuthModel.fromAPIResponse(apiResponse: apiResponse);
         await _apigeeAuthStorage.saveTokens(apigeeAuthModel: apigeeAuthModel);
         return apigeeAuthModel.accessToken;
+      } else {
+        Logger.log(
+            level: FOSLogLevel.info,
+            module: "NETWORK",
+            message: "Failed regenerating access token from refresh token");
       }
     }
 
     await _apigeeAuthStorage.clearTokens();
     return null;
+  }
+
+  @override
+  Future<String?> get accessTokenExpiry async {
+    ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
+    var result = apigeeAuthModel.accessTokenExpiry;
+    return result.toString();
   }
 
   Future<GenerateAccessTokenResp?> _generateAccessTokenFromRefreshToken(

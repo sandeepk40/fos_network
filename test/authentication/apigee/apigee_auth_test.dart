@@ -252,7 +252,9 @@ void main() {
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
           "_clientSecret", "_hostName", secureStorage, dio, 300);
       final result = await apigeeAuth.isLoggedIn;
+      final tokenExpiry = await apigeeAuth.accessTokenExpiry;
       expect(result, true);
+      expect(tokenExpiry, isNotNull);
     });
 
     test("when access token is invalid but refresh token is valid", () async {

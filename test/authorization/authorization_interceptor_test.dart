@@ -6,25 +6,26 @@ import "package:logger/logger.dart";
 import "package:mockito/annotations.dart";
 import "package:mockito/mockito.dart";
 import "package:network/authentication/apigee/apigee_auth.dart";
-import "package:network/authentication/model/user_info_model.dart";
 import "package:network/authorization/authorization_interceptor.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
 
 import "../authentication/apigee/apigee_auth_storage_test.mocks.dart";
+import "../encryption/encryption_interceptor_test.mocks.dart";
 import "authorization_interceptor_test.mocks.dart";
 
-@GenerateMocks([Uuid])
+@GenerateMocks([Uuid, ApigeeAuth])
 void main() {
   late AuthorizationInterceptor authorizationInterceptor;
   late Dio dio;
   late DioAdapter dioAdapter;
+  late MockApigeeAuth apigeeAuth;
   late Storage storage;
   late Uuid uuid;
 
   const path = "https://dummyURL.com";
 
-  setUpAll(() async {
+  setUp(() async {
     WidgetsFlutterBinding.ensureInitialized();
     Logger.setLoggerMock();
     const testMockAuth = "./test/authorization";
@@ -32,8 +33,9 @@ void main() {
     await createBox("mm-fsl_local");
     storage = MockStorage();
     uuid = MockUuid();
-    authorizationInterceptor =
-        AuthorizationInterceptor.fromTest(MockApigeeAuth(), storage, uuid);
+    apigeeAuth = MockApigeeAuth();
+    authorizationInterceptor = AuthorizationInterceptor.fromTest(
+        apigeeAuth, storage, uuid, MockFirebaseAnalytics());
     dio = Dio(BaseOptions());
     dio.interceptors.add(authorizationInterceptor);
     dioAdapter = DioAdapter(dio: dio);
@@ -59,6 +61,7 @@ void main() {
 
     test("auth enabled", () async {
       when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
+      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
       when(uuid.v4())
           .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
       final response = await dio.get(path,
@@ -77,6 +80,7 @@ void main() {
     test("auth disabled", () async {
       final response = await dio.get(path,
           options: Options(extra: {"IS_AUTH_ENABLED": false}));
+      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
       Response<dynamic> expectedResponse =
           Response(requestOptions: RequestOptions(), data: data);
       expect(response.data, expectedResponse.data);
@@ -85,6 +89,7 @@ void main() {
 
     test("auth not given", () async {
       when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
+      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
       when(uuid.v4())
           .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
       final headers = {
@@ -98,28 +103,14 @@ void main() {
       expect(response.data, expectedResponse.data);
       expect(response.requestOptions.headers, headers);
     });
+
+    test("when access token and refresh token are null", () async {
+      when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
+      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value());
+      when(uuid.v4())
+          .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
+      await dio.get(path, options: Options(extra: {"IS_AUTH_ENABLED": true}));
+      verify(apigeeAuth.accessToken).called(1);
+    });
   });
-}
-
-class MockApigeeAuth implements ApigeeAuth {
-  @override
-  Future<String?> get accessToken => Future.value("");
-  @override
-  Future<bool> get isLoggedIn => Future.value(true);
-
-  @override
-  Future<UserInfoModel> generateAccessToken(
-      {required String authCode, required String sapId}) {
-    return Future.value(UserInfoModel(email: "", name: "", sub: ""));
-  }
-
-  @override
-  Future<void> revokeAccessToken() async {
-    return;
-  }
-
-  @override
-  Future<void> revokeRefreshToken() async {
-    return;
-  }
 }

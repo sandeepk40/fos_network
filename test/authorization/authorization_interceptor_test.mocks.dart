@@ -3,7 +3,11 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'dart:async' as _i4;
+
 import 'package:mockito/mockito.dart' as _i1;
+import 'package:network/authentication/apigee/apigee_auth.dart' as _i3;
+import 'package:network/authentication/model/user_info_model.dart' as _i5;
 import 'package:uuid/uuid.dart' as _i2;
 
 // ignore_for_file: type=lint
@@ -194,4 +198,68 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
           ),
         ),
       ) as _i2.UuidValue);
+}
+
+/// A class which mocks [ApigeeAuth].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockApigeeAuth extends _i1.Mock implements _i3.ApigeeAuth {
+  MockApigeeAuth() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  _i4.Future<bool> get isLoggedIn => (super.noSuchMethod(
+        Invocation.getter(#isLoggedIn),
+        returnValue: _i4.Future<bool>.value(false),
+      ) as _i4.Future<bool>);
+
+  @override
+  _i4.Future<String?> get accessToken => (super.noSuchMethod(
+        Invocation.getter(#accessToken),
+        returnValue: _i4.Future<String?>.value(),
+      ) as _i4.Future<String?>);
+
+  @override
+  _i4.Future<String?> get accessTokenExpiry => (super.noSuchMethod(
+        Invocation.getter(#accessTokenExpiry),
+        returnValue: _i4.Future<String?>.value(),
+      ) as _i4.Future<String?>);
+
+  @override
+  _i4.Future<void> revokeAccessToken() => (super.noSuchMethod(
+        Invocation.method(
+          #revokeAccessToken,
+          [],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
+  _i4.Future<void> revokeRefreshToken() => (super.noSuchMethod(
+        Invocation.method(
+          #revokeRefreshToken,
+          [],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
+  _i4.Future<_i5.UserInfoModel?> generateAccessToken({
+    required String? authCode,
+    required String? sapId,
+  }) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #generateAccessToken,
+          [],
+          {
+            #authCode: authCode,
+            #sapId: sapId,
+          },
+        ),
+        returnValue: _i4.Future<_i5.UserInfoModel?>.value(),
+      ) as _i4.Future<_i5.UserInfoModel?>);
 }

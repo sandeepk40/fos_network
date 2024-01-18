@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:logger/logger.dart";
 import "package:storage/storage_manager.dart";
@@ -8,6 +9,7 @@ import "../assets/constants.dart";
 import "../authentication/apigee/apigee_auth.dart";
 
 class AuthorizationInterceptor extends Interceptor {
+  final FirebaseAnalytics analytics;
   final ApigeeAuth _apigeeAuth;
   final Storage _storage;
   final Uuid uuid;
@@ -15,7 +17,8 @@ class AuthorizationInterceptor extends Interceptor {
   AuthorizationInterceptor()
       : _apigeeAuth = ApigeeAuthImpl(),
         _storage = Storage.localManager,
-        uuid = Uuid();
+        uuid = Uuid(),
+        analytics = FirebaseAnalytics.instance;
 
   @override
   Future<void> onRequest(
@@ -29,6 +32,21 @@ class AuthorizationInterceptor extends Interceptor {
       if (accessToken != null) {
         options.headers["Authorization"] = "Bearer $accessToken";
         options.headers["x-correlation-id"] = uuid.v4();
+      } else {
+        /// access and refresh tokens are expired
+        Logger.log(
+            level: FOSLogLevel.info,
+            module: "NETWORK",
+            message: "Access and Refresh Token is Null");
+        analytics.logEvent(
+            name: "NETWORK_ERROR_ACCESS_TOKEN_NOT_FOUND",
+            parameters: {
+              "path": options.uri.toString(),
+              "headers": options.headers.toString(),
+              "error": "Access and Refresh Token is Null",
+              "data": options.data.toString(),
+              "user_id": userId,
+            });
       }
       if (options.method == "POST" &&
           options.data != null &&
@@ -77,9 +95,7 @@ class AuthorizationInterceptor extends Interceptor {
 
   @visibleForTesting
   AuthorizationInterceptor.fromTest(
-      this._apigeeAuth, this._storage, this.uuid) {
-    AuthorizationInterceptor();
-  }
+      this._apigeeAuth, this._storage, this.uuid, this.analytics);
 
   bool _isMasterSyncApi(RequestOptions options) {
     return options.path.contains("master-sync/download-static-data");

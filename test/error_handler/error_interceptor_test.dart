@@ -3,21 +3,28 @@ import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:http_mock_adapter/http_mock_adapter.dart";
 import "package:logger/logger.dart";
+import "package:mockito/mockito.dart";
 import "package:network/error_handler/error_interceptor.dart";
 
+import "../authorization/authorization_interceptor_test.mocks.dart";
 import "../encryption/encryption_interceptor_test.mocks.dart";
 
 void main() {
   late ErrorInterceptor errorInterceptor;
   late Dio dio;
   late DioAdapter dioAdapter;
+  late MockApigeeAuth apigeeAuth;
 
   const path = "https://dummyURL.com";
 
   setUpAll(() {
     WidgetsFlutterBinding.ensureInitialized();
     Logger.setLoggerMock();
-    errorInterceptor = ErrorInterceptor(analytics: MockFirebaseAnalytics());
+    apigeeAuth = MockApigeeAuth();
+    errorInterceptor = ErrorInterceptor.fromTest(
+        apigeeAuth: apigeeAuth, analytics: MockFirebaseAnalytics());
+    when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
+    when(apigeeAuth.accessTokenExpiry).thenAnswer((value) => Future.value(""));
     dio = Dio(BaseOptions());
     dio.interceptors.add(errorInterceptor);
     dioAdapter = DioAdapter(dio: dio);

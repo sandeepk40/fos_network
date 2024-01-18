@@ -3,23 +3,39 @@ import "package:firebase_analytics/firebase_analytics.dart";
 import "package:logger/logger.dart";
 
 import "../assets/constants.dart";
+import "../authentication/apigee/apigee_auth.dart";
 import "../encryption/payload_decrypter.dart";
 import "interceptor_error_response.dart";
 
 class ErrorInterceptor extends Interceptor {
   final FirebaseAnalytics analytics;
+  final ApigeeAuth _apigeeAuth;
 
   static int? getStatusCode;
 
-  ErrorInterceptor({required this.analytics});
+  ErrorInterceptor({required this.analytics}) : _apigeeAuth = ApigeeAuthImpl();
+
+  ErrorInterceptor.fromTest(
+      {required ApigeeAuth apigeeAuth, required this.analytics})
+      : _apigeeAuth = apigeeAuth;
 
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
+  Future<void> onError(
+      DioException err, ErrorInterceptorHandler handler) async {
     var errorResponse = {};
     Logger.log(
         level: FOSLogLevel.error,
         module: "NETWORK",
         message: "============== API CALL ERROR ==============");
+    Logger.log(
+        level: FOSLogLevel.error,
+        module: "NETWORK",
+        message: "Access token: ${await _apigeeAuth.accessToken}");
+    Logger.log(
+        level: FOSLogLevel.error,
+        module: "NETWORK",
+        message: "Access token expiry time: ${await _apigeeAuth.accessTokenExpiry}");
+
     Logger.log(
         level: FOSLogLevel.error,
         module: "NETWORK",
