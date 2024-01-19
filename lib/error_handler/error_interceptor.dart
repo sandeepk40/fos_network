@@ -49,7 +49,7 @@ class ErrorInterceptor extends Interceptor {
     if (err.requestOptions.extra[AES_KEY] != null) {
       try {
         errorResponse =
-            PayloadDecrypter(aesKey: err.requestOptions.extra[AES_KEY])
+            PayloadDecrypter(aesKey: "123")
                     .decryptPayload(
                         payload: err.response?.data?["responseEncryptedData"] ??
                             "") ??
@@ -75,6 +75,12 @@ class ErrorInterceptor extends Interceptor {
             level: FOSLogLevel.error,
             module: "NETWORK",
             message: "AES KEY: ${err.requestOptions.extra[AES_KEY]}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "NETWORK",
+            message:
+                "ENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}");
 
         Logger.log(
             level: FOSLogLevel.error,
