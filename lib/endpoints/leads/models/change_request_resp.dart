@@ -55,6 +55,9 @@ class OfferDetailsResp {
   @JsonKey(name: "documentationCharges")
   final double documentationCharges;
 
+  @JsonKey(name: "serviceCharges", defaultValue: 0)
+  final double serviceCharges;
+
   @JsonKey(name: "stampDutyFee")
   final double stampDutyFee;
 
@@ -69,6 +72,7 @@ class OfferDetailsResp {
     required this.processingFee,
     required this.documentationCharges,
     required this.stampDutyFee,
+    required this.serviceCharges,
   });
 
   factory OfferDetailsResp.fromJson(Map<String, dynamic> json) =>

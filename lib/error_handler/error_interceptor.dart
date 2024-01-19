@@ -34,7 +34,8 @@ class ErrorInterceptor extends Interceptor {
     Logger.log(
         level: FOSLogLevel.error,
         module: "NETWORK",
-        message: "Access token expiry time: ${await _apigeeAuth.accessTokenExpiry}");
+        message:
+            "Access token expiry time: ${await _apigeeAuth.accessTokenExpiry}");
 
     Logger.log(
         level: FOSLogLevel.error,

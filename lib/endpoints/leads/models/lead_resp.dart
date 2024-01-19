@@ -669,6 +669,9 @@ class OfferData {
   @JsonKey(name: "documentationCharges")
   late double? documentationCharges;
 
+  @JsonKey(name: "serviceCharges")
+  late double? serviceCharge;
+
   @JsonKey(name: "stampDutyFee")
   late double? stampDutyFee;
 
@@ -705,6 +708,7 @@ class OfferData {
       required this.instalment,
       this.processingFee,
       this.documentationCharges,
+      this.serviceCharge,
       this.stampDutyFee,
       this.assetCode,
       this.offerId,

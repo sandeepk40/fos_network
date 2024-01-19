@@ -37,6 +37,7 @@ OfferDetailsResp _$OfferDetailsRespFromJson(Map<String, dynamic> json) =>
       processingFee: (json['processingFee'] as num).toDouble(),
       documentationCharges: (json['documentationCharges'] as num).toDouble(),
       stampDutyFee: (json['stampDutyFee'] as num).toDouble(),
+      serviceCharges: (json['serviceCharges'] as num?)?.toDouble() ?? 0,
     );
 
 Map<String, dynamic> _$OfferDetailsRespToJson(OfferDetailsResp instance) =>
@@ -50,5 +51,6 @@ Map<String, dynamic> _$OfferDetailsRespToJson(OfferDetailsResp instance) =>
       'instalment': instance.instalment,
       'processingFee': instance.processingFee,
       'documentationCharges': instance.documentationCharges,
+      'serviceCharges': instance.serviceCharges,
       'stampDutyFee': instance.stampDutyFee,
     };
