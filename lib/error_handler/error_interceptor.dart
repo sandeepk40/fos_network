@@ -49,7 +49,7 @@ class ErrorInterceptor extends Interceptor {
     if (err.requestOptions.extra[AES_KEY] != null) {
       try {
         errorResponse =
-            PayloadDecrypter(aesKey: "123")
+            PayloadDecrypter(aesKey: err.requestOptions.extra[AES_KEY])
                     .decryptPayload(
                         payload: err.response?.data?["responseEncryptedData"] ??
                             "") ??
