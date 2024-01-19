@@ -18,16 +18,18 @@ Map<String, dynamic> _$ReportsRespToJson(ReportsResp instance) =>
     };
 
 ReportData _$ReportDataFromJson(Map<String, dynamic> json) => ReportData(
-      report: json['report'] as String,
-      available: json['available'] as bool,
-      type: json['type'] as String,
+      title: json['title'] as String,
+      reportType: json['reportType'] as String,
+      availableStatus: json['availableStatus'] as bool,
+      contentType: json['contentType'] as String,
       url: json['url'] as String,
     );
 
 Map<String, dynamic> _$ReportDataToJson(ReportData instance) =>
     <String, dynamic>{
-      'report': instance.report,
-      'available': instance.available,
-      'type': instance.type,
+      'title': instance.title,
+      'reportType': instance.reportType,
+      'availableStatus': instance.availableStatus,
+      'contentType': instance.contentType,
       'url': instance.url,
     };

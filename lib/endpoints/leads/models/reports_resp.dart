@@ -1,8 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
 
-import "../../common/error_response.dart";
-import "no_offer_data.dart";
-
 part "reports_resp.g.dart";
 
 @JsonSerializable()
@@ -10,8 +7,7 @@ class ReportsResp {
   @JsonKey(name: "reports")
   late List<ReportData> reports;
 
-  ReportsResp(
-      {required this.reports});
+  ReportsResp({required this.reports});
 
   factory ReportsResp.fromJson(Map<String, dynamic> json) =>
       _$ReportsRespFromJson(json);
@@ -21,27 +17,30 @@ class ReportsResp {
 
 @JsonSerializable()
 class ReportData {
-  @JsonKey(name: "report")
-  late String report;
+  @JsonKey(name: "title")
+  late String title;
 
-  @JsonKey(name: "available")
-  late bool available;
+  @JsonKey(name: "reportType")
+  late String reportType;
 
-  @JsonKey(name: "type")
-  late String type;
+  @JsonKey(name: "availableStatus")
+  late bool availableStatus;
+
+  @JsonKey(name: "contentType")
+  late String contentType;
 
   @JsonKey(name: "url")
   String url;
 
   ReportData(
-      {required this.report,
-        required this.available,
-        required this.type,
-        required this.url});
+      {required this.title,
+      required this.reportType,
+      required this.availableStatus,
+      required this.contentType,
+      required this.url});
 
   factory ReportData.fromJson(Map<String, dynamic> json) =>
       _$ReportDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ReportDataToJson(this);
 }
-
