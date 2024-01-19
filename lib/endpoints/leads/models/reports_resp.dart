@@ -4,7 +4,7 @@ part "reports_resp.g.dart";
 
 @JsonSerializable()
 class ReportsResp {
-  @JsonKey(name: "reports")
+  @JsonKey(name: "data")
   late List<ReportData> reports;
 
   ReportsResp({required this.reports});
