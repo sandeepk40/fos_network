@@ -221,26 +221,36 @@ class MockApigeeAuth extends _i1.Mock implements _i3.ApigeeAuth {
       ) as _i4.Future<String?>);
 
   @override
+  _i4.Future<String> get refreshToken => (super.noSuchMethod(
+        Invocation.getter(#refreshToken),
+        returnValue: _i4.Future<String>.value(''),
+      ) as _i4.Future<String>);
+
+  @override
   _i4.Future<String?> get accessTokenExpiry => (super.noSuchMethod(
         Invocation.getter(#accessTokenExpiry),
         returnValue: _i4.Future<String?>.value(),
       ) as _i4.Future<String?>);
 
   @override
-  _i4.Future<void> revokeAccessToken() => (super.noSuchMethod(
+  _i4.Future<void> revokeAccessToken({required String? accessToken}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #revokeAccessToken,
           [],
+          {#accessToken: accessToken},
         ),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),
       ) as _i4.Future<void>);
 
   @override
-  _i4.Future<void> revokeRefreshToken() => (super.noSuchMethod(
+  _i4.Future<void> revokeRefreshToken({required String? refreshToken}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #revokeRefreshToken,
           [],
+          {#refreshToken: refreshToken},
         ),
         returnValue: _i4.Future<void>.value(),
         returnValueForMissingStub: _i4.Future<void>.value(),

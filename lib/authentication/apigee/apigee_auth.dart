@@ -18,11 +18,13 @@ abstract class ApigeeAuth {
 
   Future<String?> get accessToken;
 
+  Future<String> get refreshToken;
+
   Future<String?> get accessTokenExpiry;
 
-  Future<void> revokeAccessToken();
+  Future<void> revokeAccessToken({required String accessToken});
 
-  Future<void> revokeRefreshToken();
+  Future<void> revokeRefreshToken({required String refreshToken});
 
   Future<UserInfoModel?> generateAccessToken({
     required String authCode,
@@ -99,6 +101,12 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
     await _apigeeAuthStorage.clearTokens();
     return null;
+  }
+
+  @override
+  Future<String> get refreshToken async {
+    ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
+    return apigeeAuthModel.refreshToken;
   }
 
   @override
@@ -320,9 +328,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
   }
 
   @override
-  Future<void> revokeAccessToken() async {
-    ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    await _revokeToken(apigeeAuthModel.accessToken);
+  Future<void> revokeAccessToken({required String accessToken}) async {
+    await _revokeToken(accessToken);
     Logger.log(
         level: FOSLogLevel.info,
         module: "AUTH",
@@ -330,9 +337,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
   }
 
   @override
-  Future<void> revokeRefreshToken() async {
-    ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    await _revokeToken(apigeeAuthModel.refreshToken);
+  Future<void> revokeRefreshToken({required String refreshToken}) async {
+    await _revokeToken(refreshToken);
     Logger.log(
         level: FOSLogLevel.info,
         module: "AUTH",

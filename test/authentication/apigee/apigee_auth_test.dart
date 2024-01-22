@@ -416,7 +416,7 @@ void main() {
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
           "_clientSecret", "_hostName", secureStorage, dio, 300);
 
-      await apigeeAuth.revokeRefreshToken();
+      await apigeeAuth.revokeRefreshToken(refreshToken: "SomeRefreshToken");
     });
 
     test("when access token is revoked", () async {
@@ -426,7 +426,7 @@ void main() {
       apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
           "_clientSecret", "_hostName", secureStorage, dio, 300);
 
-      await apigeeAuth.revokeAccessToken();
+      await apigeeAuth.revokeAccessToken(accessToken: "someRandomAccessToken");
     });
   });
 }
