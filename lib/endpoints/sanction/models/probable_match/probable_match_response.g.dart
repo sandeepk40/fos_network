@@ -9,6 +9,7 @@ part of 'probable_match_response.dart';
 ProbableMatch _$ProbableMatchFromJson(Map<String, dynamic> json) =>
     ProbableMatch(
       json['matchCount'] as String?,
+      json['matchType'] as String?,
       json['customerName'] as String?,
       json['applicationId'] as String?,
       json['fatherName'] as String?,
@@ -25,6 +26,7 @@ ProbableMatch _$ProbableMatchFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$ProbableMatchToJson(ProbableMatch instance) =>
     <String, dynamic>{
       'matchCount': instance.matchCount,
+      'matchType': instance.matchType,
       'customerName': instance.customerName,
       'applicationId': instance.applicationId,
       'fatherName': instance.fatherName,

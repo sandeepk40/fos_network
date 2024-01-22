@@ -8,6 +8,8 @@ part "probable_match_response.g.dart";
 class ProbableMatch {
   @JsonKey(name: "matchCount")
   final String? matchCount;
+  @JsonKey(name: "matchType")
+  final String? matchType;
   @JsonKey(name: "customerName")
   final String? customerName;
   @JsonKey(name: "applicationId")
@@ -29,6 +31,7 @@ class ProbableMatch {
 
   ProbableMatch(
       this.matchCount,
+      this.matchType,
       this.customerName,
       this.applicationId,
       this.fatherName,
@@ -45,6 +48,7 @@ class ProbableMatch {
       other is ProbableMatch &&
           runtimeType == other.runtimeType &&
           matchCount == other.matchCount &&
+          matchType == other.matchType &&
           customerName == other.customerName &&
           fatherName == other.fatherName &&
           dob == other.dob &&
@@ -58,6 +62,7 @@ class ProbableMatch {
   @override
   int get hashCode =>
       matchCount.hashCode ^
+      matchType.hashCode ^
       customerName.hashCode ^
       fatherName.hashCode ^
       dob.hashCode ^
