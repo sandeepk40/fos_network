@@ -15,10 +15,9 @@ DocumentDeferResponse _$DocumentDeferResponseFromJson(
           ? null
           : ErrorResponse.fromJson(
               json['errorMessages'] as Map<String, dynamic>),
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) =>
-              DeferredDocumentsResponse.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: json['data'] == null
+          ? null
+          : Data.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$DocumentDeferResponseToJson(
@@ -28,6 +27,23 @@ Map<String, dynamic> _$DocumentDeferResponseToJson(
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
       'data': instance.data,
+    };
+
+Data _$DataFromJson(Map<String, dynamic> json) => Data(
+      applicationId: json['applicationId'] as String,
+      leadId: json['leadId'] as String,
+      customerUUID: json['customerUUID'] as String,
+      deferredDocuments: (json['deferredDocuments'] as List<dynamic>)
+          .map((e) =>
+              DeferredDocumentsResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+      'applicationId': instance.applicationId,
+      'leadId': instance.leadId,
+      'customerUUID': instance.customerUUID,
+      'deferredDocuments': instance.deferredDocuments,
     };
 
 DeferredDocumentsResponse _$DeferredDocumentsResponseFromJson(

@@ -16,7 +16,7 @@ class DocumentDeferResponse {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  final List<DeferredDocumentsResponse>? data;
+  final Data? data;
 
   DocumentDeferResponse(
       {required this.status,
@@ -28,6 +28,31 @@ class DocumentDeferResponse {
       _$DocumentDeferResponseFromJson(json);
 
   Map<String, dynamic> toJson() => _$DocumentDeferResponseToJson(this);
+}
+
+@JsonSerializable()
+class Data {
+  @JsonKey(name: "applicationId")
+  late String applicationId;
+
+  @JsonKey(name: "leadId")
+  late String leadId;
+
+  @JsonKey(name: "customerUUID")
+  String customerUUID;
+
+  @JsonKey(name: "deferredDocuments")
+  final List<DeferredDocumentsResponse> deferredDocuments;
+
+  Data(
+      {required this.applicationId,
+      required this.leadId,
+      required this.customerUUID,
+      required this.deferredDocuments});
+
+  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DataToJson(this);
 }
 
 @JsonSerializable()
