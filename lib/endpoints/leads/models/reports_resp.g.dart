@@ -7,6 +7,7 @@ part of 'reports_resp.dart';
 // **************************************************************************
 
 ReportsResp _$ReportsRespFromJson(Map<String, dynamic> json) => ReportsResp(
+      status: json['status'] as String,
       reports: (json['data'] as List<dynamic>)
           .map((e) => ReportData.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -14,6 +15,7 @@ ReportsResp _$ReportsRespFromJson(Map<String, dynamic> json) => ReportsResp(
 
 Map<String, dynamic> _$ReportsRespToJson(ReportsResp instance) =>
     <String, dynamic>{
+      'status': instance.status,
       'data': instance.reports,
     };
 

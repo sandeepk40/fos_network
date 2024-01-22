@@ -4,10 +4,13 @@ part "reports_resp.g.dart";
 
 @JsonSerializable()
 class ReportsResp {
+  @JsonKey(name: "status")
+  late String status;
+
   @JsonKey(name: "data")
   late List<ReportData> reports;
 
-  ReportsResp({required this.reports});
+  ReportsResp({required this.status, required this.reports});
 
   factory ReportsResp.fromJson(Map<String, dynamic> json) =>
       _$ReportsRespFromJson(json);
