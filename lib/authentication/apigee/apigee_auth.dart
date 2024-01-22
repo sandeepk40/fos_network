@@ -294,6 +294,20 @@ class ApigeeAuthImpl implements ApigeeAuth {
     final data = {"token": token};
 
     _dio.options.headers = headers;
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "NETWORK",
+        message: "============== API CALL REQUEST ==============");
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "AUTH",
+        message:
+            "URL: ${_dio.options.baseUrl + _url(TokenMethod.revoke).toString()}");
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "AUTH",
+        message:
+            "Headers: ${_dio.options.headers.toString()}, Post Data: ${data.toString()}");
 
     try {
       await _dio.post(_url(TokenMethod.revoke), data: data);
@@ -309,11 +323,19 @@ class ApigeeAuthImpl implements ApigeeAuth {
   Future<void> revokeAccessToken() async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
     await _revokeToken(apigeeAuthModel.accessToken);
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "AUTH",
+        message: "Access token successfully revoked");
   }
 
   @override
   Future<void> revokeRefreshToken() async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
     await _revokeToken(apigeeAuthModel.refreshToken);
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "AUTH",
+        message: "Refresh token successfully revoked");
   }
 }
