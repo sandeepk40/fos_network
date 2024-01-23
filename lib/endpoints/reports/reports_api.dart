@@ -3,6 +3,7 @@ import "package:retrofit/http.dart";
 
 import "../leads/models/dedupe_details_resp.dart";
 import "../leads/models/reports_resp.dart";
+import "models/bureau_report_resp.dart";
 
 part "reports_api.g.dart";
 
@@ -17,4 +18,8 @@ abstract class ReportsApi {
   @GET("fos/api/v1/reports")
   Future<ReportsResp> fetchReports(
       {@Query("applicationId") required String applicationId});
+
+  @GET("{path}")
+  Future<BureauReportResponse> getBureauReport(
+      {@Path("path") required String path});
 }
