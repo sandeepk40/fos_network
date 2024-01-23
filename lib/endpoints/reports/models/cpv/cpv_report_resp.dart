@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "cpv_details.dart";
+
 part "cpv_report_resp.g.dart";
 
 @JsonSerializable()
@@ -7,7 +9,7 @@ class CPVReportResp {
   @JsonKey(name: "status")
   final String status;
   @JsonKey(name: "data")
-  final String data;
+  final List<CPVDetails> data;
 
   CPVReportResp(this.status, this.data);
 
