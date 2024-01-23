@@ -27,12 +27,12 @@ class EncryptionInterceptor extends Interceptor {
     var payload = options.data;
     Logger.log(
         level: FOSLogLevel.info,
-        module: "NETWORK",
+        module: "Encryption",
         message: "===== Body (Un-Encrypted) =========");
     dynamic logData = removeBase64DataForLogging(options.data);
     Logger.log(
         level: FOSLogLevel.debug,
-        module: "NETWORK",
+        module: "Encryption",
         message: logData.toString());
     if (cryptoEnabled()) {
       PayloadEncrypter payloadEncrypter = PayloadEncrypter(rsaKey: _rsaKey);
@@ -50,7 +50,7 @@ class EncryptionInterceptor extends Interceptor {
 
     Logger.log(
         level: FOSLogLevel.debug,
-        module: "NETWORK",
+        module: "Encryption",
         message: "Encryption keys: ${options.headers.toString()}");
     super.onRequest(options, handler);
   }
@@ -83,20 +83,25 @@ class EncryptionInterceptor extends Interceptor {
         }
       } catch (e, s) {
         Logger.log(
-            level: FOSLogLevel.debug,
-            module: "NETWORK",
+            level: FOSLogLevel.error,
+            module: "Decryption",
             message:
-                "Payload decryption Failed with key: ${aesKey.toString()}");
+                "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
 
         Logger.log(
             level: FOSLogLevel.error,
-            module: "NETWORK",
+            module: "Decryption",
+            message: "Url: ${response.realUri.toString()}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
             message:
                 "UNENCRYPTED REQUEST BODY: ${response.requestOptions.extra[unencryptedPayload]}");
 
         Logger.log(
             level: FOSLogLevel.error,
-            module: "NETWORK",
+            module: "Decryption",
             message:
                 "Payload decryption Failed on data: ${response.data.toString()}");
 
@@ -109,6 +114,12 @@ class EncryptionInterceptor extends Interceptor {
           "error": e.toString(),
           "stacktrace": s.toString()
         });
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "========= Payload Decryption Failure Ended, AES: ${aesKey.toString()} =========");
+
         super.onResponse(response, handler);
       }
     }

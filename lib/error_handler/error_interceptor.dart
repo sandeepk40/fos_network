@@ -23,71 +23,76 @@ class ErrorInterceptor extends Interceptor {
   Future<void> onError(
       DioException err, ErrorInterceptorHandler handler) async {
     var errorResponse = {};
+    var aesKey = err.requestOptions.extra[AES_KEY];
     Logger.log(
         level: FOSLogLevel.error,
-        module: "NETWORK",
+        module: "Error Intercept",
         message: "============== API CALL ERROR ==============");
     Logger.log(
         level: FOSLogLevel.error,
-        module: "NETWORK",
+        module: "Error Intercept",
         message: "Access token: ${await _apigeeAuth.accessToken}");
     Logger.log(
         level: FOSLogLevel.error,
-        module: "NETWORK",
+        module: "Error Intercept",
         message:
             "Access token expiry time: ${await _apigeeAuth.accessTokenExpiry}");
 
     Logger.log(
         level: FOSLogLevel.error,
-        module: "NETWORK",
+        module: "Error Intercept",
         message:
             "${err.requestOptions.uri.toString()},Error Type: ${err.type.toString()} Status Code: ${err.response?.statusCode}");
     Logger.log(
         level: FOSLogLevel.error,
-        module: "NETWORK",
+        module: "Error Intercept",
         message:
             "${err.requestOptions.uri.toString()}, Response Code: ${err.response?.data.toString()}");
-    if (err.requestOptions.extra[AES_KEY] != null) {
+    if (aesKey != null) {
       try {
-        errorResponse =
-            PayloadDecrypter(aesKey: err.requestOptions.extra[AES_KEY])
-                    .decryptPayload(
-                        payload: err.response?.data?["responseEncryptedData"] ??
-                            "") ??
-                {};
+        errorResponse = PayloadDecrypter(aesKey: aesKey).decryptPayload(
+                payload: err.response?.data?["responseEncryptedData"] ?? "") ??
+            {};
         Logger.log(
             level: FOSLogLevel.error,
-            module: "NETWORK",
+            module: "Decryption",
             message:
                 "Decrypted error response successful, Response data: ${errorResponse.toString()}");
       } catch (e) {
         Logger.log(
             level: FOSLogLevel.error,
-            module: "NETWORK",
-            message: "Decrypted error response failed");
+            module: "Decryption",
+            message:
+                "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
 
         Logger.log(
             level: FOSLogLevel.error,
-            module: "NETWORK",
+            module: "Decryption",
+            message: "Url: ${err.requestOptions.uri.toString()}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
             message:
                 "ENCRYPTED RESPONSE BODY: ${err.response?.data?["responseEncryptedData"]}");
 
         Logger.log(
             level: FOSLogLevel.error,
-            module: "NETWORK",
-            message: "AES KEY: ${err.requestOptions.extra[AES_KEY]}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "NETWORK",
+            module: "Decryption",
             message:
                 "ENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}");
 
         Logger.log(
             level: FOSLogLevel.error,
-            module: "NETWORK",
+            module: "Decryption",
             message:
                 "UNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
+                "========= Payload Decryption Failure Ended, AES: ${aesKey.toString()} =========");
 
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
