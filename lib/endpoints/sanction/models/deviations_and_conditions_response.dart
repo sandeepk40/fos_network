@@ -9,6 +9,9 @@ class DeviationsAndCondtionsResponse {
   @JsonKey(name: "status")
   late String status;
 
+  @JsonKey(name: "data")
+  late DeviationsAndCondtionsData data;
+
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
 
@@ -22,4 +25,17 @@ class DeviationsAndCondtionsResponse {
       _$DeviationsAndCondtionsResponseFromJson(json);
 
   Map<String, dynamic> toJson() => _$DeviationsAndCondtionsResponseToJson(this);
+}
+
+@JsonSerializable()
+class DeviationsAndCondtionsData {
+  @JsonKey(name: "needsUnderwriterApproval")
+  late bool needsUnderwriterApproval;
+
+  DeviationsAndCondtionsData({required this.needsUnderwriterApproval});
+
+  factory DeviationsAndCondtionsData.fromJson(Map<String, dynamic> json) =>
+      _$DeviationsAndCondtionsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeviationsAndCondtionsDataToJson(this);
 }
