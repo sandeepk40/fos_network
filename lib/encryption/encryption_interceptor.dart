@@ -81,7 +81,7 @@ class EncryptionInterceptor extends Interceptor {
         if (isDocDownload == false) {
           super.onResponse(response, handler);
         }
-      } catch (e) {
+      } catch (e, s) {
         Logger.log(
             level: FOSLogLevel.debug,
             module: "NETWORK",
@@ -106,7 +106,8 @@ class EncryptionInterceptor extends Interceptor {
           "headers": response.requestOptions.headers.toString(),
           "http_status_code": response.statusCode,
           "user_id": response.requestOptions.extra["USER_ID"],
-          "error": e.toString()
+          "error": e.toString(),
+          "stacktrace": s.toString()
         });
         super.onResponse(response, handler);
       }
