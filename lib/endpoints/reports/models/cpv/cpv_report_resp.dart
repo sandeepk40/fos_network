@@ -1,5 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../../../common/error_response.dart";
 import "cpv_details.dart";
 
 part "cpv_report_resp.g.dart";
@@ -8,10 +9,14 @@ part "cpv_report_resp.g.dart";
 class CPVReportResp {
   @JsonKey(name: "status")
   final String status;
+
   @JsonKey(name: "data")
   final List<CPVDetails> data;
 
-  CPVReportResp(this.status, this.data);
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+  CPVReportResp(this.status, this.data, this.errorResponse);
 
   factory CPVReportResp.fromJson(Map<String, dynamic> json) {
     return _$CPVReportRespFromJson(json);
