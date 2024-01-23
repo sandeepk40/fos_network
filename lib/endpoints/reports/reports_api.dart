@@ -25,6 +25,5 @@ abstract class ReportsApi {
       {@Path("path") required String path});
 
   @GET("{path}")
-  Future<AMLReportResp> fetchAMLReport(
-      {@Path("path") required String path});
+  Future<AMLReportResp> fetchAMLReport({@Path("path") required String path});
 }

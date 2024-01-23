@@ -10,12 +10,19 @@ AMLReportResp _$AMLReportRespFromJson(Map<String, dynamic> json) =>
     AMLReportResp(
       json['status'] as String,
       AMLReportData.fromJson(json['data'] as Map<String, dynamic>),
+      errorCode: json['errorCode'] as String?,
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AMLReportRespToJson(AMLReportResp instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
+      'errorCode': instance.errorCode,
+      'errorResponse': instance.errorResponse,
     };
 
 AMLReportData _$AMLReportDataFromJson(Map<String, dynamic> json) =>

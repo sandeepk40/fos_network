@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../../common/error_response.dart";
+
 part "aml_report_resp.g.dart";
 
 @JsonSerializable()
@@ -8,8 +10,12 @@ class AMLReportResp {
   final String status;
   @JsonKey(name: "data")
   final AMLReportData data;
+  @JsonKey(name: "errorCode")
+  final String? errorCode;
+  @JsonKey(name: "errorResponse")
+  final ErrorResponse? errorResponse;
 
-  AMLReportResp(this.status, this.data);
+  AMLReportResp(this.status, this.data, {this.errorCode, this.errorResponse});
 
   factory AMLReportResp.fromJson(Map<String, dynamic> json) {
     return _$AMLReportRespFromJson(json);
