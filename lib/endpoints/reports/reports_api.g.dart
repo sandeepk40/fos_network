@@ -65,7 +65,7 @@ class _ReportsApi implements ReportsApi {
   }
 
   @override
-  Future<BureauReportResponse> getBureauReport({required String path}) async {
+  Future<BureauReportResponse> fetchBureauReport({required String path}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
