@@ -22,7 +22,7 @@ abstract class ReportsApi {
       {@Query("applicationId") required String applicationId});
 
   @GET("{path}")
-  Future<BureauReportResponse> getBureauReport(
+  Future<BureauReportResponse> fetchBureauReport(
       {@Path("path") required String path});
 
   @GET("{path}")
