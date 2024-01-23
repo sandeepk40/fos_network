@@ -20,7 +20,7 @@ Map<String, dynamic> _$AMLReportRespToJson(AMLReportResp instance) =>
 
 AMLReportData _$AMLReportDataFromJson(Map<String, dynamic> json) =>
     AMLReportData(
-      name: json['name'] as String,
+      name: json['name'] as String?,
       match: json['match'] as bool,
     );
 

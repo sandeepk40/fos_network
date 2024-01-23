@@ -23,7 +23,7 @@ class AMLReportResp {
 @JsonSerializable()
 class AMLReportData {
   @JsonKey(name: "name")
-  final String name;
+  final String? name;
   @JsonKey(name: "match")
   final bool match;
 
