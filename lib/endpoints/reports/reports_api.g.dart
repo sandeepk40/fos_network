@@ -88,6 +88,29 @@ class _ReportsApi implements ReportsApi {
   }
 
   @override
+  Future<MKYCReportResp> fetchMKYCReport({required String path}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<MKYCReportResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '${path}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = MKYCReportResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<AMLReportResp> fetchAMLReport({required String path}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

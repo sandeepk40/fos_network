@@ -5,6 +5,7 @@ import "../leads/models/dedupe_details_resp.dart";
 import 'models/aml_report_resp.dart';
 import "models/bureau_report_resp.dart";
 import "models/cpv/cpv_report_resp.dart";
+import "models/mkyc/mkyc_report_resp.dart";
 import "models/reports_resp.dart";
 
 part "reports_api.g.dart";
@@ -24,6 +25,9 @@ abstract class ReportsApi {
   @GET("{path}")
   Future<BureauReportResponse> fetchBureauReport(
       {@Path("path") required String path});
+
+  @GET("{path}")
+  Future<MKYCReportResp> fetchMKYCReport({@Path("path") required String path});
 
   @GET("{path}")
   Future<AMLReportResp> fetchAMLReport({@Path("path") required String path});

@@ -1,0 +1,50 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'mkyc_details.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+MKYCDetails _$MKYCDetailsFromJson(Map<String, dynamic> json) => MKYCDetails(
+      docType: json['doc_type'] as String?,
+      dateOfBirth: json['date_of_birth'] as String?,
+      dlStatus: json['dl_status'] as String?,
+      dob: json['dob'] as String?,
+      idNumber: json['id_number'] as String?,
+      rlnName: json['rln_name'] as String?,
+      name: json['name'] as String?,
+      gender: json['gender'] as String?,
+      address: json['address'] as String?,
+      state: json['state'] as String?,
+      district: json['district'] as String?,
+      houseNo: json['house_no'] as String?,
+      nameOnCard: json['name_on_card'] as String?,
+      nTValidityTo: json['nt_validity_to'] as String?,
+      tValidityTo: json['t_validity_to'] as String?,
+      dateOfIssue: json['date_of_issue'] as String?,
+      relativesName: json['relatives_name'] as String?,
+      cov: (json['cov'] as List<dynamic>?)?.map((e) => e as String).toList(),
+    );
+
+Map<String, dynamic> _$MKYCDetailsToJson(MKYCDetails instance) =>
+    <String, dynamic>{
+      'doc_type': instance.docType,
+      'id_number': instance.idNumber,
+      'dl_status': instance.dlStatus,
+      'dob': instance.dob,
+      'date_of_issue': instance.dateOfIssue,
+      'name': instance.name,
+      'gender': instance.gender,
+      'address': instance.address,
+      'relatives_name': instance.relativesName,
+      't_validity_to': instance.tValidityTo,
+      'nt_validity_to': instance.nTValidityTo,
+      'cov': instance.cov,
+      'name_on_card': instance.nameOnCard,
+      'date_of_birth': instance.dateOfBirth,
+      'house_no': instance.houseNo,
+      'district': instance.district,
+      'state': instance.state,
+      'rln_name': instance.rlnName,
+    };
