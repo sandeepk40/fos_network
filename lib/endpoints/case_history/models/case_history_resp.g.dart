@@ -31,6 +31,7 @@ CaseHistoryItem _$CaseHistoryItemFromJson(Map<String, dynamic> json) =>
       checkpoint: json['checkpoint'] as String,
       status: json['status'] as String,
       dateTime: json['dateTime'] as String?,
+      type: json['type'] as String?,
       user: json['user'] as String?,
       comments: (json['comments'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -42,6 +43,7 @@ Map<String, dynamic> _$CaseHistoryItemToJson(CaseHistoryItem instance) =>
       'checkpoint': instance.checkpoint,
       'status': instance.status,
       'dateTime': instance.dateTime,
+      'type': instance.type,
       'user': instance.user,
       'comments': instance.comments,
     };

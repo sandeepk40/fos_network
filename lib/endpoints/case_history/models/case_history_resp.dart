@@ -41,6 +41,9 @@ class CaseHistoryItem {
   @JsonKey(name: "dateTime")
   late String? dateTime;
 
+  @JsonKey(name: "type")
+  late String? type;
+
   @JsonKey(name: "user")
   late String? user;
 
@@ -51,6 +54,7 @@ class CaseHistoryItem {
       {required this.checkpoint,
       required this.status,
       required this.dateTime,
+      required this.type,
       required this.user,
       required this.comments});
 
