@@ -51,7 +51,8 @@ class EncryptionInterceptor extends Interceptor {
     Logger.log(
         level: FOSLogLevel.debug,
         module: "Encryption",
-        message: "Encryption keys: ${options.headers.toString()}");
+        message:
+            "Encryption keys: ${options.headers.toString()}, AES_KEY: $AES_KEY");
     super.onRequest(options, handler);
   }
 
@@ -96,7 +97,8 @@ class EncryptionInterceptor extends Interceptor {
         Logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
-            message: "Url: ${response.realUri.toString()}");
+            message:
+                "Url: ${response.realUri.toString()}, Headers: ${response.requestOptions.headers.toString()}");
 
         Logger.log(
             level: FOSLogLevel.error,
