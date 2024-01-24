@@ -68,6 +68,11 @@ class ErrorInterceptor extends Interceptor {
         Logger.log(
             level: FOSLogLevel.error,
             module: "Decryption",
+            message: "Catch error: ${e.toString()}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
             message: "Url: ${err.requestOptions.uri.toString()}");
 
         Logger.log(

@@ -65,6 +65,7 @@ class EncryptionInterceptor extends Interceptor {
         bool isDocDownload =
             response.requestOptions.path.contains("/api/v1/documents") &&
                 response.requestOptions.method == "GET";
+
         final decryptedData = payloadDecrypter.decryptPayload(
             payload: response.data,
             completion: (map) {
@@ -87,6 +88,10 @@ class EncryptionInterceptor extends Interceptor {
             module: "Decryption",
             message:
                 "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message: "Catch error: ${e.toString()}");
 
         Logger.log(
             level: FOSLogLevel.error,

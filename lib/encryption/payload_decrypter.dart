@@ -6,6 +6,7 @@ import "package:convert/convert.dart";
 import "package:crypto/crypto.dart" as crypto;
 import "package:encrypt/encrypt.dart";
 import "package:flutter/cupertino.dart" as cupertino;
+import "package:logger/logger.dart";
 
 class PayloadDecrypter {
   late String _aesKey;
@@ -18,12 +19,26 @@ class PayloadDecrypter {
       {required String payload,
       Function(Map<dynamic, dynamic>)? completion,
       bool isAsync = false}) {
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Payload Decryption",
+        message: "####### Payload Decryption Started ##########");
+
     final crypto.Digest aesDigest = crypto.sha256.convert(utf8.encode(_aesKey));
     final res = aesDigest.toString();
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Payload Decryption",
+        message: "RES: $res");
+
     String newAesKey = "";
     for (int i = 0; i < 32; i++) {
       newAesKey = newAesKey + res[i];
     }
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Payload Decryption",
+        message: "New Aes Key: $newAesKey");
     final decrypter = Encrypter(
       AES(Key.fromUtf8(newAesKey), mode: AESMode.cbc),
     );
@@ -32,6 +47,10 @@ class PayloadDecrypter {
     final nonceBytes = hex.decode(nonce);
     final iv = IV(nonceBytes as Uint8List);
     Encrypted encrypted = Encrypted.fromBase64(encryptedData);
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Payload Decryption",
+        message: "isAsync: $isAsync");
     if (isAsync) {
       _decryptUsingIsolate(encrypted, iv, decrypter, (decrypted) {
         if (decrypted == "::ERROR::") {
@@ -44,6 +63,11 @@ class PayloadDecrypter {
       return null;
     } else {
       final decrypted = decrypter.decrypt(encrypted, iv: iv);
+
+      Logger.log(
+          level: FOSLogLevel.info,
+          module: "Payload Decryption",
+          message: "decrypted: $decrypted");
       return json.decode(decrypted);
     }
   }
