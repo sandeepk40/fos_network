@@ -13,7 +13,7 @@ ConsentLinkResp _$ConsentLinkRespFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      data: json['data'] as String? ?? "",
+      data: json['data'] as String?,
     );
 
 Map<String, dynamic> _$ConsentLinkRespToJson(ConsentLinkResp instance) =>

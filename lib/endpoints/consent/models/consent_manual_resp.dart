@@ -1,27 +1,21 @@
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
+
 part "consent_manual_resp.g.dart";
 
 @JsonSerializable()
 class ConsentManualResp {
   @JsonKey(name: "status")
-  late String status;
-
-  @JsonKey(name: "errorCode")
-  late String errorCode;
+  final String status;
 
   @JsonKey(name: "errorResponse")
-  ErrorResponse? errorResponse;
+  final ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  ResponseData data;
+  final ResponseData? data;
 
-  ConsentManualResp(
-      {required this.status,
-      this.errorCode = "",
-      this.errorResponse,
-      required this.data});
+  ConsentManualResp({required this.status, this.errorResponse, this.data});
 
   factory ConsentManualResp.fromJson(Map<String, dynamic> json) =>
       _$ConsentManualRespFromJson(json);
@@ -32,10 +26,10 @@ class ConsentManualResp {
 @JsonSerializable()
 class ResponseData {
   @JsonKey(name: "title")
-  late String title;
+  final String title;
 
   @JsonKey(name: "message")
-  late String message;
+  final String message;
 
   ResponseData({required this.title, required this.message});
 
