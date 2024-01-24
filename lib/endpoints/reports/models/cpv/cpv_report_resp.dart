@@ -11,12 +11,12 @@ class CPVReportResp {
   final String status;
 
   @JsonKey(name: "data")
-  final List<CPVDetails> data;
+  List<CPVDetails>? data;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  CPVReportResp({required this.status, required this.data, this.errorResponse});
+  CPVReportResp({required this.status, this.data, this.errorResponse});
 
   factory CPVReportResp.fromJson(Map<String, dynamic> json) {
     return _$CPVReportRespFromJson(json);
