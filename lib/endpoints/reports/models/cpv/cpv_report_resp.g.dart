@@ -8,11 +8,11 @@ part of 'cpv_report_resp.dart';
 
 CPVReportResp _$CPVReportRespFromJson(Map<String, dynamic> json) =>
     CPVReportResp(
-      json['status'] as String,
-      (json['data'] as List<dynamic>)
+      status: json['status'] as String,
+      data: (json['data'] as List<dynamic>)
           .map((e) => CPVDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
-      json['errorResponse'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),

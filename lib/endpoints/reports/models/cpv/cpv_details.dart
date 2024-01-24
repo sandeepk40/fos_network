@@ -74,29 +74,29 @@ class CPVDetails {
   final String? relation;
 
   CPVDetails({
-    required this.cpvId,
-    required this.name,
-    required this.mobileNo,
-    required this.addressType,
-    required this.permanentAddress,
-    required this.workAddress,
-    required this.currentAddress,
+     this.cpvId,
+     this.name,
+     this.mobileNo,
+     this.addressType,
+     this.permanentAddress,
+     this.workAddress,
+     this.currentAddress,
     required this.cpvReference,
     required this.cpvDocs,
-    required this.residenceOwnership,
-    required this.residencyType,
-    required this.residentStability,
-    required this.working,
-    required this.subsidyReceipt,
-    required this.pincode,
-    required this.city,
-    required this.taluka,
-    required this.district,
-    required this.state,
-    required this.cpvOutcome,
-    required this.fiRemarks,
-    required this.personMet,
-    required this.relation,
+     this.residenceOwnership,
+     this.residencyType,
+     this.residentStability,
+     this.working,
+     this.subsidyReceipt,
+     this.pincode,
+     this.city,
+     this.taluka,
+     this.district,
+     this.state,
+     this.cpvOutcome,
+     this.fiRemarks,
+     this.personMet,
+     this.relation,
   });
 
   factory CPVDetails.fromJson(Map<String, dynamic> json) =>
@@ -120,10 +120,10 @@ class CPVReference {
   final String? relationship;
 
   CPVReference({
-    required this.referenceDetails,
-    required this.referenceName,
-    required this.referenceMobileNumber,
-    required this.relationship,
+     this.referenceDetails,
+     this.referenceName,
+     this.referenceMobileNumber,
+     this.relationship,
   });
 
   factory CPVReference.fromJson(Map<String, dynamic> json) =>
@@ -144,9 +144,9 @@ class CPVDocs {
   final String? docId;
 
   CPVDocs({
-    required this.documentName,
-    required this.documentTitle,
-    required this.docId,
+     this.documentName,
+     this.documentTitle,
+     this.docId,
   });
 
   factory CPVDocs.fromJson(Map<String, dynamic> json) =>
