@@ -26,19 +26,12 @@ class PayloadDecrypter {
 
     final crypto.Digest aesDigest = crypto.sha256.convert(utf8.encode(_aesKey));
     final res = aesDigest.toString();
-    Logger.log(
-        level: FOSLogLevel.info,
-        module: "Payload Decryption",
-        message: "RES: $res");
 
     String newAesKey = "";
     for (int i = 0; i < 32; i++) {
       newAesKey = newAesKey + res[i];
     }
-    Logger.log(
-        level: FOSLogLevel.info,
-        module: "Payload Decryption",
-        message: "New key: $newAesKey");
+
     final decrypter = Encrypter(
       AES(Key.fromUtf8(newAesKey), mode: AESMode.cbc),
     );
@@ -47,10 +40,7 @@ class PayloadDecrypter {
     final nonceBytes = hex.decode(nonce);
     final iv = IV(nonceBytes as Uint8List);
     Encrypted encrypted = Encrypted.fromBase64(encryptedData);
-    Logger.log(
-        level: FOSLogLevel.info,
-        module: "Payload Decryption",
-        message: "isAsync: $isAsync");
+
     if (isAsync) {
       _decryptUsingIsolate(encrypted, iv, decrypter, (decrypted) {
         if (decrypted == "::ERROR::") {
@@ -60,18 +50,11 @@ class PayloadDecrypter {
           completion?.call(json.decode(decrypted));
         }
       });
-      Logger.log(
-          level: FOSLogLevel.info,
-          module: "Payload Decryption",
-          message: "returning null");
+
       return null;
     } else {
       final decrypted = decrypter.decrypt(encrypted, iv: iv);
 
-      Logger.log(
-          level: FOSLogLevel.info,
-          module: "Payload Decryption",
-          message: "got decrypted json");
       return json.decode(decrypted);
     }
   }

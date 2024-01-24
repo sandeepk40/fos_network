@@ -110,6 +110,12 @@ class EncryptionInterceptor extends Interceptor {
             level: FOSLogLevel.error,
             module: "Decryption",
             message:
+                "ENCRYPTED REQUEST BODY: ${response.requestOptions.data?["requestEncryptedData"]}");
+
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "Decryption",
+            message:
                 "Payload decryption Failed on data: ${response.data.toString()}");
 
         analytics
