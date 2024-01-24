@@ -38,7 +38,7 @@ class PayloadDecrypter {
     Logger.log(
         level: FOSLogLevel.info,
         module: "Payload Decryption",
-        message: "New Aes Key: $newAesKey");
+        message: "New key in payload: $newAesKey");
     final decrypter = Encrypter(
       AES(Key.fromUtf8(newAesKey), mode: AESMode.cbc),
     );
@@ -67,7 +67,7 @@ class PayloadDecrypter {
       Logger.log(
           level: FOSLogLevel.info,
           module: "Payload Decryption",
-          message: "decrypted: $decrypted");
+          message: "got decrypted json");
       return json.decode(decrypted);
     }
   }
