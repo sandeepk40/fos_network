@@ -29,55 +29,55 @@ class NotificationResp {
 @JsonSerializable()
 class NotificationData {
   @JsonKey(name: "userId")
-  final String userId;
+  String? userId;
   @JsonKey(name: "notificationId")
-  final String notificationId;
+  String? notificationId;
   @JsonKey(name: "leadId")
-  final String leadId;
+  String? leadId;
   @JsonKey(name: "applicantId")
-  final String applicantId;
+  String? applicantId;
   @JsonKey(name: "applicationId")
-  final String applicationId;
+  String? applicationId;
   @JsonKey(name: "customerType")
-  final String customerType;
+  String? customerType;
   @JsonKey(name: "notificationMessage")
-  final String notificationMessage;
+  String? notificationMessage;
   @JsonKey(name: "notificationTitle")
-  final String notificationTitle;
+  String? notificationTitle;
   @JsonKey(name: "callBackType")
-  final String callBackType;
+  String? callBackType;
   @JsonKey(name: "cpcName")
-  final dynamic cpcName;
+  String? cpcName;
   @JsonKey(name: "cpcCode")
-  final dynamic cpcCode;
+  String? cpcCode;
   @JsonKey(name: "customerName")
-  final String customerName;
+  String? customerName;
   @JsonKey(name: "createdAt")
-  final DateTime createdAt;
+  DateTime? createdAt;
   @JsonKey(name: "isRead")
-  final bool isRead;
+  bool? isRead;
   @JsonKey(name: "isActionAble")
-  final bool isActionAble;
+  bool? isActionAble;
   @JsonKey(name: "timeElapsed")
-  final String timeElapsed;
+  String? timeElapsed;
 
   NotificationData({
-    required this.userId,
-    required this.notificationId,
-    required this.leadId,
-    required this.applicantId,
-    required this.applicationId,
-    required this.customerType,
-    required this.notificationMessage,
-    required this.notificationTitle,
-    required this.callBackType,
-    required this.cpcName,
-    required this.cpcCode,
-    required this.customerName,
-    required this.createdAt,
-    required this.isRead,
-    required this.isActionAble,
-    required this.timeElapsed,
+    this.userId,
+    this.notificationId,
+    this.leadId,
+    this.applicantId,
+    this.applicationId,
+    this.customerType,
+    this.notificationMessage,
+    this.notificationTitle,
+    this.callBackType,
+    this.cpcName,
+    this.cpcCode,
+    this.customerName,
+    this.createdAt,
+    this.isRead,
+    this.isActionAble,
+    this.timeElapsed,
   });
 
   factory NotificationData.fromJson(Map<String, dynamic> json) =>

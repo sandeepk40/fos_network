@@ -27,22 +27,24 @@ Map<String, dynamic> _$NotificationRespToJson(NotificationResp instance) =>
 
 NotificationData _$NotificationDataFromJson(Map<String, dynamic> json) =>
     NotificationData(
-      userId: json['userId'] as String,
-      notificationId: json['notificationId'] as String,
-      leadId: json['leadId'] as String,
-      applicantId: json['applicantId'] as String,
-      applicationId: json['applicationId'] as String,
-      customerType: json['customerType'] as String,
-      notificationMessage: json['notificationMessage'] as String,
-      notificationTitle: json['notificationTitle'] as String,
-      callBackType: json['callBackType'] as String,
-      cpcName: json['cpcName'],
-      cpcCode: json['cpcCode'],
-      customerName: json['customerName'] as String,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      isRead: json['isRead'] as bool,
-      isActionAble: json['isActionAble'] as bool,
-      timeElapsed: json['timeElapsed'] as String,
+      userId: json['userId'] as String?,
+      notificationId: json['notificationId'] as String?,
+      leadId: json['leadId'] as String?,
+      applicantId: json['applicantId'] as String?,
+      applicationId: json['applicationId'] as String?,
+      customerType: json['customerType'] as String?,
+      notificationMessage: json['notificationMessage'] as String?,
+      notificationTitle: json['notificationTitle'] as String?,
+      callBackType: json['callBackType'] as String?,
+      cpcName: json['cpcName'] as String?,
+      cpcCode: json['cpcCode'] as String?,
+      customerName: json['customerName'] as String?,
+      createdAt: json['createdAt'] == null
+          ? null
+          : DateTime.parse(json['createdAt'] as String),
+      isRead: json['isRead'] as bool?,
+      isActionAble: json['isActionAble'] as bool?,
+      timeElapsed: json['timeElapsed'] as String?,
     );
 
 Map<String, dynamic> _$NotificationDataToJson(NotificationData instance) =>
@@ -59,7 +61,7 @@ Map<String, dynamic> _$NotificationDataToJson(NotificationData instance) =>
       'cpcName': instance.cpcName,
       'cpcCode': instance.cpcCode,
       'customerName': instance.customerName,
-      'createdAt': instance.createdAt.toIso8601String(),
+      'createdAt': instance.createdAt?.toIso8601String(),
       'isRead': instance.isRead,
       'isActionAble': instance.isActionAble,
       'timeElapsed': instance.timeElapsed,
