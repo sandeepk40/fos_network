@@ -25,7 +25,7 @@ class PayloadDecrypter {
         message: "####### Payload Decryption Started ##########");
 
     final crypto.Digest aesDigest = crypto.sha256.convert(utf8.encode(_aesKey));
-    final res = aesDigest.toString();
+    final res = _convertAesToString(aesDigest.bytes as Uint8List);
 
     String newAesKey = "";
     for (int i = 0; i < 32; i++) {
@@ -89,5 +89,16 @@ class PayloadDecrypter {
     } catch (e) {
       sendPort.send("::ERROR::");
     }
+  }
+
+  String _convertAesToString(Uint8List encodeHash) {
+    BigInt number = BigInt.parse(hex.encode(encodeHash), radix: 16);
+
+    String hexString = number.toRadixString(16);
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Payload Decryption",
+        message: "Hex String: $hexString");
+    return hexString;
   }
 }
