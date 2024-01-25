@@ -690,6 +690,12 @@ class OfferData {
   @JsonKey(name: "uwApprovalStatus")
   final bool? uwApprovalStatus;
 
+  @JsonKey(name: "isDeviationConditionsSubmitted")
+  final bool? isDeviationConditionsSubmitted;
+
+  @JsonKey(name: "needsUnderwriterApproval")
+  final bool? needsUnderwriterApproval;
+
   @JsonKey(name: "cpv")
   final CpvObject? cpvObject;
 
@@ -715,6 +721,8 @@ class OfferData {
       this.emiDueDate,
       this.cpvWaiver,
       this.uwApprovalStatus,
+      this.isDeviationConditionsSubmitted,
+      this.needsUnderwriterApproval,
       this.cpvObject,
       this.offerDeviations,
       this.offerConditions});
