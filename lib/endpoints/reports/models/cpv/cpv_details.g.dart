@@ -6,6 +6,16 @@ part of 'cpv_details.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+CPVData _$CPVDataFromJson(Map<String, dynamic> json) => CPVData(
+      CPVDetails.fromJson(json['cpvDetails'] as Map<String, dynamic>),
+      AddressDetails.fromJson(json['addressDetails'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CPVDataToJson(CPVData instance) => <String, dynamic>{
+      'cpvDetails': instance.cpvDetails,
+      'addressDetails': instance.addressDetails,
+    };
+
 CPVDetails _$CPVDetailsFromJson(Map<String, dynamic> json) => CPVDetails(
       cpvId: json['cpvId'] as String?,
       name: json['name'] as String?,
@@ -22,7 +32,7 @@ CPVDetails _$CPVDetailsFromJson(Map<String, dynamic> json) => CPVDetails(
           .toList(),
       residenceOwnership: json['residenceOwnership'] as String?,
       residencyType: json['residencyType'] as String?,
-      residentStability: json['residentStability'] as String?,
+      residentStability: json['residentStability'] as bool?,
       working: json['working'] as String?,
       subsidyReceipt: json['subsidyReceipt'] as String?,
       pincode: json['pincode'] as String?,
@@ -61,6 +71,16 @@ Map<String, dynamic> _$CPVDetailsToJson(CPVDetails instance) =>
       'fiRemarks': instance.fiRemarks,
       'personMet': instance.personMet,
       'relation': instance.relation,
+    };
+
+AddressDetails _$AddressDetailsFromJson(Map<String, dynamic> json) =>
+    AddressDetails(
+      json['geoLocation'] as String,
+    );
+
+Map<String, dynamic> _$AddressDetailsToJson(AddressDetails instance) =>
+    <String, dynamic>{
+      'geoLocation': instance.geoCode,
     };
 
 CPVReference _$CPVReferenceFromJson(Map<String, dynamic> json) => CPVReference(

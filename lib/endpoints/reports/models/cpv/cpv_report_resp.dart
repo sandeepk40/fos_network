@@ -11,7 +11,7 @@ class CPVReportResp {
   final String status;
 
   @JsonKey(name: "data")
-  List<CPVDetails>? data;
+  List<CPVData>? data;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;

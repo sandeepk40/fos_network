@@ -10,7 +10,7 @@ CPVReportResp _$CPVReportRespFromJson(Map<String, dynamic> json) =>
     CPVReportResp(
       status: json['status'] as String,
       data: (json['data'] as List<dynamic>?)
-          ?.map((e) => CPVDetails.fromJson(e as Map<String, dynamic>))
+          ?.map((e) => CPVData.fromJson(e as Map<String, dynamic>))
           .toList(),
       errorResponse: json['errorResponse'] == null
           ? null

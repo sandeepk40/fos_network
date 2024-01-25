@@ -3,6 +3,22 @@ import "package:json_annotation/json_annotation.dart";
 part "cpv_details.g.dart";
 
 @JsonSerializable()
+class CPVData {
+  @JsonKey(name: "cpvDetails")
+  final CPVDetails cpvDetails;
+  @JsonKey(name: "addressDetails")
+  final AddressDetails addressDetails;
+
+  CPVData(this.cpvDetails, this.addressDetails);
+
+  factory CPVData.fromJson(Map<String, dynamic> json) =>
+      _$CPVDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CPVDataToJson(this);
+}
+
+
+@JsonSerializable()
 class CPVDetails {
   @JsonKey(name: "cpvId")
   final String? cpvId;
@@ -38,7 +54,7 @@ class CPVDetails {
   final String? residencyType;
 
   @JsonKey(name: "residentStability")
-  final String? residentStability;
+  final bool? residentStability;
 
   @JsonKey(name: "working")
   final String? working;
@@ -103,6 +119,19 @@ class CPVDetails {
       _$CPVDetailsFromJson(json);
 
   Map<String, dynamic> toJson() => _$CPVDetailsToJson(this);
+}
+
+@JsonSerializable()
+class AddressDetails {
+  @JsonKey(name: "geoLocation")
+  final String geoCode;
+
+  AddressDetails(this.geoCode);
+
+  factory AddressDetails.fromJson(Map<String, dynamic> json) =>
+      _$AddressDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AddressDetailsToJson(this);
 }
 
 @JsonSerializable()
