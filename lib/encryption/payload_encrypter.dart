@@ -12,6 +12,8 @@ import "package:logger/logger.dart";
 import "package:pointycastle/asymmetric/pkcs1.dart";
 import "package:pointycastle/asymmetric/rsa.dart";
 
+import "../utils/convert_to_string.dart";
+
 class PayloadEncrypter {
   late RSAPublicKey _rsaKey;
   late String _aesKey;
@@ -49,8 +51,7 @@ class PayloadEncrypter {
 
   String _encryptPayload({required Map<dynamic, dynamic> payload}) {
     final crypto.Digest aesDigest = crypto.sha256.convert(utf8.encode(_aesKey));
-    final res = aesDigest.toString();
-
+    final res = convertAesToString(aesDigest.bytes as Uint8List);
     String newAesKey = "";
     for (int i = 0; i < 32; i++) {
       newAesKey = newAesKey + res[i];

@@ -8,6 +8,8 @@ import "package:encrypt/encrypt.dart";
 import "package:flutter/cupertino.dart" as cupertino;
 import "package:logger/logger.dart";
 
+import "../utils/convert_to_string.dart";
+
 class PayloadDecrypter {
   late String _aesKey;
 
@@ -22,10 +24,11 @@ class PayloadDecrypter {
     Logger.log(
         level: FOSLogLevel.info,
         module: "Payload Decryption",
-        message: "####### Payload Decryption Started ##########");
+        message:
+            "####### Payload Decryption Started, Aes: $_aesKey ##########");
 
     final crypto.Digest aesDigest = crypto.sha256.convert(utf8.encode(_aesKey));
-    final res = _convertAesToString(aesDigest.bytes as Uint8List);
+    final res = convertAesToString(aesDigest.bytes as Uint8List);
 
     String newAesKey = "";
     for (int i = 0; i < 32; i++) {
@@ -89,16 +92,5 @@ class PayloadDecrypter {
     } catch (e) {
       sendPort.send("::ERROR::");
     }
-  }
-
-  String _convertAesToString(Uint8List encodeHash) {
-    BigInt number = BigInt.parse(hex.encode(encodeHash), radix: 16);
-
-    String hexString = number.toRadixString(16);
-    Logger.log(
-        level: FOSLogLevel.info,
-        module: "Payload Decryption",
-        message: "Hex String: $hexString");
-    return hexString;
   }
 }
