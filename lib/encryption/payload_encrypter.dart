@@ -20,8 +20,7 @@ class PayloadEncrypter {
 
   PayloadEncrypter({required String rsaKey}) {
     _rsaKey = _getPublicKeyFromBase64EncodedKey(rsaKey);
-    // _aesKey = _generateAESKey();
-    _aesKey = "4cdf196e407ed556325776eb0e1b31b1";
+    _aesKey = _generateAESKey();
     _nonce = _getRandomString();
     _iv = _generateIV(_nonce);
   }
