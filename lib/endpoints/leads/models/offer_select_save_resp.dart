@@ -9,13 +9,10 @@ class OfferSelectSaveResp {
   @JsonKey(name: "status")
   late String status;
 
-  @JsonKey(name: "errorCode")
-  late String? errorCode;
-
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  OfferSelectSaveResp(this.status, this.errorCode, this.errorResponse);
+  OfferSelectSaveResp(this.status, this.errorResponse);
 
   factory OfferSelectSaveResp.fromJson(Map<String, dynamic> json) =>
       _$OfferSelectSaveRespFromJson(json);

@@ -1,18 +1,23 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../../common/error_response.dart";
+
 part "user_application_details_res.g.dart";
 
 @JsonSerializable()
 class UserApplicationDetailsResp {
   UserApplicationDetailsResp({
     required this.status,
-    required this.data,
+    this.data,
+    this.errorResponse
   });
 
   @JsonKey(name: "status")
-  final String? status;
+  final String status;
   @JsonKey(name: "data")
   final Data? data;
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
 
   factory UserApplicationDetailsResp.fromJson(Map<String, dynamic> json) =>
       _$UserApplicationDetailsRespFromJson(json);

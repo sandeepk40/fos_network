@@ -8,13 +8,10 @@ part "dedupe_details_resp.g.dart";
 @JsonSerializable()
 class DedupeDetailsResp {
   @JsonKey(name: "status")
-  late String status;
+  final String status;
 
   @JsonKey(name: "data")
   final ProbableMatch? data;
-
-  @JsonKey(name: "errorCode")
-  late String errorCode;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
@@ -22,7 +19,6 @@ class DedupeDetailsResp {
   DedupeDetailsResp(
       {this.data,
       required this.status,
-      this.errorCode = "",
       this.errorResponse});
 
   factory DedupeDetailsResp.fromJson(Map<String, dynamic> json) =>

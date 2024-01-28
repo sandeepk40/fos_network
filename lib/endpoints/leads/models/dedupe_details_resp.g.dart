@@ -12,7 +12,6 @@ DedupeDetailsResp _$DedupeDetailsRespFromJson(Map<String, dynamic> json) =>
           ? null
           : ProbableMatch.fromJson(json['data'] as Map<String, dynamic>),
       status: json['status'] as String,
-      errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -23,6 +22,5 @@ Map<String, dynamic> _$DedupeDetailsRespToJson(DedupeDetailsResp instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
-      'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
     };

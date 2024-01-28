@@ -8,10 +8,15 @@ part of 'uw_approval_res.dart';
 
 UwApprovalRes _$UwApprovalResFromJson(Map<String, dynamic> json) =>
     UwApprovalRes(
-      status: json['status'] as String?,
+      status: json['status'] as String,
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$UwApprovalResToJson(UwApprovalRes instance) =>
     <String, dynamic>{
       'status': instance.status,
+      'errorResponse': instance.errorResponse,
     };

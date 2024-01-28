@@ -9,7 +9,6 @@ part of 'offer_select_save_resp.dart';
 OfferSelectSaveResp _$OfferSelectSaveRespFromJson(Map<String, dynamic> json) =>
     OfferSelectSaveResp(
       json['status'] as String,
-      json['errorCode'] as String?,
       json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -20,6 +19,5 @@ Map<String, dynamic> _$OfferSelectSaveRespToJson(
         OfferSelectSaveResp instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
     };

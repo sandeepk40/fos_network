@@ -10,7 +10,6 @@ MandatoryDocumentsResponse _$MandatoryDocumentsResponseFromJson(
         Map<String, dynamic> json) =>
     MandatoryDocumentsResponse(
       status: json['status'] as String,
-      errorCode: json['errorCode'] as String?,
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -24,7 +23,6 @@ Map<String, dynamic> _$MandatoryDocumentsResponseToJson(
         MandatoryDocumentsResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
       'data': instance.data,
     };

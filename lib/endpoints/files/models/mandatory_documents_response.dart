@@ -7,19 +7,16 @@ part "mandatory_documents_response.g.dart";
 @JsonSerializable()
 class MandatoryDocumentsResponse {
   @JsonKey(name: "status")
-  late String status;
-
-  @JsonKey(name: "errorCode")
-  late String? errorCode;
+  final String status;
 
   @JsonKey(name: "errorResponse")
-  ErrorResponse? errorResponse;
+  final ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  List<MandatoryDocument>? data;
+  final List<MandatoryDocument>? data;
 
   MandatoryDocumentsResponse(
-      {required this.status, this.errorCode, this.errorResponse, this.data});
+      {required this.status,  this.errorResponse, this.data});
 
   factory MandatoryDocumentsResponse.fromJson(Map<String, dynamic> json) =>
       _$MandatoryDocumentsResponseFromJson(json);
