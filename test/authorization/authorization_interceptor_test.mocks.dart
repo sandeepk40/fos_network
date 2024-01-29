@@ -233,6 +233,16 @@ class MockApigeeAuth extends _i1.Mock implements _i3.ApigeeAuth {
       ) as _i4.Future<String?>);
 
   @override
+  _i4.Future<void> clearTokens() => (super.noSuchMethod(
+        Invocation.method(
+          #clearTokens,
+          [],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
   _i4.Future<void> revokeAccessToken({required String? accessToken}) =>
       (super.noSuchMethod(
         Invocation.method(
