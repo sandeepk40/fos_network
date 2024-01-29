@@ -27,6 +27,7 @@ dependencies:
   basic_utils: 5.5.4
   uuid: ^3.0.7
   jwt_decoder: ^2.0.1
+
   connectivity_plus: 4.0.2
 
   storage:
@@ -41,8 +42,12 @@ dependencies:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-logger.git
       version: 1.0.0
+  fnc:
+    git:
+      url: git@bitbucket.org:mmfss/fos-mobile-fns.git
+      version: 1.0.0
 
-  # Internal dependency
+# Internal dependency
 #  storage: 0.0.1
 #  config: 0.0.1
 #  logger: 0.0.1

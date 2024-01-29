@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
+import "package:fnc/notification_center.dart";
 import "package:logger/logger.dart";
 
 import "../assets/constants.dart";
@@ -24,6 +25,7 @@ class ErrorInterceptor extends Interceptor {
       DioException err, ErrorInterceptorHandler handler) async {
     var errorResponse = {};
     var aesKey = err.requestOptions.extra[AES_KEY];
+
     Logger.log(
         level: FOSLogLevel.error,
         module: "Error Intercept",
@@ -48,6 +50,21 @@ class ErrorInterceptor extends Interceptor {
         module: "Error Intercept",
         message:
             "${err.requestOptions.uri.toString()}, Response Code: ${err.response?.data.toString()}");
+
+    if (err.response?.statusCode == 401) {
+      Logger.log(
+          level: FOSLogLevel.info,
+          module: "Error Intercept",
+          message: "Access Token is invalid");
+      await _apigeeAuth.clearTokens();
+      NotificationCenter().notify(NotificationCentreKey.tokenExpiry.name);
+      handler.resolve(Response(
+        requestOptions: RequestOptions(),
+        data: ErrorInterceptorConstants.kInterceptorError,
+      ));
+      return;
+    }
+
     if (aesKey != null) {
       try {
         errorResponse = PayloadDecrypter(aesKey: aesKey).decryptPayload(

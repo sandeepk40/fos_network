@@ -22,6 +22,8 @@ abstract class ApigeeAuth {
 
   Future<String?> get accessTokenExpiry;
 
+  Future<void> clearTokens();
+
   Future<void> revokeAccessToken({required String accessToken});
 
   Future<void> revokeRefreshToken({required String refreshToken});
@@ -75,6 +77,15 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
     await _apigeeAuthStorage.clearTokens();
     return false;
+  }
+
+  @override
+  Future<void> clearTokens() async {
+    await _apigeeAuthStorage.clearTokens();
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "Apigee Auth",
+        message: "Token Cleared");
   }
 
   @override

@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/cupertino.dart";
+import "package:fnc/notification_center.dart";
 import "package:logger/logger.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
@@ -33,6 +34,8 @@ class AuthorizationInterceptor extends Interceptor {
         options.headers["Authorization"] = "Bearer $accessToken";
         options.headers["x-correlation-id"] = uuid.v4();
       } else {
+        NotificationCenter().notify(NotificationCentreKey.tokenExpiry.name);
+
         /// access and refresh tokens are expired
         Logger.log(
             level: FOSLogLevel.info,
