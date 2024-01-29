@@ -9,11 +9,11 @@ class KYCResp {
   @JsonKey(name: "status")
   late String status;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  late String data;
+  late String? data;
 
   KYCResp({required this.status, this.errorResponse, required this.data});
 

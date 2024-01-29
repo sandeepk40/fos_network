@@ -8,15 +8,15 @@ part of 'kyc_resp.dart';
 
 KYCResp _$KYCRespFromJson(Map<String, dynamic> json) => KYCResp(
       status: json['status'] as String,
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
-      data: json['data'] as String,
+              json['errorResponse'] as Map<String, dynamic>),
+      data: json['data'] as String?,
     );
 
 Map<String, dynamic> _$KYCRespToJson(KYCResp instance) => <String, dynamic>{
       'status': instance.status,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
       'data': instance.data,
     };

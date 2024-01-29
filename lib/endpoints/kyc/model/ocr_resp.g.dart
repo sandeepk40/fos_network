@@ -9,17 +9,19 @@ part of 'ocr_resp.dart';
 OCRResp _$OCRRespFromJson(Map<String, dynamic> json) => OCRResp(
       status: json['status'] as String,
       errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
-      data: OCRData.fromJson(json['data'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : OCRData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$OCRRespToJson(OCRResp instance) => <String, dynamic>{
       'status': instance.status,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
       'data': instance.data,
     };
 
