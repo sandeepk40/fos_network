@@ -51,3 +51,32 @@ Map<String, dynamic> _$CPCRemarksToJson(CPCRemarks instance) =>
       'postSanction': instance.postSanction,
       'dedupe': instance.dedupe,
     };
+
+UWCommentsResp _$UWCommentsRespFromJson(Map<String, dynamic> json) =>
+    UWCommentsResp(
+      status: json['status'] as String,
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+      data: UWCommentsData.fromJson(json['data'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$UWCommentsRespToJson(UWCommentsResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'errorResponse': instance.errorResponse,
+      'data': instance.data,
+    };
+
+UWCommentsData _$UWCommentsDataFromJson(Map<String, dynamic> json) =>
+    UWCommentsData(
+      underwriterComments: (json['underwriterComments'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
+    );
+
+Map<String, dynamic> _$UWCommentsDataToJson(UWCommentsData instance) =>
+    <String, dynamic>{
+      'underwriterComments': instance.underwriterComments,
+    };

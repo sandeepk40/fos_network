@@ -61,3 +61,36 @@ class CPCRemarks {
 
   Map<String, dynamic> toJson() => _$CPCRemarksToJson(this);
 }
+
+@JsonSerializable()
+class UWCommentsResp {
+  @JsonKey(name: "status")
+  late String status;
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+  @JsonKey(name: "data")
+  late UWCommentsData data;
+
+  UWCommentsResp(
+      {required this.status, this.errorResponse, required this.data});
+
+  factory UWCommentsResp.fromJson(Map<String, dynamic> json) =>
+      _$UWCommentsRespFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UWCommentsRespToJson(this);
+}
+
+@JsonSerializable()
+class UWCommentsData {
+  @JsonKey(name: "underwriterComments")
+  late List<String> underwriterComments;
+
+  UWCommentsData({required this.underwriterComments});
+
+  factory UWCommentsData.fromJson(Map<String, dynamic> json) =>
+      _$UWCommentsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UWCommentsDataToJson(this);
+}

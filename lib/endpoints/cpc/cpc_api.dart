@@ -14,6 +14,9 @@ abstract class CPCApi {
   @GET("{path}")
   Future<CPCRemarksResp> getCPCRemarks({@Path("path") required String path});
 
+  @GET("{path}")
+  Future<UWCommentsResp> getUWComments({@Path("path") required String path});
+
   @POST("api/v1/applications/{applicationId}/comments")
   Future<AddCommentsResp> postSentBackComments(
       {@Path("applicationId") required String applicationId,
