@@ -1,4 +1,5 @@
 import "dart:convert";
+import "dart:typed_data";
 
 import "package:basic_utils/basic_utils.dart";
 import "package:crypto/crypto.dart" as crypto;
@@ -6,6 +7,7 @@ import "package:encrypt/encrypt.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:logger/logger.dart";
 import "package:network/encryption/payload_encrypter.dart";
+import "package:network/utils/convert_to_string.dart";
 
 import "rsa_keys.dart";
 
@@ -78,7 +80,7 @@ void main() {
     setUpAll(() {
       final crypto.Digest aesDigest = crypto.sha256
           .convert(utf8.encode(payloadEncrypter.unencryptedAESKey));
-      final res = aesDigest.toString();
+      final res = convertAesToString(aesDigest.bytes as Uint8List);
       for (int i = 0; i < 32; i++) {
         newAesKey = newAesKey + res[i];
       }
