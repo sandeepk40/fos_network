@@ -14,6 +14,8 @@ import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
+import "models/qde23_proceed_req.dart";
+import "models/qde23_proceed_res.dart";
 import "models/repayment/emi_details_resp.dart";
 import "models/repayment/generate_repayment_schedule_req.dart";
 import "models/repayment/generate_repayment_schedule_resp.dart";
@@ -106,4 +108,12 @@ abstract class SanctionApi {
   Future<UwApprovalRes> uwApproval({
     @Path("applicationId") required String applicationId,
   });
+
+  @POST("fos/api/v1/sanction/qde2/proceed")
+  Future<Qde23ProceedRes> qde2Proceed(
+      {@Body() required Qde23ProceedReq qde23proceedReq});
+
+  @POST("fos/api/v1/sanction/qde3/proceed")
+  Future<Qde23ProceedRes> qde3Proceed(
+      {@Body() required Qde23ProceedReq qde23proceedReq});
 }
