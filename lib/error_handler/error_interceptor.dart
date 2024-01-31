@@ -119,10 +119,10 @@ class ErrorInterceptor extends Interceptor {
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
           "path": err.requestOptions.uri.toString(),
-          "http_status_code": err.response?.statusCode ?? "EMPTY",
+          "http_status_code": "${err.response?.statusCode}",
           "headers": err.requestOptions.headers.toString(),
           "error": e.toString(),
-          "data": err.response?.data.toString(),
+          "data": "${err.response?.data.toString()}",
           "user_id": err.requestOptions.extra["USER_ID"],
         });
       }
@@ -139,11 +139,11 @@ class ErrorInterceptor extends Interceptor {
     }
     analytics.logEvent(name: "NETWORK_API_FAILED", parameters: {
       "path": err.requestOptions.uri.toString(),
-      "http_status_code": err.response?.statusCode,
+      "http_status_code": "${err.response?.statusCode}",
       "headers": err.requestOptions.headers.toString(),
       "error_type": err.type.toString(),
       "user_id": err.requestOptions.extra["USER_ID"],
-      "data": err.response?.data.toString()
+      "data": "${err.response?.data.toString()}"
     });
     if (response == null || (response.data as Map).isEmpty) {
       handler.resolve(Response(
