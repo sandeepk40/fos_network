@@ -119,7 +119,7 @@ class ErrorInterceptor extends Interceptor {
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
           "path": err.requestOptions.uri.toString(),
-          "http_status_code": err.response?.statusCode,
+          "http_status_code": err.response?.statusCode ?? "EMPTY",
           "headers": err.requestOptions.headers.toString(),
           "error": e.toString(),
           "data": err.response?.data.toString(),
