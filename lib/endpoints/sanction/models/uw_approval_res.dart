@@ -6,10 +6,7 @@ part "uw_approval_res.g.dart";
 
 @JsonSerializable()
 class UwApprovalRes {
-  UwApprovalRes({
-    required this.status,
-    this.errorResponse
-  });
+  UwApprovalRes({required this.status, this.errorResponse});
 
   @JsonKey(name: "status")
   final String status;

@@ -6,10 +6,7 @@ part "reset_sanction_status_res.g.dart";
 
 @JsonSerializable()
 class ResetSanctionStatusRes {
-  ResetSanctionStatusRes({
-    required this.status,
-    this.errorResponse
-  });
+  ResetSanctionStatusRes({required this.status, this.errorResponse});
 
   @JsonKey(name: "status")
   final String status;

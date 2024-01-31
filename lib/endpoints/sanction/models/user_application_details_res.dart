@@ -6,11 +6,8 @@ part "user_application_details_res.g.dart";
 
 @JsonSerializable()
 class UserApplicationDetailsResp {
-  UserApplicationDetailsResp({
-    required this.status,
-    this.data,
-    this.errorResponse
-  });
+  UserApplicationDetailsResp(
+      {required this.status, this.data, this.errorResponse});
 
   @JsonKey(name: "status")
   final String status;

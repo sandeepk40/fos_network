@@ -16,7 +16,7 @@ class MandatoryDocumentsResponse {
   final List<MandatoryDocument>? data;
 
   MandatoryDocumentsResponse(
-      {required this.status,  this.errorResponse, this.data});
+      {required this.status, this.errorResponse, this.data});
 
   factory MandatoryDocumentsResponse.fromJson(Map<String, dynamic> json) =>
       _$MandatoryDocumentsResponseFromJson(json);

@@ -16,10 +16,7 @@ class DedupeDetailsResp {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  DedupeDetailsResp(
-      {this.data,
-      required this.status,
-      this.errorResponse});
+  DedupeDetailsResp({this.data, required this.status, this.errorResponse});
 
   factory DedupeDetailsResp.fromJson(Map<String, dynamic> json) =>
       _$DedupeDetailsRespFromJson(json);
