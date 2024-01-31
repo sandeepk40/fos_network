@@ -161,13 +161,14 @@ class EncryptionInterceptor extends Interceptor {
         } else {
           logData[entry.key] = entry.value;
         }
-      }
-      // ^[a-zA-Z0-9+\r\n]+={0,2}$
-      if (entry.value is Map) {
+      } else if (entry.value is Map) {
         Map<dynamic, dynamic> subData = {};
         logData[entry.key] = subData;
         removeBase64(mapData: entry.value, logData: subData);
+      } else {
+        logData[entry.key] = entry.value;
       }
+      // ^[a-zA-Z0-9+\r\n]+={0,2}$
     }
     return logData;
   }

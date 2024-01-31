@@ -17,7 +17,6 @@ class CPVData {
   Map<String, dynamic> toJson() => _$CPVDataToJson(this);
 }
 
-
 @JsonSerializable()
 class CPVDetails {
   @JsonKey(name: "cpvId")

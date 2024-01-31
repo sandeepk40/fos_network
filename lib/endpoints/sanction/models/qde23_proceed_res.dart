@@ -12,10 +12,7 @@ class Qde23ProceedRes {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  Qde23ProceedRes({
-    required this.status,
-    this.errorResponse
-  });
+  Qde23ProceedRes({required this.status, this.errorResponse});
 
   factory Qde23ProceedRes.fromJson(Map<String, dynamic> json) =>
       _$Qde23ProceedResFromJson(json);
