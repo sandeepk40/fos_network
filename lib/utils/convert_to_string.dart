@@ -1,15 +1,11 @@
 import "dart:typed_data";
 
 import "package:convert/convert.dart";
-import "package:logger/logger.dart";
 
 String convertAesToString(Uint8List encodeHash) {
   BigInt number = BigInt.parse(hex.encode(encodeHash), radix: 16);
 
   String hexString = number.toRadixString(16);
-  Logger.log(
-      level: FOSLogLevel.info,
-      module: "Payload Encryption / Decryption",
-      message: "Hex String: $hexString");
+
   return hexString;
 }
