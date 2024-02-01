@@ -28,7 +28,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       sapCode: json['sapCode'] as String,
       mobileNumber: json['mobileNumber'] as String,
       firstName: json['firstName'] as String,
-      lastName: json['lastName'] as String,
+      lastName: json['lastName'] as String? ?? "",
       createdAt: json['createdAt'] as int,
       updatedAt: json['updatedAt'] as int,
       caseHistoryPath: json['caseHistoryPath'] as String?,

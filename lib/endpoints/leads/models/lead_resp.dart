@@ -86,7 +86,7 @@ class LeadDetails {
       required this.sapCode,
       required this.mobileNumber,
       required this.firstName,
-      required this.lastName,
+      this.lastName = "",
       required this.createdAt,
       required this.updatedAt,
       required this.caseHistoryPath,
