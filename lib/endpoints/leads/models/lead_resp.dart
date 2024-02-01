@@ -85,7 +85,7 @@ class LeadDetails {
       {required this.leadId,
       required this.sapCode,
       required this.mobileNumber,
-      required this.firstName,
+      this.firstName = "",
       this.lastName = "",
       required this.createdAt,
       required this.updatedAt,
