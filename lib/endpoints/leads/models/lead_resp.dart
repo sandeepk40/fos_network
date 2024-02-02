@@ -687,6 +687,9 @@ class OfferData {
   @JsonKey(name: "cpvWaiver")
   final bool? cpvWaiver;
 
+  @JsonKey(name: "repaymentScheduleGeneratedStatus")
+  final bool? repaymentScheduleGeneratedStatus;
+
   @JsonKey(name: "uwApprovalStatus")
   final bool? uwApprovalStatus;
 
@@ -721,6 +724,7 @@ class OfferData {
       this.emiDueDate,
       this.cpvWaiver,
       this.uwApprovalStatus,
+      this.repaymentScheduleGeneratedStatus,
       this.isDeviationConditionsSubmitted,
       this.needsUnderwriterApproval,
       this.cpvObject,
