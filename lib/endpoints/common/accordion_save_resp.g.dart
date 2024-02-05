@@ -8,17 +8,15 @@ part of 'accordion_save_resp.dart';
 
 AccordionSaveResp _$AccordionSaveRespFromJson(Map<String, dynamic> json) =>
     AccordionSaveResp(
-      status: json['status'] as String,
-      errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
+      status: json['status'] as String?,
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccordionSaveRespToJson(AccordionSaveResp instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
