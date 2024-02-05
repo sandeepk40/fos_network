@@ -8,8 +8,7 @@ part of 'add_comments_resp.dart';
 
 AddCommentsResp _$AddCommentsRespFromJson(Map<String, dynamic> json) =>
     AddCommentsResp(
-      status: json['status'] as String,
-      errorCode: json['errorCode'] as String?,
+      status: json['status'] as String?,
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -19,6 +18,5 @@ AddCommentsResp _$AddCommentsRespFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$AddCommentsRespToJson(AddCommentsResp instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
     };

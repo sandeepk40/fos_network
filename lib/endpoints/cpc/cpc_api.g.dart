@@ -82,7 +82,7 @@ class _CPCApi implements CPCApi {
     )
             .compose(
               _dio.options,
-              'api/v1/applications/${applicationId}/comments',
+              'backoffice/api/v1/applications/${applicationId}/comments',
               queryParameters: queryParameters,
               data: _data,
             )

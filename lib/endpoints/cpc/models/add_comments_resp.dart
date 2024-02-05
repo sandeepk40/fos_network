@@ -7,17 +7,13 @@ part "add_comments_resp.g.dart";
 @JsonSerializable()
 class AddCommentsResp {
   @JsonKey(name: "status")
-  late String status;
-
-  @JsonKey(name: "errorCode")
-  late String? errorCode;
+  final String? status;
 
   @JsonKey(name: "errorResponse")
-  ErrorResponse? errorResponse;
+  final ErrorResponse? errorResponse;
 
   AddCommentsResp({
     required this.status,
-    this.errorCode,
     this.errorResponse,
   });
 
