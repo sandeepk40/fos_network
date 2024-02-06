@@ -36,6 +36,11 @@ abstract class SanctionApi {
   Future<DedupeDetailsResp> sendSactionCheck(
       @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq);
 
+  @POST("fos/api/v2/sanction")
+  Future<DedupeDetailsResp> sendSanctionCheckV2(
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
+  );
+
   @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
   Future<ChangeRequestResp> changeRequest(
       @Path("offerId") String offerId,
