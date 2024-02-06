@@ -10,7 +10,7 @@ class DeviationsAndCondtionsResponse {
   late String status;
 
   @JsonKey(name: "data")
-  late DeviationsAndCondtionsData data;
+  late DeviationsAndCondtionsData? data;
 
   @JsonKey(name: "errorCode", defaultValue: "")
   late String? errorCode;
