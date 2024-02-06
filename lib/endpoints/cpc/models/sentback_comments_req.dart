@@ -17,3 +17,5 @@ class SentbackCommentsReq {
 
   Map<String, dynamic> toJson() => _$SentbackCommentsReqToJson(this);
 }
+
+enum CommentsType { tvr, cpc }
