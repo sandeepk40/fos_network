@@ -770,11 +770,15 @@ class LeadSubStages {
   @JsonKey(name: "path")
   late String path;
 
+  @JsonKey(name: "retries")
+  final int retries;
+
   LeadSubStages(
       {required this.title,
       required this.isEditable,
       required this.jsonKey,
       this.path = "",
+      this.retries = 3,
       required this.fields});
 
   factory LeadSubStages.fromJson(Map<String, dynamic> json) =>
