@@ -12,14 +12,10 @@ class DeviationsAndCondtionsResponse {
   @JsonKey(name: "data")
   late DeviationsAndCondtionsData? data;
 
-  @JsonKey(name: "errorCode", defaultValue: "")
-  late String? errorCode;
-
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  DeviationsAndCondtionsResponse(
-      {required this.status, this.errorCode = "", this.errorResponse});
+  DeviationsAndCondtionsResponse({required this.status, this.errorResponse});
 
   factory DeviationsAndCondtionsResponse.fromJson(Map<String, dynamic> json) =>
       _$DeviationsAndCondtionsResponseFromJson(json);

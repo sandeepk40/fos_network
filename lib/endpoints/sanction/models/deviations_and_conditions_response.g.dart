@@ -10,7 +10,6 @@ DeviationsAndCondtionsResponse _$DeviationsAndCondtionsResponseFromJson(
         Map<String, dynamic> json) =>
     DeviationsAndCondtionsResponse(
       status: json['status'] as String,
-      errorCode: json['errorCode'] as String? ?? '',
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -25,7 +24,6 @@ Map<String, dynamic> _$DeviationsAndCondtionsResponseToJson(
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
-      'errorCode': instance.errorCode,
       'errorResponse': instance.errorResponse,
     };
 
