@@ -71,7 +71,7 @@ class UWCommentsResp {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  late UWCommentsData data;
+  late UWCommentsData? data;
 
   UWCommentsResp(
       {required this.status, this.errorResponse, required this.data});

@@ -61,7 +61,9 @@ UWCommentsResp _$UWCommentsRespFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      data: UWCommentsData.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : UWCommentsData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$UWCommentsRespToJson(UWCommentsResp instance) =>
