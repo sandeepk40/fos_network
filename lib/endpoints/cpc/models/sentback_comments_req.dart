@@ -12,6 +12,17 @@ class SentbackCommentsReq {
 
   SentbackCommentsReq({required this.type, required this.comments});
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SentbackCommentsReq &&
+          runtimeType == other.runtimeType &&
+          type == other.type &&
+          comments == other.comments;
+
+  @override
+  int get hashCode => type.hashCode ^ comments.hashCode;
+
   factory SentbackCommentsReq.fromJson(Map<String, dynamic> json) =>
       _$SentbackCommentsReqFromJson(json);
 
