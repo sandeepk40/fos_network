@@ -16,7 +16,7 @@ class CPCRemarksResp {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  late CPCResponseData data;
+  late CPCResponseData? data;
 
   CPCRemarksResp(
       {required this.status,

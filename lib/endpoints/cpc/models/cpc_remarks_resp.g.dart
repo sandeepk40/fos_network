@@ -14,7 +14,9 @@ CPCRemarksResp _$CPCRemarksRespFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      data: CPCResponseData.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : CPCResponseData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$CPCRemarksRespToJson(CPCRemarksResp instance) =>
