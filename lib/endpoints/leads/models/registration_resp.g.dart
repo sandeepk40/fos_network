@@ -10,15 +10,15 @@ RegistrationResp _$RegistrationRespFromJson(Map<String, dynamic> json) =>
     RegistrationResp(
       status: json['status'] as String,
       errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$RegistrationRespToJson(RegistrationResp instance) =>
     <String, dynamic>{
       'status': instance.status,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
