@@ -11,7 +11,7 @@ class DedupeDetailsResp {
   final String status;
 
   @JsonKey(name: "data")
-  final ProbableMatch? data;
+  final List<ProbableMatch>? data;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
@@ -22,4 +22,23 @@ class DedupeDetailsResp {
       _$DedupeDetailsRespFromJson(json);
 
   Map<String, dynamic> toJson() => _$DedupeDetailsRespToJson(this);
+}
+
+@JsonSerializable()
+class DedupeDetailsRespForACustomer {
+  @JsonKey(name: "status")
+  final String status;
+
+  @JsonKey(name: "data")
+  final ProbableMatch? data;
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+  DedupeDetailsRespForACustomer({this.data, required this.status, this.errorResponse});
+
+  factory DedupeDetailsRespForACustomer.fromJson(Map<String, dynamic> json) =>
+      _$DedupeDetailsRespForACustomerFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DedupeDetailsRespForACustomerToJson(this);
 }

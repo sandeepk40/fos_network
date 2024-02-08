@@ -92,7 +92,7 @@ abstract class SanctionApi {
           required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
 
   @GET("customer/api/v1/customers/{customerId}/dedupe")
-  Future<DedupeDetailsResp> getProbableMatches(
+  Future<DedupeDetailsRespForACustomer> getProbableMatches(
       {@Path("customerId") required String customerId});
 
   @POST("offer/api/v1/offers/select?offerId={offerId}")
