@@ -8,6 +8,7 @@ import "package:uuid/uuid.dart";
 
 import "../assets/constants.dart";
 import "../authentication/apigee/apigee_auth.dart";
+import "../networkmanager/dio_network_manager.dart";
 
 class AuthorizationInterceptor extends Interceptor {
   final FirebaseAnalytics analytics;
@@ -25,6 +26,14 @@ class AuthorizationInterceptor extends Interceptor {
   Future<void> onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
     if (options.extra[IS_AUTH_ENABLED] != false) {
+      if (REFRESH_TOKEN_CALL_IN_PROGRESS) {
+        handler.reject(DioException.connectionError(
+            requestOptions: RequestOptions(),
+            reason: "Refresh Token Call in Progress"));
+
+        return;
+      }
+
       /// Read the access Token
       String? accessToken = await _apigeeAuth.accessToken;
       String? userId = await _storage.getItem(key: userID);
@@ -40,9 +49,13 @@ class AuthorizationInterceptor extends Interceptor {
         Logger.log(
             level: FOSLogLevel.info,
             module: "NETWORK",
-            message: "Access and Refresh Token is Null");
+            message: REFRESH_TOKEN_CALL_IN_PROGRESS
+                ? "Refresh Token Call in Progress"
+                : "Access and Refresh Token is Null");
         analytics.logEvent(
-            name: "NETWORK_ERROR_ACCESS_TOKEN_NOT_FOUND",
+            name: REFRESH_TOKEN_CALL_IN_PROGRESS
+                ? "REFRESH_TOKEN_CALL_IN_PROGRESS"
+                : "NETWORK_ERROR_ACCESS_TOKEN_NOT_FOUND",
             parameters: {
               "path": options.uri.toString(),
               "headers": options.headers.toString(),

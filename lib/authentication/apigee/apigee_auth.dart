@@ -9,6 +9,7 @@ import "package:storage/storage.dart";
 
 import "../../assets/constants.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
+import "../../networkmanager/dio_network_manager.dart";
 import "../model/user_info_model.dart";
 import "apigee_auth_model.dart";
 import "apigee_auth_storage.dart";
@@ -94,13 +95,17 @@ class ApigeeAuthImpl implements ApigeeAuth {
     if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: _authExpiryBuffer)) {
       return apigeeAuthModel.accessToken;
     }
-    if (apigeeAuthModel.isRefreshTokenValid) {
+    if (apigeeAuthModel.isRefreshTokenValid &&
+        !REFRESH_TOKEN_CALL_IN_PROGRESS) {
+      REFRESH_TOKEN_CALL_IN_PROGRESS = true;
+
       final apiResponse = await _generateAccessTokenFromRefreshToken(
           apigeeAuthModel: apigeeAuthModel);
       if (apiResponse != null) {
         final apigeeAuthModel =
             ApigeeAuthModel.fromAPIResponse(apiResponse: apiResponse);
         await _apigeeAuthStorage.saveTokens(apigeeAuthModel: apigeeAuthModel);
+        REFRESH_TOKEN_CALL_IN_PROGRESS = false;
         return apigeeAuthModel.accessToken;
       } else {
         Logger.log(
@@ -108,6 +113,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
             module: "NETWORK",
             message: "Failed regenerating access token from refresh token");
       }
+      REFRESH_TOKEN_CALL_IN_PROGRESS = false;
     }
 
     await _apigeeAuthStorage.clearTokens();
