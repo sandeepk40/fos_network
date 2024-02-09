@@ -773,7 +773,7 @@ DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
       json['deviationDescription'] as String,
       json['deviationAuthority'] as String,
       json['remarks'] as String?,
-      (json['docId'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
@@ -783,7 +783,7 @@ Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
       'deviationDescription': instance.deviationDescription,
       'deviationAuthority': instance.deviationAuthority,
       'remarks': instance.remarks,
-      'docId': instance.docId,
+      'docIds': instance.docId,
     };
 
 ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>
@@ -791,7 +791,7 @@ ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>
       json['conditionKey'] as String,
       json['conditionValue'] as String,
       json['remarks'] as String?,
-      (json['docId'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$ConditionsDataToJson(ConditionsData instance) =>
@@ -799,5 +799,5 @@ Map<String, dynamic> _$ConditionsDataToJson(ConditionsData instance) =>
       'conditionKey': instance.conditionKey,
       'conditionValue': instance.conditionValue,
       'remarks': instance.remarks,
-      'docId': instance.docId,
+      'docIds': instance.docId,
     };

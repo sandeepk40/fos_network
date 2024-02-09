@@ -1143,7 +1143,7 @@ class DeviationsData {
   late String deviationAuthority;
   @JsonKey(name: "remarks")
   late String? remarks;
-  @JsonKey(name: "docId")
+  @JsonKey(name: "docIds")
   late List<String>? docId;
 
   DeviationsData(
@@ -1168,7 +1168,7 @@ class ConditionsData {
   late String conditionValue;
   @JsonKey(name: "remarks")
   late String? remarks;
-  @JsonKey(name: "docId")
+  @JsonKey(name: "docIds")
   late List<String>? docId;
 
   ConditionsData(
