@@ -2,7 +2,7 @@ import "package:dio/dio.dart";
 import "package:retrofit/http.dart";
 
 import "../leads/models/dedupe_details_resp.dart";
-import 'models/aml_report_resp.dart';
+import "models/aml_report_resp.dart";
 import "models/bureau_report_resp.dart";
 import "models/cpv/cpv_report_resp.dart";
 import "models/mkyc/mkyc_report_resp.dart";
