@@ -75,7 +75,7 @@ Map<String, dynamic> _$CPVDetailsToJson(CPVDetails instance) =>
 
 AddressDetails _$AddressDetailsFromJson(Map<String, dynamic> json) =>
     AddressDetails(
-      json['geoLocation'] as String,
+      json['geoLocation'] as String?,
     );
 
 Map<String, dynamic> _$AddressDetailsToJson(AddressDetails instance) =>

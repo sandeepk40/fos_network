@@ -123,7 +123,7 @@ class CPVDetails {
 @JsonSerializable()
 class AddressDetails {
   @JsonKey(name: "geoLocation")
-  final String geoCode;
+  final String? geoCode;
 
   AddressDetails(this.geoCode);
 
