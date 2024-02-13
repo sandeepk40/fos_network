@@ -129,6 +129,15 @@ void main() {
       expect(json, isA<Map>());
     });
 
+    test("clear token works as expected", () async {
+      apigeeAuth.clearTokens();
+      verify(secureStorage.deleteItem(key: accessTokenKey)).called(1);
+      verify(secureStorage.deleteItem(key: accessTokenExpiryInMsKey)).called(1);
+      verify(secureStorage.deleteItem(key: refreshTokenKey)).called(1);
+      verify(secureStorage.deleteItem(key: refreshTokenExpiryInMsKey))
+          .called(1);
+    });
+
     test("should not generate access token when there is exception", () async {
       dioAdapter.onPost(
         "/oauth/oidc/v1/token",
