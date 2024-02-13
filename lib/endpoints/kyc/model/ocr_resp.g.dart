@@ -29,10 +29,12 @@ OCRData _$OCRDataFromJson(Map<String, dynamic> json) => OCRData(
       documentNumber: json['documentNumber'] as String,
       expiry: json['expiry'] as String? ?? "",
       dob: json['dob'] as String? ?? "",
+      fileNumber: json['fileNumber'] as String? ?? "",
     );
 
 Map<String, dynamic> _$OCRDataToJson(OCRData instance) => <String, dynamic>{
       'documentNumber': instance.documentNumber,
       'expiry': instance.expiry,
       'dob': instance.dob,
+      'fileNumber': instance.fileNumber,
     };

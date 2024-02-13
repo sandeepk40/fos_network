@@ -41,7 +41,14 @@ class OCRData {
   @JsonKey(name: "dob")
   late String dob;
 
-  OCRData({required this.documentNumber, this.expiry = "", this.dob = ""});
+  @JsonKey(name: "fileNumber")
+  late String fileNumber;
+
+  OCRData(
+      {required this.documentNumber,
+      this.expiry = "",
+      this.dob = "",
+      this.fileNumber = ""});
 
   factory OCRData.fromJson(Map<String, dynamic> json) =>
       _$OCRDataFromJson(json);

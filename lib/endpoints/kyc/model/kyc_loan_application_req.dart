@@ -57,7 +57,8 @@ class ProofOfAddress {
   final String poaNumber;
   final String? poaDocument;
   final String? poaValidity;
-  final String? dob;
+  final String? poaDob;
+  final String? poaFileNumber;
   final bool? isOsv;
 
   ProofOfAddress({
@@ -67,7 +68,8 @@ class ProofOfAddress {
     this.poaValidity,
     this.poaDocument,
     this.isOsv,
-    this.dob,
+    this.poaDob,
+    this.poaFileNumber,
   });
 
   factory ProofOfAddress.fromJson(Map<String, dynamic> json) =>

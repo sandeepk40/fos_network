@@ -70,7 +70,8 @@ ProofOfAddress _$ProofOfAddressFromJson(Map<String, dynamic> json) =>
       poaValidity: json['poaValidity'] as String?,
       poaDocument: json['poaDocument'] as String?,
       isOsv: json['isOsv'] as bool?,
-      dob: json['dob'] as String?,
+      poaDob: json['poaDob'] as String?,
+      poaFileNumber: json['poaFileNumber'] as String?,
     );
 
 Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) {
@@ -88,7 +89,8 @@ Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) {
   val['poaNumber'] = instance.poaNumber;
   writeNotNull('poaDocument', instance.poaDocument);
   writeNotNull('poaValidity', instance.poaValidity);
-  writeNotNull('dob', instance.dob);
+  writeNotNull('poaDob', instance.poaDob);
+  writeNotNull('poaFileNumber', instance.poaFileNumber);
   writeNotNull('isOsv', instance.isOsv);
   return val;
 }
