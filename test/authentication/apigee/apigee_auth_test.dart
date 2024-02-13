@@ -175,6 +175,7 @@ void main() {
           apigeeAuthModel: apigeeAuthModel);
 
       expect(result, apiResponse);
+      expect(apiResponse.hashCode, isA<int>());
     });
   });
 
