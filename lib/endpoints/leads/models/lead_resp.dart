@@ -702,6 +702,12 @@ class OfferData {
   @JsonKey(name: "cpv")
   final CpvObject? cpvObject;
 
+  @JsonKey(name: "enableCpvNudge")
+  final bool? enableCpvNudge;
+
+  @JsonKey(name: "canProceedWithCpv")
+  final bool? canProceedWithCpv;
+
   @JsonKey(name: "offerDeviations")
   late List<DeviationsData>? offerDeviations;
 
@@ -724,6 +730,8 @@ class OfferData {
       this.emiDueDate,
       this.cpvWaiver,
       this.uwApprovalStatus,
+      this.enableCpvNudge,
+      this.canProceedWithCpv,
       this.repaymentScheduleGeneratedStatus,
       this.isDeviationConditionsSubmitted,
       this.needsUnderwriterApproval,
