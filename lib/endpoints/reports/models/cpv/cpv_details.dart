@@ -56,10 +56,10 @@ class CPVDetails {
   final bool? residentStability;
 
   @JsonKey(name: "working")
-  final String? working;
+  final bool? working;
 
   @JsonKey(name: "subsidyReceipt")
-  final String? subsidyReceipt;
+  final bool? subsidyReceipt;
 
   @JsonKey(name: "pincode")
   final String? pincode;
