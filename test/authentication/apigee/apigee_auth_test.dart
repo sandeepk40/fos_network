@@ -122,9 +122,9 @@ void main() {
       expect(result, isA<UserInfoModel>());
     });
 
-
     test("user info model toJson - for test coverage", () async {
-      UserInfoModel userInfoModel = UserInfoModel(name: "James Bond", email: "007@mi6.com", sub: "no idea");
+      UserInfoModel userInfoModel = UserInfoModel(
+          name: "James Bond", email: "007@mi6.com", sub: "no idea");
       final json = userInfoModel.toJson();
       expect(json, isA<Map>());
     });
