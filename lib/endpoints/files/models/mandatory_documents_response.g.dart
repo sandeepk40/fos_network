@@ -30,11 +30,11 @@ Map<String, dynamic> _$MandatoryDocumentsResponseToJson(
 MandatoryDocument _$MandatoryDocumentFromJson(Map<String, dynamic> json) =>
     MandatoryDocument(
       documentRefId: json['docRefId'] as String,
-      isUploaded: json['isUploaded'] as bool,
+      docStatus: json['docStatus'] as String,
     );
 
 Map<String, dynamic> _$MandatoryDocumentToJson(MandatoryDocument instance) =>
     <String, dynamic>{
       'docRefId': instance.documentRefId,
-      'isUploaded': instance.isUploaded,
+      'docStatus': instance.docStatus,
     };
