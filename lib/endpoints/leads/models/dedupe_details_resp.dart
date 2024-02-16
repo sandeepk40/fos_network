@@ -35,7 +35,8 @@ class DedupeDetailsRespForACustomer {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  DedupeDetailsRespForACustomer({this.data, required this.status, this.errorResponse});
+  DedupeDetailsRespForACustomer(
+      {this.data, required this.status, this.errorResponse});
 
   factory DedupeDetailsRespForACustomer.fromJson(Map<String, dynamic> json) =>
       _$DedupeDetailsRespForACustomerFromJson(json);
