@@ -25,8 +25,6 @@ class RegistrationReq {
   @JsonKey(name: "isApnsTestToken")
   late bool isApnsTestToken;
 
-  @JsonKey(name: "override")
-  late bool overridee;
 
   RegistrationReq(
       {required this.deviceId,
@@ -36,7 +34,7 @@ class RegistrationReq {
       required this.make,
       required this.model,
       required this.isApnsTestToken,
-      required this.overridee});
+      });
 
   factory RegistrationReq.fromJson(Map<String, dynamic> json) =>
       _$RegistrationReqFromJson(json);
@@ -54,8 +52,7 @@ class RegistrationReq {
           pushToken == other.pushToken &&
           make == other.make &&
           model == other.model &&
-          isApnsTestToken == other.isApnsTestToken &&
-          overridee == other.overridee;
+          isApnsTestToken == other.isApnsTestToken;
 
   @override
   int get hashCode =>
@@ -65,6 +62,5 @@ class RegistrationReq {
       pushToken.hashCode ^
       make.hashCode ^
       model.hashCode ^
-      isApnsTestToken.hashCode ^
-      overridee.hashCode;
+      isApnsTestToken.hashCode;
 }

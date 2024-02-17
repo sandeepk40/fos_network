@@ -15,7 +15,6 @@ RegistrationReq _$RegistrationReqFromJson(Map<String, dynamic> json) =>
       make: json['make'] as String,
       model: json['model'] as String,
       isApnsTestToken: json['isApnsTestToken'] as bool,
-      overridee: json['override'] as bool,
     );
 
 Map<String, dynamic> _$RegistrationReqToJson(RegistrationReq instance) =>
@@ -27,5 +26,4 @@ Map<String, dynamic> _$RegistrationReqToJson(RegistrationReq instance) =>
       'make': instance.make,
       'model': instance.model,
       'isApnsTestToken': instance.isApnsTestToken,
-      'override': instance.overridee,
     };
