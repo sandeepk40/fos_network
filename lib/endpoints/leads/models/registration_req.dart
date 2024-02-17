@@ -25,16 +25,15 @@ class RegistrationReq {
   @JsonKey(name: "isApnsTestToken")
   late bool isApnsTestToken;
 
-
-  RegistrationReq(
-      {required this.deviceId,
-      required this.osVersion,
-      required this.platform,
-      required this.pushToken,
-      required this.make,
-      required this.model,
-      required this.isApnsTestToken,
-      });
+  RegistrationReq({
+    required this.deviceId,
+    required this.osVersion,
+    required this.platform,
+    required this.pushToken,
+    required this.make,
+    required this.model,
+    required this.isApnsTestToken,
+  });
 
   factory RegistrationReq.fromJson(Map<String, dynamic> json) =>
       _$RegistrationReqFromJson(json);
