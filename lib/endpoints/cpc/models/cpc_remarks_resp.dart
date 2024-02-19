@@ -49,7 +49,7 @@ class CPCResponseData {
 @JsonSerializable()
 class CPCRemarks {
   @JsonKey(name: "postSanction")
-  late List<String> postSanction;
+  late Map<String, List<String>> postSanction;
 
   @JsonKey(name: "dedupe")
   late List<String> dedupe;
