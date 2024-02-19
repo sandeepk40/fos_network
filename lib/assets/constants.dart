@@ -23,5 +23,6 @@ const String MPIN_KEY = "MPIN_KEY";
 const String MPIN_EXPIRY_KEY = "MPIN_EXPIRY_KEY";
 const String MPIN_ATTEMPT_KEY = "MPIN_ATTEMPT_KEY";
 const String userID = "USER_ID";
+const String pushTokenKey = "PUSH_TOKEN";
 
 enum TokenMethod { generate, revoke, validate, regenerate }
