@@ -699,8 +699,8 @@ class OfferData {
   @JsonKey(name: "needsUnderwriterApproval")
   final bool? needsUnderwriterApproval;
 
-  @JsonKey(name: "cpv")
-  final CpvObject? cpvObject;
+  @JsonKey(name: "cpvStatusOutcomes")
+  final List<CpvStatusOutcome>? cpvStatusOutcomes;
 
   @JsonKey(name: "enableCpvNudge")
   final bool? enableCpvNudge;
@@ -735,7 +735,7 @@ class OfferData {
       this.repaymentScheduleGeneratedStatus,
       this.isDeviationConditionsSubmitted,
       this.needsUnderwriterApproval,
-      this.cpvObject,
+      this.cpvStatusOutcomes,
       this.offerDeviations,
       this.offerConditions});
 
@@ -746,19 +746,22 @@ class OfferData {
 }
 
 @JsonSerializable()
-class CpvObject {
+class CpvStatusOutcome {
   @JsonKey(name: "status")
   final String? status;
 
   @JsonKey(name: "outcome")
   final String? outcome;
 
-  CpvObject({this.status, this.outcome});
+  @JsonKey(name: "addressType")
+  final String? addressType;
 
-  factory CpvObject.fromJson(Map<String, dynamic> json) =>
-      _$CpvObjectFromJson(json);
+  CpvStatusOutcome({this.status, this.outcome, this.addressType});
 
-  Map<String, dynamic> toJson() => _$CpvObjectToJson(this);
+  factory CpvStatusOutcome.fromJson(Map<String, dynamic> json) =>
+      _$CpvStatusOutcomeFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CpvStatusOutcomeToJson(this);
 }
 
 @JsonSerializable()

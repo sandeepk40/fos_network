@@ -472,9 +472,9 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       isDeviationConditionsSubmitted:
           json['isDeviationConditionsSubmitted'] as bool?,
       needsUnderwriterApproval: json['needsUnderwriterApproval'] as bool?,
-      cpvObject: json['cpv'] == null
-          ? null
-          : CpvObject.fromJson(json['cpv'] as Map<String, dynamic>),
+      cpvStatusOutcomes: (json['cpvStatusOutcomes'] as List<dynamic>?)
+          ?.map((e) => CpvStatusOutcome.fromJson(e as Map<String, dynamic>))
+          .toList(),
       offerDeviations: (json['offerDeviations'] as List<dynamic>?)
           ?.map((e) => DeviationsData.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -503,21 +503,25 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'uwApprovalStatus': instance.uwApprovalStatus,
       'isDeviationConditionsSubmitted': instance.isDeviationConditionsSubmitted,
       'needsUnderwriterApproval': instance.needsUnderwriterApproval,
-      'cpv': instance.cpvObject,
+      'cpvStatusOutcomes': instance.cpvStatusOutcomes,
       'enableCpvNudge': instance.enableCpvNudge,
       'canProceedWithCpv': instance.canProceedWithCpv,
       'offerDeviations': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
     };
 
-CpvObject _$CpvObjectFromJson(Map<String, dynamic> json) => CpvObject(
+CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>
+    CpvStatusOutcome(
       status: json['status'] as String?,
       outcome: json['outcome'] as String?,
+      addressType: json['addressType'] as String?,
     );
 
-Map<String, dynamic> _$CpvObjectToJson(CpvObject instance) => <String, dynamic>{
+Map<String, dynamic> _$CpvStatusOutcomeToJson(CpvStatusOutcome instance) =>
+    <String, dynamic>{
       'status': instance.status,
       'outcome': instance.outcome,
+      'addressType': instance.addressType,
     };
 
 LeadSubStages _$LeadSubStagesFromJson(Map<String, dynamic> json) =>
