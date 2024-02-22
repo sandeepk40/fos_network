@@ -72,6 +72,9 @@ class LeadDetails {
   @JsonKey(name: "caseHistoryPath")
   final String? caseHistoryPath;
 
+  @JsonKey(name: "currentApplicationStatus")
+  final String? currentApplicationStatus;
+
   @JsonKey(name: "coApplicants")
   final List<CoApplicants> coApplicants;
 
@@ -92,6 +95,7 @@ class LeadDetails {
       required this.caseHistoryPath,
       required this.headerCard,
       required this.stages,
+      this.currentApplicationStatus = "",
       this.coApplicants = const [],
       this.customerUUID = "",
       required this.applicantId,
