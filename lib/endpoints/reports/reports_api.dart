@@ -38,8 +38,10 @@ abstract class ReportsApi {
   Future<CPVReportResp> fetchCPVReport({@Path("path") required String path});
 
   @GET("{path}")
-  Future<MASReportResponse> fetchMASReport({@Path("path") required String path});
+  Future<MASReportResponse> fetchMASReport(
+      {@Path("path") required String path});
 
   @GET("{path}")
-  Future<MLSReportResponse> fetchMLSReport({@Path("path") required String path});
+  Future<MLSReportResponse> fetchMLSReport(
+      {@Path("path") required String path});
 }
