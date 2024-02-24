@@ -88,6 +88,9 @@ class MASInput {
   @JsonKey(name: "sumAssured")
   final double sumAssured;
 
+  @JsonKey(name: "insured")
+  final List<Insured> insured;
+
   MASInput({
     required this.masApplicable,
     required this.planOptions,
@@ -106,10 +109,33 @@ class MASInput {
     required this.nomineeAge,
     required this.nomineeRelation,
     required this.sumAssured,
+    required this.insured,
   });
 
   factory MASInput.fromJson(Map<String, dynamic> json) =>
       _$MASInputFromJson(json);
+}
+
+@JsonSerializable()
+class Insured {
+  @JsonKey(name: "insuredName")
+  final String insuredName;
+
+  @JsonKey(name: "insuredDOB")
+  final String insuredDOB;
+  @JsonKey(name: "insuredGender")
+  final String insuredGender;
+  @JsonKey(name: "insuredRelationship")
+  final String insuredRelationship;
+
+  Insured(
+      {required this.insuredName,
+      required this.insuredDOB,
+      required this.insuredGender,
+      required this.insuredRelationship});
+
+  factory Insured.fromJson(Map<String, dynamic> json) =>
+      _$InsuredFromJson(json);
 }
 
 @JsonSerializable()
