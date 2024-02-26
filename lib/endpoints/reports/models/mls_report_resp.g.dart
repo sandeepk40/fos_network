@@ -61,7 +61,7 @@ MLSResult _$MLSResultFromJson(Map<String, dynamic> json) => MLSResult(
       premiumAmount: (json['premiumAmount'] as num).toDouble(),
       insuranceCompany: json['insuranceCompany'] as String,
       miblProduct: json['miblProduct'] as String,
-      insuredBy: json['insuredBy '] as String,
+      insuredBy: json['insuredBy'] as String,
       insuredType: json['insuredType'] as String,
     );
 
@@ -69,6 +69,6 @@ Map<String, dynamic> _$MLSResultToJson(MLSResult instance) => <String, dynamic>{
       'premiumAmount': instance.premiumAmount,
       'insuranceCompany': instance.insuranceCompany,
       'miblProduct': instance.miblProduct,
-      'insuredBy ': instance.insuredBy,
+      'insuredBy': instance.insuredBy,
       'insuredType': instance.insuredType,
     };

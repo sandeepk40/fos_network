@@ -83,7 +83,7 @@ class MLSResult {
   @JsonKey(name: "miblProduct")
   final String miblProduct;
 
-  @JsonKey(name: "insuredBy ")
+  @JsonKey(name: "insuredBy")
   final String insuredBy;
 
   @JsonKey(name: "insuredType")
