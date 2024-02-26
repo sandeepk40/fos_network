@@ -66,7 +66,7 @@ abstract class LeadsApi {
       @Path("applicantId") required String applicantId});
 
   @GET("fos/api/v1/bre/dedupe/{customerId}")
-  Future<DedupeDetailsResp> getDedubeDetails(
+  Future<DedupeDetailsRespV2> getDedubeDetails(
       {@Path("customerId") required String customerId});
 
   @POST("loan/api/v1/application/{applicationId}/asset")

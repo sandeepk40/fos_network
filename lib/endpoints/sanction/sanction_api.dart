@@ -33,11 +33,11 @@ abstract class SanctionApi {
   factory SanctionApi(Dio dio) = _SanctionApi;
 
   @POST("fos/api/v1/sanction")
-  Future<DedupeDetailsResp> sendSactionCheck(
+  Future<DedupeDetailsRespV1> sendSanctionCheck(
       @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq);
 
   @POST("fos/api/v2/sanction")
-  Future<DedupeDetailsResp> sendSanctionCheckV2(
+  Future<DedupeDetailsRespV2> sendSanctionCheckV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
@@ -75,7 +75,7 @@ abstract class SanctionApi {
   Future<NoOfferResp> noOfferRequest({@Body() required NoOfferReq noOfferReq});
 
   @POST("fos/api/v1/offer/proceed")
-  Future<DedupeDetailsResp> selectOfferRequest({
+  Future<DedupeDetailsRespV2> selectOfferRequest({
     @Header("userId") required String userId,
     @Body() required OfferSelectReq selectReq,
   });
@@ -92,7 +92,7 @@ abstract class SanctionApi {
           required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
 
   @GET("customer/api/v1/customers/{customerId}/dedupe")
-  Future<DedupeDetailsRespForACustomer> getProbableMatches(
+  Future<DedupeDetailsRespV1> getProbableMatches(
       {@Path("customerId") required String customerId});
 
   @POST("offer/api/v1/offers/select?offerId={offerId}")

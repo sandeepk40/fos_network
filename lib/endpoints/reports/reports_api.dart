@@ -17,7 +17,7 @@ abstract class ReportsApi {
   factory ReportsApi(Dio dio) = _ReportsApi;
 
   @GET("{path}")
-  Future<DedupeDetailsRespForACustomer> getDedupeReport(
+  Future<DedupeDetailsRespV1> getDedupeReport(
       {@Path("path") required String path});
 
   @GET("fos/api/v1/reports")

@@ -19,15 +19,15 @@ class _SanctionApi implements SanctionApi {
   String? baseUrl;
 
   @override
-  Future<DedupeDetailsResp> sendSactionCheck(
+  Future<DedupeDetailsRespV1> sendSanctionCheck(
       SanctionCheckDetailsReq sanctionCheckDetailsReq) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(sanctionCheckDetailsReq.toJson());
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<DedupeDetailsResp>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DedupeDetailsRespV1>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -39,20 +39,20 @@ class _SanctionApi implements SanctionApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DedupeDetailsResp.fromJson(_result.data!);
+    final value = DedupeDetailsRespV1.fromJson(_result.data!);
     return value;
   }
 
   @override
-  Future<DedupeDetailsResp> sendSanctionCheckV2(
+  Future<DedupeDetailsRespV2> sendSanctionCheckV2(
       SanctionCheckDetailsReq sanctionCheckDetailsReq) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(sanctionCheckDetailsReq.toJson());
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<DedupeDetailsResp>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DedupeDetailsRespV2>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -64,7 +64,7 @@ class _SanctionApi implements SanctionApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DedupeDetailsResp.fromJson(_result.data!);
+    final value = DedupeDetailsRespV2.fromJson(_result.data!);
     return value;
   }
 
@@ -246,7 +246,7 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<DedupeDetailsResp> selectOfferRequest({
+  Future<DedupeDetailsRespV2> selectOfferRequest({
     required String userId,
     required OfferSelectReq selectReq,
   }) async {
@@ -256,8 +256,8 @@ class _SanctionApi implements SanctionApi {
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(selectReq.toJson());
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<DedupeDetailsResp>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DedupeDetailsRespV2>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -269,7 +269,7 @@ class _SanctionApi implements SanctionApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DedupeDetailsResp.fromJson(_result.data!);
+    final value = DedupeDetailsRespV2.fromJson(_result.data!);
     return value;
   }
 
@@ -326,14 +326,14 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<DedupeDetailsRespForACustomer> getProbableMatches(
+  Future<DedupeDetailsRespV1> getProbableMatches(
       {required String customerId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<DedupeDetailsRespForACustomer>(Options(
+        _setStreamType<DedupeDetailsRespV1>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -345,7 +345,7 @@ class _SanctionApi implements SanctionApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DedupeDetailsRespForACustomer.fromJson(_result.data!);
+    final value = DedupeDetailsRespV1.fromJson(_result.data!);
     return value;
   }
 

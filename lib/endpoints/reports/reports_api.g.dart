@@ -19,14 +19,13 @@ class _ReportsApi implements ReportsApi {
   String? baseUrl;
 
   @override
-  Future<DedupeDetailsRespForACustomer> getDedupeReport(
-      {required String path}) async {
+  Future<DedupeDetailsRespV1> getDedupeReport({required String path}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<DedupeDetailsRespForACustomer>(Options(
+        _setStreamType<DedupeDetailsRespV1>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -38,7 +37,7 @@ class _ReportsApi implements ReportsApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DedupeDetailsRespForACustomer.fromJson(_result.data!);
+    final value = DedupeDetailsRespV1.fromJson(_result.data!);
     return value;
   }
 

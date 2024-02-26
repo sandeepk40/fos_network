@@ -6,8 +6,8 @@ part of 'dedupe_details_resp.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-DedupeDetailsResp _$DedupeDetailsRespFromJson(Map<String, dynamic> json) =>
-    DedupeDetailsResp(
+DedupeDetailsRespV2 _$DedupeDetailsRespV2FromJson(Map<String, dynamic> json) =>
+    DedupeDetailsRespV2(
       data: (json['data'] as List<dynamic>?)
           ?.map((e) => ProbableMatch.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -18,16 +18,16 @@ DedupeDetailsResp _$DedupeDetailsRespFromJson(Map<String, dynamic> json) =>
               json['errorResponse'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$DedupeDetailsRespToJson(DedupeDetailsResp instance) =>
+Map<String, dynamic> _$DedupeDetailsRespV2ToJson(
+        DedupeDetailsRespV2 instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
       'errorResponse': instance.errorResponse,
     };
 
-DedupeDetailsRespForACustomer _$DedupeDetailsRespForACustomerFromJson(
-        Map<String, dynamic> json) =>
-    DedupeDetailsRespForACustomer(
+DedupeDetailsRespV1 _$DedupeDetailsRespV1FromJson(Map<String, dynamic> json) =>
+    DedupeDetailsRespV1(
       data: json['data'] == null
           ? null
           : ProbableMatch.fromJson(json['data'] as Map<String, dynamic>),
@@ -38,8 +38,8 @@ DedupeDetailsRespForACustomer _$DedupeDetailsRespForACustomerFromJson(
               json['errorResponse'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$DedupeDetailsRespForACustomerToJson(
-        DedupeDetailsRespForACustomer instance) =>
+Map<String, dynamic> _$DedupeDetailsRespV1ToJson(
+        DedupeDetailsRespV1 instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,

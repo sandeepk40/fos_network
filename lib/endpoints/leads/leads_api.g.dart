@@ -201,14 +201,14 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
-  Future<DedupeDetailsResp> getDedubeDetails(
+  Future<DedupeDetailsRespV2> getDedubeDetails(
       {required String customerId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<DedupeDetailsResp>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DedupeDetailsRespV2>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -220,7 +220,7 @@ class _LeadsApi implements LeadsApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DedupeDetailsResp.fromJson(_result.data!);
+    final value = DedupeDetailsRespV2.fromJson(_result.data!);
     return value;
   }
 

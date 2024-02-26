@@ -6,7 +6,7 @@ import "../../sanction/models/probable_match/probable_match_response.dart";
 part "dedupe_details_resp.g.dart";
 
 @JsonSerializable()
-class DedupeDetailsResp {
+class DedupeDetailsRespV2 {
   @JsonKey(name: "status")
   final String status;
 
@@ -16,16 +16,16 @@ class DedupeDetailsResp {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  DedupeDetailsResp({this.data, required this.status, this.errorResponse});
+  DedupeDetailsRespV2({this.data, required this.status, this.errorResponse});
 
-  factory DedupeDetailsResp.fromJson(Map<String, dynamic> json) =>
-      _$DedupeDetailsRespFromJson(json);
+  factory DedupeDetailsRespV2.fromJson(Map<String, dynamic> json) =>
+      _$DedupeDetailsRespV2FromJson(json);
 
-  Map<String, dynamic> toJson() => _$DedupeDetailsRespToJson(this);
+  Map<String, dynamic> toJson() => _$DedupeDetailsRespV2ToJson(this);
 }
 
 @JsonSerializable()
-class DedupeDetailsRespForACustomer {
+class DedupeDetailsRespV1 {
   @JsonKey(name: "status")
   final String status;
 
@@ -35,11 +35,10 @@ class DedupeDetailsRespForACustomer {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  DedupeDetailsRespForACustomer(
-      {this.data, required this.status, this.errorResponse});
+  DedupeDetailsRespV1({this.data, required this.status, this.errorResponse});
 
-  factory DedupeDetailsRespForACustomer.fromJson(Map<String, dynamic> json) =>
-      _$DedupeDetailsRespForACustomerFromJson(json);
+  factory DedupeDetailsRespV1.fromJson(Map<String, dynamic> json) =>
+      _$DedupeDetailsRespV1FromJson(json);
 
-  Map<String, dynamic> toJson() => _$DedupeDetailsRespForACustomerToJson(this);
+  Map<String, dynamic> toJson() => _$DedupeDetailsRespV1ToJson(this);
 }
