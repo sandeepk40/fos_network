@@ -114,6 +114,10 @@ class AuthorizationInterceptor extends Interceptor {
       this._apigeeAuth, this._storage, this.uuid, this.analytics);
 
   bool _isMasterSyncApi(RequestOptions options) {
-    return options.path.contains("master-sync/download-static-data");
+    List<String> masterSyncPath = [
+      "master-sync/download-static-data",
+      "fos/api/v1/masters"
+    ];
+    return masterSyncPath.any((element) => options.path.contains(element));
   }
 }
