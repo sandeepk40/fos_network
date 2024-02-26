@@ -8,8 +8,8 @@ part of 'file_rename_request.dart';
 
 FileRenameRequest _$FileRenameRequestFromJson(Map<String, dynamic> json) =>
     FileRenameRequest(
-      content: json['content'] as String,
-      newDocumentName: json['newDocumentName'] as String,
+      content: json['content'] as String?,
+      newDocumentName: json['newDocumentName'] as String?,
     );
 
 Map<String, dynamic> _$FileRenameRequestToJson(FileRenameRequest instance) =>

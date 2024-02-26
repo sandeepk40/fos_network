@@ -5,12 +5,12 @@ part "file_rename_request.g.dart";
 @JsonSerializable()
 class FileRenameRequest {
   @JsonKey(name: "content")
-  late String content;
+  String? content;
 
   @JsonKey(name: "newDocumentName")
-  late String newDocumentName;
+  String? newDocumentName;
 
-  FileRenameRequest({required this.content, required this.newDocumentName});
+  FileRenameRequest({this.content, this.newDocumentName});
 
   factory FileRenameRequest.fromJson(Map<String, dynamic> json) =>
       _$FileRenameRequestFromJson(json);
