@@ -246,7 +246,7 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<DedupeDetailsRespV2> selectOfferRequest({
+  Future<DedupeDetailsRespV1> selectOfferRequest({
     required String userId,
     required OfferSelectReq selectReq,
   }) async {
@@ -257,7 +257,7 @@ class _SanctionApi implements SanctionApi {
     final _data = <String, dynamic>{};
     _data.addAll(selectReq.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<DedupeDetailsRespV2>(Options(
+        _setStreamType<DedupeDetailsRespV1>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -269,7 +269,7 @@ class _SanctionApi implements SanctionApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DedupeDetailsRespV2.fromJson(_result.data!);
+    final value = DedupeDetailsRespV1.fromJson(_result.data!);
     return value;
   }
 

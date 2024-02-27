@@ -75,7 +75,7 @@ abstract class SanctionApi {
   Future<NoOfferResp> noOfferRequest({@Body() required NoOfferReq noOfferReq});
 
   @POST("fos/api/v1/offer/proceed")
-  Future<DedupeDetailsRespV2> selectOfferRequest({
+  Future<DedupeDetailsRespV1> selectOfferRequest({
     @Header("userId") required String userId,
     @Body() required OfferSelectReq selectReq,
   });
