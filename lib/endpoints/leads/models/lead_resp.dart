@@ -679,6 +679,9 @@ class OfferData {
   @JsonKey(name: "stampDutyFee")
   late double? stampDutyFee;
 
+  @JsonKey(name: "sanctionAmountMaxCap")
+  late double? sanctionAmountMaxCap;
+
   @JsonKey(name: "assetCode")
   late String? assetCode;
 
