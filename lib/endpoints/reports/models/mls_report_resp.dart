@@ -56,7 +56,7 @@ class MLSInput {
   final double financeAmount;
 
   @JsonKey(name: "loanTenure")
-  final double loanTenure;
+  final String loanTenure;
 
   MLSInput({
     required this.applicationDate,
@@ -83,18 +83,10 @@ class MLSResult {
   @JsonKey(name: "miblProduct")
   final String miblProduct;
 
-  @JsonKey(name: "insuredBy")
-  final String insuredBy;
-
-  @JsonKey(name: "insuredType")
-  final String insuredType;
-
   MLSResult({
     required this.premiumAmount,
     required this.insuranceCompany,
     required this.miblProduct,
-    required this.insuredBy,
-    required this.insuredType,
   });
 
   factory MLSResult.fromJson(Map<String, dynamic> json) =>

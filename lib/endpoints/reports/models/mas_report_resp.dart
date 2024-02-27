@@ -65,7 +65,7 @@ class MASInput {
   final String applicationDate;
 
   @JsonKey(name: "loanTenure")
-  final double loanTenure;
+  final String loanTenure;
 
   @JsonKey(name: "vertical")
   final String vertical;
@@ -121,11 +121,11 @@ class Insured {
   @JsonKey(name: "insuredName")
   final String insuredName;
 
-  @JsonKey(name: "insuredDOB")
+  @JsonKey(name: "dob")
   final String insuredDOB;
   @JsonKey(name: "insuredGender")
   final String insuredGender;
-  @JsonKey(name: "insuredRelationship")
+  @JsonKey(name: "relationWithApplicant")
   final String insuredRelationship;
 
   Insured(

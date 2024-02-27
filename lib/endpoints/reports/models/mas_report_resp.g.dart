@@ -47,7 +47,7 @@ MASInput _$MASInputFromJson(Map<String, dynamic> json) => MASInput(
       applicantDob: json['applicantDob'] as String,
       mobileNo: json['mobileNo'] as String,
       applicationDate: json['applicationDate'] as String,
-      loanTenure: (json['loanTenure'] as num).toDouble(),
+      loanTenure: json['loanTenure'] as String,
       vertical: json['vertical'] as String,
       nomineeName: json['nomineeName'] as String,
       nomineeGender: json['nomineeGender'] as String,
@@ -83,16 +83,16 @@ Map<String, dynamic> _$MASInputToJson(MASInput instance) => <String, dynamic>{
 
 Insured _$InsuredFromJson(Map<String, dynamic> json) => Insured(
       insuredName: json['insuredName'] as String,
-      insuredDOB: json['insuredDOB'] as String,
+      insuredDOB: json['dob'] as String,
       insuredGender: json['insuredGender'] as String,
-      insuredRelationship: json['insuredRelationship'] as String,
+      insuredRelationship: json['relationWithApplicant'] as String,
     );
 
 Map<String, dynamic> _$InsuredToJson(Insured instance) => <String, dynamic>{
       'insuredName': instance.insuredName,
-      'insuredDOB': instance.insuredDOB,
+      'dob': instance.insuredDOB,
       'insuredGender': instance.insuredGender,
-      'insuredRelationship': instance.insuredRelationship,
+      'relationWithApplicant': instance.insuredRelationship,
     };
 
 MASResult _$MASResultFromJson(Map<String, dynamic> json) => MASResult(
