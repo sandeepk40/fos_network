@@ -19,6 +19,9 @@ class PostLatLongRequest {
   @JsonKey(name: "visitStatus")
   late String visitStatus;
 
+  @JsonKey(name: "lastLogout", defaultValue: 0)
+  late int? lastLogout;
+
   PostLatLongRequest(
       {required this.lat,
       required this.long,

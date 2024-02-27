@@ -13,7 +13,7 @@ PostLatLongRequest _$PostLatLongRequestFromJson(Map<String, dynamic> json) =>
       eventType: json['eventType'] as String,
       locationId: json['locationId'] as int,
       visitStatus: json['visitStatus'] as String,
-    );
+    )..lastLogout = json['lastLogout'] as int? ?? 0;
 
 Map<String, dynamic> _$PostLatLongRequestToJson(PostLatLongRequest instance) =>
     <String, dynamic>{
@@ -22,4 +22,5 @@ Map<String, dynamic> _$PostLatLongRequestToJson(PostLatLongRequest instance) =>
       'eventType': instance.eventType,
       'locationId': instance.locationId,
       'visitStatus': instance.visitStatus,
+      'lastLogout': instance.lastLogout,
     };
