@@ -888,35 +888,40 @@ class LeadFields {
   @JsonKey(name: "docId")
   late String docId = "";
 
-  LeadFields(
-      {required this.fieldTemplate,
-      required this.title,
-      required this.isMandatory,
-      required this.isEditable,
-      required this.jsonKey,
-      this.tabs = const [],
-      this.addOns = const [],
-      this.subJsonKey = "",
-      this.subTitle = "",
-      this.value = "",
-      this.fieldLength = 0,
-      this.validation = "",
-      this.labelValueList = const [],
-      this.type = "",
-      this.prefix = "",
-      this.fieldRules = const [],
-      this.options = const [],
-      this.dynamicOptions = const [],
-      this.defaultOption,
-      this.subOptions = const [],
-      this.defaultSubOption,
-      this.masterCode = "",
-      this.isChecked = false,
-      this.isVerified = false,
-      this.suffixHelperText = "",
-      this.iconTemplate = "",
-      this.docId = "",
-      this.salesmanPayout});
+  @JsonKey(name: "dealerPayoutAmount")
+  late String? dealerPayoutAmount;
+
+  LeadFields({
+    required this.fieldTemplate,
+    required this.title,
+    required this.isMandatory,
+    required this.isEditable,
+    required this.jsonKey,
+    this.tabs = const [],
+    this.addOns = const [],
+    this.subJsonKey = "",
+    this.subTitle = "",
+    this.value = "",
+    this.fieldLength = 0,
+    this.validation = "",
+    this.labelValueList = const [],
+    this.type = "",
+    this.prefix = "",
+    this.fieldRules = const [],
+    this.options = const [],
+    this.dynamicOptions = const [],
+    this.defaultOption,
+    this.subOptions = const [],
+    this.defaultSubOption,
+    this.masterCode = "",
+    this.isChecked = false,
+    this.isVerified = false,
+    this.suffixHelperText = "",
+    this.iconTemplate = "",
+    this.docId = "",
+    this.salesmanPayout,
+    this.dealerPayoutAmount,
+  });
 
   factory LeadFields.fromJson(Map<String, dynamic> json) =>
       _$LeadFieldsFromJson(json);
