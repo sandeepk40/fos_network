@@ -57,7 +57,6 @@ class PayloadDecrypter {
       return null;
     } else {
       final decrypted = decrypter.decrypt(encrypted, iv: iv);
-
       return json.decode(decrypted);
     }
   }

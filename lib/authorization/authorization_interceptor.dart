@@ -116,7 +116,7 @@ class AuthorizationInterceptor extends Interceptor {
   bool _isMasterSyncApi(RequestOptions options) {
     List<String> masterSyncPath = [
       "master-sync/download-static-data",
-      "fos/api/v1/masters"
+      "fos/api/v1/master"
     ];
     return masterSyncPath.any((element) => options.path.contains(element));
   }
