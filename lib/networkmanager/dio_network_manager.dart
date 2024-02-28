@@ -1,6 +1,7 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
+import "package:network/networkmanager/ssl_certificate_interceptor.dart";
 
 import "../authorization/authorization_interceptor.dart";
 import "../encryption/encryption_interceptor.dart";
@@ -26,7 +27,8 @@ class DioClient {
     final String rsaKey = cfg.getStringConfig(key: ConfigKeys.rsaKey);
     final bool isEncryptionEnabled =
         cfg.getBoolConfig(key: ConfigKeys.isEncryptionEnabled);
-
+    final String sslPublicKey =
+        cfg.getStringConfig(key: ConfigKeys.sslPublicKey);
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
@@ -36,7 +38,6 @@ class DioClient {
             milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
-
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
         isEncryptionEnabled: isEncryptionEnabled,
@@ -44,6 +45,7 @@ class DioClient {
         analytics: FirebaseAnalytics.instance));
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
+    _dio.interceptors.add(SSLCertificateInterceptor(sslKey: sslPublicKey));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
   }
 
