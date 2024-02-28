@@ -4,7 +4,7 @@ import "package:dio/dio.dart";
 import "package:dio/src/adapters/io_adapter.dart";
 import "package:flutter/services.dart";
 
-import "dio_network_manager.dart";
+import "../networkmanager/dio_network_manager.dart";
 
 class SSLCertificateInterceptor extends Interceptor {
   late String sslPublicKey;

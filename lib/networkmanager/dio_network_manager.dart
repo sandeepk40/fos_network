@@ -1,7 +1,7 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
-import "package:network/networkmanager/ssl_certificate_interceptor.dart";
+import 'package:network/ssl_certificate/ssl_certificate_interceptor.dart';
 
 import "../authorization/authorization_interceptor.dart";
 import "../encryption/encryption_interceptor.dart";
