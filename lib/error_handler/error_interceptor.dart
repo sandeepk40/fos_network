@@ -1,3 +1,5 @@
+import "dart:typed_data";
+
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:fnc/notification_center.dart";
@@ -145,7 +147,12 @@ class ErrorInterceptor extends Interceptor {
       "user_id": err.requestOptions.extra["USER_ID"],
       "data": "${err.response?.data.toString()}"
     });
-    if (response == null || (response.data as Map).isEmpty) {
+    if (response == null || response.data is Uint8List) {
+      handler.resolve(Response(
+        requestOptions: RequestOptions(),
+        data: ErrorInterceptorConstants.kInterceptorError,
+      ));
+    } else if ((response.data as Map).isEmpty) {
       handler.resolve(Response(
         requestOptions: RequestOptions(),
         data: ErrorInterceptorConstants.kInterceptorError,
