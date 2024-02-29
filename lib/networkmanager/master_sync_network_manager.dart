@@ -5,6 +5,7 @@ import "package:firebase_analytics/firebase_analytics.dart";
 import "../authorization/authorization_interceptor.dart";
 import "../encryption/encryption_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
+import "../ssl_certificate/ssl_certificate_interceptor.dart";
 import "firebase_performance_interceptor.dart";
 
 class MasterSyncDioClient {
@@ -22,8 +23,9 @@ class MasterSyncDioClient {
     final String baseUrl =
         cfg.getStringConfig(key: ConfigKeys.staticMasterBaseUrl);
     final String dynamicMasterBaseUrl =
-    cfg.getStringConfig(key: ConfigKeys.baseUrl);
-
+        cfg.getStringConfig(key: ConfigKeys.baseUrl);
+    final String sslPublicKey =
+        cfg.getStringConfig(key: ConfigKeys.sslPublicKey);
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,
@@ -44,11 +46,13 @@ class MasterSyncDioClient {
       ),
     );
 
+    _dio.interceptors.add(SSLCertificateInterceptor(sslKey: sslPublicKey));
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
-
+    _dynamicMasterDio.interceptors
+        .add(SSLCertificateInterceptor(sslKey: sslPublicKey));
     _dynamicMasterDio.interceptors.add(AuthorizationInterceptor());
     _dynamicMasterDio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));

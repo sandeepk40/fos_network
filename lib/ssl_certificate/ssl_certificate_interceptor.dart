@@ -1,7 +1,7 @@
 import "dart:io";
 
 import "package:dio/dio.dart";
-import "package:dio/src/adapters/io_adapter.dart";
+import "package:dio/io.dart";
 import "package:flutter/services.dart";
 
 import "../networkmanager/dio_network_manager.dart";

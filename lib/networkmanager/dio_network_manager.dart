@@ -38,6 +38,7 @@ class DioClient {
             milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
+    _dio.interceptors.add(SSLCertificateInterceptor(sslKey: sslPublicKey));
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors.add(EncryptionInterceptor(
         isEncryptionEnabled: isEncryptionEnabled,
@@ -45,7 +46,6 @@ class DioClient {
         analytics: FirebaseAnalytics.instance));
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
-    _dio.interceptors.add(SSLCertificateInterceptor(sslKey: sslPublicKey));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
   }
 
