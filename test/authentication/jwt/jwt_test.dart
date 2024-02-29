@@ -1,0 +1,58 @@
+import "package:basic_utils/basic_utils.dart";
+import "package:flutter_test/flutter_test.dart";
+import "package:logger/logger.dart";
+import "package:network/authentication/jwt/jwt.dart";
+
+void main() {
+  late JWTImpl jwt;
+  late String token;
+  late String jwtPublicKey;
+
+  setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    Logger.setLoggerMock();
+
+    /// Random JWT Token Containing payload: Foo Bar
+    token =
+        "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb28iOiJiYXIifQ.YHSMCF3EegI4GLg46jfD7HBEbqq7qgQ-wOlAnepxxe7Mewtrw3hvfM4bxAi70UqzNdCl3tIqvlATlTyG7VZf9tjb1PG9TGyEaqz87rJktsq0hUbZxKRZgbADHxKjUk_QVuwF39XYv4_ENYVUNDXU5nQJ_d1W2JW-1SzI3cwn_qRqyryyL_x6TOQbtbWdxusJBL-uJmE2XZMqGJah3ZrWICh_ehswwDfZXCifUfHYOnLlzoDuqzeYyoi1y_l83wIBaopF2lbopgjAdZGzrP2kUsDm2RlcGNAlGKGoV3W7rGuosGNsBDHkHYuIFwoPti77bcbticv2nBn1ksGmxvYxiw";
+
+    /// Random Jwt RSA-256 Public Key for Foo Bar
+    jwtPublicKey =
+        "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu1SU1LfVLPHCozMxH2Mo4lgOEePzNm0tRgeLezV6ffAt0gunVTLw7onLRnrq0/IzW7yWR7QkrmBL7jTKEn5u+qKhbwKfBstIs+bMY2Zkp18gnTxKLxoS2tFczGkPLPgizskuemMghRniWaoLcyehkd3qqGElvW/VDL5AaWTg0nLVkjRo9z+40RQzuVaE8AkAFmxZzow3x+VJYKdjykkJ0iT9wCS0DRTXu269V264Vf/3jvredZiKRkgwlL9xNAwxXFg0x/XFw005UWVRIkdgcKWTjpBP2dPwVZ4WWC+9aGVd+Gyn1o0CLelf4rEjGoXbAAEgAqeGUxrcIlbjXfbcmwIDAQAB";
+
+    jwt = JWTImpl(token: token, jwtPublicKey: jwtPublicKey);
+  });
+
+  group("Test JWT Token", () {
+    test("- Get RS256 hash", () {
+      final String expectedHash = "SHA-256";
+      final String actualHash = jwt.getHash("RS256");
+      expect(actualHash, expectedHash);
+    });
+
+    test("- Get RSA Public Key From Base64 Encoded Key", () {
+      final RSAPublicKey expectedRSAPublicKey =
+          jwt.getPublicKeyFromBase64EncodedKey(jwtPublicKey);
+      expect(expectedRSAPublicKey, isNotNull);
+    });
+    test("- Add Base64 Padding", () {
+      String originalSignature = token.split(".")[2];
+      final String actualPaddedSignature = jwt.base64Padded(originalSignature);
+      expect(actualPaddedSignature, "$originalSignature==");
+    });
+    test("- Verify Token Signature - Success", () {
+      final bool expected = true;
+      final bool actual = jwt.verifyTokenSignature();
+      expect(actual, expected);
+    });
+    test("- Verify Token Signature - Failure", () {
+      final bool expected = false;
+      jwt = JWTImpl(
+        token: "SOME_RANDOM_TOKEN",
+        jwtPublicKey: jwtPublicKey,
+      );
+      final bool actual = jwt.verifyTokenSignature();
+      expect(actual, expected);
+    });
+  });
+}
