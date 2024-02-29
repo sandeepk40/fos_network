@@ -446,4 +446,27 @@ void main() {
       await apigeeAuth.revokeAccessToken(accessToken: "someRandomAccessToken");
     });
   });
+
+  test("Test refresh token", () async {
+    when(secureStorage.getItem(key: accessTokenExpiryInMsKey)).thenAnswer(
+        (value) async => DateTime.now()
+            .add(Duration(minutes: 30))
+            .millisecondsSinceEpoch
+            .toString());
+    when(secureStorage.getItem(key: refreshTokenKey))
+        .thenAnswer((value) async => "SomeRefreshToken");
+    when(secureStorage.getItem(key: refreshTokenExpiryInMsKey)).thenAnswer(
+        (value) async => DateTime.now()
+            .add(Duration(days: 1))
+            .millisecondsSinceEpoch
+            .toString());
+    ApigeeAuthStorageImpl apigeeAuthStorageImpl =
+        ApigeeAuthStorageImpl(secureStorage);
+
+    apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
+        "_clientSecret", "_hostName", secureStorage, dio, 300);
+    final refreshToken = await apigeeAuth.refreshToken;
+    expect(refreshToken, isNotNull);
+    expect(refreshToken, "SomeRefreshToken");
+  });
 }
