@@ -29,8 +29,8 @@ class MasterSyncFileDownloader {
       {required String path,
       required Function(int count, int total) onProgress}) async {
     _dynamicMasterDio.options.headers["Accept"] = "application/stream";
-    final Response response = await _dynamicMasterDio
-        .get(path, options: Options(responseType: ResponseType.bytes));
+    final Response response = await _dynamicMasterDio.get(path,
+        options: Options(responseType: ResponseType.bytes));
 
     if (response.statusCode == 200) {
       return Result.success(response.data);

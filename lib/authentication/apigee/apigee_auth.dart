@@ -10,7 +10,6 @@ import "package:storage/storage.dart";
 import "../../assets/constants.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 import "../../networkmanager/dio_network_manager.dart";
-import "../../ssl_certificate/ssl_certificate_interceptor.dart";
 import "../model/user_info_model.dart";
 import "apigee_auth_model.dart";
 import "apigee_auth_storage.dart";
@@ -60,7 +59,6 @@ class ApigeeAuthImpl implements ApigeeAuth {
     final String sslPublicKey =
         Config.manager.getStringConfig(key: ConfigKeys.sslPublicKey);
     _dio = Dio(baseOptions);
-    _dio.interceptors.add(SSLCertificateInterceptor(sslKey: sslPublicKey));
   }
 
   @override
