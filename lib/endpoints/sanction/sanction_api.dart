@@ -12,6 +12,8 @@ import "models/deviations_and_conditions_response.dart";
 import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
+import "models/loan_update_req.dart";
+import "models/loan_update_res.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
 import "models/qde23_proceed_req.dart";
@@ -121,4 +123,10 @@ abstract class SanctionApi {
   @POST("fos/api/v1/sanction/qde3/proceed")
   Future<Qde23ProceedRes> qde3Proceed(
       {@Body() required Qde23ProceedReq qde23proceedReq});
+
+  @POST("/api/v1/applications/{applicationId}/loan/update")
+  Future<LoanUpdateRes> loanUpdate({
+    @Path("applicationId") required String applicationId,
+    @Body() required LoanUpdateReq loanUpdateReq,
+  });
 }
