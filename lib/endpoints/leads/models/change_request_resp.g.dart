@@ -29,6 +29,8 @@ OfferDetailsResp _$OfferDetailsRespFromJson(Map<String, dynamic> json) =>
     OfferDetailsResp(
       offerId: json['offerId'] as String,
       amountSanctioned: (json['amountSanctioned'] as num).toDouble(),
+      sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
+      sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       availUpto: (json['availUpto'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
       ltv: (json['ltv'] as num).toDouble(),
@@ -51,6 +53,8 @@ Map<String, dynamic> _$OfferDetailsRespToJson(OfferDetailsResp instance) =>
       'instalment': instance.instalment,
       'processingFee': instance.processingFee,
       'documentationCharges': instance.documentationCharges,
+      'sanctionAmountMaxCap': instance.sanctionAmountMaxCap,
+      'sanctionAmountMinCap': instance.sanctionAmountMinCap,
       'serviceCharges': instance.serviceCharges,
       'stampDutyFee': instance.stampDutyFee,
     };

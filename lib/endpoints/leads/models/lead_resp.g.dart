@@ -484,8 +484,12 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       offerConditions: (json['offerConditions'] as List<dynamic>?)
           ?.map((e) => ConditionsData.fromJson(e as Map<String, dynamic>))
           .toList(),
-    )..sanctionAmountMaxCap =
-        (json['sanctionAmountMaxCap'] as num?)?.toDouble();
+    )
+      ..sanctionAmountMaxCap =
+          (json['sanctionAmountMaxCap'] as num?)?.toDouble()
+      ..sanctionAmountMinCap =
+          (json['sanctionAmountMinCap'] as num?)?.toDouble()
+      ..isInvalidOffer = json['isInvalidOffer'] as bool?;
 
 Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'amountSanctioned': instance.amountSanctioned,
@@ -499,6 +503,8 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'serviceCharges': instance.serviceCharge,
       'stampDutyFee': instance.stampDutyFee,
       'sanctionAmountMaxCap': instance.sanctionAmountMaxCap,
+      'sanctionAmountMinCap': instance.sanctionAmountMinCap,
+      'isInvalidOffer': instance.isInvalidOffer,
       'assetCode': instance.assetCode,
       'offerId': instance.offerId,
       'emiDueDate': instance.emiDueDate,

@@ -55,6 +55,12 @@ class OfferDetailsResp {
   @JsonKey(name: "documentationCharges")
   final double documentationCharges;
 
+  @JsonKey(name: "sanctionAmountMaxCap")
+  late double? sanctionAmountMaxCap;
+
+  @JsonKey(name: "sanctionAmountMinCap")
+  late double? sanctionAmountMinCap;
+
   @JsonKey(name: "serviceCharges", defaultValue: 0)
   final double serviceCharges;
 
@@ -64,6 +70,8 @@ class OfferDetailsResp {
   OfferDetailsResp({
     required this.offerId,
     required this.amountSanctioned,
+    required this.sanctionAmountMaxCap,
+    required this.sanctionAmountMinCap,
     required this.availUpto,
     required this.rate,
     required this.ltv,

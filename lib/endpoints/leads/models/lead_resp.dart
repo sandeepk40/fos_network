@@ -683,6 +683,12 @@ class OfferData {
   @JsonKey(name: "sanctionAmountMaxCap")
   late double? sanctionAmountMaxCap;
 
+  @JsonKey(name: "sanctionAmountMinCap")
+  late double? sanctionAmountMinCap;
+
+  @JsonKey(name: "isInvalidOffer")
+  late bool? isInvalidOffer;
+
   @JsonKey(name: "assetCode")
   late String? assetCode;
 
