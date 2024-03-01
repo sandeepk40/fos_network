@@ -9,7 +9,7 @@ part of 'loan_update_req.dart';
 LoanUpdateReq _$LoanUpdateReqFromJson(Map<String, dynamic> json) =>
     LoanUpdateReq(
       requestedLoanAmount: (json['requestedLoanAmount'] as num).toDouble(),
-      loanTenure: json['loanTenure'] as String?,
+      loanTenure: json['loanTenure'] as String,
     );
 
 Map<String, dynamic> _$LoanUpdateReqToJson(LoanUpdateReq instance) =>

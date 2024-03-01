@@ -512,7 +512,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              '/api/v1/applications/${applicationId}/loan/update',
+              'loan/api/v1/applications/${applicationId}/loan/update',
               queryParameters: queryParameters,
               data: _data,
             )

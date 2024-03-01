@@ -8,20 +8,17 @@ class LoanUpdateReq {
   final double requestedLoanAmount;
 
   @JsonKey(name: "loanTenure")
-  final String? loanTenure;
+  final String loanTenure;
 
   LoanUpdateReq({
     required this.requestedLoanAmount,
-    this.loanTenure,
+    required this.loanTenure,
   });
 
   factory LoanUpdateReq.fromJson(Map<String, dynamic> json) =>
       _$LoanUpdateReqFromJson(json);
 
-  Map<String, dynamic> toJson() => <String, dynamic>{
-        "requestedLoanAmount": requestedLoanAmount,
-        if (loanTenure != null) "loanTenure": loanTenure,
-      };
+  Map<String, dynamic> toJson() => _$LoanUpdateReqToJson(this);
 
   @override
   String toString() => toJson().toString();

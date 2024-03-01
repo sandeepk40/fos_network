@@ -124,7 +124,7 @@ abstract class SanctionApi {
   Future<Qde23ProceedRes> qde3Proceed(
       {@Body() required Qde23ProceedReq qde23proceedReq});
 
-  @POST("/api/v1/applications/{applicationId}/loan/update")
+  @POST("loan/api/v1/applications/{applicationId}/loan/update")
   Future<LoanUpdateRes> loanUpdate({
     @Path("applicationId") required String applicationId,
     @Body() required LoanUpdateReq loanUpdateReq,
