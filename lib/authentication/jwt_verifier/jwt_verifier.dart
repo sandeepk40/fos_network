@@ -4,38 +4,23 @@ import "dart:typed_data";
 import "package:basic_utils/basic_utils.dart";
 import "package:logger/logger.dart";
 
-abstract class JWT {
+abstract class JWTVerifier {
   String base64Padded(String value);
 
   RSAPublicKey getPublicKeyFromBase64EncodedKey(String b64);
 
   String getHash(String name);
 
-  bool verifyTokenSignature();
+  bool verifyTokenSignature(
+      {required String token, required String jwtPublicKey});
 
   bool verify(RSAPublicKey key, Uint8List body, Uint8List signature);
 }
 
-class JWTImpl implements JWT {
-  final String token;
-  final String jwtPublicKey;
+class JWTVerifierImpl implements JWTVerifier {
+  late String token;
+  late String jwtPublicKey;
   late RSAPublicKey rsaPublicKey;
-
-  JWTImpl({required this.token, required this.jwtPublicKey}) {
-    initialize();
-  }
-
-  void initialize() {
-    /// Initialise RSA PUBLIC Key
-    try {
-      rsaPublicKey = getPublicKeyFromBase64EncodedKey(jwtPublicKey);
-    } catch (error) {
-      Logger.log(
-          level: FOSLogLevel.error,
-          module: "JWT",
-          message: "Exception in RSA Public Key: $error.");
-    }
-  }
 
   @override
   String base64Padded(String value) {
@@ -57,7 +42,21 @@ class JWTImpl implements JWT {
   }
 
   @override
-  bool verifyTokenSignature() {
+  bool verifyTokenSignature(
+      {required String token, required String jwtPublicKey}) {
+    this.token = token;
+    this.jwtPublicKey = jwtPublicKey;
+
+    /// Initialise RSA PUBLIC Key
+    try {
+      rsaPublicKey = getPublicKeyFromBase64EncodedKey(jwtPublicKey);
+    } catch (error) {
+      Logger.log(
+          level: FOSLogLevel.error,
+          module: "JWT",
+          message: "Exception in RSA Public Key: $error.");
+    }
+
     /// Separate JWT token
     try {
       final parts = token.split(".");

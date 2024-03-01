@@ -3,10 +3,13 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i3;
+import 'dart:async' as _i4;
+import 'dart:typed_data' as _i6;
 
+import 'package:basic_utils/basic_utils.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:storage/storage_manager.dart' as _i2;
+import 'package:network/authentication/jwt_verifier/jwt_verifier.dart' as _i5;
+import 'package:storage/storage_manager.dart' as _i3;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -19,16 +22,26 @@ import 'package:storage/storage_manager.dart' as _i2;
 // ignore_for_file: camel_case_types
 // ignore_for_file: subtype_of_sealed_class
 
+class _FakeRSAPublicKey_0 extends _i1.SmartFake implements _i2.RSAPublicKey {
+  _FakeRSAPublicKey_0(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(
+          parent,
+          parentInvocation,
+        );
+}
+
 /// A class which mocks [Storage].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockStorage extends _i1.Mock implements _i2.Storage {
+class MockStorage extends _i1.Mock implements _i3.Storage {
   MockStorage() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i3.Future<void> setItem({
+  _i4.Future<void> setItem({
     required String? key,
     required dynamic value,
   }) =>
@@ -41,28 +54,28 @@ class MockStorage extends _i1.Mock implements _i2.Storage {
             #value: value,
           },
         ),
-        returnValue: _i3.Future<void>.value(),
-        returnValueForMissingStub: _i3.Future<void>.value(),
-      ) as _i3.Future<void>);
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
 
   @override
-  _i3.Future<dynamic> getItem({required String? key}) => (super.noSuchMethod(
+  _i4.Future<dynamic> getItem({required String? key}) => (super.noSuchMethod(
         Invocation.method(
           #getItem,
           [],
           {#key: key},
         ),
-        returnValue: _i3.Future<dynamic>.value(),
-      ) as _i3.Future<dynamic>);
+        returnValue: _i4.Future<dynamic>.value(),
+      ) as _i4.Future<dynamic>);
 
   @override
-  _i3.Future<Map<String, dynamic>?> getAllItem() => (super.noSuchMethod(
+  _i4.Future<Map<String, dynamic>?> getAllItem() => (super.noSuchMethod(
         Invocation.method(
           #getAllItem,
           [],
         ),
-        returnValue: _i3.Future<Map<String, dynamic>?>.value(),
-      ) as _i3.Future<Map<String, dynamic>?>);
+        returnValue: _i4.Future<Map<String, dynamic>?>.value(),
+      ) as _i4.Future<Map<String, dynamic>?>);
 
   @override
   void deleteItem({required String? key}) => super.noSuchMethod(
@@ -82,4 +95,82 @@ class MockStorage extends _i1.Mock implements _i2.Storage {
         ),
         returnValueForMissingStub: null,
       );
+}
+
+/// A class which mocks [JWTVerifier].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockJWTVerifier extends _i1.Mock implements _i5.JWTVerifier {
+  MockJWTVerifier() {
+    _i1.throwOnMissingStub(this);
+  }
+
+  @override
+  String base64Padded(String? value) => (super.noSuchMethod(
+        Invocation.method(
+          #base64Padded,
+          [value],
+        ),
+        returnValue: '',
+      ) as String);
+
+  @override
+  _i2.RSAPublicKey getPublicKeyFromBase64EncodedKey(String? b64) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #getPublicKeyFromBase64EncodedKey,
+          [b64],
+        ),
+        returnValue: _FakeRSAPublicKey_0(
+          this,
+          Invocation.method(
+            #getPublicKeyFromBase64EncodedKey,
+            [b64],
+          ),
+        ),
+      ) as _i2.RSAPublicKey);
+
+  @override
+  String getHash(String? name) => (super.noSuchMethod(
+        Invocation.method(
+          #getHash,
+          [name],
+        ),
+        returnValue: '',
+      ) as String);
+
+  @override
+  bool verifyTokenSignature({
+    required String? token,
+    required String? jwtPublicKey,
+  }) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #verifyTokenSignature,
+          [],
+          {
+            #token: token,
+            #jwtPublicKey: jwtPublicKey,
+          },
+        ),
+        returnValue: false,
+      ) as bool);
+
+  @override
+  bool verify(
+    _i2.RSAPublicKey? key,
+    _i6.Uint8List? body,
+    _i6.Uint8List? signature,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #verify,
+          [
+            key,
+            body,
+            signature,
+          ],
+        ),
+        returnValue: false,
+      ) as bool);
 }

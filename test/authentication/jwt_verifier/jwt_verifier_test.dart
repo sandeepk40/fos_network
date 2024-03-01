@@ -1,10 +1,10 @@
 import "package:basic_utils/basic_utils.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:logger/logger.dart";
-import "package:network/authentication/jwt/jwt.dart";
+import "package:network/authentication/jwt_verifier/jwt_verifier.dart";
 
 void main() {
-  late JWTImpl jwt;
+  late JWTVerifierImpl jwt;
   late String token;
   late String jwtPublicKey;
 
@@ -20,7 +20,7 @@ void main() {
     jwtPublicKey =
         "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu1SU1LfVLPHCozMxH2Mo4lgOEePzNm0tRgeLezV6ffAt0gunVTLw7onLRnrq0/IzW7yWR7QkrmBL7jTKEn5u+qKhbwKfBstIs+bMY2Zkp18gnTxKLxoS2tFczGkPLPgizskuemMghRniWaoLcyehkd3qqGElvW/VDL5AaWTg0nLVkjRo9z+40RQzuVaE8AkAFmxZzow3x+VJYKdjykkJ0iT9wCS0DRTXu269V264Vf/3jvredZiKRkgwlL9xNAwxXFg0x/XFw005UWVRIkdgcKWTjpBP2dPwVZ4WWC+9aGVd+Gyn1o0CLelf4rEjGoXbAAEgAqeGUxrcIlbjXfbcmwIDAQAB";
 
-    jwt = JWTImpl(token: token, jwtPublicKey: jwtPublicKey);
+    jwt = JWTVerifierImpl();
   });
 
   group("Test JWT Token", () {
@@ -42,16 +42,17 @@ void main() {
     });
     test("- Verify Token Signature - Success", () {
       final bool expected = true;
-      final bool actual = jwt.verifyTokenSignature();
+      final bool actual =
+          jwt.verifyTokenSignature(token: token, jwtPublicKey: jwtPublicKey);
       expect(actual, expected);
     });
     test("- Verify Token Signature - Failure", () {
       final bool expected = false;
-      jwt = JWTImpl(
+      jwt = JWTVerifierImpl();
+      final bool actual = jwt.verifyTokenSignature(
         token: "SOME_RANDOM_TOKEN",
         jwtPublicKey: jwtPublicKey,
       );
-      final bool actual = jwt.verifyTokenSignature();
       expect(actual, expected);
     });
   });

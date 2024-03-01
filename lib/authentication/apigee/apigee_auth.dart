@@ -10,6 +10,8 @@ import "package:storage/storage.dart";
 import "../../assets/constants.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 import "../../networkmanager/dio_network_manager.dart";
+import "../jwt_verifier/jwt_verifier.dart";
+import "../model/jwt_failure_model.dart";
 import "../model/user_info_model.dart";
 import "apigee_auth_model.dart";
 import "apigee_auth_storage.dart";
@@ -44,10 +46,13 @@ class ApigeeAuthImpl implements ApigeeAuth {
   final Storage _sharedPreference;
   late Dio _dio;
   late UserInfoModel userInfoModel;
+  late String jwtPublicKey;
+  late JWTVerifier jwtVerifier;
 
   ApigeeAuthImpl()
       : _apigeeAuthStorage = ApigeeAuthStorageImpl(Storage.secureManager),
         _clientId = Config.manager.getStringConfig(key: ConfigKeys.clientId),
+        jwtVerifier = JWTVerifierImpl(),
         _clientSecret =
             Config.manager.getStringConfig(key: ConfigKeys.clientSecret),
         _authExpiryBuffer =
@@ -56,8 +61,9 @@ class ApigeeAuthImpl implements ApigeeAuth {
             Config.manager.getStringConfig(key: ConfigKeys.apigeeHostName),
         _sharedPreference = Storage.localManager {
     final baseOptions = BaseOptions(baseUrl: _hostName);
-    final String sslPublicKey =
-        Config.manager.getStringConfig(key: ConfigKeys.sslPublicKey);
+
+    jwtPublicKey = Config.manager.getStringConfig(key: ConfigKeys.jwtPublicKey);
+
     _dio = Dio(baseOptions);
   }
 
@@ -171,6 +177,17 @@ class ApigeeAuthImpl implements ApigeeAuth {
           await _dio.post(_url(TokenMethod.regenerate), data: data);
       final apiResponse =
           GenerateAccessTokenResp.fromJson(json.decode(response.data));
+
+      bool isJWTVerified = jwtVerifier.verifyTokenSignature(
+          token: apiResponse.idToken, jwtPublicKey: jwtPublicKey);
+      if (!isJWTVerified) {
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "AUTH",
+            message: "Failed to verify jwt signature");
+        return null;
+      }
+
       return apiResponse;
     } on Exception catch (e) {
       Logger.log(
@@ -239,13 +256,16 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
   @visibleForTesting
   ApigeeAuthImpl.fromTest(
-      this._apigeeAuthStorage,
-      this._clientId,
-      this._clientSecret,
-      this._hostName,
-      this._sharedPreference,
-      this._dio,
-      this._authExpiryBuffer) {
+    this._apigeeAuthStorage,
+    this._clientId,
+    this._clientSecret,
+    this._hostName,
+    this._sharedPreference,
+    this._dio,
+    this._authExpiryBuffer,
+    this.jwtPublicKey,
+    this.jwtVerifier,
+  ) {
     ApigeeAuthImpl();
   }
 
@@ -282,6 +302,16 @@ class ApigeeAuthImpl implements ApigeeAuth {
       final response = await _dio.post(_url(TokenMethod.generate), data: data);
       final apiResponse =
           GenerateAccessTokenResp.fromJson(json.decode(response.data));
+
+      bool isJWTVerified = jwtVerifier.verifyTokenSignature(
+          token: apiResponse.idToken, jwtPublicKey: jwtPublicKey);
+      if (!isJWTVerified) {
+        Logger.log(
+            level: FOSLogLevel.error,
+            module: "AUTH",
+            message: "Failed to verify jwt signature");
+        return JWTFailureModel();
+      }
 
       final UserInfoModel? result = _validateSAPId(apiResponse, sapId);
       if (result != null) {

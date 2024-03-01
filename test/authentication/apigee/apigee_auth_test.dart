@@ -11,19 +11,22 @@ import "package:network/assets/constants.dart";
 import "package:network/authentication/apigee/apigee_auth.dart";
 import "package:network/authentication/apigee/apigee_auth_model.dart";
 import "package:network/authentication/apigee/apigee_auth_storage.dart";
+import "package:network/authentication/jwt_verifier/jwt_verifier.dart";
 import "package:network/authentication/model/user_info_model.dart";
 import "package:network/endpoints/login/models/generate_access_token_resp.dart";
 import "package:storage/storage_manager.dart";
 
+import "apigee_auth_test.mocks.dart" as jwt_mock;
 import "apigee_test.mocks.dart";
 
-@GenerateMocks([Storage])
+@GenerateMocks([Storage, JWTVerifier])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late ApigeeAuthImpl apigeeAuth;
   late Storage secureStorage;
   late Dio dio;
   late DioAdapter dioAdapter;
+  late jwt_mock.MockJWTVerifier mockJWTVerifier;
   final idToken =
       "eyJhbGciOiJSUzI1NiIsImtpZCI6InB1YmxpYzoyM2QxODcwZC1iNDA4LTQyMTAtYmI4Mi1kMmNmNWE1NWQ3YmQiLCJ0eXAiOiJKV1QifQ.eyJVUE4iOiIwMDAwMDAwNyIsImF0X2hhc2giOiJ0ODlHTVhtZmZaUURIaDFpZUtxcEZnIiwiYXVkIjpbIlJBTkRPTSJdLCJhdXRoX3RpbWUiOjE2OTQ2MDE1MjMsImVtYWlsIjoiaGVsbG9ARXhhbXBsZS5jb20iLCJleHAiOjE2OTQ2MDUxNDAsImlhdCI6MTY5NDYwMTU0MCwiaXNzIjoiaHR0cHM6Ly9zb21lUmFuZG9tVVJMLmNvbSIsImp0aSI6ImQ5ZmY3Yzg0LTM5NTktNDZjYy05MmIyLThiZTU3YWJlYTBjZCIsIm5hbWUiOiJJVFMgSkFNRVMgQk9ORCIsIm5vbmNlIjoiMzk0MTUwNjQtMGRkZS00NDcxLThkNzctNDk2NjlkYTA0MTVjIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiMDAwMDAwMDciLCJyYXQiOjE2OTQ2MDE1MjEsInNpZCI6IjQ1MjRjNzZmLWViYTQtNDhmMi1iZGNkLWI0YmJkY2QyMjM4ZSIsInN1YiI6IjAwMDAwMDA3IiwidW5pcXVlX25hbWUiOiI2NDUxODIxMTEyY2IzOWYyMDdhOTRiYzIiLCJ1cG4iOiIwMDAwMDAwMDA3In0=.aa_VssNEa6iJ9agK9wLA51G-wXvtCCK7Jhmtoske-JVXLpeRHKQVP7sJUdOVB0idAkT2i8Eitp7lqRwJLniONp0Xfhw5L76TLtVQBum25ZpltQcHWnINrafkE9XVT-PtUNJJ4XBsZ3mPrOVpBDKLBOOi6pZw7JxLsTE86rynQILLRb_oeoTwx-h0cA1rysjesdtbEA5QkJ1vQ3QfsE8hUZay2Kul6bQKxs2oGZ3KzxR1uBTj-AoLpebx87LSvNtImaNatVYCpBaZHhKnSjntI0WOSgosGPHIe2aeu9ZZ6fo7r7jFFZSRvUfvG14sgSPNUE6uRnycac9i5LUuAMhWIIPG-eXsrTK3R8YeV8uxiwa1Ejjv4iv9zqobH3OJLQ-99GKyJC6UF_AK7TgaRFP8PSuDzec_Ao7h9Ta6uyuwbqlKcBemRW1qZUjaba-VjEZVBhp76F-6XU8t1qVx0xvN2RTvj7wkcDUSJaiIGbG5Lk2AwtYBODKCo_aZs7RwqhV5Amgd8YoJk7-d5LqZDCjIlFGmxc-h76oFqwrmMlHeNViyRJmBJLfa0TDvmvDuRHd0cEmitzMGKg-NdQ-Gcq79jtZ9qxrGv-dkcx5I4G4u9oNKekmyzJTok9VemyF2a9473LizJh1Ddr6CI2cCIzd9QmLNH3-aDuW0Rx4msNecUzQ";
   final jsonAPIResponse = {
@@ -53,6 +56,7 @@ void main() {
     dio = Dio(BaseOptions());
     dioAdapter = DioAdapter(dio: dio);
     secureStorage = MockStorage();
+    mockJWTVerifier = jwt_mock.MockJWTVerifier();
     when(secureStorage.getItem(key: accessTokenKey))
         .thenAnswer((value) async => "SomeAccessToken");
     when(secureStorage.getItem(key: accessTokenExpiryInMsKey)).thenAnswer(
@@ -64,8 +68,19 @@ void main() {
         (value) async => DateTime.now().millisecondsSinceEpoch.toString());
     ApigeeAuthStorageImpl apigeeAuthStorageImpl =
         ApigeeAuthStorageImpl(secureStorage);
-    apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-        "_clientSecret", "_hostName", secureStorage, dio, 300);
+    apigeeAuth = ApigeeAuthImpl.fromTest(
+        apigeeAuthStorageImpl,
+        "_clientId",
+        "_clientSecret",
+        "_hostName",
+        secureStorage,
+        dio,
+        300,
+        "_jwtPublicKey",
+        mockJWTVerifier);
+    when(mockJWTVerifier.verifyTokenSignature(
+            token: idToken, jwtPublicKey: "_jwtPublicKey"))
+        .thenAnswer((realInvocation) => true);
   });
 
   tearDownAll(() async {
@@ -266,8 +281,16 @@ void main() {
       ApigeeAuthStorageImpl apigeeAuthStorageImpl =
           ApigeeAuthStorageImpl(secureStorage);
 
-      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio, 300);
+      apigeeAuth = ApigeeAuthImpl.fromTest(
+          apigeeAuthStorageImpl,
+          "_clientId",
+          "_clientSecret",
+          "_hostName",
+          secureStorage,
+          dio,
+          300,
+          "_jwtPublicKey",
+          mockJWTVerifier);
       final result = await apigeeAuth.isLoggedIn;
       final tokenExpiry = await apigeeAuth.accessTokenExpiry;
       expect(result, true);
@@ -289,8 +312,16 @@ void main() {
       ApigeeAuthStorageImpl apigeeAuthStorageImpl =
           ApigeeAuthStorageImpl(secureStorage);
 
-      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio, 300);
+      apigeeAuth = ApigeeAuthImpl.fromTest(
+          apigeeAuthStorageImpl,
+          "_clientId",
+          "_clientSecret",
+          "_hostName",
+          secureStorage,
+          dio,
+          300,
+          "_jwtPublicKey",
+          mockJWTVerifier);
       final result = await apigeeAuth.isLoggedIn;
       expect(result, true);
     });
@@ -356,8 +387,16 @@ void main() {
       ApigeeAuthStorageImpl apigeeAuthStorageImpl =
           ApigeeAuthStorageImpl(secureStorage);
 
-      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio, 300);
+      apigeeAuth = ApigeeAuthImpl.fromTest(
+          apigeeAuthStorageImpl,
+          "_clientId",
+          "_clientSecret",
+          "_hostName",
+          secureStorage,
+          dio,
+          300,
+          "_jwtPublicKey",
+          mockJWTVerifier);
       final result = await apigeeAuth.accessToken;
       expect(result, "SomeAccessToken");
     });
@@ -377,8 +416,16 @@ void main() {
       ApigeeAuthStorageImpl apigeeAuthStorageImpl =
           ApigeeAuthStorageImpl(secureStorage);
 
-      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio, 300);
+      apigeeAuth = ApigeeAuthImpl.fromTest(
+          apigeeAuthStorageImpl,
+          "_clientId",
+          "_clientSecret",
+          "_hostName",
+          secureStorage,
+          dio,
+          300,
+          "_jwtPublicKey",
+          mockJWTVerifier);
       final result = await apigeeAuth.accessToken;
       expect(result, "someRandomAccessToken");
     });
@@ -418,8 +465,16 @@ void main() {
       ApigeeAuthStorageImpl apigeeAuthStorageImpl =
           ApigeeAuthStorageImpl(secureStorage);
 
-      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio, 300);
+      apigeeAuth = ApigeeAuthImpl.fromTest(
+          apigeeAuthStorageImpl,
+          "_clientId",
+          "_clientSecret",
+          "_hostName",
+          secureStorage,
+          dio,
+          300,
+          "_jwtPublicKey",
+          mockJWTVerifier);
       final result = await apigeeAuth.accessToken;
       expect(result, null);
     });
@@ -430,8 +485,16 @@ void main() {
       ApigeeAuthStorageImpl apigeeAuthStorageImpl =
           ApigeeAuthStorageImpl(secureStorage);
 
-      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio, 300);
+      apigeeAuth = ApigeeAuthImpl.fromTest(
+          apigeeAuthStorageImpl,
+          "_clientId",
+          "_clientSecret",
+          "_hostName",
+          secureStorage,
+          dio,
+          300,
+          "_jwtPublicKey",
+          mockJWTVerifier);
 
       await apigeeAuth.revokeRefreshToken(refreshToken: "SomeRefreshToken");
     });
@@ -440,8 +503,16 @@ void main() {
       ApigeeAuthStorageImpl apigeeAuthStorageImpl =
           ApigeeAuthStorageImpl(secureStorage);
 
-      apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-          "_clientSecret", "_hostName", secureStorage, dio, 300);
+      apigeeAuth = ApigeeAuthImpl.fromTest(
+          apigeeAuthStorageImpl,
+          "_clientId",
+          "_clientSecret",
+          "_hostName",
+          secureStorage,
+          dio,
+          300,
+          "_jwtPublicKey",
+          mockJWTVerifier);
 
       await apigeeAuth.revokeAccessToken(accessToken: "someRandomAccessToken");
     });
@@ -463,8 +534,16 @@ void main() {
     ApigeeAuthStorageImpl apigeeAuthStorageImpl =
         ApigeeAuthStorageImpl(secureStorage);
 
-    apigeeAuth = ApigeeAuthImpl.fromTest(apigeeAuthStorageImpl, "_clientId",
-        "_clientSecret", "_hostName", secureStorage, dio, 300);
+    apigeeAuth = ApigeeAuthImpl.fromTest(
+        apigeeAuthStorageImpl,
+        "_clientId",
+        "_clientSecret",
+        "_hostName",
+        secureStorage,
+        dio,
+        300,
+        "_jwtPublicKey",
+        mockJWTVerifier);
     final refreshToken = await apigeeAuth.refreshToken;
     expect(refreshToken, isNotNull);
     expect(refreshToken, "SomeRefreshToken");
