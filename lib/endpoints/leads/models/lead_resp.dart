@@ -280,7 +280,8 @@ class LeadPrimaryStages {
   final List<LeadSubStages> subStages;
 
   @JsonKey(name: "offerCardStages")
-  late List<LeadOfferCards> offerCardStages;
+  late List<LeadOfferCards>
+      offerCardStages; //this is unnecessary array, need to correct as part of UDBTEY-9791
 
   @JsonKey(name: "noOfferData")
   late NoOfferData? noOfferData;
