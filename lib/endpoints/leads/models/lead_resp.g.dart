@@ -489,7 +489,11 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
           (json['sanctionAmountMaxCap'] as num?)?.toDouble()
       ..sanctionAmountMinCap =
           (json['sanctionAmountMinCap'] as num?)?.toDouble()
-      ..isInvalidOffer = json['isInvalidOffer'] as bool?;
+      ..isInvalidOffer = json['isInvalidOffer'] as bool?
+      ..primaryInsurer = json['primaryInsurer'] == null
+          ? null
+          : PrimaryInsurerData.fromJson(
+              json['primaryInsurer'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'amountSanctioned': instance.amountSanctioned,
@@ -519,6 +523,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'canProceedWithCpv': instance.canProceedWithCpv,
       'offerDeviations': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
+      'primaryInsurer': instance.primaryInsurer,
     };
 
 CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>
@@ -821,4 +826,20 @@ Map<String, dynamic> _$ConditionsDataToJson(ConditionsData instance) =>
       'conditionValue': instance.conditionValue,
       'remarks': instance.remarks,
       'docIds': instance.docId,
+    };
+
+PrimaryInsurerData _$PrimaryInsurerDataFromJson(Map<String, dynamic> json) =>
+    PrimaryInsurerData(
+      json['name'] as String?,
+      json['gender'] as String?,
+      json['dob'] as String?,
+      json['relationship'] as String?,
+    );
+
+Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'gender': instance.gender,
+      'dob': instance.dob,
+      'relationship': instance.relationship,
     };

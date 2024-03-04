@@ -728,6 +728,9 @@ class OfferData {
   @JsonKey(name: "offerConditions")
   late List<ConditionsData>? offerConditions;
 
+  @JsonKey(name: "primaryInsurer")
+  late PrimaryInsurerData? primaryInsurer;
+
   OfferData(
       {required this.amountSanctioned,
       required this.availUpto,
@@ -1208,4 +1211,25 @@ class ConditionsData {
       _$ConditionsDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ConditionsDataToJson(this);
+}
+
+
+@JsonSerializable()
+class PrimaryInsurerData {
+  @JsonKey(name: "name")
+  final String? name;
+  @JsonKey(name: "gender")
+  final String? gender;
+  @JsonKey(name: "dob")
+  final String? dob;
+  @JsonKey(name: "relationship")
+  final String? relationship;
+
+  PrimaryInsurerData(
+      this.name, this.gender, this.dob, this.relationship);
+
+  factory PrimaryInsurerData.fromJson(Map<String, dynamic> json) =>
+      _$PrimaryInsurerDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PrimaryInsurerDataToJson(this);
 }
