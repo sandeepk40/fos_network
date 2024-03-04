@@ -198,8 +198,10 @@ class Exposure {
   final String? outstandingAmount;
   @JsonKey(name: "ageing")
   final String? ageing;
-  @JsonKey(name: "maxAgeTenure")
-  final String? maxAgeTenure;
+  @JsonKey(name: "maxAge")
+  final String? maxAge;
+  @JsonKey(name: "tenure")
+  final String? tenure;
   @JsonKey(name: "contractNumber")
   final String? contractNumber;
 
@@ -211,8 +213,9 @@ class Exposure {
       this.totalReceivable,
       this.outstandingAmount,
       this.ageing,
-      this.maxAgeTenure,
-      this.contractNumber);
+      this.maxAge,
+      this.contractNumber,
+      this.tenure);
 
   @override
   bool operator ==(Object other) =>
@@ -225,7 +228,8 @@ class Exposure {
           contractStatus == other.contractStatus &&
           outstandingAmount == other.outstandingAmount &&
           totalReceivable == other.totalReceivable &&
-          maxAgeTenure == other.maxAgeTenure &&
+          maxAge == other.maxAge &&
+          tenure == other.tenure &&
           ageing == other.ageing;
 
   @override
@@ -236,7 +240,8 @@ class Exposure {
       totalReceivable.hashCode ^
       outstandingAmount.hashCode ^
       ageing.hashCode ^
-      maxAgeTenure.hashCode ^
+      maxAge.hashCode ^
+      tenure.hashCode ^
       contractStatus.hashCode;
 
   factory Exposure.fromJson(Map<String, dynamic> json) =>
