@@ -12,6 +12,7 @@ import "package:network/authentication/apigee/apigee_auth.dart";
 import "package:network/authentication/apigee/apigee_auth_model.dart";
 import "package:network/authentication/apigee/apigee_auth_storage.dart";
 import "package:network/authentication/jwt_verifier/jwt_verifier.dart";
+import "package:network/authentication/model/jwt_failure_model.dart";
 import "package:network/authentication/model/user_info_model.dart";
 import "package:network/endpoints/login/models/generate_access_token_resp.dart";
 import "package:storage/storage_manager.dart";
@@ -547,5 +548,30 @@ void main() {
     final refreshToken = await apigeeAuth.refreshToken;
     expect(refreshToken, isNotNull);
     expect(refreshToken, "SomeRefreshToken");
+  });
+  group("Test when Jwt signature is not verified then", () {
+    test(" - should not generate and save access token", () async {
+      when(mockJWTVerifier.verifyTokenSignature(
+              token: idToken, jwtPublicKey: "_jwtPublicKey"))
+          .thenAnswer((realInvocation) => false);
+      final UserInfoModel? result = await apigeeAuth.generateAccessToken(
+        authCode: "123",
+        sapId: "00000007",
+      );
+      expect(result?.name, null);
+      expect(result is JWTFailureModel, true);
+    });
+    test("- should not regenerate access token from refresh token", () async {
+      when(mockJWTVerifier.verifyTokenSignature(
+              token: idToken, jwtPublicKey: "_jwtPublicKey"))
+          .thenAnswer((realInvocation) => false);
+      GenerateAccessTokenResp apiResponse =
+          GenerateAccessTokenResp.fromJson(jsonAPIResponse);
+      ApigeeAuthModel apigeeAuthModel =
+          ApigeeAuthModel.fromAPIResponse(apiResponse: apiResponse);
+      final result = await apigeeAuth.generateAccessTokenFromRefreshToken(
+          apigeeAuthModel: apigeeAuthModel);
+      expect(result, null);
+    });
   });
 }

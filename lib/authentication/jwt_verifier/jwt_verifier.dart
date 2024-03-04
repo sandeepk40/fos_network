@@ -104,7 +104,7 @@ class JWTVerifierImpl implements JWTVerifier {
       case "RS512":
         return "SHA-512";
       default:
-        throw ArgumentError.value(name, "name", "unknown hash name");
+        return "Unknown Hash Name: $name";
     }
   }
 }

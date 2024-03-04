@@ -1,3 +1,5 @@
+import "dart:typed_data";
+
 import "package:basic_utils/basic_utils.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:logger/logger.dart";
@@ -30,15 +32,37 @@ void main() {
       expect(actualHash, expectedHash);
     });
 
+    test("- Get RS384 hash", () {
+      final String expectedHash = "SHA-384";
+      final String actualHash = jwt.getHash("RS384");
+      expect(actualHash, expectedHash);
+    });
+
+    test("- Get RS512 hash", () {
+      final String expectedHash = "SHA-512";
+      final String actualHash = jwt.getHash("RS512");
+      expect(actualHash, expectedHash);
+    });
+    test("- Unknown hash message", () {
+      final String actualHash = jwt.getHash("RS123");
+      expect(actualHash, "Unknown Hash Name: RS123");
+    });
+
     test("- Get RSA Public Key From Base64 Encoded Key", () {
       final RSAPublicKey expectedRSAPublicKey =
           jwt.getPublicKeyFromBase64EncodedKey(jwtPublicKey);
       expect(expectedRSAPublicKey, isNotNull);
     });
-    test("- Add Base64 Padding", () {
+    test("- Add Base64 Padding - when length %4 is 2", () {
       String originalSignature = token.split(".")[2];
       final String actualPaddedSignature = jwt.base64Padded(originalSignature);
       expect(actualPaddedSignature, "$originalSignature==");
+    });
+    test("- Add Base64 Padding - when length %4 is 3", () {
+      String originalSignature =
+          "YHSMCF3EegI4GLg46jfD7HBEbqq7qgQ-wOlAnepxxe7"; // length : 43
+      final String actualPaddedSignature = jwt.base64Padded(originalSignature);
+      expect(actualPaddedSignature, "$originalSignature=");
     });
     test("- Verify Token Signature - Success", () {
       final bool expected = true;
@@ -53,6 +77,28 @@ void main() {
         token: "SOME_RANDOM_TOKEN",
         jwtPublicKey: jwtPublicKey,
       );
+      expect(actual, expected);
+    });
+    test("- Public RSA Key - Failure", () {
+      final bool expected = false;
+      jwt = JWTVerifierImpl();
+
+      final bool actual = jwt.verifyTokenSignature(
+        token: token,
+        jwtPublicKey: "SOME_RANDOM_PUBLIC_KEY",
+      );
+
+      expect(actual, expected);
+    });
+
+    test("- Signature - Failure", () {
+      final bool expected = false;
+      BigInt modulus = BigInt.from(123);
+      BigInt exponent = BigInt.from(456);
+      jwt = JWTVerifierImpl();
+
+      final bool actual = jwt.verify(
+          RSAPublicKey(modulus, exponent), Uint8List(0), Uint8List(0));
       expect(actual, expected);
     });
   });
