@@ -146,9 +146,9 @@ class ApigeeAuthImpl implements ApigeeAuth {
     final headers = {
       "Accept": "application/json",
       "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": "Basic $_authKey"
+      "Authorization": "Basic $_authKey",
+      "Referrer-Policy": "no-referrer"
     };
-
     final data = {
       "grant_type": "refresh_token",
       "refresh_token": apigeeAuthModel.refreshToken
@@ -275,7 +275,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
     final headers = {
       "Accept": "application/json",
       "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": "Basic $_authKey"
+      "Authorization": "Basic $_authKey",
+      "Referrer-Policy": "no-referrer"
     };
 
     final data = {

@@ -33,6 +33,7 @@ class AuthorizationInterceptor extends Interceptor {
 
         return;
       }
+      options.headers["Referrer-Policy"] = "no-referrer";
 
       /// Read the access Token
       String? accessToken = await _apigeeAuth.accessToken;
