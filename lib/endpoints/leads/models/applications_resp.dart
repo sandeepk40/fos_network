@@ -94,6 +94,9 @@ class ApplicationsDetails {
   @JsonKey(name: "fiIndicator")
   bool? fiIndicator;
 
+  @JsonKey(name: "pan")
+  bool? pan;
+
   ApplicationsDetails({
     this.leadId,
     this.firstName,
@@ -116,6 +119,7 @@ class ApplicationsDetails {
     required this.contractType,
     required this.vertical,
     this.fiIndicator,
+    this.pan,
   });
 
   factory ApplicationsDetails.fromJson(Map<String, dynamic> json) =>
