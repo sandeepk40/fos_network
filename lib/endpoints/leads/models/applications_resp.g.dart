@@ -50,7 +50,7 @@ ApplicationsDetails _$ApplicationsDetailsFromJson(Map<String, dynamic> json) =>
       contractType: json['contractType'] as String?,
       vertical: json['vertical'] as String?,
       fiIndicator: json['fiIndicator'] as bool?,
-      pan: json['pan'] as bool?,
+      pan: json['pan'] as String?,
     );
 
 Map<String, dynamic> _$ApplicationsDetailsToJson(

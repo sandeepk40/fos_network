@@ -95,7 +95,7 @@ class ApplicationsDetails {
   bool? fiIndicator;
 
   @JsonKey(name: "pan")
-  bool? pan;
+  String? pan;
 
   ApplicationsDetails({
     this.leadId,
