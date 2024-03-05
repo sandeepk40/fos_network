@@ -12,6 +12,10 @@ class ProbableMatch {
   final String? matchType;
   @JsonKey(name: "customerName")
   final String? customerName;
+  @JsonKey(name: "customerId")
+  final String? customerId;
+  @JsonKey(name: "customerType")
+  final String? customerType;
   @JsonKey(name: "applicationId")
   final String? applicationId;
   @JsonKey(name: "fatherName")
@@ -33,6 +37,8 @@ class ProbableMatch {
       this.matchCount,
       this.matchType,
       this.customerName,
+      this.customerId,
+      this.customerType,
       this.applicationId,
       this.fatherName,
       this.dob,
@@ -51,6 +57,8 @@ class ProbableMatch {
           matchType == other.matchType &&
           customerName == other.customerName &&
           fatherName == other.fatherName &&
+          customerId == other.customerId &&
+          customerType == other.customerType &&
           dob == other.dob &&
           pan == other.pan &&
           permanentAddress == other.permanentAddress &&
@@ -64,6 +72,8 @@ class ProbableMatch {
       matchCount.hashCode ^
       matchType.hashCode ^
       customerName.hashCode ^
+      customerId.hashCode ^
+      customerType.hashCode ^
       fatherName.hashCode ^
       dob.hashCode ^
       pan.hashCode ^
