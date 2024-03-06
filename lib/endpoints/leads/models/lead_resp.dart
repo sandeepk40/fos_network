@@ -1213,7 +1213,6 @@ class ConditionsData {
   Map<String, dynamic> toJson() => _$ConditionsDataToJson(this);
 }
 
-
 @JsonSerializable()
 class PrimaryInsurerData {
   @JsonKey(name: "name")
@@ -1225,8 +1224,7 @@ class PrimaryInsurerData {
   @JsonKey(name: "relationship")
   final String? relationship;
 
-  PrimaryInsurerData(
-      this.name, this.gender, this.dob, this.relationship);
+  PrimaryInsurerData(this.name, this.gender, this.dob, this.relationship);
 
   factory PrimaryInsurerData.fromJson(Map<String, dynamic> json) =>
       _$PrimaryInsurerDataFromJson(json);
