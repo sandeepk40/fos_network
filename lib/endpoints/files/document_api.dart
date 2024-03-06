@@ -64,7 +64,7 @@ abstract class DocumentApi {
       {@Path("leadId") required String leadId});
 
   @POST("document/api/v1/documents/{documentId}")
-  Future<FileRenameResponse> renameDocument(
+  Future<FileRenameResponse> updateDocument(
       @Path("documentId") String documentId,
       @Body() FileRenameRequest renameRequest);
 

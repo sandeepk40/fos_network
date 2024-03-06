@@ -265,7 +265,7 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<FileRenameResponse> renameDocument(
+  Future<FileRenameResponse> updateDocument(
     String documentId,
     FileRenameRequest renameRequest,
   ) async {
