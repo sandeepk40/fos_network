@@ -13,21 +13,15 @@ class PostLatLongRequest {
   @JsonKey(name: "eventType")
   late String eventType;
 
-  @JsonKey(name: "locationId")
-  late int locationId;
+  @JsonKey(name: "eventTime")
+  late String eventTime;
 
-  @JsonKey(name: "visitStatus")
-  late String visitStatus;
-
-  @JsonKey(name: "lastLogout", defaultValue: 0)
-  late int? lastLogout;
-
-  PostLatLongRequest(
-      {required this.lat,
-      required this.long,
-      required this.eventType,
-      required this.locationId,
-      required this.visitStatus});
+  PostLatLongRequest({
+    required this.lat,
+    required this.long,
+    required this.eventType,
+    required this.eventTime,
+  });
 
   factory PostLatLongRequest.fromJson(Map<String, dynamic> json) =>
       _$PostLatLongRequestFromJson(json);
@@ -42,14 +36,9 @@ class PostLatLongRequest {
           lat == other.lat &&
           long == other.long &&
           eventType == other.eventType &&
-          locationId == other.locationId &&
-          visitStatus == other.visitStatus;
+          eventTime == other.eventTime;
 
   @override
   int get hashCode =>
-      lat.hashCode ^
-      long.hashCode ^
-      eventType.hashCode ^
-      visitStatus.hashCode ^
-      locationId.hashCode;
+      lat.hashCode ^ long.hashCode ^ eventType.hashCode ^ eventTime.hashCode;
 }

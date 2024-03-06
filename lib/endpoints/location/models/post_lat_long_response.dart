@@ -8,14 +8,21 @@ class PostLatLongResponse {
   @JsonKey(name: "status")
   late String status;
 
+  @JsonKey(name: "data")
+  late String? data;
+
   @JsonKey(name: "errorCode")
   late String errorCode;
 
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  PostLatLongResponse(
-      {required this.status, this.errorCode = "", this.errorResponse});
+  PostLatLongResponse({
+    required this.status,
+    this.data,
+    this.errorCode = "",
+    this.errorResponse,
+  });
 
   factory PostLatLongResponse.fromJson(Map<String, dynamic> json) =>
       _$PostLatLongResponseFromJson(json);

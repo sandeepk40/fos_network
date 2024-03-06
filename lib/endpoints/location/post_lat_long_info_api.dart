@@ -9,7 +9,7 @@ part "post_lat_long_info_api.g.dart";
 abstract class LocationApi {
   factory LocationApi(Dio dio) = _LocationApi;
 
-  @POST("conveyance/pushvisitData")
+  @POST("users/user-events")
   Future<PostLatLongResponse> postUserLocation(
       {@Body() required PostLatLongRequest locationReq});
 }

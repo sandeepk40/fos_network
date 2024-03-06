@@ -9,6 +9,7 @@ part of 'post_lat_long_response.dart';
 PostLatLongResponse _$PostLatLongResponseFromJson(Map<String, dynamic> json) =>
     PostLatLongResponse(
       status: json['status'] as String,
+      data: json['data'] as String?,
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorMessages'] == null
           ? null
@@ -20,6 +21,7 @@ Map<String, dynamic> _$PostLatLongResponseToJson(
         PostLatLongResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
+      'data': instance.data,
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
     };

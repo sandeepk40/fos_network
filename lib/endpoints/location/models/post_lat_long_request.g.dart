@@ -11,16 +11,13 @@ PostLatLongRequest _$PostLatLongRequestFromJson(Map<String, dynamic> json) =>
       lat: (json['latitude'] as num).toDouble(),
       long: (json['longitude'] as num).toDouble(),
       eventType: json['eventType'] as String,
-      locationId: json['locationId'] as int,
-      visitStatus: json['visitStatus'] as String,
-    )..lastLogout = json['lastLogout'] as int? ?? 0;
+      eventTime: json['eventTime'] as String,
+    );
 
 Map<String, dynamic> _$PostLatLongRequestToJson(PostLatLongRequest instance) =>
     <String, dynamic>{
       'longitude': instance.long,
       'latitude': instance.lat,
       'eventType': instance.eventType,
-      'locationId': instance.locationId,
-      'visitStatus': instance.visitStatus,
-      'lastLogout': instance.lastLogout,
+      'eventTime': instance.eventTime,
     };

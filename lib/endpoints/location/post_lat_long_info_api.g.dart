@@ -34,7 +34,7 @@ class _LocationApi implements LocationApi {
     )
             .compose(
               _dio.options,
-              'conveyance/pushvisitData',
+              'users/user-events',
               queryParameters: queryParameters,
               data: _data,
             )
