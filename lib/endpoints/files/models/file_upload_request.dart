@@ -38,5 +38,28 @@ class FileUploadRequest {
   factory FileUploadRequest.fromJson(Map<String, dynamic> json) =>
       _$FileUploadRequestFromJson(json);
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FileUploadRequest &&
+          runtimeType == other.runtimeType &&
+          content == other.content &&
+          documentName == other.documentName &&
+          documentReference == other.documentReference &&
+          customerUUId == other.customerUUId &&
+          applicationId == other.applicationId &&
+          leadId == other.leadId &&
+          applicantId == other.applicantId;
+
+  @override
+  int get hashCode =>
+      content.hashCode ^
+      documentName.hashCode ^
+      documentReference.hashCode ^
+      customerUUId.hashCode ^
+      applicationId.hashCode ^
+      leadId.hashCode ^
+      applicantId.hashCode;
+
   Map<String, dynamic> toJson() => _$FileUploadRequestToJson(this);
 }

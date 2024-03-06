@@ -16,13 +16,13 @@ class FileUploadResponse {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  String? data;
+  String data;
 
   FileUploadResponse(
       {required this.status,
+      required this.data,
       this.errorCode = "",
-      this.errorResponse,
-      required this.data});
+      this.errorResponse});
 
   factory FileUploadResponse.fromJson(Map<String, dynamic> json) =>
       _$FileUploadResponseFromJson(json);

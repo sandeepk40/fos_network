@@ -9,12 +9,12 @@ part of 'file_upload_response.dart';
 FileUploadResponse _$FileUploadResponseFromJson(Map<String, dynamic> json) =>
     FileUploadResponse(
       status: json['status'] as String,
+      data: json['data'] as String,
       errorCode: json['errorCode'] as String? ?? "",
       errorResponse: json['errorMessages'] == null
           ? null
           : ErrorResponse.fromJson(
               json['errorMessages'] as Map<String, dynamic>),
-      data: json['data'] as String?,
     );
 
 Map<String, dynamic> _$FileUploadResponseToJson(FileUploadResponse instance) =>
