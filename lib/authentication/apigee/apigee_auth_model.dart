@@ -1,5 +1,12 @@
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 
+enum TokenStatus {
+  valid,
+  aboutToExpire,
+  partiallyExpired,
+  completelyExpired,
+}
+
 class ApigeeAuthModel {
   late String accessToken;
   late DateTime accessTokenExpiry;
@@ -39,7 +46,7 @@ class ApigeeAuthModel {
     refreshTokenExpiry = DateTime.now().add(Duration(days: -365));
   }
 
-  bool isAccessTokenValid({required int expiryBuffer}) {
+  bool isAccessTokenValidOld({required int expiryBuffer}) {
     int tokenExpiryTimeStamp = accessTokenExpiry.millisecondsSinceEpoch ~/
         Duration.millisecondsPerSecond;
     int nowTimeStamp =
@@ -48,6 +55,29 @@ class ApigeeAuthModel {
     return diff > expiryBuffer;
   }
 
+  TokenStatus calculateTokenStatus({required int expiryBufferInSecs}) {
+    final now = DateTime.now();
+    final refreshTokenExpiryDuration = refreshTokenExpiry.difference(now);
+    final accessTokenExpiryDuration = accessTokenExpiry.difference(now);
+
+    final bufferExpiryDuration = Duration(seconds: expiryBufferInSecs);
+
+    if (refreshTokenExpiryDuration.isNegative) {
+      return TokenStatus.completelyExpired;
+    }
+
+    if (accessTokenExpiryDuration.isNegative) {
+      return TokenStatus.partiallyExpired;
+    }
+
+    if (accessTokenExpiryDuration < bufferExpiryDuration) {
+      return TokenStatus.aboutToExpire;
+    }
+
+    return TokenStatus.valid;
+  }
+
+  @deprecated
   bool get isRefreshTokenValid {
     return (DateTime.now().compareTo(refreshTokenExpiry) < 0);
   }

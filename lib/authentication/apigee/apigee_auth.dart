@@ -70,7 +70,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
   @override
   Future<bool> get isLoggedIn async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: _authExpiryBuffer)) {
+    if (apigeeAuthModel.isAccessTokenValidOld(
+        expiryBuffer: _authExpiryBuffer)) {
       return true;
     }
     if (apigeeAuthModel.isRefreshTokenValid) {
@@ -100,9 +101,29 @@ class ApigeeAuthImpl implements ApigeeAuth {
   @override
   Future<String?> get accessToken async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
-    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: _authExpiryBuffer)) {
+    TokenStatus tokenStatus = apigeeAuthModel.calculateTokenStatus(
+        expiryBufferInSecs: _authExpiryBuffer);
+
+    switch (tokenStatus) {
+      case TokenStatus.valid:
+        // TODO: Return access token to interceptor
+        break;
+      case TokenStatus.aboutToExpire:
+        // TODO: Return access token and Make non blocking refresh call
+        break;
+      case TokenStatus.partiallyExpired:
+        // TODO: Make blocking refresh call and Return access token
+        break;
+      case TokenStatus.completelyExpired:
+        // TODO: Return NULL access token to Logout User
+        break;
+    }
+
+    if (apigeeAuthModel.isAccessTokenValidOld(
+        expiryBuffer: _authExpiryBuffer)) {
       return apigeeAuthModel.accessToken;
     }
+
     if (apigeeAuthModel.isRefreshTokenValid &&
         !REFRESH_TOKEN_CALL_IN_PROGRESS) {
       REFRESH_TOKEN_CALL_IN_PROGRESS = true;

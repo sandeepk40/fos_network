@@ -9,6 +9,8 @@ import "firebase_performance_interceptor.dart";
 
 /// this is used for sapId comparison during SSO login
 String USER_ID = "";
+
+@deprecated
 bool REFRESH_TOKEN_CALL_IN_PROGRESS = false;
 
 class DioClient {
