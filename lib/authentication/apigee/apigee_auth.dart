@@ -100,7 +100,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   Future<String?> get accessToken async {
     ApigeeAuthModel apigeeAuthModel = await _apigeeAuthStorage.getTokens();
 
-    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: _authExpiryBuffer)) {
+    if (apigeeAuthModel.isAccessTokenValid(expiryBuffer: 0)) {
       return apigeeAuthModel.accessToken;
     }
 

@@ -1,7 +1,6 @@
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/cupertino.dart";
-import "package:fnc/notification_center.dart";
 import "package:logger/logger.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
@@ -44,7 +43,7 @@ class AuthorizationInterceptor extends Interceptor {
         options.headers["Authorization"] = "Bearer $accessToken";
         options.headers["x-correlation-id"] = uuid.v4();
       } else {
-        NotificationCenter().notify(NotificationCentreKey.tokenExpiry.name);
+        // NotificationCenter().notify(NotificationCentreKey.tokenExpiry.name);
 
         /// access and refresh tokens are expired
         Logger.log(
@@ -64,7 +63,18 @@ class AuthorizationInterceptor extends Interceptor {
               "data": options.data.toString(),
               "user_id": userId,
             });
+
+        Logger.log(
+            level: FOSLogLevel.info,
+            module: "NETWORK",
+            message: "\n\nAPI Request rejected because the access token was null\n\n");
+        return handler.reject(DioException.badResponse(
+            statusCode: 700,
+            requestOptions: options,
+            response: Response(
+                requestOptions: options, data: "Access Token is Null")));
       }
+
       if (options.method == "POST" &&
           options.data != null &&
           (options.data as Map<dynamic, dynamic>).isNotEmpty) {
