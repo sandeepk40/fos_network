@@ -1,4 +1,5 @@
 import "dart:convert";
+import "dart:isolate";
 
 import "package:config/config.dart";
 import "package:dio/dio.dart";
@@ -48,7 +49,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   late UserInfoModel userInfoModel;
   late String jwtPublicKey;
   late JWTVerifier jwtVerifier;
-
+  late bool implementTokenStatus = false;
   ApigeeAuthImpl()
       : _apigeeAuthStorage = ApigeeAuthStorageImpl(Storage.secureManager),
         _clientId = Config.manager.getStringConfig(key: ConfigKeys.clientId),
@@ -94,7 +95,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
     await _apigeeAuthStorage.clearTokens();
     Logger.log(
         level: FOSLogLevel.info,
-        module: "Apigee Auth",
+        module: "APIGEE AUTH",
         message: "Token Cleared");
   }
 
@@ -104,21 +105,32 @@ class ApigeeAuthImpl implements ApigeeAuth {
     TokenStatus tokenStatus = apigeeAuthModel.calculateTokenStatus(
         expiryBufferInSecs: _authExpiryBuffer);
 
-    switch (tokenStatus) {
-      case TokenStatus.valid:
-        // TODO: Return access token to interceptor
-        break;
-      case TokenStatus.aboutToExpire:
-        // TODO: Return access token and Make non blocking refresh call
-        break;
-      case TokenStatus.partiallyExpired:
-        // TODO: Make blocking refresh call and Return access token
-        break;
-      case TokenStatus.completelyExpired:
-        // TODO: Return NULL access token to Logout User
-        break;
+    if (implementTokenStatus) {
+      switch (tokenStatus) {
+        case TokenStatus.valid:
+          return apigeeAuthModel.accessToken;
+
+        case TokenStatus.aboutToExpire:
+          Isolate.run(
+              () => _generateAndSaveToken(apigeeAuthModel: apigeeAuthModel));
+          return apigeeAuthModel.accessToken;
+
+        case TokenStatus.partiallyExpired:
+          return _generateAndSaveToken(apigeeAuthModel: apigeeAuthModel);
+
+        case TokenStatus.completelyExpired:
+          Logger.log(
+              level: FOSLogLevel.info,
+              module: "APIGEE AUTH",
+              message: "Refresh token expired and hence returning null");
+          await clearTokens();
+          return null;
+      }
     }
 
+    ///
+    /// Delete everything below this once the feature flag above is not needed
+    ///
     if (apigeeAuthModel.isAccessTokenValidOld(
         expiryBuffer: _authExpiryBuffer)) {
       return apigeeAuthModel.accessToken;
@@ -146,6 +158,24 @@ class ApigeeAuthImpl implements ApigeeAuth {
     }
 
     await _apigeeAuthStorage.clearTokens();
+    return null;
+  }
+
+  Future<String?> _generateAndSaveToken(
+      {required ApigeeAuthModel apigeeAuthModel}) async {
+    final apiResponse = await _generateAccessTokenFromRefreshToken(
+        apigeeAuthModel: apigeeAuthModel);
+    if (apiResponse != null) {
+      final apigeeAuthModel =
+          ApigeeAuthModel.fromAPIResponse(apiResponse: apiResponse);
+      await _apigeeAuthStorage.saveTokens(apigeeAuthModel: apigeeAuthModel);
+      return apigeeAuthModel.accessToken;
+    }
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "APIGEE AUTH",
+        message:
+            "Regenerating access token from refresh token failed returning null");
     return null;
   }
 
