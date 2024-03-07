@@ -63,6 +63,9 @@ class LeadDetails {
   @JsonKey(name: "customerUUID")
   final String customerUUID;
 
+  @JsonKey(name: "branch")
+  final String? branch;
+
   @JsonKey(name: "applicationId")
   final String applicationId;
 
@@ -88,6 +91,7 @@ class LeadDetails {
       {required this.leadId,
       required this.sapCode,
       required this.mobileNumber,
+      required this.branch,
       this.firstName = "",
       this.lastName = "",
       required this.createdAt,
