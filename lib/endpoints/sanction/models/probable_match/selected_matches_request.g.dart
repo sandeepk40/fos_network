@@ -30,10 +30,12 @@ PosidexRequest _$PosidexRequestFromJson(Map<String, dynamic> json) =>
               .map((e) => e as String)
               .toList(),
       comment: json['comment'] as String,
+      matchType: json['matchType'] as String,
     );
 
 Map<String, dynamic> _$PosidexRequestToJson(PosidexRequest instance) =>
     <String, dynamic>{
       'selectedCustomerMatches': instance.selectedCustomerMatches,
       'comment': instance.comment,
+      'matchType': instance.matchType,
     };

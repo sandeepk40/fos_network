@@ -43,8 +43,13 @@ class PosidexRequest {
   @JsonKey(name: "comment")
   final String comment;
 
+  @JsonKey(name: "matchType")
+  final String matchType;
+
   PosidexRequest(
-      {required this.selectedCustomerMatches, required this.comment});
+      {required this.selectedCustomerMatches,
+      required this.comment,
+      required this.matchType});
 
   factory PosidexRequest.fromJson(Map<String, dynamic> json) =>
       _$PosidexRequestFromJson(json);
@@ -57,6 +62,7 @@ class PosidexRequest {
       other is PosidexRequest &&
           runtimeType == other.runtimeType &&
           selectedCustomerMatches == other.selectedCustomerMatches &&
+          matchType == other.matchType &&
           comment == other.comment;
 
   @override
