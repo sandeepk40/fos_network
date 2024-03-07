@@ -1,5 +1,4 @@
 import "dart:convert";
-import "dart:isolate";
 
 import "package:config/config.dart";
 import "package:dio/dio.dart";
@@ -111,8 +110,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
           return apigeeAuthModel.accessToken;
 
         case TokenStatus.aboutToExpire:
-          Isolate.run(
-              () => _generateAndSaveToken(apigeeAuthModel: apigeeAuthModel));
+          _generateAndSaveToken(apigeeAuthModel: apigeeAuthModel);
           return apigeeAuthModel.accessToken;
 
         case TokenStatus.partiallyExpired:
