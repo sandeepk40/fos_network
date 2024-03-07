@@ -16,7 +16,7 @@ class FileUploadResponse {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  String data;
+  String? data;
 
   FileUploadResponse(
       {required this.status,
