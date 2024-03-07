@@ -19,7 +19,7 @@ void main() {
           accessTokenExpiryInMs: accessTokenExpiryInMs,
           refreshToken: "refreshToken",
           refreshTokenExpiryInMs: refreshTokenExpiryInMs);
-      expect(apigeeAuthModel.isAccessTokenValidOld(expiryBuffer: 300), true);
+      expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), true);
       expect(apigeeAuthModel.isRefreshTokenValid, true);
       expect(apigeeAuthModel.accessTokenExpiryInMsSinceEpoch,
           accessTokenExpiryInMs);
@@ -39,7 +39,7 @@ void main() {
               .add(Duration(days: 1))
               .millisecondsSinceEpoch
               .toString());
-      expect(apigeeAuthModel.isAccessTokenValidOld(expiryBuffer: 300), false);
+      expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), false);
       expect(apigeeAuthModel.isRefreshTokenValid, true);
     });
 
@@ -51,7 +51,7 @@ void main() {
           refreshToken: "refreshToken",
           refreshTokenExpiryInMs:
               DateTime.now().millisecondsSinceEpoch.toString());
-      expect(apigeeAuthModel.isAccessTokenValidOld(expiryBuffer: 300), false);
+      expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), false);
       expect(apigeeAuthModel.isRefreshTokenValid, false);
     });
   });
@@ -86,7 +86,7 @@ void main() {
   test("Apigee auth model finds no token in storage", () {
     ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.noTokenInSecureStorage();
 
-    expect(apigeeAuthModel.isAccessTokenValidOld(expiryBuffer: 300), false);
+    expect(apigeeAuthModel.isAccessTokenValid(expiryBuffer: 300), false);
     expect(apigeeAuthModel.isRefreshTokenValid, false);
     expect(apigeeAuthModel.accessToken, "");
     expect(DateUtils.dateOnly(apigeeAuthModel.accessTokenExpiry),
@@ -96,72 +96,5 @@ void main() {
         DateUtils.dateOnly(DateTime.now().add(Duration(days: -365))));
   });
 
-  group("Token Status calculation when", () {
-    test("Refresh token has expired", () {
-      ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromSecureStorage(
-          accessToken: "accessToken",
-          accessTokenExpiryInMs:
-              DateTime.now().millisecondsSinceEpoch.toString(),
-          refreshToken: "refreshToken",
-          refreshTokenExpiryInMs: DateTime.now()
-              .subtract(Duration(days: 365))
-              .millisecondsSinceEpoch
-              .toString());
-      final status =
-          apigeeAuthModel.calculateTokenStatus(expiryBufferInSecs: 300);
 
-      expect(status, TokenStatus.completelyExpired);
-    });
-
-    test("Access token has expired", () {
-      ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromSecureStorage(
-          accessToken: "accessToken",
-          accessTokenExpiryInMs: DateTime.now()
-              .subtract(Duration(minutes: 30))
-              .millisecondsSinceEpoch
-              .toString(),
-          refreshToken: "refreshToken",
-          refreshTokenExpiryInMs: DateTime.now()
-              .add(Duration(days: 365))
-              .millisecondsSinceEpoch
-              .toString());
-      final status =
-          apigeeAuthModel.calculateTokenStatus(expiryBufferInSecs: 300);
-
-      expect(status, TokenStatus.partiallyExpired);
-    });
-
-    test("Access token is about to expire", () {
-      ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromSecureStorage(
-          accessToken: "accessToken",
-          accessTokenExpiryInMs: DateTime.now()
-              .add(Duration(minutes: 4))
-              .millisecondsSinceEpoch
-              .toString(),
-          refreshToken: "refreshToken",
-          refreshTokenExpiryInMs: DateTime.now()
-              .add(Duration(days: 365))
-              .millisecondsSinceEpoch
-              .toString());
-      final status =
-          apigeeAuthModel.calculateTokenStatus(expiryBufferInSecs: 300);
-      expect(status, TokenStatus.aboutToExpire);
-    });
-    test("Access token is valid", () {
-      ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromSecureStorage(
-          accessToken: "accessToken",
-          accessTokenExpiryInMs: DateTime.now()
-              .add(Duration(minutes: 30))
-              .millisecondsSinceEpoch
-              .toString(),
-          refreshToken: "refreshToken",
-          refreshTokenExpiryInMs: DateTime.now()
-              .add(Duration(days: 365))
-              .millisecondsSinceEpoch
-              .toString());
-      final status =
-          apigeeAuthModel.calculateTokenStatus(expiryBufferInSecs: 300);
-      expect(status, TokenStatus.valid);
-    });
-  });
 }
