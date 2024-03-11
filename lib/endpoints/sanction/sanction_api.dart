@@ -36,7 +36,9 @@ abstract class SanctionApi {
 
   @POST("fos/api/v1/sanction")
   Future<DedupeDetailsRespV1> sendSanctionCheck(
-      @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq);
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    @Query("isNewOfferRequired") bool? isNewOfferRequired,
+  });
 
   @POST("fos/api/v2/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
