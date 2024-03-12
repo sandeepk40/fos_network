@@ -23,7 +23,7 @@ ProbableMatch _$ProbableMatchFromJson(Map<String, dynamic> json) =>
       (json['dedupeMatches'] as List<dynamic>)
           .map((e) => DedupeMatch.fromJson(e as Map<String, dynamic>))
           .toList(),
-    );
+    )..mergedUcicId = json['mergedUcicId'] as String?;
 
 Map<String, dynamic> _$ProbableMatchToJson(ProbableMatch instance) =>
     <String, dynamic>{
@@ -39,6 +39,7 @@ Map<String, dynamic> _$ProbableMatchToJson(ProbableMatch instance) =>
       'permanentAddress': instance.permanentAddress,
       'communicationAddress': instance.communicationAddress,
       'comment': instance.comment,
+      'mergedUcicId': instance.mergedUcicId,
       'dedupeMatches': instance.dedupeMatches,
     };
 

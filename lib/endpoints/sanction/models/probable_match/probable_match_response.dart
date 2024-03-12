@@ -30,6 +30,8 @@ class ProbableMatch {
   final String? communicationAddress;
   @JsonKey(name: "comment")
   String? comment;
+  @JsonKey(name: "mergedUcicId")
+  String? mergedUcicId;
   @JsonKey(name: "dedupeMatches")
   final List<DedupeMatch> dedupeMatches;
 
@@ -65,6 +67,7 @@ class ProbableMatch {
           communicationAddress == other.communicationAddress &&
           dedupeMatches == other.dedupeMatches &&
           comment == other.comment &&
+          mergedUcicId == other.mergedUcicId &&
           applicationId == other.applicationId;
 
   @override
@@ -82,6 +85,7 @@ class ProbableMatch {
       dedupeMatches.hashCode ^
       applicationId.hashCode ^
       comment.hashCode ^
+      mergedUcicId.hashCode ^
       communicationAddress.hashCode;
 
   factory ProbableMatch.fromJson(Map<String, dynamic> json) =>
