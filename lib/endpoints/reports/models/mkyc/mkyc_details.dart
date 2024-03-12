@@ -58,62 +58,44 @@ class MKYCDetails {
   @JsonKey(name: "rln_name")
   final String? rlnName;
 
-  MKYCDetails({
-    required this.docType,
-    this.dateOfBirth,
-    this.dlStatus,
-    this.dob,
-    required this.idNumber,
-    this.rlnName,
-    this.name,
-    required this.gender,
-    this.address,
-    this.state,
-    this.district,
-    this.houseNo,
-    this.nameOnCard,
-    this.nTValidityTo,
-    this.tValidityTo,
-    this.dateOfIssue,
-    this.relativesName,
-    this.cov,
-  });
+  @JsonKey(name: "surname")
+  final String? surname;
+
+  @JsonKey(name: "application_date")
+  final String? applicationDate;
+
+  @JsonKey(name: "passport_status")
+  final String? passportStatus;
+
+  @JsonKey(name: "file_number")
+  final String? fileNumber;
+
+  MKYCDetails(
+      {required this.docType,
+      this.dateOfBirth,
+      this.dlStatus,
+      this.dob,
+      required this.idNumber,
+      this.rlnName,
+      this.name,
+      required this.gender,
+      this.address,
+      this.state,
+      this.district,
+      this.houseNo,
+      this.nameOnCard,
+      this.nTValidityTo,
+      this.tValidityTo,
+      this.dateOfIssue,
+      this.relativesName,
+      this.cov,
+      this.fileNumber,
+      this.passportStatus,
+      this.applicationDate,
+      this.surname});
 
   factory MKYCDetails.fromJson(Map<String, dynamic> json) =>
       _$MKYCDetailsFromJson(json);
 
   Map<String, dynamic> toJson() => _$MKYCDetailsToJson(this);
-}
-
-enum VoterIdDetails {
-  voterIdNo("Voter ID No"),
-  nameOnCard("Name on Card"),
-  dob("DOB"),
-  gender("Gender"),
-  houseNo("House No"),
-  district("District"),
-  state("State"),
-  relationName("Relation Name");
-
-  const VoterIdDetails(this.value);
-
-  final String value;
-}
-
-enum DrivingLicenceDetails {
-  dlIdNo("DL ID No"),
-  name("Name"),
-  relativesName("Relatives Name"),
-  dob("DOB"),
-  gender("Gender"),
-  dateOfIssue("Date of Issue"),
-  dlStatus("DL status"),
-  address("Address"),
-  cov("cov"),
-  tValidityTill("T Validity till"),
-  ntValidityTill("NT Validity till");
-
-  const DrivingLicenceDetails(this.value);
-
-  final String value;
 }
