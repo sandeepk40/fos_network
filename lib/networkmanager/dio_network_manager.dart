@@ -3,6 +3,7 @@ import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 
 import "../authorization/authorization_interceptor.dart";
+import "../authorization/queued_authorization_interceptor.dart";
 import "../encryption/encryption_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
 import "firebase_performance_interceptor.dart";
@@ -14,6 +15,7 @@ bool REFRESH_TOKEN_CALL_IN_PROGRESS = false;
 class DioClient {
   static DioClient? _dioClient;
   static late Dio _dio;
+  late bool isNewAuthInterceptorEnabled = false;
 
   factory DioClient() {
     _dioClient ??= DioClient._internal();
@@ -22,6 +24,7 @@ class DioClient {
 
   DioClient._internal() {
     var cfg = Config.manager;
+    isNewAuthInterceptorEnabled = cfg.getBoolConfig(key: ConfigKeys.enableQueuedAuthInterceptor);
     final String baseUrl = cfg.getStringConfig(key: ConfigKeys.baseUrl);
     final String rsaKey = cfg.getStringConfig(key: ConfigKeys.rsaKey);
     final bool isEncryptionEnabled =
@@ -35,7 +38,11 @@ class DioClient {
             milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
-    _dio.interceptors.add(AuthorizationInterceptor());
+    if (isNewAuthInterceptorEnabled) {
+      _dio.interceptors.add(QueuedAuthorizationInterceptor());
+    } else {
+      _dio.interceptors.add(AuthorizationInterceptor());
+    }
     _dio.interceptors.add(EncryptionInterceptor(
         isEncryptionEnabled: isEncryptionEnabled,
         rsaKey: rsaKey,
