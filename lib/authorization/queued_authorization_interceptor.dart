@@ -51,11 +51,9 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
               module: "Queued Auth Interceptor",
               message:
                   "\n\nAPI Request rejected because the access token was null\n\n");
-          return handler.reject(DioException.badResponse(
-              statusCode: 700,
+          return handler.reject(DioException.connectionError(
               requestOptions: options,
-              response: Response(
-                  requestOptions: options, data: "Access Token is Null")));
+              reason: "Access Token call didn't succeed"));
         }
       }
 
