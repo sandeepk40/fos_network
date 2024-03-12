@@ -25,6 +25,10 @@ MKYCDetails _$MKYCDetailsFromJson(Map<String, dynamic> json) => MKYCDetails(
       dateOfIssue: json['date_of_issue'] as String?,
       relativesName: json['relatives_name'] as String?,
       cov: (json['cov'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      fileNumber: json['file_number'] as String?,
+      passportStatus: json['passport_status'] as String?,
+      applicationDate: json['application_date'] as String?,
+      surname: json['surname'] as String?,
     );
 
 Map<String, dynamic> _$MKYCDetailsToJson(MKYCDetails instance) =>
@@ -47,4 +51,8 @@ Map<String, dynamic> _$MKYCDetailsToJson(MKYCDetails instance) =>
       'district': instance.district,
       'state': instance.state,
       'rln_name': instance.rlnName,
+      'surname': instance.surname,
+      'application_date': instance.applicationDate,
+      'passport_status': instance.passportStatus,
+      'file_number': instance.fileNumber,
     };
