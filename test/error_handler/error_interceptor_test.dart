@@ -56,6 +56,36 @@ void main() {
 
   group("Interceptor Test for", () {
     final data = {
+      "code": "E10001",
+      "messages": ["Invalid Request Body "]
+    };
+    setUp(() {
+      dioAdapter.onGet(
+        path,
+        (server) => server.reply(
+          401,
+          data,
+          delay: const Duration(seconds: 1),
+        ),
+      );
+    });
+
+    test("401 Authorization Issue", () async {
+      final response = await dio.get(path);
+      Response<dynamic> expectedResponse =
+          Response(requestOptions: RequestOptions(), data: {
+        "status": "interceptor error",
+        "errorResponse": {
+          "code": "0000",
+          "messages": ["No response received from Server"]
+        }
+      });
+      expect(response.data, expectedResponse.data);
+    });
+  });
+
+  group("Interceptor Test for", () {
+    final data = {
       "code": "E10010",
       "messages": ["Lead Already Exists in the database with the lead id"]
     };
