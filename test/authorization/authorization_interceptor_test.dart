@@ -39,6 +39,8 @@ void main() {
     dio = Dio(BaseOptions());
     dio.interceptors.add(authorizationInterceptor);
     dioAdapter = DioAdapter(dio: dio);
+    when(uuid.v4())
+        .thenAnswer((realInvocation) => "someveryrandomeandlonguuid");
   });
 
   tearDownAll(() async {

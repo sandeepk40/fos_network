@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
+import "package:flutter/cupertino.dart";
 import "package:logger/logger.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
@@ -95,4 +96,8 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
     ];
     return masterSyncPath.any((element) => options.path.contains(element));
   }
+
+  @visibleForTesting
+  QueuedAuthorizationInterceptor.fromTest(
+      this._apigeeAuth, this._storage, this.uuid, this.analytics);
 }
