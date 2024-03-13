@@ -23,7 +23,7 @@ class ApigeeAuthModel {
     accessToken = apiResponse.accessToken;
     accessTokenExpiry = DateTime.fromMillisecondsSinceEpoch(
             int.parse(apiResponse.accessTokenIssuedAt))
-        .add(Duration(seconds: 600));
+        .add(Duration(seconds: apiResponse.accessTokenExpiry));
 
     refreshToken = apiResponse.refreshToken;
     refreshTokenExpiry = DateTime.fromMillisecondsSinceEpoch(
