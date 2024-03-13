@@ -25,15 +25,13 @@ class EncryptionInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     var payload = options.data;
-    Logger.log(
-        level: FOSLogLevel.info,
-        module: "Encryption",
-        message: "===== Body (Un-Encrypted) =========");
+
     dynamic logData = removeBase64DataForLogging(options.data);
     Logger.log(
-        level: FOSLogLevel.debug,
-        module: "Encryption",
-        message: logData.toString());
+        level: FOSLogLevel.info,
+        module: "Encryption Interceptor",
+        message: "===== Body (Un-Encrypted) =========");
+
     if (cryptoEnabled()) {
       PayloadEncrypter payloadEncrypter = PayloadEncrypter(rsaKey: _rsaKey);
       options.extra[AES_KEY] = payloadEncrypter.unencryptedAESKey;
@@ -50,9 +48,10 @@ class EncryptionInterceptor extends Interceptor {
 
     Logger.log(
         level: FOSLogLevel.debug,
-        module: "Encryption",
+        module: "Encryption Interceptor - Request",
         message:
-            "Encryption keys: ${options.headers.toString()}, AES_KEY: $AES_KEY");
+            "\nCorrelation Id: ${options.extra[CORRELATION_ID]} \nUnencrypted Data: ${logData.toString()} \nEncryption Keys: ${options.headers.toString()} \nAES_KEY: $AES_KEY");
+
     super.onRequest(options, handler);
   }
 
@@ -78,45 +77,18 @@ class EncryptionInterceptor extends Interceptor {
         response.data = decryptedData;
         Logger.log(
             level: FOSLogLevel.info,
-            module: "NETWORK",
-            message: "Payload decryption successful");
+            module: "Encryption Interceptor - Response",
+            message:
+                "\nCorrelation Id: ${response.requestOptions.extra[CORRELATION_ID]} \nPayload decryption successful");
         if (isDocDownload == false) {
           super.onResponse(response, handler);
         }
       } catch (e, s) {
         Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
+            level: FOSLogLevel.info,
+            module: "Encryption Interceptor - Response in Error",
             message:
-                "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message: "Catch error: ${e.toString()}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "Url: ${response.realUri.toString()}, Headers: ${response.requestOptions.headers.toString()}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "UNENCRYPTED REQUEST BODY: ${response.requestOptions.extra[unencryptedPayload]}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "ENCRYPTED REQUEST BODY: ${response.requestOptions.data?["requestEncryptedData"]}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "Payload decryption Failed on data: ${response.data.toString()}");
+                "\nCorrelation Id: ${response.requestOptions.extra[CORRELATION_ID]} \nPayload decryption Failed \nError: ${e.toString()} \nENCRYPTED REQUEST BODY: ${response.requestOptions.data?["requestEncryptedData"]}\nPayload decryption Failed on data: ${response.data.toString()}\nUNENCRYPTED REQUEST BODY: ${response.requestOptions.extra[unencryptedPayload]} Url: ${response.realUri.toString()}\nHeaders: ${response.requestOptions.headers.toString()}\n");
 
         analytics
             .logEvent(name: "NETWORK_SUCCESS_DECRYPTION_FAILED", parameters: {
@@ -127,11 +99,6 @@ class EncryptionInterceptor extends Interceptor {
           "error": e.toString(),
           "stacktrace": s.toString()
         });
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "========= Payload Decryption Failure Ended, AES: ${aesKey.toString()} =========");
 
         super.onResponse(response, handler);
       }

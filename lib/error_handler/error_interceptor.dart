@@ -30,33 +30,18 @@ class ErrorInterceptor extends Interceptor {
 
     Logger.log(
         level: FOSLogLevel.error,
-        module: "Error Intercept",
+        module: "Error Interceptor",
         message: "============== API CALL ERROR ==============");
     Logger.log(
         level: FOSLogLevel.error,
-        module: "Error Intercept",
-        message: "Access token: ${await _apigeeAuth.accessToken}");
-    Logger.log(
-        level: FOSLogLevel.error,
-        module: "Error Intercept",
+        module: "Error Interceptor",
         message:
-            "Access token expiry time: ${await _apigeeAuth.accessTokenExpiry}");
-
-    Logger.log(
-        level: FOSLogLevel.error,
-        module: "Error Intercept",
-        message:
-            "${err.requestOptions.uri.toString()},Error Type: ${err.type.toString()} Status Code: ${err.response?.statusCode}");
-    Logger.log(
-        level: FOSLogLevel.error,
-        module: "Error Intercept",
-        message:
-            "${err.requestOptions.uri.toString()}, Response Code: ${err.response?.data.toString()}");
+            "\nCorrelation Id: ${err.requestOptions.extra[CORRELATION_ID]} \nError Type: ${err.type.toString()}\nStatus Code: ${err.response?.statusCode} \nAccess token: ${await _apigeeAuth.accessToken}\nAccess token expiry time: ${await _apigeeAuth.accessTokenExpiry}\nRequest Options: ${err.requestOptions.uri.toString()}\nRequest ${err.requestOptions.uri.toString()} \nResponse Code: ${err.response?.data.toString()}\n");
 
     if (err.response?.statusCode == 401) {
       Logger.log(
           level: FOSLogLevel.info,
-          module: "Error Intercept",
+          module: "Error Interceptor",
           message: "Access Token is invalid");
       await _apigeeAuth.clearTokens();
       NotificationCenter().notify(NotificationCentreKey.tokenExpiry.name);
@@ -74,49 +59,15 @@ class ErrorInterceptor extends Interceptor {
             {};
         Logger.log(
             level: FOSLogLevel.error,
-            module: "Decryption",
+            module: "Error Interceptor - Decryption",
             message:
-                "Decrypted error response successful, Response data: ${errorResponse.toString()}");
+                "\nDecrypted error response successful\nCorrelation Id: ${err.requestOptions.extra[CORRELATION_ID]}\nResponse data: ${errorResponse.toString()}\n");
       } catch (e) {
         Logger.log(
             level: FOSLogLevel.error,
-            module: "Decryption",
+            module: "Error Interceptor - Decryption Failure Started",
             message:
-                "========= Payload Decryption Failure Started, AES: ${aesKey.toString()} =========");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message: "Catch error: ${e.toString()}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message: "Url: ${err.requestOptions.uri.toString()}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "ENCRYPTED RESPONSE BODY: ${err.response?.data?["responseEncryptedData"]}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "ENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "UNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
-
-        Logger.log(
-            level: FOSLogLevel.error,
-            module: "Decryption",
-            message:
-                "========= Payload Decryption Failure Ended, AES: ${aesKey.toString()} =========");
+                "\nCorrelation Id: ${err.requestOptions.extra[CORRELATION_ID]}\nAES: ${aesKey.toString()}\nCatch error: ${e.toString()}\nUrl: ${err.requestOptions.uri.toString()}\nENCRYPTED RESPONSE BODY: ${err.response?.data?["responseEncryptedData"]}\nENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}\nUNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
 
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {

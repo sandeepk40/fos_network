@@ -17,6 +17,7 @@ const String refreshTokenExpiryInMsKey = "REFRESH_TOKEN_EXPIRY";
 const String unencryptedPayload = "unencryptedPayload";
 const String X_ENCRYPTION_KEY = "x-encryption-key";
 const String AES_KEY = "aes-key";
+const String CORRELATION_ID = "correlation-id";
 const String IS_ENCRYPTION_ENABLED = "IS_ENCRYPTION_ENABLED";
 const String IS_AUTH_ENABLED = "IS_AUTH_ENABLED";
 const String MPIN_KEY = "MPIN_KEY";

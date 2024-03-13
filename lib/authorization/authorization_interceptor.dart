@@ -24,6 +24,7 @@ class AuthorizationInterceptor extends Interceptor {
   @override
   Future<void> onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
+    final correlationId = uuid.v4();
     if (options.extra[IS_AUTH_ENABLED] != false) {
       if (REFRESH_TOKEN_CALL_IN_PROGRESS) {
         handler.reject(DioException.connectionError(
@@ -41,7 +42,8 @@ class AuthorizationInterceptor extends Interceptor {
 
       if (accessToken != null) {
         options.headers["Authorization"] = "Bearer $accessToken";
-        options.headers["x-correlation-id"] = uuid.v4();
+        options.extra[CORRELATION_ID] = correlationId;
+        options.headers["x-correlation-id"] = correlationId;
       } else {
         // NotificationCenter().notify(NotificationCentreKey.tokenExpiry.name);
 

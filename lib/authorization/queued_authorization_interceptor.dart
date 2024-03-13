@@ -22,6 +22,7 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
   @override
   Future<void> onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
+    final correlationId = uuid.v4();
     if (options.extra[IS_AUTH_ENABLED] != false) {
       options.headers["Referrer-Policy"] = "no-referrer";
 
@@ -32,7 +33,8 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
 
       if (accessToken != null) {
         options.headers["Authorization"] = "Bearer $accessToken";
-        options.headers["x-correlation-id"] = uuid.v4();
+        options.extra[CORRELATION_ID] = correlationId;
+        options.headers["x-correlation-id"] = correlationId;
       } else {
         /// access and refresh tokens are expired
         Logger.log(
@@ -44,7 +46,7 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
         String? accessToken = await _apigeeAuth.accessToken;
         if (accessToken != null) {
           options.headers["Authorization"] = "Bearer $accessToken";
-          options.headers["x-correlation-id"] = uuid.v4();
+          options.headers["x-correlation-id"] = correlationId;
         } else {
           Logger.log(
               level: FOSLogLevel.info,
@@ -75,11 +77,8 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
       Logger.log(
           level: FOSLogLevel.info,
           module: "Queued Auth Interceptor",
-          message: options.baseUrl + options.path);
-      Logger.log(
-          level: FOSLogLevel.debug,
-          module: "Queued Auth Interceptor",
-          message: "Headers: ${options.headers.toString()}");
+          message:
+              "\nCorrelation Id: $correlationId \nURL: ${options.baseUrl}${options.path} \nHeaders: ${options.headers.toString()}");
     }
     super.onRequest(options, handler);
   }
