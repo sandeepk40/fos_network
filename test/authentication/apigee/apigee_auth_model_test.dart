@@ -95,6 +95,4 @@ void main() {
     expect(DateUtils.dateOnly(apigeeAuthModel.refreshTokenExpiry),
         DateUtils.dateOnly(DateTime.now().add(Duration(days: -365))));
   });
-
-
 }

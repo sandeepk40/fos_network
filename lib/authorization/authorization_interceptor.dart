@@ -67,7 +67,8 @@ class AuthorizationInterceptor extends Interceptor {
         Logger.log(
             level: FOSLogLevel.info,
             module: "NETWORK",
-            message: "\n\nAPI Request rejected because the access token was null\n\n");
+            message:
+                "\n\nAPI Request rejected because the access token was null\n\n");
         return handler.reject(DioException.badResponse(
             statusCode: 700,
             requestOptions: options,

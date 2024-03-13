@@ -24,7 +24,8 @@ class DioClient {
 
   DioClient._internal() {
     var cfg = Config.manager;
-    isNewAuthInterceptorEnabled = cfg.getBoolConfig(key: ConfigKeys.enableQueuedAuthInterceptor);
+    isNewAuthInterceptorEnabled =
+        cfg.getBoolConfig(key: ConfigKeys.enableQueuedAuthInterceptor);
     final String baseUrl = cfg.getStringConfig(key: ConfigKeys.baseUrl);
     final String rsaKey = cfg.getStringConfig(key: ConfigKeys.rsaKey);
     final bool isEncryptionEnabled =
