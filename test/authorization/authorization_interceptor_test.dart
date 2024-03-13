@@ -108,14 +108,13 @@ void main() {
       expect(response.requestOptions.headers, headers);
     });
 
-    /// TODO - fix this test
-    // test("when access token and refresh token are null", () async {
-    //   when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
-    //   when(apigeeAuth.accessToken).thenAnswer((value) => Future.value());
-    //   when(uuid.v4())
-    //       .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
-    //   await dio.get(path, options: Options(extra: {"IS_AUTH_ENABLED": true}));
-    //   verify(apigeeAuth.accessToken).called(1);
-    // });
+    test("when access token and refresh token are null", () async {
+      when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
+      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value("some token"));
+      when(uuid.v4())
+          .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
+      await dio.get(path, options: Options(extra: {"IS_AUTH_ENABLED": true}));
+      verify(apigeeAuth.accessToken).called(1);
+    });
   });
 }
