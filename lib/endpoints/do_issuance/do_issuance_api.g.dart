@@ -36,7 +36,7 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/${applicationId}/ta-adjustment',
+              'backoffice/api/v1/${applicationId}/ta-adjustment',
               queryParameters: queryParameters,
               data: _data,
             )

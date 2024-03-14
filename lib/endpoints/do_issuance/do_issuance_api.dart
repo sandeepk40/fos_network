@@ -10,7 +10,7 @@ part "do_issuance_api.g.dart";
 abstract class DoIssuanceAPI {
   factory DoIssuanceAPI(Dio dio) = _DoIssuanceAPI;
 
-  @POST("fos/api/v1/{applicationId}/ta-adjustment")
+  @POST("backoffice/api/v1/{applicationId}/ta-adjustment")
   Future<DoIssuanceBasicResp> taAdjustmentProceed(
       {@Path("applicationId") required String applicationId,
       @Body() required TaAdjustmentProceedReq taAdjustmentProceedReq});
