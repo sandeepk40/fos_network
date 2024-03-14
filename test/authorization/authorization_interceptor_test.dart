@@ -107,13 +107,34 @@ void main() {
       expect(response.data, expectedResponse.data);
       expect(response.requestOptions.headers, headers);
     });
+  });
+
+  group("Interceptor Test for", () {
+    setUp(() {
+      dioAdapter.onGet(
+        path,
+        (server) => server.throws(
+            700,
+            DioException.badResponse(
+                statusCode: 700,
+                requestOptions: RequestOptions(),
+                response: Response(
+                    requestOptions: RequestOptions(),
+                    data: "Access Token is Null"))),
+      );
+    });
 
     test("when access token and refresh token are null", () async {
       when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
-      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value("some token"));
+      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value());
       when(uuid.v4())
           .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
-      await dio.get(path, options: Options(extra: {"IS_AUTH_ENABLED": true}));
+      try {
+        await dio.get(path, options: Options(extra: {"IS_AUTH_ENABLED": true}));
+      } on Exception catch (e) {
+        debugPrint("Dio exception $e");
+      }
+
       verify(apigeeAuth.accessToken).called(1);
     });
   });
