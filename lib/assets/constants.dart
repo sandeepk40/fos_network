@@ -25,5 +25,6 @@ const String MPIN_EXPIRY_KEY = "MPIN_EXPIRY_KEY";
 const String MPIN_ATTEMPT_KEY = "MPIN_ATTEMPT_KEY";
 const String userID = "USER_ID";
 const String pushTokenKey = "PUSH_TOKEN";
+const String apigeeDevHostPath = "oauth/cc/v1/token-dynamic-user?sapid=";
 
 enum TokenMethod { generate, revoke, validate, regenerate }

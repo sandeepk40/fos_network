@@ -1,3 +1,4 @@
+import "../../endpoints/login/models/apigee_access_token_resp.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 
 class ApigeeAuthModel {
@@ -29,6 +30,18 @@ class ApigeeAuthModel {
     refreshTokenExpiry = DateTime.fromMillisecondsSinceEpoch(
             int.parse(apiResponse.refreshTokenIssuedAt))
         .add(Duration(seconds: apiResponse.refreshTokenExpiry));
+  }
+
+  ApigeeAuthModel.fromApigeeAPIResponse(
+      {required ApigeeAccessTokenResp apiResponse}) {
+    accessToken = apiResponse.accessToken;
+    accessTokenExpiry = DateTime.fromMillisecondsSinceEpoch(
+            DateTime.now().millisecondsSinceEpoch)
+        .add(Duration(seconds: apiResponse.expiresIn.toInt()));
+    refreshToken = "";
+    refreshTokenExpiry = DateTime.fromMillisecondsSinceEpoch(
+            DateTime.now().millisecondsSinceEpoch)
+        .add(Duration());
   }
 
   ApigeeAuthModel.noTokenInSecureStorage() {

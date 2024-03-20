@@ -8,6 +8,7 @@ import "package:logger/logger.dart";
 import "package:storage/storage.dart";
 
 import "../../assets/constants.dart";
+import "../../endpoints/login/models/apigee_access_token_resp.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 import "../../networkmanager/dio_network_manager.dart";
 import "../jwt_verifier/jwt_verifier.dart";
@@ -35,6 +36,10 @@ abstract class ApigeeAuth {
     required String authCode,
     required String sapId,
   });
+
+  Future<ApigeeAccessTokenResp?> generateAccessTokenFromApigeeDev({
+    required String sapId,
+  });
 }
 
 class ApigeeAuthImpl implements ApigeeAuth {
@@ -48,6 +53,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
   late UserInfoModel userInfoModel;
   late String jwtPublicKey;
   late JWTVerifier jwtVerifier;
+
   ApigeeAuthImpl()
       : _apigeeAuthStorage = ApigeeAuthStorageImpl(Storage.secureManager),
         _clientId = Config.manager.getStringConfig(key: ConfigKeys.clientId),
@@ -237,6 +243,10 @@ class ApigeeAuthImpl implements ApigeeAuth {
     }
   }
 
+  String _buildUrl(String sapId) {
+    return apigeeDevHostPath + sapId;
+  }
+
   @visibleForTesting
   UserInfoModel? validateSAPId(
       GenerateAccessTokenResp apiResponse, String uiGeneratedSAPId) {
@@ -394,5 +404,49 @@ class ApigeeAuthImpl implements ApigeeAuth {
         level: FOSLogLevel.info,
         module: "AUTH",
         message: "Refresh token successfully revoked");
+  }
+
+  @override
+  Future<ApigeeAccessTokenResp?> generateAccessTokenFromApigeeDev(
+      {required String sapId}) async {
+    final baseOptions = BaseOptions(baseUrl: "https://api-dev.mmfsl.com/");
+    Dio dio = Dio(baseOptions);
+    final headers = {
+      "Accept": "application/json",
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Authorization": "Basic $_authKey"
+    };
+
+    final data = {"grant_type": "client_credentials"};
+    dio.options.headers = headers;
+
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "NETWORK",
+        message: "============== API CALL REQUEST ==============");
+    Logger.log(
+        level: FOSLogLevel.info,
+        module: "NETWORK",
+        message: dio.options.baseUrl);
+    Logger.log(
+        level: FOSLogLevel.debug,
+        module: "NETWORK",
+        message: "Headers: ${dio.options.headers.toString()}");
+    try {
+      final response = await dio.post(_buildUrl(sapId), data: data);
+      final apiResponse = ApigeeAccessTokenResp.fromJson(response.data);
+      final apigeeAuthModel =
+          ApigeeAuthModel.fromApigeeAPIResponse(apiResponse: apiResponse);
+      await _apigeeAuthStorage.saveTokens(apigeeAuthModel: apigeeAuthModel);
+      await _sharedPreference.setItem(key: userID, value: sapId);
+      return apiResponse;
+    } on Exception catch (e) {
+      Logger.log(
+          level: FOSLogLevel.error,
+          module: "AUTH",
+          message:
+              "Exception is in getting AccessToken using refresh Token ->: ${e.toString()}");
+    }
+    return null;
   }
 }

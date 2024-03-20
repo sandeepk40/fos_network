@@ -8,6 +8,8 @@ import 'dart:async' as _i4;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:network/authentication/apigee/apigee_auth.dart' as _i3;
 import 'package:network/authentication/model/user_info_model.dart' as _i5;
+import 'package:network/endpoints/login/models/apigee_access_token_resp.dart'
+    as _i6;
 import 'package:uuid/uuid.dart' as _i2;
 
 // ignore_for_file: type=lint
@@ -282,4 +284,16 @@ class MockApigeeAuth extends _i1.Mock implements _i3.ApigeeAuth {
         ),
         returnValue: _i4.Future<_i5.UserInfoModel?>.value(),
       ) as _i4.Future<_i5.UserInfoModel?>);
+
+  @override
+  _i4.Future<_i6.ApigeeAccessTokenResp?> generateAccessTokenFromApigeeDev(
+          {required String? sapId}) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #generateAccessTokenFromApigeeDev,
+          [],
+          {#sapId: sapId},
+        ),
+        returnValue: _i4.Future<_i6.ApigeeAccessTokenResp?>.value(),
+      ) as _i4.Future<_i6.ApigeeAccessTokenResp?>);
 }
