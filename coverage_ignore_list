@@ -1,3 +1,6 @@
 *g.dart
 *dio_network_manager.dart
 *firebase_performance_interceptor.dart
+*apigee_access_token_resp.dart
+*jwt_failure_model.dart
+
