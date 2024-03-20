@@ -53,7 +53,7 @@ void main() {
     setUp(() {
       dioAdapter.onGet(
         path,
-            (server) => server.reply(
+        (server) => server.reply(
           200,
           data,
           delay: const Duration(seconds: 1),
@@ -75,7 +75,7 @@ void main() {
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
       };
       Response<dynamic> expectedResponse =
-      Response(requestOptions: RequestOptions(), data: data);
+          Response(requestOptions: RequestOptions(), data: data);
       expect(response.data, expectedResponse.data);
       expect(response.requestOptions.headers, headers);
     });
@@ -85,7 +85,7 @@ void main() {
           options: Options(extra: {"IS_AUTH_ENABLED": false}));
       when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
       Response<dynamic> expectedResponse =
-      Response(requestOptions: RequestOptions(), data: data);
+          Response(requestOptions: RequestOptions(), data: data);
       expect(response.data, expectedResponse.data);
       expect(response.requestOptions.headers, {});
     });
@@ -103,14 +103,15 @@ void main() {
       };
       final response = await dio.get(path, options: Options(extra: {}));
       Response<dynamic> expectedResponse =
-      Response(requestOptions: RequestOptions(), data: data);
+          Response(requestOptions: RequestOptions(), data: data);
       expect(response.data, expectedResponse.data);
       expect(response.requestOptions.headers, headers);
     });
 
     test("when access token and refresh token are null", () async {
       when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
-      when(apigeeAuth.accessToken).thenAnswer((value) => Future.value("some token"));
+      when(apigeeAuth.accessToken)
+          .thenAnswer((value) => Future.value("some token"));
       when(uuid.v4())
           .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
       await dio.get(path, options: Options(extra: {"IS_AUTH_ENABLED": true}));
