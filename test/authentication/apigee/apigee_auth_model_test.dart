@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:network/authentication/apigee/apigee_auth_model.dart";
+import "package:network/endpoints/login/models/apigee_access_token_resp.dart";
 import "package:network/endpoints/login/models/generate_access_token_resp.dart";
 
 void main() {
@@ -78,6 +79,29 @@ void main() {
     test("is a valid object", () {
       ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromAPIResponse(
           apiResponse: GenerateAccessTokenResp.fromJson(jsonAPIResponse));
+
+      expect(apigeeAuthModel, isInstanceOf<ApigeeAuthModel>());
+    });
+  });
+
+  group("Auth model is retrieved from JSON for Apigee dev API", () {
+    final jsonAPIResponse = {
+      "refresh_token_expires_in": 0,
+      "id_token":
+          "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMDAwMDUyOTgiLCJhdWQiOiJhdWRpZW5jZTEiLCJpc3MiOiJ1cm46Ly9hcGlnZWUtZWRnZS1KV1QtcG9saWN5LXRlc3QiLCJleHAiOjE3MTA5NTIzOTgsImlhdCI6MTcxMDkyMzU5OCwianRpIjoiMmY0OTQ4YWQtMTI1MS00MTM4LTk3NmMtZTY1YTI4MDZkNWM5Iiwic2lkIjoiOWI0N2I1ODQzZTUxMTgzZDVhMjU0ZjBjOTc3OWFlYTUifQ.rvuQkIaCqDXuqGNurNcumWROjbUfWGhfORPri_smlDs",
+      "token_type": "Bearer",
+      "issued_at": "1710923598830",
+      "access_token": "p7FTyE2ompDVvNpTQJ5VlOOVvLcS",
+      "application_name": "58df4511-7e2a-4fb5-b9cf-ee2e91420b7c",
+      "scope": "",
+      "expires_in": 1799,
+      "refresh_count": "0",
+      "status": "approved"
+    };
+
+    test("is a valid object", () {
+      ApigeeAuthModel apigeeAuthModel = ApigeeAuthModel.fromApigeeAPIResponse(
+          apiResponse: ApigeeAccessTokenResp.fromJson(jsonAPIResponse));
 
       expect(apigeeAuthModel, isInstanceOf<ApigeeAuthModel>());
     });
