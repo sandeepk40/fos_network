@@ -127,4 +127,14 @@ void main() {
     final data = encryptionInterceptor.removeBase64DataForLogging(parsedJson);
     expect(data != null, true);
   });
+
+  test("Test removing the document base64 data from payload", () async {
+    final file = File("test/resources/test_payload.json");
+    final String fileData = await file.readAsString();
+    final parsedJson = jsonDecode(fileData);
+    Map<dynamic, dynamic> mapData = Map<dynamic, dynamic>.from(parsedJson);
+    Map<dynamic, dynamic> data =
+        encryptionInterceptor.removeBase64(mapData: mapData, logData: {});
+    expect(data["applicantId"], "33bb7a30-1666-4e8d-9f83-b770276efd0f");
+  });
 }

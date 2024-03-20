@@ -193,6 +193,12 @@ void main() {
       expect(result, apiResponse);
       expect(apiResponse.hashCode, isA<int>());
     });
+
+    test("test for Apigee exception", () async {
+      final result =
+          await apigeeAuth.generateAccessTokenFromApigeeDev(sapId: "1234");
+      expect(result, null);
+    });
   });
 
   group("test for ", () {
