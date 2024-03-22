@@ -284,8 +284,7 @@ class LeadPrimaryStages {
   final List<LeadSubStages> subStages;
 
   @JsonKey(name: "offerCardStages")
-  late List<LeadOfferCards>
-      offerCardStages; //this is unnecessary array, need to correct as part of UDBTEY-9791
+  late LeadOfferCards? offerCardStages;
 
   @JsonKey(name: "noOfferData")
   late NoOfferData? noOfferData;
@@ -308,7 +307,7 @@ class LeadPrimaryStages {
       required this.subStages,
       this.disbursement,
       this.path = "",
-      this.offerCardStages = const [],
+      this.offerCardStages,
       this.noOfferData,
       this.doIssuance});
 
@@ -693,6 +692,9 @@ class OfferData {
   @JsonKey(name: "isInvalidOffer")
   late bool? isInvalidOffer;
 
+  @JsonKey(name: "isSelected")
+  final bool? isSelected;
+
   @JsonKey(name: "assetCode")
   late String? assetCode;
 
@@ -742,6 +744,7 @@ class OfferData {
       required this.tenure,
       required this.ltv,
       required this.instalment,
+      required this.isSelected,
       this.processingFee,
       this.documentationCharges,
       this.serviceCharge,

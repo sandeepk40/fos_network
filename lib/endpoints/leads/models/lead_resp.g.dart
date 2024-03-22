@@ -191,10 +191,10 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
           ? null
           : Disbursement.fromJson(json['disbursement'] as Map<String, dynamic>),
       path: json['path'] as String? ?? "",
-      offerCardStages: (json['offerCardStages'] as List<dynamic>?)
-              ?.map((e) => LeadOfferCards.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          const [],
+      offerCardStages: json['offerCardStages'] == null
+          ? null
+          : LeadOfferCards.fromJson(
+              json['offerCardStages'] as Map<String, dynamic>),
       noOfferData: json['noOfferData'] == null
           ? null
           : NoOfferData.fromJson(json['noOfferData'] as Map<String, dynamic>),
@@ -461,6 +461,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       tenure: json['tenure'] as int,
       ltv: (json['ltv'] as num).toDouble(),
       instalment: (json['instalment'] as num).toDouble(),
+      isSelected: json['isSelected'] as bool?,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
@@ -511,6 +512,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'sanctionAmountMaxCap': instance.sanctionAmountMaxCap,
       'sanctionAmountMinCap': instance.sanctionAmountMinCap,
       'isInvalidOffer': instance.isInvalidOffer,
+      'isSelected': instance.isSelected,
       'assetCode': instance.assetCode,
       'offerId': instance.offerId,
       'emiDueDate': instance.emiDueDate,
