@@ -48,6 +48,9 @@ class LeadDetails {
   @JsonKey(name: "lastName")
   final String lastName;
 
+  @JsonKey(name: "middleName")
+  final String middleName;
+
   @JsonKey(name: "createdAt")
   final int createdAt;
 
@@ -94,6 +97,7 @@ class LeadDetails {
       required this.branch,
       this.firstName = "",
       this.lastName = "",
+      this.middleName = "",
       required this.createdAt,
       required this.updatedAt,
       required this.caseHistoryPath,
