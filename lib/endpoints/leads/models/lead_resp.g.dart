@@ -489,6 +489,9 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       offerConditions: (json['offerConditions'] as List<dynamic>?)
           ?.map((e) => ConditionsData.fromJson(e as Map<String, dynamic>))
           .toList(),
+      cpv: json['cpv'] == null
+          ? null
+          : CPV.fromJson(json['cpv'] as Map<String, dynamic>),
     )
       ..sanctionAmountMaxCap =
           (json['sanctionAmountMaxCap'] as num?)?.toDouble()
@@ -530,6 +533,34 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'offerDeviations': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
       'primaryInsurer': instance.primaryInsurer,
+      'cpv': instance.cpv,
+    };
+
+CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
+      personas: (json['personas'] as List<dynamic>)
+          .map((e) => CpvPersona.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      enableCpvProceed: json['enableCpvProceed'] as bool,
+      isCpvRequired: json['isCpvRequired'] as bool,
+    );
+
+Map<String, dynamic> _$CPVToJson(CPV instance) => <String, dynamic>{
+      'personas': instance.personas,
+      'enableCpvProceed': instance.enableCpvProceed,
+      'isCpvRequired': instance.isCpvRequired,
+    };
+
+CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
+      name: json['name'] as String,
+      customerId: json['customerId'] as String,
+      verified: json['verified'] as bool,
+    );
+
+Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'customerId': instance.customerId,
+      'verified': instance.verified,
     };
 
 CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>
