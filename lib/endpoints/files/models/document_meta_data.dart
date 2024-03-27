@@ -8,17 +8,17 @@ class DocumentMetaData {
   String? leadId;
   @JsonKey(name: "applicationID")
   String? applicationID;
-  @JsonKey(name: "ucicID")
-  String? ucicID;
+  @JsonKey(name: "customerId")
+  String? customerId;
 
-  DocumentMetaData({this.leadId, this.applicationID, this.ucicID});
+  DocumentMetaData({this.leadId, this.applicationID, this.customerId});
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is DocumentMetaData &&
           leadId == other.leadId &&
-          ucicID == other.ucicID &&
+          customerId == other.customerId &&
           applicationID == other.applicationID;
 
   @override
