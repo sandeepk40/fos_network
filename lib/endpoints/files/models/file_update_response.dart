@@ -2,10 +2,10 @@ import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
 
-part "file_rename_response.g.dart";
+part "file_update_response.g.dart";
 
 @JsonSerializable()
-class FileRenameResponse {
+class FileUpdateResponse {
   @JsonKey(name: "status")
   late String status;
 
@@ -15,11 +15,11 @@ class FileRenameResponse {
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
-  FileRenameResponse(
+  FileUpdateResponse(
       {required this.status, this.errorCode = "", this.errorResponse});
 
-  factory FileRenameResponse.fromJson(Map<String, dynamic> json) =>
-      _$FileRenameResponseFromJson(json);
+  factory FileUpdateResponse.fromJson(Map<String, dynamic> json) =>
+      _$FileUpdateResponseFromJson(json);
 
-  Map<String, dynamic> toJson() => _$FileRenameResponseToJson(this);
+  Map<String, dynamic> toJson() => _$FileUpdateResponseToJson(this);
 }

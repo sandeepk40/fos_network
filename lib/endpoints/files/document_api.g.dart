@@ -265,9 +265,9 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<FileRenameResponse> updateDocument(
+  Future<FileUpdateResponse> updateDocument(
     String documentId,
-    FileRenameRequest renameRequest,
+    FileUpdateRequest renameRequest,
   ) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -275,7 +275,7 @@ class _DocumentApi implements DocumentApi {
     final _data = <String, dynamic>{};
     _data.addAll(renameRequest.toJson());
     final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<FileRenameResponse>(Options(
+        .fetch<Map<String, dynamic>>(_setStreamType<FileUpdateResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -287,7 +287,7 @@ class _DocumentApi implements DocumentApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = FileRenameResponse.fromJson(_result.data!);
+    final value = FileUpdateResponse.fromJson(_result.data!);
     return value;
   }
 

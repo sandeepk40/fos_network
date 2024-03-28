@@ -8,8 +8,8 @@ import "models/document_upload_customer_request.dart";
 import "models/document_upload_offer_request.dart";
 import "models/document_upload_proceed_request.dart";
 import "models/document_upload_response.dart";
-import "models/file_rename_request.dart";
-import "models/file_rename_response.dart";
+import "models/file_update_request.dart";
+import "models/file_update_response.dart";
 import "models/file_upload_request.dart";
 import "models/file_upload_response.dart";
 import "models/loan_status_response.dart";
@@ -65,9 +65,9 @@ abstract class DocumentApi {
       {@Path("leadId") required String leadId});
 
   @POST("document/api/v1/documents/{documentId}")
-  Future<FileRenameResponse> updateDocument(
+  Future<FileUpdateResponse> updateDocument(
       @Path("documentId") String documentId,
-      @Body() FileRenameRequest renameRequest);
+      @Body() FileUpdateRequest renameRequest);
 
   @GET(
       "fos/api/v1/mandatory-docs?applicationId={applicationId}&customerId={customerId}&leadId={leadId}")
