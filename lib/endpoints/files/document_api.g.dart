@@ -20,7 +20,7 @@ class _DocumentApi implements DocumentApi {
 
   @override
   Future<DocumentUploadResponse> uploadFileForOffersData(
-      DocumentUploadRequest imageUploadRequest) async {
+      DocumentUploadOfferRequest imageUploadRequest) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -45,7 +45,7 @@ class _DocumentApi implements DocumentApi {
 
   @override
   Future<DocumentUploadResponse> uploadFileForCustomerData(
-      DocumentUploadRequest imageUploadRequest) async {
+      DocumentUploadCustomerRequest imageUploadRequest) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};

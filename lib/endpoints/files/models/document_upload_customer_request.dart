@@ -1,11 +1,11 @@
 import "package:json_annotation/json_annotation.dart";
 
-import "document_meta_data.dart";
+import "document_meta_data_customer.dart";
 
-part "document_upload_request.g.dart";
+part "document_upload_customer_request.g.dart";
 
 @JsonSerializable()
-class DocumentUploadRequest {
+class DocumentUploadCustomerRequest {
   @JsonKey(name: "document")
   late String document;
   @JsonKey(name: "key")
@@ -15,9 +15,9 @@ class DocumentUploadRequest {
   @JsonKey(name: "docRefId")
   late String? docRefId;
   @JsonKey(name: "docMetaData")
-  late DocumentMetaData? docMetaData;
+  late DocumentMetaDataCustomer? docMetaData;
 
-  DocumentUploadRequest(
+  DocumentUploadCustomerRequest(
       {required this.document,
       required this.key,
       this.docIdentifier,
@@ -27,7 +27,7 @@ class DocumentUploadRequest {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is DocumentUploadRequest &&
+      other is DocumentUploadCustomerRequest &&
           runtimeType == other.runtimeType &&
           document == other.document &&
           docIdentifier == other.docIdentifier &&
@@ -37,8 +37,8 @@ class DocumentUploadRequest {
   @override
   int get hashCode => document.hashCode ^ key.hashCode;
 
-  factory DocumentUploadRequest.fromJson(Map<String, dynamic> json) =>
-      _$DocumentUploadRequestFromJson(json);
+  factory DocumentUploadCustomerRequest.fromJson(Map<String, dynamic> json) =>
+      _$DocumentUploadCustomerRequestFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DocumentUploadRequestToJson(this);
+  Map<String, dynamic> toJson() => _$DocumentUploadCustomerRequestToJson(this);
 }

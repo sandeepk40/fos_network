@@ -4,8 +4,9 @@ import "package:retrofit/retrofit.dart";
 import "models/document_checklist_response.dart";
 import "models/document_defer_response.dart";
 import "models/document_download_response.dart";
+import "models/document_upload_customer_request.dart";
+import "models/document_upload_offer_request.dart";
 import "models/document_upload_proceed_request.dart";
-import "models/document_upload_request.dart";
 import "models/document_upload_response.dart";
 import "models/file_rename_request.dart";
 import "models/file_rename_response.dart";
@@ -22,11 +23,11 @@ abstract class DocumentApi {
 
   @POST("offer/api/v1/document/upload")
   Future<DocumentUploadResponse> uploadFileForOffersData(
-      @Body() DocumentUploadRequest imageUploadRequest);
+      @Body() DocumentUploadOfferRequest imageUploadRequest);
 
   @POST("customer/api/v1/documents/upload")
   Future<DocumentUploadResponse> uploadFileForCustomerData(
-      @Body() DocumentUploadRequest imageUploadRequest);
+      @Body() DocumentUploadCustomerRequest imageUploadRequest);
 
   @GET("customer/api/v1/documents/{documentId}")
   Future<DocumentDownloadResponse> downloadFile(

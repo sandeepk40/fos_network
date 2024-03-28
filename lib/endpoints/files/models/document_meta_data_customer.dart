@@ -1,9 +1,9 @@
 import "package:json_annotation/json_annotation.dart";
 
-part "document_meta_data.g.dart";
+part "document_meta_data_customer.g.dart";
 
 @JsonSerializable()
-class DocumentMetaData {
+class DocumentMetaDataCustomer {
   @JsonKey(name: "leadId")
   String? leadId;
   @JsonKey(name: "applicationID")
@@ -11,12 +11,12 @@ class DocumentMetaData {
   @JsonKey(name: "customerId")
   String? customerId;
 
-  DocumentMetaData({this.leadId, this.applicationID, this.customerId});
+  DocumentMetaDataCustomer({this.leadId, this.applicationID, this.customerId});
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is DocumentMetaData &&
+      other is DocumentMetaDataCustomer &&
           leadId == other.leadId &&
           customerId == other.customerId &&
           applicationID == other.applicationID;
@@ -24,8 +24,8 @@ class DocumentMetaData {
   @override
   int get hashCode => leadId.hashCode ^ applicationID.hashCode;
 
-  factory DocumentMetaData.fromJson(Map<String, dynamic> json) =>
-      _$DocumentMetaDataFromJson(json);
+  factory DocumentMetaDataCustomer.fromJson(Map<String, dynamic> json) =>
+      _$DocumentMetaDataCustomerFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DocumentMetaDataToJson(this);
+  Map<String, dynamic> toJson() => _$DocumentMetaDataCustomerToJson(this);
 }
