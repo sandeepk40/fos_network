@@ -48,6 +48,9 @@ class LeadDetails {
   @JsonKey(name: "lastName")
   final String lastName;
 
+  @JsonKey(name: "middleName")
+  final String middleName;
+
   @JsonKey(name: "createdAt")
   final int createdAt;
 
@@ -94,6 +97,7 @@ class LeadDetails {
       required this.branch,
       this.firstName = "",
       this.lastName = "",
+      this.middleName = "",
       required this.createdAt,
       required this.updatedAt,
       required this.caseHistoryPath,
@@ -737,6 +741,9 @@ class OfferData {
   @JsonKey(name: "primaryInsurer")
   late PrimaryInsurerData? primaryInsurer;
 
+  @JsonKey(name: "cpv")
+  late CPV? cpv;
+
   OfferData(
       {required this.amountSanctioned,
       required this.availUpto,
@@ -761,12 +768,54 @@ class OfferData {
       this.needsUnderwriterApproval,
       this.cpvStatusOutcomes,
       this.offerDeviations,
-      this.offerConditions});
+      this.offerConditions,
+      this.cpv});
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
       _$OfferDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$OfferDataToJson(this);
+}
+
+@JsonSerializable()
+class CPV {
+  @JsonKey(name: "personas")
+  final List<CpvPersona> personas;
+
+  @JsonKey(name: "enableCpvProceed")
+  final bool enableCpvProceed;
+
+  @JsonKey(name: "isCpvRequired")
+  final bool isCpvRequired;
+
+  CPV(
+      {required this.personas,
+      required this.enableCpvProceed,
+      required this.isCpvRequired});
+
+  factory CPV.fromJson(Map<String, dynamic> json) => _$CPVFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CPVToJson(this);
+}
+
+@JsonSerializable()
+class CpvPersona {
+  @JsonKey(name: "name")
+  final String name;
+
+  @JsonKey(name: "customerId")
+  final String customerId;
+
+  @JsonKey(name: "verified")
+  final bool verified;
+
+  CpvPersona(
+      {required this.name, required this.customerId, required this.verified});
+
+  factory CpvPersona.fromJson(Map<String, dynamic> json) =>
+      _$CpvPersonaFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CpvPersonaToJson(this);
 }
 
 @JsonSerializable()

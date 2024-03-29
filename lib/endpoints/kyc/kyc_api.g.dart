@@ -19,15 +19,15 @@ class _KycApi implements KycApi {
   String? baseUrl;
 
   @override
-  Future<NsdlResp> getNSDLResponse({
+  Future<NsdlResp> getIDFYResponse({
     required String matchType,
-    required Map<String, dynamic> leadDetailsMap,
+    required KycVerifyReq leadDetailsMap,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'matchType': matchType};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(leadDetailsMap);
+    _data.addAll(leadDetailsMap.toJson());
     final _result =
         await _dio.fetch<Map<String, dynamic>>(_setStreamType<NsdlResp>(Options(
       method: 'POST',
@@ -37,6 +37,33 @@ class _KycApi implements KycApi {
             .compose(
               _dio.options,
               'kyc/api/v1/pan/verify',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = NsdlResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<NsdlResp> getNSDLResponse({
+    required String matchType,
+    required KycVerifyReq leadDetailsMap,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'matchType': matchType};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(leadDetailsMap.toJson());
+    final _result =
+        await _dio.fetch<Map<String, dynamic>>(_setStreamType<NsdlResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'kyc/api/v1/pan/validate',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -5,6 +5,7 @@ import "../consent/models/get_document_from_url_resp.dart";
 import "model/kyc_accept_resp.dart";
 import "model/kyc_loan_application_req.dart";
 import "model/kyc_resp.dart";
+import "model/kyc_verify_req.dart";
 import "model/mask_aadhaar_req.dart";
 import "model/masked_aadhaar_resp.dart";
 import "model/nsdl_resp.dart";
@@ -19,9 +20,14 @@ abstract class KycApi {
   factory KycApi(Dio dio) = _KycApi;
 
   @POST("kyc/api/v1/pan/verify")
+  Future<NsdlResp> getIDFYResponse(
+      {@Query("matchType") required String matchType,
+      @Body() required KycVerifyReq leadDetailsMap});
+
+  @POST("kyc/api/v1/pan/validate")
   Future<NsdlResp> getNSDLResponse(
       {@Query("matchType") required String matchType,
-      @Body() required Map<String, dynamic> leadDetailsMap});
+      @Body() required KycVerifyReq leadDetailsMap});
 
   @POST("kyc/api/v1/documentScan")
   Future<OCRResp> getOCRResponse({@Body() required OCRReq ocrReq});
