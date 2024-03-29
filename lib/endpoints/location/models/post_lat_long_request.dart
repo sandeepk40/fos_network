@@ -16,12 +16,19 @@ class PostLatLongRequest {
   @JsonKey(name: "eventTime")
   late String eventTime;
 
-  PostLatLongRequest({
-    required this.lat,
-    required this.long,
-    required this.eventType,
-    required this.eventTime,
-  });
+  @JsonKey(name: "offlinePeriod")
+  late int offlinePeriod;
+
+  @JsonKey(name: "offlineUsageLockDays")
+  late int offlineUsageLockDays;
+
+  PostLatLongRequest(
+      {required this.lat,
+      required this.long,
+      required this.eventType,
+      required this.eventTime,
+      required this.offlinePeriod,
+      required this.offlineUsageLockDays});
 
   factory PostLatLongRequest.fromJson(Map<String, dynamic> json) =>
       _$PostLatLongRequestFromJson(json);
