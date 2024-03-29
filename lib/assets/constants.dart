@@ -27,9 +27,4 @@ const String userID = "USER_ID";
 const String pushTokenKey = "PUSH_TOKEN";
 const String apigeeDevHostPath = "oauth/cc/v1/token-dynamic-user?sapid=";
 
-class UserAppAccessConstants {
-  static const String offlineAppAccessCountKey = "OFFLINE_APP_ACCESS_COUNT_KEY";
-  static const String lastAppAccessDateKey = "LAST_APP_ACCESS_DATE_KEY";
-}
-
 enum TokenMethod { generate, revoke, validate, regenerate }
