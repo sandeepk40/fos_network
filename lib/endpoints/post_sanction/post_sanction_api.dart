@@ -2,6 +2,8 @@ import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../common/document_get_resq.dart";
+import "models/account_verification_request.dart";
+import "models/account_verification_response.dart";
 import "models/disbursement_basic_resp.dart";
 import "models/mandate_proceed_req.dart";
 import "models/mandate_resp.dart";
@@ -57,4 +59,10 @@ abstract class PostSanctionAPI {
   @POST("fos/api/v1/post-sanction/dde/proceed")
   Future<SaveDDEResponse> saveDDEDetails(
       {@Body() required Map<String, dynamic> data});
+
+  @POST("{path}")
+  Future<AccountVerificationResponse> accountVerification({
+    @Path("path") required String path,
+    @Body() required AccountVerificationRequest accountVerificationRequest,
+  });
 }

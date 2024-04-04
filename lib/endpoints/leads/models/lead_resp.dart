@@ -960,6 +960,12 @@ class LeadFields {
   @JsonKey(name: "dealerPayoutAmount")
   late String? dealerPayoutAmount;
 
+  @JsonKey(name: "retryCount")
+  late int? retryCount;
+
+  @JsonKey(name: "path")
+  late String? path;
+
   LeadFields({
     required this.fieldTemplate,
     required this.title,
@@ -990,6 +996,8 @@ class LeadFields {
     this.docId = "",
     this.salesmanPayout,
     this.dealerPayoutAmount,
+    this.retryCount,
+    this.path,
   });
 
   factory LeadFields.fromJson(Map<String, dynamic> json) =>

@@ -653,6 +653,8 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
           : SalesmanPayout.fromJson(
               json['subJsonValue'] as Map<String, dynamic>),
       dealerPayoutAmount: json['dealerPayoutAmount'] as String?,
+      retryCount: json['retryCount'] as int?,
+      path: json['path'] as String?,
     );
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
@@ -686,6 +688,8 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'subJsonValue': instance.salesmanPayout,
       'docId': instance.docId,
       'dealerPayoutAmount': instance.dealerPayoutAmount,
+      'retryCount': instance.retryCount,
+      'path': instance.path,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
