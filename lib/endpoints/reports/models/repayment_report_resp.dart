@@ -13,7 +13,7 @@ class RepaymentReportResponse {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  String? data;
+  RepaymentReportData? data;
 
   RepaymentReportResponse(
       {required this.status, this.data, this.errorResponse});

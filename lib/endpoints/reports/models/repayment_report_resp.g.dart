@@ -10,7 +10,9 @@ RepaymentReportResponse _$RepaymentReportResponseFromJson(
         Map<String, dynamic> json) =>
     RepaymentReportResponse(
       status: json['status'] as String,
-      data: json['data'] as String?,
+      data: json['data'] == null
+          ? null
+          : RepaymentReportData.fromJson(json['data'] as Map<String, dynamic>),
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
