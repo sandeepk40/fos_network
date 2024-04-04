@@ -8,6 +8,7 @@ import "models/cpv/cpv_report_resp.dart";
 import "models/mas_report_resp.dart";
 import "models/mkyc/mkyc_report_resp.dart";
 import "models/mls_report_resp.dart";
+import "models/repayment_report_resp.dart";
 import "models/reports_resp.dart";
 
 part "reports_api.g.dart";
@@ -43,5 +44,9 @@ abstract class ReportsApi {
 
   @GET("{path}")
   Future<MLSReportResponse> fetchMLSReport(
+      {@Path("path") required String path});
+
+  @GET("{path}")
+  Future<RepaymentReportResponse> fetchRepaymentReport(
       {@Path("path") required String path});
 }
