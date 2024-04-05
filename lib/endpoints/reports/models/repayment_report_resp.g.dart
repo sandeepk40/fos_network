@@ -30,7 +30,9 @@ Map<String, dynamic> _$RepaymentReportResponseToJson(
 RepaymentReportData _$RepaymentReportDataFromJson(Map<String, dynamic> json) =>
     RepaymentReportData(
       input: RepaymentInput.fromJson(json['input'] as Map<String, dynamic>),
-      result: RepaymentResult.fromJson(json['result'] as Map<String, dynamic>),
+      result: (json['result'] as List<dynamic>)
+          .map((e) => EMIDetails.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$RepaymentReportDataToJson(
@@ -68,18 +70,6 @@ Map<String, dynamic> _$RepaymentInputToJson(RepaymentInput instance) =>
       'repaymentFrequency': instance.repaymentFrequency,
       'tenure': instance.tenure,
       'installmentType': instance.installmentType,
-    };
-
-RepaymentResult _$RepaymentResultFromJson(Map<String, dynamic> json) =>
-    RepaymentResult(
-      emiDetails: (json['emiDetails'] as List<dynamic>)
-          .map((e) => EMIDetails.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
-
-Map<String, dynamic> _$RepaymentResultToJson(RepaymentResult instance) =>
-    <String, dynamic>{
-      'emiDetails': instance.emiDetails,
     };
 
 EMIDetails _$EMIDetailsFromJson(Map<String, dynamic> json) => EMIDetails(

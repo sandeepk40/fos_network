@@ -28,7 +28,7 @@ class RepaymentReportData {
   @JsonKey(name: "input")
   final RepaymentInput input;
   @JsonKey(name: "result")
-  final RepaymentResult result;
+  final List<EMIDetails> result;
 
   RepaymentReportData({required this.input, required this.result});
 
@@ -87,16 +87,6 @@ class RepaymentInput {
 
   factory RepaymentInput.fromJson(Map<String, dynamic> json) =>
       _$RepaymentInputFromJson(json);
-}
-
-@JsonSerializable()
-class RepaymentResult {
-  final List<EMIDetails> emiDetails;
-
-  RepaymentResult({required this.emiDetails});
-
-  factory RepaymentResult.fromJson(Map<String, dynamic> json) =>
-      _$RepaymentResultFromJson(json);
 }
 
 @JsonSerializable()
