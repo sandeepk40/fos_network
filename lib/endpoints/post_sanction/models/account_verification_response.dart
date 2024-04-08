@@ -13,7 +13,7 @@ class AccountVerificationResponse {
   final ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  final AccountVerificationData data;
+  final AccountVerificationData? data;
 
   AccountVerificationResponse(this.status, this.errorResponse, this.data);
 
@@ -26,31 +26,31 @@ class AccountVerificationResponse {
 @JsonSerializable()
 class AccountVerificationData {
   @JsonKey(name: "accountName")
-  final String accountName;
+  final String? accountName;
 
   @JsonKey(name: "accountNumber")
-  final String accountNumber;
+  final String? accountNumber;
 
   @JsonKey(name: "ifscCode")
-  final String ifscCode;
+  final String? ifscCode;
 
   @JsonKey(name: "nameMatchStrength")
-  final String nameMatchStrength;
+  final String? nameMatchStrength;
 
   @JsonKey(name: "responseMessage")
-  final String responseMessage;
+  final String? responseMessage;
 
   @JsonKey(name: "accountVerificationState")
-  final String accountVerificationState;
+  final String? accountVerificationState;
 
   @JsonKey(name: "karzaStatusCode")
-  final String karzaStatusCode;
+  final String? karzaStatusCode;
 
   @JsonKey(name: "active")
-  final bool active;
+  final bool? active;
 
   @JsonKey(name: "retryAllowed")
-  final bool retryAllowed;
+  final bool? retryAllowed;
 
   AccountVerificationData(
     this.accountName,

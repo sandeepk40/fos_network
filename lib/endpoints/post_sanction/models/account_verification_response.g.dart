@@ -14,7 +14,10 @@ AccountVerificationResponse _$AccountVerificationResponseFromJson(
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      AccountVerificationData.fromJson(json['data'] as Map<String, dynamic>),
+      json['data'] == null
+          ? null
+          : AccountVerificationData.fromJson(
+              json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountVerificationResponseToJson(
@@ -28,15 +31,15 @@ Map<String, dynamic> _$AccountVerificationResponseToJson(
 AccountVerificationData _$AccountVerificationDataFromJson(
         Map<String, dynamic> json) =>
     AccountVerificationData(
-      json['accountName'] as String,
-      json['accountNumber'] as String,
-      json['ifscCode'] as String,
-      json['nameMatchStrength'] as String,
-      json['responseMessage'] as String,
-      json['accountVerificationState'] as String,
-      json['karzaStatusCode'] as String,
-      json['active'] as bool,
-      json['retryAllowed'] as bool,
+      json['accountName'] as String?,
+      json['accountNumber'] as String?,
+      json['ifscCode'] as String?,
+      json['nameMatchStrength'] as String?,
+      json['responseMessage'] as String?,
+      json['accountVerificationState'] as String?,
+      json['karzaStatusCode'] as String?,
+      json['active'] as bool?,
+      json['retryAllowed'] as bool?,
     );
 
 Map<String, dynamic> _$AccountVerificationDataToJson(
