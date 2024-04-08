@@ -26,7 +26,7 @@ class NetworkConnectivityInfo {
   }
 
   Future<bool> isInternetAvailable() async {
-    return _internetAddressInfo.checkInternet();
+    return await isConnected() && await _internetAddressInfo.checkInternet();
   }
 }
 
@@ -36,7 +36,9 @@ class InternetAddressInfoImpl implements InternetAddressInfo {
   @override
   Future<bool> checkInternet() async {
     try {
-      final result = await InternetAddress.lookup(_hostName);
+      final result =
+          await InternetAddress.lookup(_hostName).timeout(Duration(seconds: 4));
+
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
         return Future.value(true);
       } else {
