@@ -427,7 +427,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
     Logger.log(
         level: FOSLogLevel.info,
         module: "NETWORK",
-        message: dio.options.baseUrl);
+        message: "${dio.options.baseUrl}/${_buildUrl(sapId)}");
     Logger.log(
         level: FOSLogLevel.debug,
         module: "NETWORK",
