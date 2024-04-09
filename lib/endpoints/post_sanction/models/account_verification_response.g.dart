@@ -9,12 +9,12 @@ part of 'account_verification_response.dart';
 AccountVerificationResponse _$AccountVerificationResponseFromJson(
         Map<String, dynamic> json) =>
     AccountVerificationResponse(
-      json['status'] as String,
-      json['errorResponse'] == null
+      status: json['status'] as String,
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      json['data'] == null
+      data: json['data'] == null
           ? null
           : AccountVerificationData.fromJson(
               json['data'] as Map<String, dynamic>),
@@ -31,15 +31,16 @@ Map<String, dynamic> _$AccountVerificationResponseToJson(
 AccountVerificationData _$AccountVerificationDataFromJson(
         Map<String, dynamic> json) =>
     AccountVerificationData(
-      json['accountName'] as String?,
-      json['accountNumber'] as String?,
-      json['ifscCode'] as String?,
-      json['nameMatchStrength'] as String?,
-      json['responseMessage'] as String?,
-      json['accountVerificationState'] as String?,
-      json['karzaStatusCode'] as String?,
-      json['active'] as bool?,
-      json['retryAllowed'] as bool?,
+      accountName: json['accountName'] as String?,
+      accountNumber: json['accountNumber'] as String?,
+      ifscCode: json['ifscCode'] as String?,
+      nameMatchStrength: json['nameMatchStrength'] as String?,
+      responseMessage: json['responseMessage'] as String?,
+      accountVerificationState: $enumDecodeNullable(
+          _$AccountVerificationStateEnumMap, json['accountVerificationState']),
+      karzaStatusCode: json['karzaStatusCode'] as String?,
+      active: json['active'] as bool?,
+      retryAllowed: json['retryAllowed'] as bool?,
     );
 
 Map<String, dynamic> _$AccountVerificationDataToJson(
@@ -50,8 +51,19 @@ Map<String, dynamic> _$AccountVerificationDataToJson(
       'ifscCode': instance.ifscCode,
       'nameMatchStrength': instance.nameMatchStrength,
       'responseMessage': instance.responseMessage,
-      'accountVerificationState': instance.accountVerificationState,
+      'accountVerificationState':
+          _$AccountVerificationStateEnumMap[instance.accountVerificationState],
       'karzaStatusCode': instance.karzaStatusCode,
       'active': instance.active,
       'retryAllowed': instance.retryAllowed,
     };
+
+const _$AccountVerificationStateEnumMap = {
+  AccountVerificationState.KARZA_VERIFICATION_FAILED:
+      'KARZA_VERIFICATION_FAILED',
+  AccountVerificationState.KARZA_API_FAILED: 'KARZA_API_FAILED',
+  AccountVerificationState.POSIDEX_API_FAILED: 'POSIDEX_API_FAILED',
+  AccountVerificationState.NAME_MATCH_SUCCESSFUL: 'NAME_MATCH_SUCCESSFUL',
+  AccountVerificationState.NAME_MISMATCH: 'NAME_MISMATCH',
+  AccountVerificationState.NAME_MATCH_FAILED: 'NAME_MATCH_FAILED',
+};

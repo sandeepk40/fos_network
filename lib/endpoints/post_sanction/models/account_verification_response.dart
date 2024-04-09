@@ -15,7 +15,8 @@ class AccountVerificationResponse {
   @JsonKey(name: "data")
   final AccountVerificationData? data;
 
-  AccountVerificationResponse(this.status, this.errorResponse, this.data);
+  AccountVerificationResponse(
+      {required this.status, this.errorResponse, this.data});
 
   factory AccountVerificationResponse.fromJson(Map<String, dynamic> json) =>
       _$AccountVerificationResponseFromJson(json);
@@ -41,7 +42,7 @@ class AccountVerificationData {
   final String? responseMessage;
 
   @JsonKey(name: "accountVerificationState")
-  final String? accountVerificationState;
+  final AccountVerificationState? accountVerificationState;
 
   @JsonKey(name: "karzaStatusCode")
   final String? karzaStatusCode;
@@ -52,7 +53,7 @@ class AccountVerificationData {
   @JsonKey(name: "retryAllowed")
   final bool? retryAllowed;
 
-  AccountVerificationData(
+  AccountVerificationData({
     this.accountName,
     this.accountNumber,
     this.ifscCode,
@@ -62,10 +63,19 @@ class AccountVerificationData {
     this.karzaStatusCode,
     this.active,
     this.retryAllowed,
-  );
+  });
 
   factory AccountVerificationData.fromJson(Map<String, dynamic> json) =>
       _$AccountVerificationDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$AccountVerificationDataToJson(this);
+}
+
+enum AccountVerificationState {
+  KARZA_VERIFICATION_FAILED,
+  KARZA_API_FAILED,
+  POSIDEX_API_FAILED,
+  NAME_MATCH_SUCCESSFUL,
+  NAME_MISMATCH,
+  NAME_MATCH_FAILED
 }
