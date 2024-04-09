@@ -60,3 +60,5 @@ coverage/
 /.flutter-plugins
 /.flutter-plugins-dependencies
 /pubspec_overrides.yaml
+/test/authorization/mm-fsl_local_queued.hive
+/test/authorization/mm-fsl_local_queued.lock
