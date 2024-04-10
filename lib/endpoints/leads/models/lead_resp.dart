@@ -196,12 +196,16 @@ class CoApplicants {
   @JsonKey(name: "applicantId")
   final String applicantId;
 
+  @JsonKey(name: "customerId")
+  final String? customerId;
+
   CoApplicants(
       {required this.mobileNumber,
       required this.firstName,
       required this.lastName,
       required this.applicantId,
-      this.middleName = ""});
+      this.middleName = "",
+        this.customerId = ""});
 
   factory CoApplicants.fromJson(Map<String, dynamic> json) =>
       _$CoApplicantsFromJson(json);
