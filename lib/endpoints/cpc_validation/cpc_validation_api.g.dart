@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'tvr_api.dart';
+part of 'cpc_validation_api.dart';
 
 // **************************************************************************
 // RetrofitGenerator
@@ -8,8 +8,8 @@ part of 'tvr_api.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
 
-class _TVRApi implements TVRApi {
-  _TVRApi(
+class _CpcValidationApi implements CpcValidationApi {
+  _CpcValidationApi(
     this._dio, {
     this.baseUrl,
   });
@@ -19,13 +19,14 @@ class _TVRApi implements TVRApi {
   String? baseUrl;
 
   @override
-  Future<TVRRemarksResp> getTVRRemarks({required String applicationId}) async {
+  Future<CpcValidationResp> getCpcValidation(
+      {required String applicationId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<TVRRemarksResp>(Options(
+        .fetch<Map<String, dynamic>>(_setStreamType<CpcValidationResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -37,7 +38,7 @@ class _TVRApi implements TVRApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = TVRRemarksResp.fromJson(_result.data!);
+    final value = CpcValidationResp.fromJson(_result.data!);
     return value;
   }
 

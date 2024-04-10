@@ -1,15 +1,15 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
-import "models/tvr_remarks_resp.dart";
+import "models/cpc_validation_resp.dart";
 
-part "tvr_api.g.dart";
+part "cpc_validation_api.g.dart";
 
 @RestApi()
-abstract class TVRApi {
-  factory TVRApi(Dio dio) = _TVRApi;
+abstract class CpcValidationApi {
+  factory CpcValidationApi(Dio dio) = _CpcValidationApi;
 
   @GET("backoffice/api/v1/applications/{applicationId}/pre-do-remarks")
-  Future<TVRRemarksResp> getTVRRemarks(
+  Future<CpcValidationResp> getCpcValidation(
       {@Path("applicationId") required String applicationId});
 }
