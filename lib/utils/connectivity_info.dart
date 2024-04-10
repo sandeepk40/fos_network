@@ -37,7 +37,7 @@ class InternetAddressInfoImpl implements InternetAddressInfo {
   Future<bool> checkInternet() async {
     try {
       final result =
-          await InternetAddress.lookup(_hostName).timeout(Duration(seconds: 4));
+          await InternetAddress.lookup(_hostName).timeout(Duration(seconds: 3));
 
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
         return Future.value(true);
