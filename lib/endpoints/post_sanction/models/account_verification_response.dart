@@ -13,9 +13,10 @@ class AccountVerificationResponse {
   final ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  final AccountVerificationData data;
+  final AccountVerificationData? data;
 
-  AccountVerificationResponse(this.status, this.errorResponse, this.data);
+  AccountVerificationResponse(
+      {required this.status, this.errorResponse, this.data});
 
   factory AccountVerificationResponse.fromJson(Map<String, dynamic> json) =>
       _$AccountVerificationResponseFromJson(json);
@@ -26,33 +27,33 @@ class AccountVerificationResponse {
 @JsonSerializable()
 class AccountVerificationData {
   @JsonKey(name: "accountName")
-  final String accountName;
+  final String? accountName;
 
   @JsonKey(name: "accountNumber")
-  final String accountNumber;
+  final String? accountNumber;
 
   @JsonKey(name: "ifscCode")
-  final String ifscCode;
+  final String? ifscCode;
 
   @JsonKey(name: "nameMatchStrength")
-  final String nameMatchStrength;
+  final String? nameMatchStrength;
 
   @JsonKey(name: "responseMessage")
-  final String responseMessage;
+  final String? responseMessage;
 
   @JsonKey(name: "accountVerificationState")
-  final String accountVerificationState;
+  final AccountVerificationState? accountVerificationState;
 
   @JsonKey(name: "karzaStatusCode")
-  final String karzaStatusCode;
+  final String? karzaStatusCode;
 
   @JsonKey(name: "active")
-  final bool active;
+  final bool? active;
 
   @JsonKey(name: "retryAllowed")
-  final bool retryAllowed;
+  final bool? retryAllowed;
 
-  AccountVerificationData(
+  AccountVerificationData({
     this.accountName,
     this.accountNumber,
     this.ifscCode,
@@ -62,10 +63,19 @@ class AccountVerificationData {
     this.karzaStatusCode,
     this.active,
     this.retryAllowed,
-  );
+  });
 
   factory AccountVerificationData.fromJson(Map<String, dynamic> json) =>
       _$AccountVerificationDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$AccountVerificationDataToJson(this);
+}
+
+enum AccountVerificationState {
+  KARZA_VERIFICATION_FAILED,
+  KARZA_API_FAILED,
+  POSIDEX_API_FAILED,
+  NAME_MATCH_SUCCESSFUL,
+  NAME_MISMATCH,
+  NAME_MATCH_FAILED
 }
