@@ -47,8 +47,8 @@ abstract class SanctionApi {
 
   @POST("fos/api/v2/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
-      @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
-      );
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
+  );
 
   @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
   Future<ChangeRequestResp> changeRequest(

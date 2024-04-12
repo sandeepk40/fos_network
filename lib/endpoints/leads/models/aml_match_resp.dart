@@ -20,9 +20,9 @@ class AmlMatchResponse {
 
   AmlMatchResponse(
       {required this.status,
-        required this.amlResultData,
-        this.errorCode = "",
-        this.errorResponse});
+      required this.amlResultData,
+      this.errorCode = "",
+      this.errorResponse});
 
   factory AmlMatchResponse.fromJson(Map<String, dynamic> json) =>
       _$AmlMatchResponseFromJson(json);
@@ -54,8 +54,7 @@ class AmlResult {
   @JsonKey(name: "match")
   bool? match;
 
-  AmlResult(
-  {this.customerId, this.customerType, this.match});
+  AmlResult({this.customerId, this.customerType, this.match});
 
   Map<String, dynamic> toJson() => _$AmlResultToJson(this);
 

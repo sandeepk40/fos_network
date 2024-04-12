@@ -205,7 +205,7 @@ class CoApplicants {
       required this.lastName,
       required this.applicantId,
       this.middleName = "",
-        this.customerId = ""});
+      this.customerId = ""});
 
   factory CoApplicants.fromJson(Map<String, dynamic> json) =>
       _$CoApplicantsFromJson(json);
