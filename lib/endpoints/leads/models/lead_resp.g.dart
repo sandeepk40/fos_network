@@ -494,11 +494,9 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       cpv: json['cpv'] == null
           ? null
           : CPV.fromJson(json['cpv'] as Map<String, dynamic>),
+      sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
+      sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
     )
-      ..sanctionAmountMaxCap =
-          (json['sanctionAmountMaxCap'] as num?)?.toDouble()
-      ..sanctionAmountMinCap =
-          (json['sanctionAmountMinCap'] as num?)?.toDouble()
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
           ? null
