@@ -358,6 +358,8 @@ MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
           const [],
       documentURL: json['documentURL'] as String? ?? "",
       jsonKey: json['jsonKey'] as String? ?? "",
+      documentId: json['documentId'] as String?,
+      isCPCSentback: json['isCPCSentback'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
@@ -366,6 +368,8 @@ Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
       'templateType': instance.templateType,
       'tiles': instance.tiles,
       'documentURL': instance.documentURL,
+      'documentId': instance.documentId,
+      'isCPCSentback': instance.isCPCSentback,
       'subOptions': instance.subOptions,
       'isEditable': instance.isEditable,
       'isMandatory': instance.isMandatory,

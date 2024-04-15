@@ -495,6 +495,12 @@ class MandateDetails {
   @JsonKey(name: "documentURL")
   late String documentURL;
 
+  @JsonKey(name: "documentId")
+  late String? documentId;
+
+  @JsonKey(name: "isCPCSentback")
+  late bool isCPCSentback;
+
   @JsonKey(name: "subOptions")
   final List<SubOptions> subOptions;
 
@@ -527,7 +533,9 @@ class MandateDetails {
       this.maxValue = "",
       this.tiles = const [],
       this.documentURL = "",
-      this.jsonKey = ""});
+      this.jsonKey = "",
+      this.documentId,
+      this.isCPCSentback = false});
 
   factory MandateDetails.fromJson(Map<String, dynamic> json) =>
       _$MandateDetailsFromJson(json);
