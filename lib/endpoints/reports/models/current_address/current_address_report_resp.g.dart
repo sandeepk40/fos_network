@@ -10,10 +10,10 @@ CurrentAddressProofReportResp _$CurrentAddressProofReportRespFromJson(
         Map<String, dynamic> json) =>
     CurrentAddressProofReportResp(
       status: json['status'] as String,
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) =>
-              CurrentAddressProofDetails.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: json['data'] == null
+          ? null
+          : CurrentAddressProofData.fromJson(
+              json['data'] as Map<String, dynamic>),
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
