@@ -37,7 +37,7 @@ class MKYCDetails {
   @JsonKey(name: "nt_validity_to")
   final String? nTValidityTo;
 
-  @JsonKey(name: "cov")
+  @JsonKey(name: "COV")
   final List<String>? cov;
 
   @JsonKey(name: "name_on_card")
