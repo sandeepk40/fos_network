@@ -46,15 +46,39 @@ class _KycApi implements KycApi {
   }
 
   @override
-  Future<NsdlResp> getNSDLResponse({
-    required String matchType,
-    required KycVerifyReq leadDetailsMap,
-  }) async {
+  Future<PanResp> savePAN({required Map<String, dynamic> panDetails}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'matchType': matchType};
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(leadDetailsMap.toJson());
+    _data.addAll(panDetails);
+    final _result =
+        await _dio.fetch<Map<String, dynamic>>(_setStreamType<PanResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'kyc/api/v1/pan/save',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = PanResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<NsdlResp> getNSDLResponse({
+    required bool verify,
+    required KycVerifyReq kycVerifyReq,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'verify': verify};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(kycVerifyReq.toJson());
     final _result =
         await _dio.fetch<Map<String, dynamic>>(_setStreamType<NsdlResp>(Options(
       method: 'POST',
@@ -63,7 +87,7 @@ class _KycApi implements KycApi {
     )
             .compose(
               _dio.options,
-              'kyc/api/v1/pan/validate',
+              'kyc/api/v1/pan',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -93,30 +117,6 @@ class _KycApi implements KycApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = OCRResp.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<PanResp> savePAN({required Map<String, dynamic> panDetails}) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(panDetails);
-    final _result =
-        await _dio.fetch<Map<String, dynamic>>(_setStreamType<PanResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'kyc/api/v1/pan/save',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = PanResp.fromJson(_result.data!);
     return value;
   }
 

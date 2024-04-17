@@ -24,16 +24,16 @@ abstract class KycApi {
       {@Query("matchType") required String matchType,
       @Body() required KycVerifyReq leadDetailsMap});
 
-  @POST("kyc/api/v1/pan/validate")
+  @POST("kyc/api/v1/pan/save")
+  Future<PanResp> savePAN({@Body() required Map<String, dynamic> panDetails});
+
+  @POST("kyc/api/v1/pan")
   Future<NsdlResp> getNSDLResponse(
-      {@Query("matchType") required String matchType,
-      @Body() required KycVerifyReq leadDetailsMap});
+      {@Query("verify") required bool verify,
+      @Body() required KycVerifyReq kycVerifyReq});
 
   @POST("kyc/api/v1/documentScan")
   Future<OCRResp> getOCRResponse({@Body() required OCRReq ocrReq});
-
-  @POST("kyc/api/v1/pan/save")
-  Future<PanResp> savePAN({@Body() required Map<String, dynamic> panDetails});
 
   @POST("fos/api/v1/mkyc")
   Future<KYCResp> sendKycData(@Body() Map<String, dynamic> kycDetailsMap);
