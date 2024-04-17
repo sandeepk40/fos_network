@@ -23,9 +23,8 @@ CpcValidationData _$CpcValidationDataFromJson(Map<String, dynamic> json) =>
       tvrRemarks: (json['tvrRemarks'] as List<dynamic>)
           .map((e) => TVRRemarks.fromJson(e as Map<String, dynamic>))
           .toList(),
-      preDoVerifications: (json['preDoVerifications'] as List<dynamic>)
-          .map((e) => PreDOVerification.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      preDoVerifications: PreDOVerification.fromJson(
+          json['preDoVerifications'] as Map<String, dynamic>),
       date: json['date'] as String,
     );
 
@@ -41,12 +40,14 @@ TVRRemarks _$TVRRemarksFromJson(Map<String, dynamic> json) => TVRRemarks(
           .map((e) => e as String)
           .toList(),
       applicantId: json['applicantId'] as String?,
+      sectionName: json['sectionName'] as String,
     );
 
 Map<String, dynamic> _$TVRRemarksToJson(TVRRemarks instance) =>
     <String, dynamic>{
       'notVerified': instance.notVerified,
       'applicantId': instance.applicantId,
+      'sectionName': instance.sectionName,
     };
 
 PreDOVerification _$PreDOVerificationFromJson(Map<String, dynamic> json) =>
@@ -54,11 +55,9 @@ PreDOVerification _$PreDOVerificationFromJson(Map<String, dynamic> json) =>
       cpcRemarks: (json['cpcRemarks'] as List<dynamic>)
           .map((e) => e as String?)
           .toList(),
-      recordId: json['recordId'] as String?,
     );
 
 Map<String, dynamic> _$PreDOVerificationToJson(PreDOVerification instance) =>
     <String, dynamic>{
       'cpcRemarks': instance.cpcRemarks,
-      'recordId': instance.recordId,
     };

@@ -24,7 +24,7 @@ class CpcValidationData {
   late List<TVRRemarks> tvrRemarks;
 
   @JsonKey(name: "preDoVerifications")
-  late List<PreDOVerification> preDoVerifications;
+  late PreDOVerification preDoVerifications;
 
   @JsonKey(name: "date")
   late String date;
@@ -48,7 +48,13 @@ class TVRRemarks {
   @JsonKey(name: "applicantId")
   late String? applicantId;
 
-  TVRRemarks({required this.notVerified, required this.applicantId});
+  @JsonKey(name: "sectionName")
+  late String sectionName;
+
+  TVRRemarks(
+      {required this.notVerified,
+      required this.applicantId,
+      required this.sectionName});
 
   factory TVRRemarks.fromJson(Map<String, dynamic> json) =>
       _$TVRRemarksFromJson(json);
@@ -61,10 +67,7 @@ class PreDOVerification {
   @JsonKey(name: "cpcRemarks")
   late List<String?> cpcRemarks;
 
-  @JsonKey(name: "recordId")
-  late String? recordId;
-
-  PreDOVerification({required this.cpcRemarks, required this.recordId});
+  PreDOVerification({required this.cpcRemarks});
 
   factory PreDOVerification.fromJson(Map<String, dynamic> json) =>
       _$PreDOVerificationFromJson(json);
