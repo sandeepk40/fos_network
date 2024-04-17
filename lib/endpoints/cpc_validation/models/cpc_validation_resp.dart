@@ -49,7 +49,7 @@ class TVRRemarks {
   late String? applicantId;
 
   @JsonKey(name: "sectionName")
-  late String sectionName;
+  late String? sectionName;
 
   TVRRemarks(
       {required this.notVerified,

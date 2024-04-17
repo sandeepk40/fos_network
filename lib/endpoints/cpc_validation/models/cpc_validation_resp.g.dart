@@ -40,7 +40,7 @@ TVRRemarks _$TVRRemarksFromJson(Map<String, dynamic> json) => TVRRemarks(
           .map((e) => e as String)
           .toList(),
       applicantId: json['applicantId'] as String?,
-      sectionName: json['sectionName'] as String,
+      sectionName: json['sectionName'] as String?,
     );
 
 Map<String, dynamic> _$TVRRemarksToJson(TVRRemarks instance) =>
