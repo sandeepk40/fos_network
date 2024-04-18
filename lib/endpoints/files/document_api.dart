@@ -4,6 +4,8 @@ import "package:retrofit/retrofit.dart";
 import "models/document_checklist_response.dart";
 import "models/document_defer_response.dart";
 import "models/document_download_response.dart";
+import "models/document_rename_and_delete_request.dart";
+import "models/document_rename_and_delete_response.dart";
 import "models/document_upload_proceed_request.dart";
 import "models/file_update_request.dart";
 import "models/file_update_response.dart";
@@ -48,6 +50,10 @@ abstract class DocumentApi {
   @POST("fos/api/v1/post-sanction/doc-upload/proceed")
   Future<FileUploadResponse> docUploadProceed(
       @Body() DocumentUploadProceedRequest uploadRequest);
+
+  @POST("fos/api/v1/documents")
+  Future<DocumentRenameAndDeleteResponse> documentRenameAndDelete(
+      @Body() DocumentRenameAndDeleteRequest request);
 
   @GET("document/api/v1/lead/{leadId}/defer-docs")
   Future<DocumentDeferResponse> getDeferDocument(
