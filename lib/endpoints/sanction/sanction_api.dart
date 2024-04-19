@@ -72,14 +72,6 @@ abstract class SanctionApi {
   @GET("offer/api/v1/offers/{offerId}/insurance")
   Future<MlsGetResp> getMlsFormData({@Path("offerId") required String offerId});
 
-  @GET("offer/api/v1/offers/repayment-schedule/emi-details")
-  Future<EmiDetailsResp> getEmiDetails(
-      {@Query("applicationId") required String applicationId});
-
-  @POST("offer/api/v1/offers/{offerId}/repayment")
-  Future<RepaymentResp> getRepaymentData(
-      {@Path("offerId") required String offerId});
-
   @POST("fos/api/v1/no-offer/proceed")
   Future<NoOfferResp> noOfferRequest({@Body() required NoOfferReq noOfferReq});
 

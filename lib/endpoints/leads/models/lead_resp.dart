@@ -699,6 +699,9 @@ class OfferData {
   @JsonKey(name: "stampDutyFee")
   late double? stampDutyFee;
 
+  @JsonKey(name: "emiAmount")
+  late double? emiAmount;
+
   @JsonKey(name: "sanctionAmountMaxCap")
   late double? sanctionAmountMaxCap;
 
@@ -768,6 +771,7 @@ class OfferData {
     this.documentationCharges,
     this.serviceCharge,
     this.stampDutyFee,
+    this.emiAmount,
     this.assetCode,
     this.offerId,
     this.emiDueDate,
