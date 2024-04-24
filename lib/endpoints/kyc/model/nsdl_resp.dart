@@ -36,10 +36,10 @@ class NsdlData {
   final String panVerifyStatus;
 
   @JsonKey(name: "fullName")
-  late String fullName;
+  late String? fullName;
 
   @JsonKey(name: "dob")
-  late String dob;
+  late String? dob;
 
   NsdlData({required this.panVerifyStatus, this.fullName = "", this.dob = ""});
 
