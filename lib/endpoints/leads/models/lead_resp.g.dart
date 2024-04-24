@@ -390,6 +390,8 @@ TileDetails _$TileDetailsFromJson(Map<String, dynamic> json) => TileDetails(
       subtitle: json['subTitle'] as String? ?? "",
       documentType: json['documentType'] as String? ?? "",
       documentFormat: json['documentFormat'] as String? ?? "",
+      documentId: json['documentId'] as String? ?? "",
+      isCPCSentback: json['isCPCSentback'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$TileDetailsToJson(TileDetails instance) =>
@@ -401,6 +403,8 @@ Map<String, dynamic> _$TileDetailsToJson(TileDetails instance) =>
       'subTitle': instance.subtitle,
       'documentType': instance.documentType,
       'documentFormat': instance.documentFormat,
+      'documentId': instance.documentId,
+      'isCPCSentback': instance.isCPCSentback,
     };
 
 SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(

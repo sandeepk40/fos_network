@@ -566,6 +566,12 @@ class TileDetails {
   @JsonKey(name: "documentFormat")
   late String documentFormat;
 
+  @JsonKey(name: "documentId")
+  late String documentId;
+
+  @JsonKey(name: "isCPCSentback")
+  late bool isCPCSentback;
+
   TileDetails(
       {required this.title,
       required this.templateType,
@@ -573,7 +579,9 @@ class TileDetails {
       this.documentURL = "",
       this.subtitle = "",
       this.documentType = "",
-      this.documentFormat = ""});
+      this.documentFormat = "",
+      this.documentId = "",
+      this.isCPCSentback = false});
 
   factory TileDetails.fromJson(Map<String, dynamic> json) =>
       _$TileDetailsFromJson(json);
