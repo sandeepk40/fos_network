@@ -1,3 +1,4 @@
+import "package:flutter/foundation.dart";
 import "package:json_annotation/json_annotation.dart";
 
 part "mls_req.g.dart";
@@ -15,6 +16,21 @@ class MlsReq {
   factory MlsReq.fromJson(Map<String, dynamic> json) => _$MlsReqFromJson(json);
 
   Map<String, dynamic> toJson() => _$MlsReqToJson(this);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is MlsReq && mas == other.mas && mls == other.mls;
+  }
+
+  @override
+  String toString() {
+    return "mls: {$mls}, mas: {$mas}";
+  }
+
+  @override
+  // TODO: implement hashCode
+  int get hashCode => mls.hashCode ^ mas.hashCode;
 }
 
 @JsonSerializable()
@@ -28,11 +44,30 @@ class Mls {
   @JsonKey(name: "premium")
   late double? premium;
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is Mls &&
+            other.nominee == nominee &&
+            other.addInsuranceToLoan == addInsuranceToLoan &&
+            other.premium == premium;
+  }
+
   Mls({required this.nominee, required this.addInsuranceToLoan, this.premium});
 
   factory Mls.fromJson(Map<String, dynamic> json) => _$MlsFromJson(json);
 
   Map<String, dynamic> toJson() => _$MlsToJson(this);
+
+  @override
+  String toString() {
+    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan}";
+  }
+
+  @override
+  // TODO: implement hashCode
+  int get hashCode =>
+      nominee.hashCode ^ addInsuranceToLoan.hashCode ^ premium.hashCode;
 }
 
 @JsonSerializable()
@@ -59,9 +94,34 @@ class Mas {
       required this.addInsuranceToLoan,
       this.premium});
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is Mas &&
+            other.nominee == nominee &&
+            other.addInsuranceToLoan == addInsuranceToLoan &&
+            other.premium == premium &&
+            listEquals(other.insured, insured) &&
+            other.policy == policy;
+  }
+
+  @override
+  String toString() {
+    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, insured: $insured, policy: $policy}";
+  }
+
   factory Mas.fromJson(Map<String, dynamic> json) => _$MasFromJson(json);
 
   Map<String, dynamic> toJson() => _$MasToJson(this);
+
+  @override
+  // TODO: implement hashCode
+  int get hashCode =>
+      nominee.hashCode ^
+      addInsuranceToLoan.hashCode ^
+      premium.hashCode ^
+      insured.hashCode ^
+      policy.hashCode;
 }
 
 @JsonSerializable()
@@ -85,10 +145,33 @@ class Nominee {
     required this.dob,
   });
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is Nominee &&
+            other.gender == gender &&
+            other.relationWithApplicant == relationWithApplicant &&
+            other.name == name &&
+            other.dob == dob;
+  }
+
+  @override
+  String toString() {
+    return "name: $name, gender: $gender, dob: $dob, relationWithApplicant: $relationWithApplicant";
+  }
+
   factory Nominee.fromJson(Map<String, dynamic> json) =>
       _$NomineeFromJson(json);
 
   Map<String, dynamic> toJson() => _$NomineeToJson(this);
+
+  @override
+  // TODO: implement hashCode
+  int get hashCode =>
+      name.hashCode ^
+      gender.hashCode ^
+      dob.hashCode ^
+      relationWithApplicant.hashCode;
 }
 
 @JsonSerializable()
@@ -116,10 +199,35 @@ class MasInsured {
     required this.insuredType,
   });
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is MasInsured &&
+            other.insuredName == insuredName &&
+            other.insuredGender == insuredGender &&
+            other.relationWithApplicant == relationWithApplicant &&
+            other.insuredType == insuredType &&
+            other.dob == dob;
+  }
+
+  @override
+  String toString() {
+    return "{insuredName: $insuredName, insuredType: $insuredType, insuredGender: $insuredGender,dob: $dob, relationWithApplicant: $relationWithApplicant}";
+  }
+
   factory MasInsured.fromJson(Map<String, dynamic> json) =>
       _$MasInsuredFromJson(json);
 
   Map<String, dynamic> toJson() => _$MasInsuredToJson(this);
+
+  @override
+  // TODO: implement hashCode
+  int get hashCode =>
+      insuredType.hashCode ^
+      insuredGender.hashCode ^
+      insuredGender.hashCode ^
+      dob.hashCode ^
+      relationWithApplicant.hashCode;
 }
 
 @JsonSerializable()
@@ -129,7 +237,22 @@ class Policy {
 
   Policy({required this.comboPremiumId});
 
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is Policy && other.comboPremiumId == comboPremiumId;
+  }
+
+  @override
+  String toString() {
+    return "comboPremium: $comboPremiumId";
+  }
+
   factory Policy.fromJson(Map<String, dynamic> json) => _$PolicyFromJson(json);
 
   Map<String, dynamic> toJson() => _$PolicyToJson(this);
+
+  @override
+  // TODO: implement hashCode
+  int get hashCode => comboPremiumId.hashCode;
 }
