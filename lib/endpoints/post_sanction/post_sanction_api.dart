@@ -37,6 +37,10 @@ abstract class PostSanctionAPI {
   Future<MandateResp> initiateMandate(
       {@Body() required Map<String, dynamic> data});
 
+  @POST("backoffice/api/v2/initiate-mandate")
+  Future<MandateResp> initiateMandateV2(
+      {@Body() required Map<String, dynamic> data});
+
   @POST("backoffice/api/v1/{applicationId}/disbursement/proceed")
   Future<DisbursementBasicResp> proceed(
       {@Path("applicationId") required String applicationId});
