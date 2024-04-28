@@ -10,6 +10,6 @@ abstract class CaseHistoryApi {
   factory CaseHistoryApi(Dio dio) = _CaseHistoryApi;
 
   @GET("{path}")
-  Future<CaseHistortyResp> fetchCaseHistory(
+  Future<CaseHistoryResp> fetchCaseHistory(
       {@Path("path") required String path});
 }

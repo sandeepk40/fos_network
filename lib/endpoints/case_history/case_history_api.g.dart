@@ -19,13 +19,13 @@ class _CaseHistoryApi implements CaseHistoryApi {
   String? baseUrl;
 
   @override
-  Future<CaseHistortyResp> fetchCaseHistory({required String path}) async {
+  Future<CaseHistoryResp> fetchCaseHistory({required String path}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<CaseHistortyResp>(Options(
+        .fetch<Map<String, dynamic>>(_setStreamType<CaseHistoryResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -37,7 +37,7 @@ class _CaseHistoryApi implements CaseHistoryApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = CaseHistortyResp.fromJson(_result.data!);
+    final value = CaseHistoryResp.fromJson(_result.data!);
     return value;
   }
 
