@@ -291,7 +291,7 @@ class LeadPrimaryStages {
   @JsonKey(name: "subStages")
   final List<LeadSubStages> subStages;
 
-  @JsonKey(name: "offerCardStages")
+  @JsonKey(name: "offerCardStage")
   late LeadOfferCards? offerCardStages;
 
   @JsonKey(name: "noOfferData")

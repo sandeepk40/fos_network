@@ -195,10 +195,10 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
           ? null
           : Disbursement.fromJson(json['disbursement'] as Map<String, dynamic>),
       path: json['path'] as String? ?? "",
-      offerCardStages: json['offerCardStages'] == null
+      offerCardStages: json['offerCardStage'] == null
           ? null
           : LeadOfferCards.fromJson(
-              json['offerCardStages'] as Map<String, dynamic>),
+              json['offerCardStage'] as Map<String, dynamic>),
       noOfferData: json['noOfferData'] == null
           ? null
           : NoOfferData.fromJson(json['noOfferData'] as Map<String, dynamic>),
@@ -218,7 +218,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'status': instance.status,
       'disbursement': instance.disbursement,
       'subStages': instance.subStages,
-      'offerCardStages': instance.offerCardStages,
+      'offerCardStage': instance.offerCardStages,
       'noOfferData': instance.noOfferData,
       'breStatus': instance.breStatus,
       'path': instance.path,
