@@ -704,7 +704,7 @@ class OfferData {
   @JsonKey(name: "serviceCharges")
   late double? serviceCharge;
 
-  @JsonKey(name: "stampDutyFee")
+  @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
 
   @JsonKey(name: "emiAmount")
