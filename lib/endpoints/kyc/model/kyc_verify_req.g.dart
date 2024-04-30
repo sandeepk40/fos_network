@@ -9,11 +9,11 @@ part of 'kyc_verify_req.dart';
 KycVerifyReq _$KycVerifyReqFromJson(Map<String, dynamic> json) => KycVerifyReq(
       panNumber: json['panNumber'] as String,
       customerId: json['customerId'] as String,
-      firstName: json['firstName'] as String? ?? "",
-      lastName: json['lastName'] as String? ?? "",
+      firstName: json['firstName'] as String?,
+      lastName: json['lastName'] as String?,
       nameOnConsent: json['nameOnConsent'] as String? ?? "",
       dob: json['dob'] as String? ?? "",
-      nameOnPan: json['nameOnPan'] as String? ?? "",
+      nameOnPan: json['nameOnPan'] as String?,
     );
 
 Map<String, dynamic> _$KycVerifyReqToJson(KycVerifyReq instance) =>

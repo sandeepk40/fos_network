@@ -32,6 +32,12 @@ abstract class KycApi {
       {@Query("verify") required bool verify,
       @Body() required KycVerifyReq kycVerifyReq});
 
+  @POST("kyc/api/v2/pan")
+  Future<NsdlResp> getNSDLResponseV2({
+    @Query("verify") required bool verify,
+    @Body() required KycVerifyReq kycVerifyReq,
+  });
+
   @POST("kyc/api/v1/documentScan")
   Future<OCRResp> getOCRResponse({@Body() required OCRReq ocrReq});
 

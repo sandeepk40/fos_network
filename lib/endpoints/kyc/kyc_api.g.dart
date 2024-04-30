@@ -97,6 +97,33 @@ class _KycApi implements KycApi {
   }
 
   @override
+  Future<NsdlResp> getNSDLResponseV2({
+    required bool verify,
+    required KycVerifyReq kycVerifyReq,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'verify': verify};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(kycVerifyReq.toJson());
+    final _result =
+        await _dio.fetch<Map<String, dynamic>>(_setStreamType<NsdlResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'kyc/api/v2/pan',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = NsdlResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<OCRResp> getOCRResponse({required OCRReq ocrReq}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

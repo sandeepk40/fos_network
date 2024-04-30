@@ -11,10 +11,10 @@ class KycVerifyReq {
   late String customerId;
 
   @JsonKey(name: "firstName")
-  late String firstName;
+  late String? firstName;
 
   @JsonKey(name: "lastName")
-  late String lastName;
+  late String? lastName;
 
   @JsonKey(name: "nameOnConsent")
   late String nameOnConsent;
@@ -23,16 +23,17 @@ class KycVerifyReq {
   late String dob;
 
   @JsonKey(name: "nameOnPan")
-  late String nameOnPan;
+  late String? nameOnPan;
 
-  KycVerifyReq(
-      {required this.panNumber,
-      required this.customerId,
-      this.firstName = "",
-      this.lastName = "",
-      this.nameOnConsent = "",
-      this.dob = "",
-      this.nameOnPan = ""});
+  KycVerifyReq({
+    required this.panNumber,
+    required this.customerId,
+    this.firstName,
+    this.lastName,
+    this.nameOnConsent = "",
+    this.dob = "",
+    this.nameOnPan,
+  });
 
   factory KycVerifyReq.fromJson(Map<String, dynamic> json) =>
       _$KycVerifyReqFromJson(json);
