@@ -45,10 +45,15 @@ class _LeadsApi implements LeadsApi {
   Future<LeadResp> serverDrivenConsent({
     required String leadId,
     required String applicantType,
+    required bool isMahindraStaffDeclarationFeatureEnabled,
     required String applicantId,
   }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'applicantType': applicantType};
+    final queryParameters = <String, dynamic>{
+      r'applicantType': applicantType,
+      r'isMahindraStaffDeclarationFeatureEnabled':
+          isMahindraStaffDeclarationFeatureEnabled,
+    };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result =

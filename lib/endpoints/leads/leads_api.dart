@@ -33,9 +33,14 @@ abstract class LeadsApi {
 
   @GET("fos/api/v1/sdui/leads/{leadId}/applicants/{applicantId}")
   Future<LeadResp> serverDrivenConsent(
-      {@Path("leadId") required String leadId,
-      @Query("applicantType") required String applicantType,
-      @Path("applicantId") required String applicantId});
+      {@Path("leadId")
+          required String leadId,
+      @Query("applicantType")
+          required String applicantType,
+      @Query("isMahindraStaffDeclarationFeatureEnabled")
+          required bool isMahindraStaffDeclarationFeatureEnabled,
+      @Path("applicantId")
+          required String applicantId});
 
   @POST("fos/api/v1/device")
   Future<RegistrationResp> registerDevice(
