@@ -453,6 +453,9 @@ class DocumentCard {
   @JsonKey(name: "status")
   final String status;
 
+  @JsonKey(name: "isBiometricEnabled")
+  final bool isBiometricEnabled;
+
   @JsonKey(name: "templateOption")
   late List<TemplateOption> templateOption;
 
@@ -470,6 +473,7 @@ class DocumentCard {
     this.templateOption = const [],
     this.selectedIndex = 0,
     this.isEnabled = true,
+    this.isBiometricEnabled = false,
     this.optionLinksText = const [],
     this.optionsLinksStatus = const [],
     this.optionsList = const [],

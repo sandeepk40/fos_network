@@ -305,6 +305,7 @@ DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
           const [],
       selectedIndex: json['selectedIndex'] as int? ?? 0,
       isEnabled: json['isEnabled'] as bool? ?? true,
+      isBiometricEnabled: json['isBiometricEnabled'] as bool? ?? false,
       optionLinksText: (json['optionLinksText'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
@@ -336,6 +337,7 @@ Map<String, dynamic> _$DocumentCardToJson(DocumentCard instance) =>
       'documentURL': instance.documentURL,
       'mandatory': instance.mandatory,
       'status': instance.status,
+      'isBiometricEnabled': instance.isBiometricEnabled,
       'templateOption': instance.templateOption,
     };
 
