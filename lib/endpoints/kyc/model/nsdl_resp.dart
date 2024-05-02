@@ -77,7 +77,7 @@ class NsdlData {
 
   bool get panExistingValidNameMatched => [
         PanVerifyStatus.successful,
-        panStatus == PanVerifyStatus.SUCCESSFUL
+        PanVerifyStatus.SUCCESSFUL
       ].contains(panStatus);
 
   bool get panExistingValidNameNotMatched =>
