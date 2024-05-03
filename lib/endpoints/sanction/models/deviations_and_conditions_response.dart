@@ -15,7 +15,8 @@ class DeviationsAndCondtionsResponse {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  DeviationsAndCondtionsResponse({required this.status, this.errorResponse});
+  DeviationsAndCondtionsResponse(
+      {required this.status, this.errorResponse, this.data});
 
   factory DeviationsAndCondtionsResponse.fromJson(Map<String, dynamic> json) =>
       _$DeviationsAndCondtionsResponseFromJson(json);
