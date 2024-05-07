@@ -43,9 +43,14 @@ class _CpvApi implements CpvApi {
   }
 
   @override
-  Future<LeadPrimaryStages> getCpvForm({required String cpvId}) async {
+  Future<LeadPrimaryStages> getCpvForm({
+    required String cpvId,
+    required bool isCpvFeatureEnabled,
+  }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'cpvReferenceEnabled': isCpvFeatureEnabled
+    };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio
