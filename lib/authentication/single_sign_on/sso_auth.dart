@@ -1,7 +1,10 @@
 import "dart:async";
 
 import "package:config/config.dart";
+import "package:storage/storage.dart";
 import "package:uuid/uuid.dart";
+
+import "../../utils/code_challenge_provider.dart";
 
 abstract class SSOAuth {
   Future<Uri> launchURL();
@@ -11,24 +14,30 @@ abstract class SSOAuth {
 
 class SSOAuthImpl implements SSOAuth {
   late Config _config;
+  late Uuid _uuid;
+  late Storage _storage;
 
-  SSOAuthImpl() {
-    _config = Config.manager;
+  SSOAuthImpl(Storage storage, Uuid uuid, Config config) {
+    _uuid = uuid;
+    _storage = storage;
+    _config = config;
   }
 
   @override
   Future<Uri> launchURL() async {
-    var uuid = Uuid();
     final String clientId = _config.getStringConfig(key: ConfigKeys.clientId);
     final String redirectUri =
         _config.getStringConfig(key: ConfigKeys.loginRedirectUri);
     final String state = _config.getStringConfig(key: ConfigKeys.loginState);
-    final String nonce = uuid.v4();
+    final String nonce = _uuid.v4();
     final String url =
         _config.getStringConfig(key: ConfigKeys.apigeeUatHostName);
     final String endpoint =
         _config.getStringConfig(key: ConfigKeys.apigeeEndPoint);
 
+    CodeChallengeProvider.destroyInstance();
+    final codeChallengeProvider =
+        await CodeChallengeProvider.getInstance(_storage);
     final ssoUrl = Uri.https(
       url,
       endpoint,
@@ -39,6 +48,8 @@ class SSOAuthImpl implements SSOAuth {
         "state": state,
         "scope": "openid+profile+offline_access",
         "nonce": nonce,
+        "code_challenge": await codeChallengeProvider.codeChallenge,
+        "code_challenge_method": codeChallengeProvider.codeChallengeMethod,
       },
     );
 

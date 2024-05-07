@@ -11,6 +11,7 @@ import "../../assets/constants.dart";
 import "../../endpoints/login/models/apigee_access_token_resp.dart";
 import "../../endpoints/login/models/generate_access_token_resp.dart";
 import "../../networkmanager/dio_network_manager.dart";
+import "../../utils/code_challenge_provider.dart";
 import "../jwt_verifier/jwt_verifier.dart";
 import "../model/jwt_failure_model.dart";
 import "../model/user_info_model.dart";
@@ -44,11 +45,11 @@ abstract class ApigeeAuth {
 
 class ApigeeAuthImpl implements ApigeeAuth {
   final String _clientId;
-  final String _clientSecret;
   final String _hostName;
   final int _authExpiryBuffer;
   final ApigeeAuthStorage _apigeeAuthStorage;
   final Storage _sharedPreference;
+  final Storage _securedStorage;
   late Dio _dio;
   late UserInfoModel userInfoModel;
   late String jwtPublicKey;
@@ -58,12 +59,11 @@ class ApigeeAuthImpl implements ApigeeAuth {
       : _apigeeAuthStorage = ApigeeAuthStorageImpl(Storage.secureManager),
         _clientId = Config.manager.getStringConfig(key: ConfigKeys.clientId),
         jwtVerifier = JWTVerifierImpl(),
-        _clientSecret =
-            Config.manager.getStringConfig(key: ConfigKeys.clientSecret),
         _authExpiryBuffer =
             Config.manager.getIntConfig(key: ConfigKeys.authTokenExpiryBuffer),
         _hostName =
             Config.manager.getStringConfig(key: ConfigKeys.apigeeHostName),
+        _securedStorage = Storage.secureManager,
         _sharedPreference = Storage.localManager {
     final baseOptions = BaseOptions(baseUrl: _hostName);
 
@@ -150,15 +150,19 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
   Future<GenerateAccessTokenResp?> _generateAccessTokenFromRefreshToken(
       {required ApigeeAuthModel apigeeAuthModel}) async {
+    CodeChallengeProvider codeChallengeProvider =
+        await CodeChallengeProvider.getInstance(_securedStorage);
+
     final headers = {
       "Accept": "application/json",
       "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": "Basic $_authKey",
       "Referrer-Policy": "no-referrer"
     };
     final data = {
       "grant_type": "refresh_token",
-      "refresh_token": apigeeAuthModel.refreshToken
+      "refresh_token": apigeeAuthModel.refreshToken,
+      "client_id": _clientId,
+      "code_verifier": await codeChallengeProvider.randomGeneratedString,
     };
 
     _dio.options.headers = headers;
@@ -224,12 +228,6 @@ class ApigeeAuthImpl implements ApigeeAuth {
     return JwtDecoder.tryDecode(apiResponse.idToken);
   }
 
-  String get _authKey {
-    final String credentials = "$_clientId:$_clientSecret";
-    Codec<String, String> stringToBase64 = utf8.fuse(base64);
-    return stringToBase64.encode(credentials);
-  }
-
   String _url(TokenMethod tokenMethod) {
     switch (tokenMethod) {
       case TokenMethod.generate:
@@ -267,33 +265,35 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
   @visibleForTesting
   ApigeeAuthImpl.fromTest(
-    this._apigeeAuthStorage,
-    this._clientId,
-    this._clientSecret,
-    this._hostName,
-    this._sharedPreference,
-    this._dio,
-    this._authExpiryBuffer,
-    this.jwtPublicKey,
-    this.jwtVerifier,
-  ) {
+      this._apigeeAuthStorage,
+      this._clientId,
+      this._hostName,
+      this._sharedPreference,
+      this._dio,
+      this._authExpiryBuffer,
+      this.jwtPublicKey,
+      this.jwtVerifier,
+      this._securedStorage) {
     ApigeeAuthImpl();
   }
 
   @override
   Future<UserInfoModel?> generateAccessToken(
       {required String authCode, required String sapId}) async {
+    CodeChallengeProvider codeChallengeProvider =
+        await CodeChallengeProvider.getInstance(_securedStorage);
     final headers = {
       "Accept": "application/json",
       "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": "Basic $_authKey",
       "Referrer-Policy": "no-referrer"
     };
 
     final data = {
       "grant_type": "authorization_code",
       "code": authCode,
-      "redirect_uri": "mffos://login-callback"
+      "redirect_uri": "mffos://login-callback",
+      "code_verifier": await codeChallengeProvider.randomGeneratedString,
+      "client_id": _clientId
     };
 
     _dio.options.headers = headers;
@@ -357,7 +357,6 @@ class ApigeeAuthImpl implements ApigeeAuth {
     final headers = {
       "Accept": "application/json",
       "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": "Basic $_authKey"
     };
 
     final data = {"token": token};
@@ -414,7 +413,6 @@ class ApigeeAuthImpl implements ApigeeAuth {
     final headers = {
       "Accept": "application/json",
       "Content-Type": "application/x-www-form-urlencoded",
-      "Authorization": "Basic $_authKey"
     };
 
     final data = {"grant_type": "client_credentials"};
