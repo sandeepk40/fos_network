@@ -86,7 +86,7 @@ class NsdlData {
   bool get panDeletedDeactivated =>
       [PanVerifyStatus.DELETED_OR_DEACTIVATED].contains(panStatus);
 
-  bool get panFake => [PanVerifyStatus.Fake].contains(panStatus);
+  bool get panFake => [PanVerifyStatus.FAKE].contains(panStatus);
 
   bool get panInvalid => [
         PanVerifyStatus.invalid,
@@ -106,7 +106,7 @@ enum PanVerifyStatus {
   MISMATCH,
   INVALID,
   DELETED_OR_DEACTIVATED,
-  Fake,
+  FAKE,
   MARKED_AS_DEATH,
   DISSOLUTION,
   UNDER_LIQUIDATION,
