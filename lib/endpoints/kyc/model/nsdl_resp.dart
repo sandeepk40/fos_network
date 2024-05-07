@@ -83,6 +83,13 @@ class NsdlData {
   bool get panExistingValidNameNotMatched =>
       [PanVerifyStatus.mismatch, PanVerifyStatus.MISMATCH].contains(panStatus);
 
+  bool get panMismatchWithNamesAndDob =>
+      [PanVerifyStatus.MISMATCH_WITH_NAMES_AND_DOB].contains(panStatus);
+
+  bool get panMismatchWithNamesAndDobAndProceedButton => [
+        PanVerifyStatus.MISMATCH_WITH_NAMES_AND_DOB_AND_PROCEED_BUTTON
+      ].contains(panStatus);
+
   bool get panDeletedDeactivated =>
       [PanVerifyStatus.DELETED_OR_DEACTIVATED].contains(panStatus);
 
@@ -111,4 +118,6 @@ enum PanVerifyStatus {
   DISSOLUTION,
   UNDER_LIQUIDATION,
   LIQUIDATED,
+  MISMATCH_WITH_NAMES_AND_DOB_AND_PROCEED_BUTTON,
+  MISMATCH_WITH_NAMES_AND_DOB
 }
