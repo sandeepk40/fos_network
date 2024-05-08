@@ -412,12 +412,16 @@ Map<String, dynamic> _$TileDetailsToJson(TileDetails instance) =>
 SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(
       title: json['title'] as String,
       isEnabled: json['isEnabled'] as bool,
+      status: json['status'] as String?,
+      isResendLink: json['isResendLink'] as bool?,
     );
 
 Map<String, dynamic> _$SubOptionsToJson(SubOptions instance) =>
     <String, dynamic>{
       'title': instance.title,
       'isEnabled': instance.isEnabled,
+      'status': instance.status,
+      'isResendLink': instance.isResendLink,
     };
 
 BankAccountDetails _$BankAccountDetailsFromJson(Map<String, dynamic> json) =>
