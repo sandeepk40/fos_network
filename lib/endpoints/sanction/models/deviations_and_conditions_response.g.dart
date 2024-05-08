@@ -14,10 +14,11 @@ DeviationsAndCondtionsResponse _$DeviationsAndCondtionsResponseFromJson(
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-    )..data = json['data'] == null
-        ? null
-        : DeviationsAndCondtionsData.fromJson(
-            json['data'] as Map<String, dynamic>);
+      data: json['data'] == null
+          ? null
+          : DeviationsAndCondtionsData.fromJson(
+              json['data'] as Map<String, dynamic>),
+    );
 
 Map<String, dynamic> _$DeviationsAndCondtionsResponseToJson(
         DeviationsAndCondtionsResponse instance) =>
