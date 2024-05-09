@@ -13,7 +13,7 @@ class MandateResp {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  late DataResponse data;
+  late DataResponse? data;
 
   MandateResp({required this.status, required this.data, this.errorResponse});
 

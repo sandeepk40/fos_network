@@ -8,7 +8,9 @@ part of 'mandate_resp.dart';
 
 MandateResp _$MandateRespFromJson(Map<String, dynamic> json) => MandateResp(
       status: json['status'] as String,
-      data: DataResponse.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : DataResponse.fromJson(json['data'] as Map<String, dynamic>),
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
