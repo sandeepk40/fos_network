@@ -707,6 +707,9 @@ class OfferData {
   @JsonKey(name: "instalment")
   late double instalment;
 
+  @JsonKey(name: "agreementValue")
+  late double? agreementValue;
+
   @JsonKey(name: "processingFee")
   late double? processingFee;
 
