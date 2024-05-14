@@ -276,6 +276,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "subTitle")
   final String subTitle;
 
+  @JsonKey(name: "redirectToDocUploadPage")
+  late bool redirectToDocUploadPage;
+
   @JsonKey(name: "stepperSubTitle")
   final String stepperSubTitle;
 
@@ -313,6 +316,7 @@ class LeadPrimaryStages {
       required this.iconTemplate,
       required this.status,
       required this.subStages,
+      this.redirectToDocUploadPage = false,
       this.disbursement,
       this.path = "",
       this.offerCardStages,

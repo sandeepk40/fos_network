@@ -191,6 +191,8 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       subStages: (json['subStages'] as List<dynamic>)
           .map((e) => LeadSubStages.fromJson(e as Map<String, dynamic>))
           .toList(),
+      redirectToDocUploadPage:
+          json['redirectToDocUploadPage'] as bool? ?? false,
       disbursement: json['disbursement'] == null
           ? null
           : Disbursement.fromJson(json['disbursement'] as Map<String, dynamic>),
@@ -213,6 +215,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
     <String, dynamic>{
       'title': instance.title,
       'subTitle': instance.subTitle,
+      'redirectToDocUploadPage': instance.redirectToDocUploadPage,
       'stepperSubTitle': instance.stepperSubTitle,
       'iconTemplate': instance.iconTemplate,
       'status': instance.status,

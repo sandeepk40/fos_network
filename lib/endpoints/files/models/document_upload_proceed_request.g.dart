@@ -23,6 +23,7 @@ DocumentUploadProceedRequest _$DocumentUploadProceedRequestFromJson(
           ?.map((e) =>
               DeferredDocumentsRequest.fromJson(e as Map<String, dynamic>))
           .toList(),
+      sendToCPC: json['performSync'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
@@ -34,6 +35,7 @@ Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
       'renamedDocuments': instance.renamedDocuments,
       'deletedDocuments': instance.deletedDocuments,
       'deferredDocuments': instance.deferredDocuments,
+      'performSync': instance.sendToCPC,
     };
 
 RenameDocumentsRequest _$RenameDocumentsRequestFromJson(

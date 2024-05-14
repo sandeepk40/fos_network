@@ -181,7 +181,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/post-sanction/doc-upload/proceed',
+              'fos/api/v1/doc-upload/proceed',
               queryParameters: queryParameters,
               data: _data,
             )
