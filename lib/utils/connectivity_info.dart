@@ -1,6 +1,10 @@
+import "dart:async";
 import "dart:io";
 
 import "package:connectivity_plus/connectivity_plus.dart";
+import "package:dio/dio.dart";
+import "package:flutter/cupertino.dart";
+import "package:internet_connection_checker_plus/internet_connection_checker_plus.dart";
 
 abstract class InternetAddressInfo {
   Future<bool> checkInternet();
@@ -31,19 +35,15 @@ class NetworkConnectivityInfo {
 }
 
 class InternetAddressInfoImpl implements InternetAddressInfo {
-  static const _hostName = "google.com";
+  static const _hostName = "https://www.google.com";
 
   @override
   Future<bool> checkInternet() async {
     try {
-      final result =
-          await InternetAddress.lookup(_hostName).timeout(Duration(seconds: 3));
-
-      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-        return Future.value(true);
-      } else {
-        return Future.value(false);
-      }
+      final result = await InternetConnectionCheckerPlus.createInstance(
+        addresses: [AddressCheckOptions(Uri.parse(_hostName))],
+      ).hasConnection;
+      return Future.value(result);
     } catch (e) {
       return Future.value(false);
     }
