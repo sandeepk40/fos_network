@@ -47,7 +47,7 @@ abstract class DocumentApi {
   @POST("document/api/v1/documents/{documentId}/delete")
   Future<FileUploadResponse> deleteDocument(@Path("documentId") documentId);
 
-  @POST("fos/api/v1/post-sanction/doc-upload/proceed")
+  @POST("fos/api/v1/doc-upload/proceed")
   Future<FileUploadResponse> docUploadProceed(
       @Body() DocumentUploadProceedRequest uploadRequest);
 

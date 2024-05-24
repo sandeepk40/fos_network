@@ -191,6 +191,8 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       subStages: (json['subStages'] as List<dynamic>)
           .map((e) => LeadSubStages.fromJson(e as Map<String, dynamic>))
           .toList(),
+      redirectToDocUploadPage:
+          json['redirectToDocUploadPage'] as bool? ?? false,
       disbursement: json['disbursement'] == null
           ? null
           : Disbursement.fromJson(json['disbursement'] as Map<String, dynamic>),
@@ -213,6 +215,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
     <String, dynamic>{
       'title': instance.title,
       'subTitle': instance.subTitle,
+      'redirectToDocUploadPage': instance.redirectToDocUploadPage,
       'stepperSubTitle': instance.stepperSubTitle,
       'iconTemplate': instance.iconTemplate,
       'status': instance.status,
@@ -412,12 +415,16 @@ Map<String, dynamic> _$TileDetailsToJson(TileDetails instance) =>
 SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(
       title: json['title'] as String,
       isEnabled: json['isEnabled'] as bool,
+      status: json['status'] as String?,
+      isResendLink: json['isResendLink'] as bool?,
     );
 
 Map<String, dynamic> _$SubOptionsToJson(SubOptions instance) =>
     <String, dynamic>{
       'title': instance.title,
       'isEnabled': instance.isEnabled,
+      'status': instance.status,
+      'isResendLink': instance.isResendLink,
     };
 
 BankAccountDetails _$BankAccountDetailsFromJson(Map<String, dynamic> json) =>
@@ -508,6 +515,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
     )
+      ..agreementValue = (json['agreementValue'] as num?)?.toDouble()
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
           ? null
@@ -521,6 +529,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'tenure': instance.tenure,
       'ltv': instance.ltv,
       'instalment': instance.instalment,
+      'agreementValue': instance.agreementValue,
       'processingFee': instance.processingFee,
       'documentationCharges': instance.documentationCharges,
       'serviceCharges': instance.serviceCharge,

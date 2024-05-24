@@ -19,6 +19,7 @@ abstract class CpvApi {
   @GET("fos/api/v1/sdui/cpv/{cpvId}")
   Future<LeadPrimaryStages> getCpvForm({
     @Path("cpvId") required String cpvId,
+    @Query("cpvReferenceEnabled") required bool isCpvFeatureEnabled,
   });
 
   @GET(

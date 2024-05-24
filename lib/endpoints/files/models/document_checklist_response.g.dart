@@ -38,6 +38,7 @@ GetUploadedDocumentsData _$GetUploadedDocumentsDataFromJson(
       docImageName: json['docImageName'] as String?,
       extension: json['extension'] as String?,
       isCPCSendBack: json['isCPCSendBack'] as bool?,
+      isManualSign: json['isManualSign'] as bool?,
     )..content = json['content'] as String?;
 
 Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
@@ -49,4 +50,5 @@ Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
       'extension': instance.extension,
       'docId': instance.docId,
       'isCPCSendBack': instance.isCPCSendBack,
+      'isManualSign': instance.isManualSign,
     };

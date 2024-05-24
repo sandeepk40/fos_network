@@ -276,6 +276,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "subTitle")
   final String subTitle;
 
+  @JsonKey(name: "redirectToDocUploadPage")
+  late bool redirectToDocUploadPage;
+
   @JsonKey(name: "stepperSubTitle")
   final String stepperSubTitle;
 
@@ -313,6 +316,7 @@ class LeadPrimaryStages {
       required this.iconTemplate,
       required this.status,
       required this.subStages,
+      this.redirectToDocUploadPage = false,
       this.disbursement,
       this.path = "",
       this.offerCardStages,
@@ -599,8 +603,16 @@ class SubOptions {
   final String title;
   @JsonKey(name: "isEnabled")
   final bool isEnabled;
+  @JsonKey(name: "status")
+  final String? status;
+  @JsonKey(name: "isResendLink")
+  final bool? isResendLink;
 
-  SubOptions({required this.title, required this.isEnabled});
+  SubOptions(
+      {required this.title,
+      required this.isEnabled,
+      this.status,
+      this.isResendLink});
 
   factory SubOptions.fromJson(Map<String, dynamic> json) =>
       _$SubOptionsFromJson(json);
@@ -698,6 +710,9 @@ class OfferData {
 
   @JsonKey(name: "instalment")
   late double instalment;
+
+  @JsonKey(name: "agreementValue")
+  late double? agreementValue;
 
   @JsonKey(name: "processingFee")
   late double? processingFee;

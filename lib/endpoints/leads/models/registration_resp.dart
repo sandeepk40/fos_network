@@ -15,6 +15,9 @@ class RegistrationResp {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
+  @JsonKey(name: "data")
+  RegistrationData? data;
+
   RegistrationResp(
       {required this.status, this.errorCode = "", this.errorResponse});
 
@@ -22,4 +25,32 @@ class RegistrationResp {
       _$RegistrationRespFromJson(json);
 
   Map<String, dynamic> toJson() => _$RegistrationRespToJson(this);
+}
+
+@JsonSerializable()
+class RegistrationData {
+  @JsonKey(name: "minimumVersion")
+  late MinimumVersion minimumVersion;
+
+  RegistrationData({required this.minimumVersion});
+
+  factory RegistrationData.fromJson(Map<String, dynamic> json) =>
+      _$RegistrationDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RegistrationDataToJson(this);
+}
+
+@JsonSerializable()
+class MinimumVersion {
+  @JsonKey(name: "android")
+  late String android;
+  @JsonKey(name: "ios")
+  late String ios;
+
+  MinimumVersion({required this.ios, required this.android});
+
+  factory MinimumVersion.fromJson(Map<String, dynamic> json) =>
+      _$MinimumVersionFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MinimumVersionToJson(this);
 }

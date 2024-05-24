@@ -77,16 +77,23 @@ class NsdlData {
 
   bool get panExistingValidNameMatched => [
         PanVerifyStatus.successful,
-        panStatus == PanVerifyStatus.SUCCESSFUL
+        PanVerifyStatus.SUCCESSFUL
       ].contains(panStatus);
 
   bool get panExistingValidNameNotMatched =>
       [PanVerifyStatus.mismatch, PanVerifyStatus.MISMATCH].contains(panStatus);
 
+  bool get panMismatchWithNamesAndDob =>
+      [PanVerifyStatus.MISMATCH_WITH_NAMES_AND_DOB].contains(panStatus);
+
+  bool get panMismatchWithNamesAndDobAndProceedButton => [
+        PanVerifyStatus.MISMATCH_WITH_NAMES_AND_DOB_AND_PROCEED_BUTTON
+      ].contains(panStatus);
+
   bool get panDeletedDeactivated =>
       [PanVerifyStatus.DELETED_OR_DEACTIVATED].contains(panStatus);
 
-  bool get panFake => [PanVerifyStatus.Fake].contains(panStatus);
+  bool get panFake => [PanVerifyStatus.FAKE].contains(panStatus);
 
   bool get panInvalid => [
         PanVerifyStatus.invalid,
@@ -106,9 +113,11 @@ enum PanVerifyStatus {
   MISMATCH,
   INVALID,
   DELETED_OR_DEACTIVATED,
-  Fake,
+  FAKE,
   MARKED_AS_DEATH,
   DISSOLUTION,
   UNDER_LIQUIDATION,
   LIQUIDATED,
+  MISMATCH_WITH_NAMES_AND_DOB_AND_PROCEED_BUTTON,
+  MISMATCH_WITH_NAMES_AND_DOB
 }

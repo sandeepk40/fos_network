@@ -22,13 +22,17 @@ class DocumentUploadProceedRequest {
   @JsonKey(name: "deferredDocuments")
   final List<DeferredDocumentsRequest>? deferredDocuments;
 
+  @JsonKey(name: "performSync")
+  final bool sendToCPC;
+
   DocumentUploadProceedRequest(
       {required this.applicationId,
       required this.leadId,
       required this.customerUUID,
       required this.renamedDocuments,
       required this.deletedDocuments,
-      this.deferredDocuments});
+      this.deferredDocuments,
+      this.sendToCPC = false});
 
   factory DocumentUploadProceedRequest.fromJson(Map<String, dynamic> json) =>
       _$DocumentUploadProceedRequestFromJson(json);
