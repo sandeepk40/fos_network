@@ -16,8 +16,9 @@ abstract class CpvApi {
   Future<CpvWavierResponse> getCpcWavierStatus(
       {@Path("applicationId") String? applicationId});
 
-  @GET("fos/api/v1/sdui/cpv/{cpvId}")
+  @GET("fos/api/v1/sdui/application/{applicationId}/cpv/{cpvId}")
   Future<LeadPrimaryStages> getCpvForm({
+    @Path("applicationId") required String applicationId,
     @Path("cpvId") required String cpvId,
     @Query("cpvReferenceEnabled") required bool isCpvFeatureEnabled,
   });
