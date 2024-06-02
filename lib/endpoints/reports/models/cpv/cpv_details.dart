@@ -88,8 +88,8 @@ class CPVDetails {
   @JsonKey(name: "relation")
   final String? relation;
 
-  @JsonKey(name: "residentLocationAccessibility")
-  final String? residentLocationAccessibility;
+  @JsonKey(name: "residenceLocationAccessibility")
+  final String? residenceLocationAccessibility;
 
   @JsonKey(name: "residenceConstruction")
   final String? residenceConstruction;
@@ -117,7 +117,7 @@ class CPVDetails {
     this.fiRemarks,
     this.personMet,
     this.relation,
-    this.residentLocationAccessibility,
+    this.residenceLocationAccessibility,
     this.residenceConstruction,
   });
 

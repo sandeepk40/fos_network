@@ -44,8 +44,8 @@ CPVDetails _$CPVDetailsFromJson(Map<String, dynamic> json) => CPVDetails(
       fiRemarks: json['fiRemarks'] as String?,
       personMet: json['personMet'] as String?,
       relation: json['relation'] as String?,
-      residentLocationAccessibility:
-          json['residentLocationAccessibility'] as String?,
+      residenceLocationAccessibility:
+          json['residenceLocationAccessibility'] as String?,
       residenceConstruction: json['residenceConstruction'] as String?,
     );
 
@@ -74,7 +74,7 @@ Map<String, dynamic> _$CPVDetailsToJson(CPVDetails instance) =>
       'fiRemarks': instance.fiRemarks,
       'personMet': instance.personMet,
       'relation': instance.relation,
-      'residentLocationAccessibility': instance.residentLocationAccessibility,
+      'residenceLocationAccessibility': instance.residenceLocationAccessibility,
       'residenceConstruction': instance.residenceConstruction,
     };
 
