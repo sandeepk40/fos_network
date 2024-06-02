@@ -44,6 +44,7 @@ class _CpvApi implements CpvApi {
 
   @override
   Future<LeadPrimaryStages> getCpvForm({
+    required String applicationId,
     required String cpvId,
     required bool isCpvFeatureEnabled,
   }) async {
@@ -61,7 +62,7 @@ class _CpvApi implements CpvApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/sdui/cpv/${cpvId}',
+              'fos/api/v1/sdui/application/${applicationId}/cpv/${cpvId}',
               queryParameters: queryParameters,
               data: _data,
             )
