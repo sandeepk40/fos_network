@@ -93,6 +93,12 @@ class CPVDetails {
 
   @JsonKey(name: "residenceConstruction")
   final String? residenceConstruction;
+
+  @JsonKey(name: "premisesAllowed")
+  final bool? premisesAllowed;
+
+  @JsonKey(name: "workLocationAccessibility")
+  final String? workLocationAccessibility;
   CPVDetails({
     this.cpvId,
     this.name,
@@ -119,6 +125,8 @@ class CPVDetails {
     this.relation,
     this.residenceLocationAccessibility,
     this.residenceConstruction,
+    this.premisesAllowed,
+    this.workLocationAccessibility
   });
 
   factory CPVDetails.fromJson(Map<String, dynamic> json) =>
