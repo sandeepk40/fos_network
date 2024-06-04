@@ -14,6 +14,7 @@ PostLatLongRequest _$PostLatLongRequestFromJson(Map<String, dynamic> json) =>
       eventTime: json['eventTime'] as String,
       offlinePeriod: json['offlinePeriod'] as int,
       offlineUsageLockDays: json['offlineUsageLockDays'] as int,
+      isOffline: json['isOffline'] as bool?,
     );
 
 Map<String, dynamic> _$PostLatLongRequestToJson(PostLatLongRequest instance) =>
@@ -24,4 +25,5 @@ Map<String, dynamic> _$PostLatLongRequestToJson(PostLatLongRequest instance) =>
       'eventTime': instance.eventTime,
       'offlinePeriod': instance.offlinePeriod,
       'offlineUsageLockDays': instance.offlineUsageLockDays,
+      'isOffline': instance.isOffline,
     };
