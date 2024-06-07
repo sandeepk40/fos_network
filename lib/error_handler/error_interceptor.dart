@@ -67,7 +67,7 @@ class ErrorInterceptor extends Interceptor {
             level: FOSLogLevel.error,
             module: "Error Interceptor - Decryption Failure Started",
             message:
-                "\nCorrelation Id: ${err.requestOptions.extra[CORRELATION_ID]}\nAES: ${aesKey.toString()}\nCatch error: ${e.toString()}\nUrl: ${err.requestOptions.uri.toString()}\nENCRYPTED RESPONSE BODY: ${(err.response?.data is Map) ? (err.response?.data?["responseEncryptedData"]) : err.response?.data.toString()}\nENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}\nUNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
+                "\nCorrelation Id: ${err.requestOptions.extra[CORRELATION_ID]}\nAES: ${aesKey.toString()}\nCatch error: ${e.toString()}\nUrl: ${err.requestOptions.uri.toString()}\nENCRYPTED RESPONSE BODY: ${(err.response?.data is Map) ? (err.response?.data?["responseEncryptedData"]) : err.response?.data}\nENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}\nUNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
 
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
