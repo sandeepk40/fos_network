@@ -795,6 +795,7 @@ class OfferData {
     required this.instalment,
     required this.isSelected,
     this.processingFee,
+    this.agreementValue,
     this.documentationCharges,
     this.serviceCharge,
     this.stampDutyFee,
