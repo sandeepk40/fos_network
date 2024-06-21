@@ -263,3 +263,89 @@ class Exposure {
 
   Map<String, dynamic> toJson() => _$ExposureToJson(this);
 }
+
+@JsonSerializable()
+class DedupeDetailRespData {
+  @JsonKey(name: "applicationId")
+  final String? applicationId;
+  @JsonKey(name: "applicationStatus")
+  final String? applicationStatus;
+  @JsonKey(name: "applicationStage")
+  final String? applicationStage;
+  @JsonKey(name: "customerStatusResponse")
+  List<CustomerStatusResponse>? customerStatusResponse;
+
+  DedupeDetailRespData(
+    this.applicationId,
+    this.applicationStatus,
+    this.applicationStage,
+    this.customerStatusResponse,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DedupeDetailRespData &&
+          runtimeType == other.runtimeType &&
+          applicationId == other.applicationId &&
+          applicationStatus == other.applicationStatus &&
+          applicationStage == other.applicationStage &&
+          customerStatusResponse == other.customerStatusResponse;
+
+  @override
+  int get hashCode =>
+      applicationId.hashCode ^
+      applicationStatus.hashCode ^
+      applicationStage.hashCode ^
+      customerStatusResponse.hashCode;
+
+  factory DedupeDetailRespData.fromJson(Map<String, dynamic> json) =>
+      _$DedupeDetailRespDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DedupeDetailRespDataToJson(this);
+}
+
+@JsonSerializable()
+class CustomerStatusResponse {
+  @JsonKey(name: "leadId")
+  final String? leadId;
+
+  @JsonKey(name: "applicantId")
+  final String? applicantId;
+
+  @JsonKey(name: "customerId")
+  final String? customerId;
+
+  @JsonKey(name: "customerStatus")
+  final String? customerStatus;
+
+  @JsonKey(name: "customerType")
+  final String? customerType;
+
+  CustomerStatusResponse(this.leadId, this.applicantId, this.customerId,
+      this.customerStatus, this.customerType);
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CustomerStatusResponse &&
+          runtimeType == other.runtimeType &&
+          leadId == other.leadId &&
+          applicantId == other.applicantId &&
+          customerId == other.customerId &&
+          customerStatus == other.customerStatus &&
+          customerType == other.customerType;
+
+  @override
+  int get hashCode =>
+      leadId.hashCode ^
+      applicantId.hashCode ^
+      customerId.hashCode ^
+      customerStatus.hashCode ^
+      customerType.hashCode;
+
+  factory CustomerStatusResponse.fromJson(Map<String, dynamic> json) =>
+      _$CustomerStatusResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerStatusResponseToJson(this);
+}
