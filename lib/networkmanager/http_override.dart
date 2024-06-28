@@ -10,11 +10,11 @@ class MyHttpOverrides extends HttpOverrides {
 
   @override
   HttpClient createHttpClient(SecurityContext? context) {
-    return super.createHttpClient(context)
-      ..findProxy = (uri) {
-        return "PROXY 192.168.207.170:8088;";
-      }
-      ..badCertificateCallback =
-          (X509Certificate cert, String host, int port) => true;
+    final String sslPublicKey =
+        configManager.getStringConfig(key: ConfigKeys.sslPublicKey);
+    List<int> utf8CodeUnits = sslPublicKey.codeUnits;
+    Uint8List certBytes = Uint8List.fromList(utf8CodeUnits);
+    context?.setTrustedCertificatesBytes(certBytes);
+    return super.createHttpClient(context);
   }
 }
