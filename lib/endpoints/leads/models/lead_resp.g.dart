@@ -484,7 +484,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       instalment: (json['instalment'] as num).toDouble(),
       isSelected: json['isSelected'] as bool?,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
-      agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
@@ -516,6 +515,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
     )
+      ..agreementValue = (json['agreementValue'] as num?)?.toDouble()
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
           ? null
