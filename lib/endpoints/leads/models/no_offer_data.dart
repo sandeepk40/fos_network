@@ -35,8 +35,16 @@ class NoOfferDocument {
   @JsonKey(name: "isMandatory")
   bool? isMandatory;
 
+  @JsonKey(name: "name")
+  String? name;
+
+  @JsonKey(name: "customerId")
+  String? customerId;
+
+  @JsonKey(name: "customerType")
+  String? customerType;
   NoOfferDocument(
-      this.refId, this.docName, this.period, this.status, this.isMandatory);
+      this.refId, this.docName, this.period, this.status, this.isMandatory,this.name,this.customerId,this.customerType);
 
   Map<String, dynamic> toJson() => _$NoOfferDocumentToJson(this);
 

@@ -27,6 +27,9 @@ NoOfferDocument _$NoOfferDocumentFromJson(Map<String, dynamic> json) =>
       json['period'] as String?,
       json['status'] as String?,
       json['isMandatory'] as bool?,
+      json['name'] as String?,
+      json['customerId'] as String?,
+      json['customerType'] as String?,
     );
 
 Map<String, dynamic> _$NoOfferDocumentToJson(NoOfferDocument instance) =>
@@ -36,4 +39,7 @@ Map<String, dynamic> _$NoOfferDocumentToJson(NoOfferDocument instance) =>
       'period': instance.period,
       'status': instance.status,
       'isMandatory': instance.isMandatory,
+      'name': instance.name,
+      'customerId': instance.customerId,
+      'customerType': instance.customerType,
     };
