@@ -42,7 +42,7 @@ class ApigeeAuthStorageImpl implements ApigeeAuthStorage {
         await _secureStorage.getItem(key: refreshTokenExpiryInMsKey);
 
     /// when secure storage doesn't have token
-    if (accessToken == null || refreshToken == null) {
+    if ((accessToken == null || refreshToken == null) || (accessTokenExpiryInMs == null || refreshTokenExpiryInMs == null)) {
       return ApigeeAuthModel.noTokenInSecureStorage();
     }
 
