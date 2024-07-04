@@ -42,7 +42,7 @@ class Success<T> extends Result<T> {
 
 enum APIStatus { success, failure }
 
-APIStatus checkResponseStatus(String status) {
+APIStatus checkResponseStatus(String? status) {
   if (status == "success") {
     return APIStatus.success;
   }

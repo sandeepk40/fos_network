@@ -7,7 +7,7 @@ part of 'logout_resp.dart';
 // **************************************************************************
 
 LogoutResp _$LogoutRespFromJson(Map<String, dynamic> json) => LogoutResp(
-      status: json['status'] as String,
+      status: json['status'] as String?,
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
