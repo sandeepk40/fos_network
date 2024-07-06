@@ -4,13 +4,13 @@ part "no_offer_data.g.dart";
 
 @JsonSerializable()
 class NoOfferData {
-  @JsonKey(name: "maxAvailAmount")
-  String? maxAvailAmount;
+  @JsonKey(name: "uniqueId")
+  String? uniqueId;
 
-  @JsonKey(name: "noOfferDocList")
-  List<NoOfferDocument> noOfferDocList = [];
+  @JsonKey(name: "personaDocuments")
+  List<PersonaDocuments> personaDocList = [];
 
-  NoOfferData({this.maxAvailAmount, this.noOfferDocList = const []});
+  NoOfferData({this.uniqueId, this.personaDocList = const []});
 
   Map<String, dynamic> toJson() => _$NoOfferDataToJson(this);
 
@@ -18,6 +18,35 @@ class NoOfferData {
       _$NoOfferDataFromJson(json);
 }
 
+@JsonSerializable()
+class PersonaDocuments{
+  @JsonKey(name:"uniqueId")
+  String? uniqueId;
+
+  @JsonKey(name:"maxAvailAmount")
+  String? maxAvailAmount;
+
+  @JsonKey(name:"name")
+  String? name;
+
+  @JsonKey(name:"customerType")
+  String? customerType;
+
+  @JsonKey(name:"customerId")
+  String? customerId;
+
+  @JsonKey(name: "noOfferDocList")
+  List<NoOfferDocument> noOfferDocList = [];
+
+  PersonaDocuments({
+      this.uniqueId, this.maxAvailAmount, this.name, this.customerType, this.customerId,this.noOfferDocList = const []});
+
+  Map<String, dynamic> toJson() => _$PersonaDocumentsToJson(this);
+
+  factory PersonaDocuments.fromJson(Map<String, dynamic> json) =>
+      _$PersonaDocumentsFromJson(json);
+
+}
 @JsonSerializable()
 class NoOfferDocument {
   @JsonKey(name: "refId")
@@ -35,16 +64,8 @@ class NoOfferDocument {
   @JsonKey(name: "isMandatory")
   bool? isMandatory;
 
-  @JsonKey(name: "name")
-  String? name;
-
-  @JsonKey(name: "customerId")
-  String? customerId;
-
-  @JsonKey(name: "customerType")
-  String? customerType;
   NoOfferDocument(
-      this.refId, this.docName, this.period, this.status, this.isMandatory,this.name,this.customerId,this.customerType);
+      this.refId, this.docName, this.period, this.status, this.isMandatory);
 
   Map<String, dynamic> toJson() => _$NoOfferDocumentToJson(this);
 
