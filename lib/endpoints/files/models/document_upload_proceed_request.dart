@@ -74,7 +74,7 @@ class DeferredDocumentsRequest {
   late String approval;
 
   @JsonKey(name: "countOfPdcsUploaded")
-  late String? countOfPdcUploaded;
+  late int? countOfPdcUploaded;
 
   DeferredDocumentsRequest(
       {required this.deferralTillDate,
