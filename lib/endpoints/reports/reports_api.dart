@@ -27,6 +27,10 @@ abstract class ReportsApi {
   Future<ReportsResp> fetchReports(
       {@Query("applicationId") required String applicationId});
 
+  @GET("fos/api/v2/reports")
+  Future<ReportsResp> fetchReportsV2(
+      {@Query("applicationId") required String applicationId});
+
   @GET("{path}")
   Future<BureauReportResponse> fetchBureauReport(
       {@Path("path") required String path});
