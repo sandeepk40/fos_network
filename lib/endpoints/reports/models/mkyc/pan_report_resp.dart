@@ -2,13 +2,10 @@ import "package:json_annotation/json_annotation.dart";
 
 import "../../../common/error_response.dart";
 
-
 part "pan_report_resp.g.dart";
 
-
 @JsonSerializable()
-class PANReportResp  {
-
+class PANReportResp {
   @JsonKey(name: "status")
   final String status;
 
@@ -24,7 +21,6 @@ class PANReportResp  {
     return _$PANReportRespFromJson(json);
   }
 }
-
 
 @JsonSerializable()
 class PANReportData {
@@ -52,8 +48,8 @@ class PANReportData {
   @JsonKey(name: "panRemarks")
   final String? panRemarks;
 
-  PANReportData({
-      this.panNumber,
+  PANReportData(
+      {this.panNumber,
       this.panStatus,
       this.nameMatchingStatus,
       this.dobMatchingStatus,
@@ -62,11 +58,8 @@ class PANReportData {
       this.panDobEntered,
       this.panRemarks});
 
-
   factory PANReportData.fromJson(Map<String, dynamic> json) =>
       _$PANReportDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PANReportDataToJson(this);
-
-
 }

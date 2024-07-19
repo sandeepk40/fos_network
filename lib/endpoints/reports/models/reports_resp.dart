@@ -2,18 +2,16 @@ import "package:json_annotation/json_annotation.dart";
 
 part "reports_resp.g.dart";
 
-
 @JsonSerializable()
 class ReportsResp {
   ReportsResp({
     required this.status,
     required this.data,
   });
-  @JsonKey(name:"status")
+  @JsonKey(name: "status")
   final String status;
 
-
-  @JsonKey(name:"data")
+  @JsonKey(name: "data")
   final List<IndividualEntityReport>? data;
 
   ReportsResp copyWith({
@@ -21,13 +19,13 @@ class ReportsResp {
     List<IndividualEntityReport>? data,
   }) {
     return ReportsResp(
-      status: status ,
-      data: data ,
+      status: status,
+      data: data,
     );
   }
 
-  factory ReportsResp.fromJson(Map<String, dynamic> json) => _$ReportsRespFromJson(json);
-
+  factory ReportsResp.fromJson(Map<String, dynamic> json) =>
+      _$ReportsRespFromJson(json);
 }
 
 @JsonSerializable()
@@ -47,7 +45,6 @@ class IndividualEntityReport {
   final List<ReportData>? reports;
   static const String reportsKey = "reports";
 
-
   IndividualEntityReport copyWith({
     String? name,
     String? customerId,
@@ -60,8 +57,8 @@ class IndividualEntityReport {
     );
   }
 
-  factory IndividualEntityReport.fromJson(Map<String, dynamic> json) => _$IndividualEntityReportFromJson(json);
-
+  factory IndividualEntityReport.fromJson(Map<String, dynamic> json) =>
+      _$IndividualEntityReportFromJson(json);
 }
 
 @JsonSerializable()
@@ -89,7 +86,6 @@ class ReportData {
   final String? url;
   static const String urlKey = "url";
 
-
   ReportData copyWith({
     String? reportType,
     String? title,
@@ -106,6 +102,6 @@ class ReportData {
     );
   }
 
-  factory ReportData.fromJson(Map<String, dynamic> json) => _$ReportDataFromJson(json);
-
+  factory ReportData.fromJson(Map<String, dynamic> json) =>
+      _$ReportDataFromJson(json);
 }
