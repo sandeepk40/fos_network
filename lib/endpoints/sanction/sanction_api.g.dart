@@ -504,6 +504,30 @@ class _SanctionApi implements SanctionApi {
     return value;
   }
 
+  @override
+  Future<SanctionIsDefferalPresentResp> isDefferalPresent(
+      {required String leadId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'leadId': leadId};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<SanctionIsDefferalPresentResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'backoffice/api/v1/isDeferralPresent',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = SanctionIsDefferalPresentResp.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
