@@ -62,7 +62,5 @@ abstract class ReportsApi {
       {@Path("path") required String path});
 
   @GET("{path}")
-  Future<PANReportResp> fetchPANReport(
-      {@Path("path") required String path});
-
+  Future<PANReportResp> fetchPANReport({@Path("path") required String path});
 }
