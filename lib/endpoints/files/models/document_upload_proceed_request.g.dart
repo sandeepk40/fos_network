@@ -60,7 +60,7 @@ DeferredDocumentsRequest _$DeferredDocumentsRequestFromJson(
       reason: json['reason'] as String,
       comments: json['comments'] as String,
       approval: json['approval'] as String,
-      countOfPdcUploaded: json['countOfPdcsUploaded'] as String?,
+      countOfPdcUploaded: json['countOfPdcsUploaded'] as int?,
     );
 
 Map<String, dynamic> _$DeferredDocumentsRequestToJson(
