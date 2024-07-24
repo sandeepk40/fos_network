@@ -1064,11 +1064,19 @@ class LeadTabs {
   @JsonKey(name: "jsonKey")
   final String jsonKey;
 
+  @JsonKey(name: "applicantId")
+  final String? applicantId;
+
+  @JsonKey(name: "customerId")
+  final String? customerId;
+
   @JsonKey(name: "tabFields")
   late List<LeadTabFields> tabFields;
 
   LeadTabs(
-      {required this.title,
+      {this.applicantId,
+      this.customerId,
+      required this.title,
       required this.isEditable,
       required this.jsonKey,
       this.tabFields = const []});
