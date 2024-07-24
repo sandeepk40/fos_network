@@ -19,34 +19,39 @@ class NoOfferData {
 }
 
 @JsonSerializable()
-class PersonaDocuments{
-  @JsonKey(name:"uniqueId")
+class PersonaDocuments {
+  @JsonKey(name: "uniqueId")
   String? uniqueId;
 
-  @JsonKey(name:"maxAvailAmount")
+  @JsonKey(name: "maxAvailAmount")
   String? maxAvailAmount;
 
-  @JsonKey(name:"name")
+  @JsonKey(name: "name")
   String? name;
 
-  @JsonKey(name:"customerType")
+  @JsonKey(name: "customerType")
   String? customerType;
 
-  @JsonKey(name:"customerId")
+  @JsonKey(name: "customerId")
   String? customerId;
 
   @JsonKey(name: "noOfferDocList")
   List<NoOfferDocument> noOfferDocList = [];
 
-  PersonaDocuments({
-      this.uniqueId, this.maxAvailAmount, this.name, this.customerType, this.customerId,this.noOfferDocList = const []});
+  PersonaDocuments(
+      {this.uniqueId,
+      this.maxAvailAmount,
+      this.name,
+      this.customerType,
+      this.customerId,
+      this.noOfferDocList = const []});
 
   Map<String, dynamic> toJson() => _$PersonaDocumentsToJson(this);
 
   factory PersonaDocuments.fromJson(Map<String, dynamic> json) =>
       _$PersonaDocumentsFromJson(json);
-
 }
+
 @JsonSerializable()
 class NoOfferDocument {
   @JsonKey(name: "refId")

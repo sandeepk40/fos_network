@@ -7,7 +7,7 @@ part "logout_resp.g.dart";
 @JsonSerializable()
 class LogoutResp {
   @JsonKey(name: "status")
-  late String status;
+  late String? status;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
