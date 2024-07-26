@@ -111,3 +111,44 @@ Map<String, dynamic> _$ExposureToJson(Exposure instance) => <String, dynamic>{
       'tenure': instance.tenure,
       'contractNumber': instance.contractNumber,
     };
+
+DedupeDetailRespData _$DedupeDetailRespDataFromJson(
+        Map<String, dynamic> json) =>
+    DedupeDetailRespData(
+      json['applicationId'] as String?,
+      json['applicationStatus'] as String?,
+      json['applicationStage'] as String?,
+      (json['customerStatusResponse'] as List<dynamic>?)
+          ?.map(
+              (e) => CustomerStatusResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$DedupeDetailRespDataToJson(
+        DedupeDetailRespData instance) =>
+    <String, dynamic>{
+      'applicationId': instance.applicationId,
+      'applicationStatus': instance.applicationStatus,
+      'applicationStage': instance.applicationStage,
+      'customerStatusResponse': instance.customerStatusResponse,
+    };
+
+CustomerStatusResponse _$CustomerStatusResponseFromJson(
+        Map<String, dynamic> json) =>
+    CustomerStatusResponse(
+      json['leadId'] as String?,
+      json['applicantId'] as String?,
+      json['customerId'] as String?,
+      json['customerStatus'] as String?,
+      json['customerType'] as String?,
+    );
+
+Map<String, dynamic> _$CustomerStatusResponseToJson(
+        CustomerStatusResponse instance) =>
+    <String, dynamic>{
+      'leadId': instance.leadId,
+      'applicantId': instance.applicantId,
+      'customerId': instance.customerId,
+      'customerStatus': instance.customerStatus,
+      'customerType': instance.customerType,
+    };

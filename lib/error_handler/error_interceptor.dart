@@ -67,7 +67,7 @@ class ErrorInterceptor extends Interceptor {
             level: FOSLogLevel.error,
             module: "Error Interceptor - Decryption Failure Started",
             message:
-                "\nCorrelation Id: ${err.requestOptions.extra[CORRELATION_ID]}\nAES: ${aesKey.toString()}\nCatch error: ${e.toString()}\nUrl: ${err.requestOptions.uri.toString()}\nENCRYPTED RESPONSE BODY: ${err.response?.data?["responseEncryptedData"]}\nENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}\nUNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
+                "\nCorrelation Id: ${err.requestOptions.extra[CORRELATION_ID]}\nAES: ${aesKey.toString()}\nCatch error: ${e.toString()}\nUrl: ${err.requestOptions.uri.toString()}\nENCRYPTED RESPONSE BODY: ${(err.response?.data is Map) ? (err.response?.data?["responseEncryptedData"]) : err.response?.data}\nENCRYPTED REQUEST BODY: ${err.requestOptions.data?["requestEncryptedData"]}\nUNENCRYPTED REQUEST BODY: ${err.requestOptions.extra[unencryptedPayload]}");
 
         analytics
             .logEvent(name: "NETWORK_ERROR_DECRYPTION_FAILED", parameters: {
@@ -103,7 +103,7 @@ class ErrorInterceptor extends Interceptor {
         requestOptions: RequestOptions(),
         data: ErrorInterceptorConstants.kInterceptorError,
       ));
-    } else if ((response.data as Map).isEmpty) {
+    } else if (response.data is Map && (response.data as Map).isEmpty) {
       handler.resolve(Response(
         requestOptions: RequestOptions(),
         data: ErrorInterceptorConstants.kInterceptorError,

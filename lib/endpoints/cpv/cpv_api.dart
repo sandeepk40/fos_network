@@ -2,6 +2,7 @@ import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../files/models/document_checklist_response.dart";
+import "../files/models/location_fetch_reponse.dart";
 import "../leads/models/lead_resp.dart";
 import "models/cpv_wavier_resp.dart";
 import "models/submit_cpv_resp.dart";
@@ -16,8 +17,9 @@ abstract class CpvApi {
   Future<CpvWavierResponse> getCpcWavierStatus(
       {@Path("applicationId") String? applicationId});
 
-  @GET("fos/api/v1/sdui/cpv/{cpvId}")
+  @GET("fos/api/v1/sdui/application/{applicationId}/cpv/{cpvId}")
   Future<LeadPrimaryStages> getCpvForm({
+    @Path("applicationId") required String applicationId,
     @Path("cpvId") required String cpvId,
     @Query("cpvReferenceEnabled") required bool isCpvFeatureEnabled,
   });
@@ -35,5 +37,11 @@ abstract class CpvApi {
     @Path("cpvId") required String cpvId,
     @Path("status") required String status,
     @Body() required Map<String, dynamic> body,
+  });
+
+  @POST("customer/api/v1/cpv/{cpvId}/distance")
+  Future<FetchLocationDistanceResponse> fetchLocationDistance({
+    @Path("cpvId") required String cpvId,
+    @Body() required Map<String, dynamic> addressDetailsMap
   });
 }

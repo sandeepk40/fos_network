@@ -22,13 +22,17 @@ class PostLatLongRequest {
   @JsonKey(name: "offlineUsageLockDays")
   late int offlineUsageLockDays;
 
+  @JsonKey(name: "isOffline")
+  late bool? isOffline;
+
   PostLatLongRequest(
       {required this.lat,
       required this.long,
       required this.eventType,
       required this.eventTime,
       required this.offlinePeriod,
-      required this.offlineUsageLockDays});
+      required this.offlineUsageLockDays,
+      this.isOffline});
 
   factory PostLatLongRequest.fromJson(Map<String, dynamic> json) =>
       _$PostLatLongRequestFromJson(json);

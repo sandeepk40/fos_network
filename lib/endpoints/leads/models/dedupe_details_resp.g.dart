@@ -45,3 +45,22 @@ Map<String, dynamic> _$DedupeDetailsRespV1ToJson(
       'data': instance.data,
       'errorResponse': instance.errorResponse,
     };
+
+DedupeDetailsResp _$DedupeDetailsRespFromJson(Map<String, dynamic> json) =>
+    DedupeDetailsResp(
+      data: json['data'] == null
+          ? null
+          : DedupeDetailRespData.fromJson(json['data'] as Map<String, dynamic>),
+      status: json['status'] as String,
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$DedupeDetailsRespToJson(DedupeDetailsResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.data,
+      'errorResponse': instance.errorResponse,
+    };

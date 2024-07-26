@@ -42,3 +42,22 @@ class DedupeDetailsRespV1 {
 
   Map<String, dynamic> toJson() => _$DedupeDetailsRespV1ToJson(this);
 }
+
+@JsonSerializable()
+class DedupeDetailsResp {
+  @JsonKey(name: "status")
+  final String status;
+
+  @JsonKey(name: "data")
+  final DedupeDetailRespData? data;
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+  DedupeDetailsResp({this.data, required this.status, this.errorResponse});
+
+  factory DedupeDetailsResp.fromJson(Map<String, dynamic> json) =>
+      _$DedupeDetailsRespFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DedupeDetailsRespToJson(this);
+}

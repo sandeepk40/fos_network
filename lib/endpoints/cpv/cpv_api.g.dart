@@ -44,6 +44,7 @@ class _CpvApi implements CpvApi {
 
   @override
   Future<LeadPrimaryStages> getCpvForm({
+    required String applicationId,
     required String cpvId,
     required bool isCpvFeatureEnabled,
   }) async {
@@ -61,7 +62,7 @@ class _CpvApi implements CpvApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/sdui/cpv/${cpvId}',
+              'fos/api/v1/sdui/application/${applicationId}/cpv/${cpvId}',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -122,6 +123,33 @@ class _CpvApi implements CpvApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = SubmitCpvResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<FetchLocationDistanceResponse> fetchLocationDistance({
+    required String cpvId,
+    required Map<String, dynamic> addressDetailsMap,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(addressDetailsMap);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<FetchLocationDistanceResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'customer/api/v1/cpv/${cpvId}/distance',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = FetchLocationDistanceResponse.fromJson(_result.data!);
     return value;
   }
 
