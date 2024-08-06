@@ -25,10 +25,10 @@ class MandateResp {
 
 @JsonSerializable()
 class DataResponse {
-  @JsonKey(name: "message")
-  final String message;
+  @JsonKey(name: "messages")
+  final List<String> messages;
 
-  DataResponse({required this.message});
+  DataResponse({required this.messages});
 
   factory DataResponse.fromJson(Map<String, dynamic> json) =>
       _$DataResponseFromJson(json);

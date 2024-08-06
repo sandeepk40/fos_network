@@ -25,10 +25,11 @@ Map<String, dynamic> _$MandateRespToJson(MandateResp instance) =>
     };
 
 DataResponse _$DataResponseFromJson(Map<String, dynamic> json) => DataResponse(
-      message: json['message'] as String,
+      messages:
+          (json['messages'] as List<dynamic>).map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$DataResponseToJson(DataResponse instance) =>
     <String, dynamic>{
-      'message': instance.message,
+      'messages': instance.messages,
     };
