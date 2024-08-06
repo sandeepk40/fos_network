@@ -33,7 +33,7 @@ class CPCRemarksResp {
 @JsonSerializable()
 class CPCResponseData {
   @JsonKey(name: "cpcRemarks")
-  late CPCRemarks cpcRemarks;
+  final List<CPCRemarks> cpcRemarks;
 
   @JsonKey(name: "date")
   late String date;
@@ -48,13 +48,39 @@ class CPCResponseData {
 
 @JsonSerializable()
 class CPCRemarks {
+  @JsonKey(name: "customerId")
+  final String customerId;
+
+  @JsonKey(name: "firstName")
+  final String? firstName;
+
+  @JsonKey(name: "lastName")
+  final String? lastName;
+
+  @JsonKey(name: "middleName")
+  final String? middleName;
+
+  @JsonKey(name: "customerType")
+  final String? customerType;
+
+  @JsonKey(name: "count")
+  final int? count;
+
   @JsonKey(name: "postSanction")
   late Map<String, List<String?>> postSanction;
 
   @JsonKey(name: "dedupe")
   late List<String> dedupe;
 
-  CPCRemarks({required this.postSanction, required this.dedupe});
+  CPCRemarks(
+      {required this.postSanction,
+      required this.dedupe,
+      required this.customerId,
+      this.count,
+      this.customerType,
+      this.firstName,
+      this.lastName,
+      this.middleName});
 
   factory CPCRemarks.fromJson(Map<String, dynamic> json) =>
       _$CPCRemarksFromJson(json);
