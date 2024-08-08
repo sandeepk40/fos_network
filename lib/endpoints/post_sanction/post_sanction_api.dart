@@ -4,6 +4,9 @@ import "package:retrofit/retrofit.dart";
 import "../common/document_get_resq.dart";
 import "models/account_verification_request.dart";
 import "models/account_verification_response.dart";
+import "models/check_deviation_for_repayment_response.dart";
+import "models/deviation_for_cash_request.dart";
+import "models/deviation_for_cash_response.dart";
 import "models/disbursement_basic_resp.dart";
 import "models/mandate_proceed_req.dart";
 import "models/mandate_resp.dart";
@@ -69,4 +72,15 @@ abstract class PostSanctionAPI {
     @Path("path") required String path,
     @Body() required AccountVerificationRequest accountVerificationRequest,
   });
+
+  @GET("backoffice/api/v2/checkDeviationForRepayment")
+  Future<CheckDeviationForRepaymentResponse> checkDeviationForRepayment(
+      {@Query("repaymentMode")required String repaymentMode});
+
+  @POST("/api/v1/offers/{offerId}/beRaisedDeviations")
+  Future<DeviationForCashResponse> raisedDeviation({
+    @Path("offerId") required String offerId,
+    @Body() required DeviationForCashRequest deviationForCashRequest,
+  });
+
 }
