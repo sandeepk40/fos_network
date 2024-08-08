@@ -25,7 +25,6 @@ class MandateResp {
 
 @JsonSerializable()
 class DataResponse {
-  @JsonKey(name: "message")
   final String message;
   @JsonKey(name: "message")
 
