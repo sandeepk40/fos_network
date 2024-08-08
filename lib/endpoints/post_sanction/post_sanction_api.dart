@@ -75,12 +75,11 @@ abstract class PostSanctionAPI {
 
   @GET("backoffice/api/v2/checkDeviationForRepayment")
   Future<CheckDeviationForRepaymentResponse> checkDeviationForRepayment(
-      {@Query("repaymentMode")required String repaymentMode});
+      {@Query("repaymentMode") required String repaymentMode});
 
   @POST("/api/v1/offers/{offerId}/beRaisedDeviations")
-  Future<DeviationForCashResponse> raisedDeviation({
+  Future<DeviationForCashResponse> raiseDeviation({
     @Path("offerId") required String offerId,
     @Body() required DeviationForCashRequest deviationForCashRequest,
   });
-
 }

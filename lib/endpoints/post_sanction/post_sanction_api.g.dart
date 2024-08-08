@@ -347,7 +347,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<DeviationForCashResponse> raisedDeviation({
+  Future<DeviationForCashResponse> raiseDeviation({
     required String offerId,
     required DeviationForCashRequest deviationForCashRequest,
   }) async {
