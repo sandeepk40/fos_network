@@ -6,25 +6,18 @@ part "vahan_verify_req.g.dart";
 class VahanVerifyReq {
   @JsonKey(name: "data")
   late VahanRCNOReq data;
-  @JsonKey(name: "task_id")
-  late String taskId;
-  @JsonKey(name: "group_id")
-  late String groupId;
+
   VahanVerifyReq({
     required this.data,
-    required this.taskId,
-    required this.groupId,
   });
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
           other is VahanVerifyReq &&
               runtimeType == other.runtimeType &&
-              data == other.data &&
-              taskId == other.taskId &&
-              groupId == other.groupId;
+              data == other.data;
   @override
-  int get hashCode => data.hashCode ^ taskId.hashCode ^ groupId.hashCode;
+  int get hashCode => data.hashCode ;
 
   factory VahanVerifyReq.fromJson(Map<String, dynamic> json) =>
       _$VahanVerifyReqFromJson(json);

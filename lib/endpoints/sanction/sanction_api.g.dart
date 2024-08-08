@@ -113,7 +113,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              'loan/api/v1/applications/verify-asset',
+              'fos/api/v1/asset/verify-asset',
               queryParameters: queryParameters,
               data: _data,
             )

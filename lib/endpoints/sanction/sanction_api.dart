@@ -53,7 +53,7 @@ abstract class SanctionApi {
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
-  @POST("loan/api/v1/applications/verify-asset")
+  @POST("fos/api/v1/asset/verify-asset")
   Future<VahanVerifyRes> vahanVerification(
     @Body() VahanVerifyReq vahanVerifyReq,
   );
