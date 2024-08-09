@@ -856,8 +856,13 @@ class CpvPersona {
   @JsonKey(name: "verified")
   final bool verified;
 
+  @JsonKey(name: "verifiedOneAddress")
+  final bool verifiedOneAddress;
   CpvPersona(
-      {required this.name, required this.customerId, required this.verified});
+      {required this.name,
+      required this.customerId,
+      required this.verified,
+      required this.verifiedOneAddress});
 
   factory CpvPersona.fromJson(Map<String, dynamic> json) =>
       _$CpvPersonaFromJson(json);
