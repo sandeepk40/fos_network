@@ -70,4 +70,5 @@ const _$AccountVerificationStateEnumMap = {
   AccountVerificationState.NAME_MATCH_SUCCESSFUL: 'NAME_MATCH_SUCCESSFUL',
   AccountVerificationState.NAME_MISMATCH: 'NAME_MISMATCH',
   AccountVerificationState.NAME_MATCH_FAILED: 'NAME_MATCH_FAILED',
+  AccountVerificationState.KARZA_BANK_NOT_FOUND: 'KARZA_BANK_NOT_FOUND',
 };
