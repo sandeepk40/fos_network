@@ -575,7 +575,7 @@ CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       name: json['name'] as String,
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
-      verifiedOneAddress: json['verifiedOneAddress'] as bool,
+      verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool,
     );
 
 Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
@@ -583,7 +583,7 @@ Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
       'name': instance.name,
       'customerId': instance.customerId,
       'verified': instance.verified,
-      'verifiedOneAddress': instance.verifiedOneAddress,
+      'verifiedOneAddress': instance.verifiedAtleastOneAddress,
     };
 
 CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>
