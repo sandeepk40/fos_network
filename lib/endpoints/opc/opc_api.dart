@@ -1,0 +1,21 @@
+import "package:dio/dio.dart";
+import "package:retrofit/http.dart";
+
+import "models/get_opc_content_resp.dart";
+import "models/opc_submit_req.dart";
+import "models/opc_submit_resp.dart";
+
+part "opc_api.g.dart";
+
+@RestApi()
+abstract class OPCApi {
+  factory OPCApi(Dio dio) = _OPCApi;
+
+  @GET("users/submitconsent")
+  Future<OPCSubmitResp> opcSubmitConsent({
+    @Body() required OPCSubmitReq body,
+  });
+
+  @POST("users/consentcontent")
+  Future<GetOPCContentResp> getOPCConsentContent();
+}

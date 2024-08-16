@@ -3,36 +3,17 @@ import "package:json_annotation/json_annotation.dart";
 part "opc_submit_resp.g.dart";
 
 @JsonSerializable()
-class GetOPCContentResp {
+class OPCSubmitResp {
   @JsonKey(name: "status")
   late String status;
 
   @JsonKey(name: "data")
-  late OPCContentData data;
+  late String data;
 
-  GetOPCContentResp({required this.status, required this.data});
+  OPCSubmitResp({required this.status, required this.data});
 
-  factory GetOPCContentResp.fromJson(Map<String, dynamic> json) =>
-      _$GetOPCContentRespFromJson(json);
+  factory OPCSubmitResp.fromJson(Map<String, dynamic> json) =>
+      _$OPCSubmitRespFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetOPCContentRespToJson(this);
-}
-
-@JsonSerializable()
-class OPCContentData {
-  @JsonKey(name: "content")
-  late String content;
-
-  @JsonKey(name: "version")
-  late String version;
-
-
-  OPCContentData(
-      {required this.content,
-      required this.version});
-
-  factory OPCContentData.fromJson(Map<String, dynamic> json) =>
-      _$OPCContentDataFromJson(json);
-
-  Map<String, dynamic> toJson() => _$OPCContentDataToJson(this);
+  Map<String, dynamic> toJson() => _$OPCSubmitRespToJson(this);
 }
