@@ -13,7 +13,9 @@ GetOPCContentResp _$GetOPCContentRespFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      data: OPCContentData.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : OPCContentData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$GetOPCContentRespToJson(GetOPCContentResp instance) =>

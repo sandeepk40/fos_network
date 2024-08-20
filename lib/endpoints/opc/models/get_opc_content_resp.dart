@@ -10,13 +10,12 @@ class GetOPCContentResp {
   late String status;
 
   @JsonKey(name: "data")
-  late OPCContentData data;
+  late OPCContentData? data;
 
   @JsonKey(name: "errorResponse")
   final ErrorResponse? errorResponse;
 
-  GetOPCContentResp(
-      {required this.status, this.errorResponse, required this.data});
+  GetOPCContentResp({required this.status, this.errorResponse, this.data});
 
   factory GetOPCContentResp.fromJson(Map<String, dynamic> json) =>
       _$GetOPCContentRespFromJson(json);

@@ -10,7 +10,7 @@ class OPCSubmitResp {
   @JsonKey(name: "data")
   late String data;
 
-  OPCSubmitResp({required this.status, required this.data});
+  OPCSubmitResp({required this.status, this.data = ""});
 
   factory OPCSubmitResp.fromJson(Map<String, dynamic> json) =>
       _$OPCSubmitRespFromJson(json);
