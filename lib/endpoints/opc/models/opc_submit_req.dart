@@ -7,19 +7,19 @@ class OPCSubmitReq {
   @JsonKey(name: "userId")
   late String userId;
 
-    @JsonKey(name: "isConsentProvided")
-  late String isConsentProvided;
+  @JsonKey(name: "isConsentProvided")
+  late bool isConsentProvided;
 
-    @JsonKey(name: "latitude")
+  @JsonKey(name: "latitude")
   late String latitude;
 
-    @JsonKey(name: "longitude")
+  @JsonKey(name: "longitude")
   late String longitude;
 
-    @JsonKey(name: "sourceIpAddress")
+  @JsonKey(name: "sourceIpAddress")
   late String sourceIpAddress;
 
-    @JsonKey(name: "consentVersion")
+  @JsonKey(name: "consentVersion")
   late String consentVersion;
 
   OPCSubmitReq({

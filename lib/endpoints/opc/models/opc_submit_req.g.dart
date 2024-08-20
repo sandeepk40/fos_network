@@ -8,7 +8,7 @@ part of 'opc_submit_req.dart';
 
 OPCSubmitReq _$OPCSubmitReqFromJson(Map<String, dynamic> json) => OPCSubmitReq(
       userId: json['userId'] as String,
-      isConsentProvided: json['isConsentProvided'] as String,
+      isConsentProvided: json['isConsentProvided'] as bool,
       latitude: json['latitude'] as String,
       longitude: json['longitude'] as String,
       sourceIpAddress: json['sourceIpAddress'] as String,
