@@ -31,6 +31,27 @@ class OPCSubmitReq {
     required this.consentVersion,
   });
 
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is OPCSubmitReq &&
+          runtimeType == other.runtimeType &&
+          userId == other.userId &&
+          isConsentProvided == other.isConsentProvided &&
+          latitude == other.latitude &&
+          longitude == other.longitude &&
+          sourceIpAddress == other.sourceIpAddress &&
+          consentVersion == other.consentVersion;
+
+  @override
+  int get hashCode =>
+      userId.hashCode ^
+      isConsentProvided.hashCode ^
+      latitude.hashCode ^
+      longitude.hashCode ^
+      sourceIpAddress.hashCode ^
+      consentVersion.hashCode;
+
   factory OPCSubmitReq.fromJson(Map<String, dynamic> json) =>
       _$OPCSubmitReqFromJson(json);
 
