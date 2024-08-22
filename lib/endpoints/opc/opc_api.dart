@@ -11,11 +11,11 @@ part "opc_api.g.dart";
 abstract class OPCApi {
   factory OPCApi(Dio dio) = _OPCApi;
 
-  @GET("users/submitconsent")
+  @POST("users/submitconsent")
   Future<OPCSubmitResp> opcSubmitConsent({
     @Body() required OPCSubmitReq body,
   });
 
-  @POST("users/consentcontent")
+  @GET("users/consentcontent")
   Future<GetOPCContentResp> getOPCConsentContent();
 }
