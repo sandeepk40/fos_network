@@ -347,10 +347,8 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<DeviationForCashResponse> raiseDeviation({
-    required String offerId,
-    required DeviationForCashRequest deviationForCashRequest,
-  }) async {
+  Future<DeviationForCashResponse> raiseDeviation(
+      {required DeviationForCashRequest deviationForCashRequest}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -364,7 +362,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     )
             .compose(
               _dio.options,
-              'backoffice/api/v1/offers/${offerId}/beRaisedDeviations',
+              'backoffice/api/v1/beRaisedDeviations',
               queryParameters: queryParameters,
               data: _data,
             )
