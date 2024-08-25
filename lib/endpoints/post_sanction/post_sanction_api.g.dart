@@ -364,7 +364,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     )
             .compose(
               _dio.options,
-              '/api/v1/offers/${offerId}/beRaisedDeviations',
+              'backoffice/api/v1/offers/${offerId}/beRaisedDeviations',
               queryParameters: queryParameters,
               data: _data,
             )
