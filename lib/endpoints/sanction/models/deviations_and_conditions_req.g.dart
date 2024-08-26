@@ -26,14 +26,20 @@ Map<String, dynamic> _$DeviationsAndConditionsReqToJson(
 
 DeviationsReq _$DeviationsReqFromJson(Map<String, dynamic> json) =>
     DeviationsReq(
-      deviationCode: json['deviationCode'] as String,
+      deviationCode: (json['deviationCode'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
       remarks: json['remarks'] as String,
       docList:
           (json['docList'] as List<dynamic>).map((e) => e as String).toList(),
+      deviationPersona: json['deviationPersona'] as String,
+      customerId: json['customerId'] as String,
     );
 
 Map<String, dynamic> _$DeviationsReqToJson(DeviationsReq instance) =>
     <String, dynamic>{
+      'deviationPersona': instance.deviationPersona,
+      'customerId': instance.customerId,
       'deviationCode': instance.deviationCode,
       'remarks': instance.remarks,
       'docList': instance.docList,
