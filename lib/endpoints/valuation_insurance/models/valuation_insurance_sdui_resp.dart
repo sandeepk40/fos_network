@@ -10,23 +10,44 @@ class ValuationInsuranceSDUIResp {
   @JsonKey(name: "status")
   late String status;
 
-  @JsonKey(name: "fields")
-  late List<LeadFields> fields;
+  @JsonKey(name: "data")
+  ResponseData data;
 
   @JsonKey(name: "errorCode")
   late String errorCode;
 
   @JsonKey(name: "errorMessages")
-  ErrorResponse? errorResponse;
+  late ErrorResponse? errorResponse;
 
   ValuationInsuranceSDUIResp(
       {required this.status,
-      required this.fields,
       this.errorCode = "",
-      this.errorResponse});
+      this.errorResponse,
+      required this.data});
 
   factory ValuationInsuranceSDUIResp.fromJson(Map<String, dynamic> json) =>
       _$ValuationInsuranceSDUIRespFromJson(json);
 
   Map<String, dynamic> toJson() => _$ValuationInsuranceSDUIRespToJson(this);
 }
+
+@JsonSerializable()
+class ResponseData {
+  @JsonKey(name: "title")
+  late String? title;
+
+  @JsonKey(name: "jsonKey")
+  late String? jsonKey;
+
+  @JsonKey(name: "fields")
+  late List<LeadFields> fields;
+
+  ResponseData(
+      {required this.title, required this.jsonKey, required this.fields});
+
+  factory ResponseData.fromJson(Map<String, dynamic> json) =>
+      _$ResponseDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ResponseDataToJson(this);
+}
+

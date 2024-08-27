@@ -2,8 +2,8 @@ import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../files/models/document_checklist_response.dart";
-import "../leads/models/lead_resp.dart";
 import "models/submit_valuation_insurance_resp.dart";
+import "models/valuation_insurance_sdui_resp.dart";
 
 part "valuation_insurance_api.g.dart";
 
@@ -11,11 +11,13 @@ part "valuation_insurance_api.g.dart";
 abstract class ValuationInsuranceApi {
   factory ValuationInsuranceApi(Dio dio) = _ValuationInsuranceApi;
 
-  @GET("fos/api/v1/sdui/application/{applicationId}/leadId/{leadId}")
-  Future<List<LeadFields>> getValuationInsuranceForm({
-    @Path("applicationId") required String applicationId,
-    @Path("leadId") required String leadId,
-  });
+  @GET(
+      "fos/api/v1/sdui/valuation-insurance/{applicationId}/lead/{leadId}/userId/{userId}/dealerType/{dealerType}")
+  Future<ValuationInsuranceSDUIResp> getValuationInsuranceForm(
+      {@Path("applicationId") required String applicationId,
+      @Path("leadId") required String leadId,
+      @Path("userId") required String userId,
+      @Path("dealerType") required String dealerType});
 
   @GET(
       "document/api/v1/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
