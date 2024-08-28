@@ -5,6 +5,7 @@ import "../consent/models/get_document_from_url_resp.dart";
 import "model/kyc_accept_resp.dart";
 import "model/kyc_loan_application_req.dart";
 import "model/kyc_resp.dart";
+import "model/kyc_verification_response.dart";
 import "model/kyc_verify_req.dart";
 import "model/mask_aadhaar_req.dart";
 import "model/masked_aadhaar_resp.dart";
@@ -56,7 +57,12 @@ abstract class KycApi {
   Future<MaskedAadhaarResp> maskAadhaarDocument(
       {@Body() required MaskAadhaarReq? maskAadhaarReq});
 
-//TODO : pegasus - revisit CKYC
+  @POST("kyc/api/v1/{applicationId}/kycVerificationStatusUpdate/{customerId}")
+  Future<KycVerificationResponse> updateKYCVerificationStatus(
+      {@Path("applicationId") required String applicationId,
+      @Path("customerId") required String customerId});
+
+  //TODO : pegasus - revisit CKYC
 // @POST("api/v1/l2d/kyc/{leadId}")
 // Future<KYCDetailsResp> sendKYCDetails(
 //     {@Path("leadId") required String leadId,
