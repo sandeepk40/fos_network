@@ -40,7 +40,8 @@ abstract class CpvApi {
   });
 
   @POST("customer/api/v1/cpv/{cpvId}/distance")
-  Future<FetchLocationDistanceResponse> fetchLocationDistance(
-      {@Path("cpvId") required String cpvId,
-      @Body() required Map<String, dynamic> addressDetailsMap});
+  Future<FetchLocationDistanceResponse> fetchLocationDistance({
+    @Path("cpvId") required String cpvId,
+    @Body() required Map<String, dynamic> addressDetailsMap
+  });
 }

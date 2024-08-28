@@ -10,7 +10,6 @@ MandateProceedReq _$MandateProceedReqFromJson(Map<String, dynamic> json) =>
     MandateProceedReq(
       pdc: json['pdc'] as String,
       spdc: json['spdc'] as String,
-      chequeNumber: json['chequeNumber'] as String?,
       defferredDocuments: (json['deferredDocuments'] as List<dynamic>?)
           ?.map((e) => DefferredDocuments.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -20,7 +19,6 @@ Map<String, dynamic> _$MandateProceedReqToJson(MandateProceedReq instance) =>
     <String, dynamic>{
       'pdc': instance.pdc,
       'spdc': instance.spdc,
-      'chequeNumber': instance.chequeNumber,
       'deferredDocuments': instance.defferredDocuments,
     };
 

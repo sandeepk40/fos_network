@@ -394,12 +394,6 @@ class FieldsList {
   @JsonKey(name: "comment")
   final String comment;
 
-  @JsonKey(name: "errorCode")
-  final String errorCode;
-
-  @JsonKey(name: "errorMessage")
-  final String errorMessage;
-
   FieldsList(
       {this.title = "",
       required this.templateType,
@@ -408,10 +402,7 @@ class FieldsList {
       this.isDealerTaEnabled = false,
       this.isEnabled = false,
       this.optionsList = const [],
-      this.comment = "",
-      this.errorCode = "",
-      this.errorMessage = ""});
-
+      this.comment = ""});
 
   factory FieldsList.fromJson(Map<String, dynamic> json) =>
       _$FieldsListFromJson(json);

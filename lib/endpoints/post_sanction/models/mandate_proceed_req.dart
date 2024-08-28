@@ -10,9 +10,6 @@ class MandateProceedReq {
   @JsonKey(name: "spdc")
   late String spdc;
 
-  @JsonKey(name: "chequeNumber")
-  final String? chequeNumber; //@Vidya - added on 22-05-2024
-
   @JsonKey(name: "deferredDocuments")
   final List<DefferredDocuments>? defferredDocuments;
 
@@ -28,7 +25,7 @@ class MandateProceedReq {
   int get hashCode => pdc.hashCode ^ spdc.hashCode;
 
   MandateProceedReq(
-      {required this.pdc, required this.spdc, this.chequeNumber, this.defferredDocuments});
+      {required this.pdc, required this.spdc, this.defferredDocuments});
 
   factory MandateProceedReq.fromJson(Map<String, dynamic> json) =>
       _$MandateProceedReqFromJson(json);

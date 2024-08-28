@@ -99,34 +99,35 @@ class CPVDetails {
 
   @JsonKey(name: "workLocationAccessibility")
   final String? workLocationAccessibility;
-  CPVDetails(
-      {this.cpvId,
-      this.name,
-      this.mobileNo,
-      this.addressType,
-      this.permanentAddress,
-      this.workAddress,
-      this.currentAddress,
-      required this.cpvReference,
-      required this.cpvDocs,
-      this.residenceOwnership,
-      this.residencyType,
-      this.residentStability,
-      this.working,
-      this.subsidyReceipt,
-      this.pincode,
-      this.city,
-      this.taluka,
-      this.district,
-      this.state,
-      this.cpvOutcome,
-      this.fiRemarks,
-      this.personMet,
-      this.relation,
-      this.residenceLocationAccessibility,
-      this.residenceConstruction,
-      this.premisesAllowed,
-      this.workLocationAccessibility});
+  CPVDetails({
+    this.cpvId,
+    this.name,
+    this.mobileNo,
+    this.addressType,
+    this.permanentAddress,
+    this.workAddress,
+    this.currentAddress,
+    required this.cpvReference,
+    required this.cpvDocs,
+    this.residenceOwnership,
+    this.residencyType,
+    this.residentStability,
+    this.working,
+    this.subsidyReceipt,
+    this.pincode,
+    this.city,
+    this.taluka,
+    this.district,
+    this.state,
+    this.cpvOutcome,
+    this.fiRemarks,
+    this.personMet,
+    this.relation,
+    this.residenceLocationAccessibility,
+    this.residenceConstruction,
+    this.premisesAllowed,
+    this.workLocationAccessibility
+  });
 
   factory CPVDetails.fromJson(Map<String, dynamic> json) =>
       _$CPVDetailsFromJson(json);

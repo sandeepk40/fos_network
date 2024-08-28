@@ -29,7 +29,6 @@ NsdlData _$NsdlDataFromJson(Map<String, dynamic> json) => NsdlData(
       panVerifyStatus: json['panVerifyStatus'] as String?,
       fullName: json['fullName'] as String?,
       dob: json['dob'] as String?,
-      nameMatchStrength: json['strength'] as String?,
       key: json['key'] as String?,
       message: json['message'] as String?,
     );
@@ -38,7 +37,6 @@ Map<String, dynamic> _$NsdlDataToJson(NsdlData instance) => <String, dynamic>{
       'panVerifyStatus': instance.panVerifyStatus,
       'fullName': instance.fullName,
       'dob': instance.dob,
-      'strength': instance.nameMatchStrength,
       'key': instance.key,
       'message': instance.message,
     };
