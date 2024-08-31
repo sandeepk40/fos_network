@@ -19,9 +19,15 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   String? baseUrl;
 
   @override
-  Future<ExistingCustomerResultResp> getExitingCustomerResultData() async {
+  Future<ExistingCustomerResultResp> getExitingCustomerResultData( {
+    required String customerId,
+   required String mobileNo,
+    }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+       final queryParameters = <String, dynamic>{
+      r'customerId': customerId,
+      r'mobileNo': mobileNo,
+    };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -32,7 +38,7 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
     )
             .compose(
               _dio.options,
-              'services/v1/get_data',
+              'backoffice/api/v1/ecc/get-data',
               queryParameters: queryParameters,
               data: _data,
             )
