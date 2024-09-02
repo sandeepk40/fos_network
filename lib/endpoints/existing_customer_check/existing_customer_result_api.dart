@@ -9,10 +9,7 @@ abstract class ExistingCustomerResultApi {
   factory ExistingCustomerResultApi(Dio dio) = _ExistingCustomerResultApi;
 
   @GET("backoffice/api/v1/ecc/get-data")
-  Future<ExistingCustomerResultResp> getExitingCustomerResultData({
-    @Query("customerId") required String customerId,
-    @Query("mobileNo") required String mobileNo,
-});
+  Future<ExistingCustomerResultResp> getExitingCustomerResultData();
 }
 
 

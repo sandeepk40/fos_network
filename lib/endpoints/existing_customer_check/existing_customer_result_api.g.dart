@@ -19,14 +19,11 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   String? baseUrl;
 
   @override
-  Future<ExistingCustomerResultResp> getExitingCustomerResultData( {
-    required String customerId,
-   required String mobileNo,
-    }) async {
+  Future<ExistingCustomerResultResp> getExitingCustomerResultData() async {
     const _extra = <String, dynamic>{};
        final queryParameters = <String, dynamic>{
-      r'customerId': customerId,
-      r'mobileNo': mobileNo,
+      r'customerId': "",
+      r'mobileNo': "",
     };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
