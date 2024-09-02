@@ -291,9 +291,6 @@ class _PostSanctionAPI implements PostSanctionAPI {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    //Note: For co_applicant and guarantor, in response we will be getting
-    // "customerStatus" as "QDE" only in "customerStatusResponses" list rather than getting "DDE" even if the co-app and gurantors are at "DDE" stage.
-
     final value = SaveDDEResponse.fromJson(_result.data!);
     return value;
   }
