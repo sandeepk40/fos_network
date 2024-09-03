@@ -23,7 +23,7 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
     const _extra = <String, dynamic>{};
        final queryParameters = <String, dynamic>{
       r'customerId': "",
-      r'mobileNo': "",
+      r'mobileNo': "7893999299",
     };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
