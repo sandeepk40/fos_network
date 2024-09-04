@@ -64,7 +64,7 @@ abstract class PostSanctionAPI {
       @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
 
   @POST("fos/api/v1/post-sanction/dde/proceed")
-  Future<SaveDDEResponse> saveDDEDetails(
+  Future<SaveDDEResponse> checkDDEStageDetails(
       {@Body() required Map<String, dynamic> data});
 
   @POST("{path}")
