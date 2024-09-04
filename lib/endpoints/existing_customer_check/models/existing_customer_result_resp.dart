@@ -9,7 +9,7 @@ class ExistingCustomerResultResp {
   @JsonKey(name: "data")
   final ResultCardData? data;
 
-  ExistingCustomerResultResp ({
+  ExistingCustomerResultResp({
     this.status,
     this.data,
   });
@@ -27,9 +27,11 @@ class ExistingCustomerResultResp {
 class ResultCardData {
   @JsonKey(name: "customerDetails")
   final List<CustomerDetails>? customerDetails;
-
-  ResultCardData ({
+  @JsonKey(name: "customerType")
+  final List<String>? customerType;
+  ResultCardData({
     this.customerDetails,
+    this.customerType,
   });
 
   factory ResultCardData.fromJson(Map<String, dynamic> json) {
@@ -41,54 +43,56 @@ class ResultCardData {
   }
 }
 
-
 @JsonSerializable()
 class CustomerDetails {
   @JsonKey(name: "customerId", defaultValue: "")
-   final String? customerId;
-   @JsonKey(name: "customerName", defaultValue: "")
+  final String? customerId;
+  @JsonKey(name: "customerType", defaultValue: "")
+  final String? customerType;
+  @JsonKey(name: "customerName", defaultValue: "")
   final String? customerName;
-   @JsonKey(name: "mobileNo", defaultValue: "")
+  @JsonKey(name: "mobileNo", defaultValue: "")
   final String? mobileNo;
-     @JsonKey(name: "aadharCardNo", defaultValue: "")
+  @JsonKey(name: "aadharCardNo", defaultValue: "")
   final String? aadharCardNo;
-     @JsonKey(name: "panCardNo", defaultValue: "")
+  @JsonKey(name: "panCardNo", defaultValue: "")
   final String? panCardNo;
-     @JsonKey(name: "roleInExistingContract", defaultValue: "")
+  @JsonKey(name: "roleInExistingContract", defaultValue: "")
   final String? roleInExistingContract;
-     @JsonKey(name: "registrationNumber", defaultValue: "")
+  @JsonKey(name: "registrationNumber", defaultValue: "")
   final String? registrationNumber;
-     @JsonKey(name: "assetName", defaultValue: "")
+  @JsonKey(name: "assetName", defaultValue: "")
   final String? assetName;
-     @JsonKey(name: "kycCompliant", defaultValue: "")
+  @JsonKey(name: "kycCompliant", defaultValue: "")
   final String? kycCompliant;
-     @JsonKey(name: "dateOfBirth", defaultValue: "")
+  @JsonKey(name: "dateOfBirth", defaultValue: "")
   final String? dateOfBirth;
-     @JsonKey(name: "gender", defaultValue: "")
+  @JsonKey(name: "gender", defaultValue: "")
   final String? gender;
-     @JsonKey(name: "customerEligibility", defaultValue: "")
+  @JsonKey(name: "customerEligibility", defaultValue: "")
   final String? customerEligibility;
-     @JsonKey(name: "contractNumber", defaultValue: "")
+  @JsonKey(name: "contractNumber", defaultValue: "")
   final String? contractNumber;
-     @JsonKey(name: "txnAmt", defaultValue: "")
-  final String? txnAmt;
-     @JsonKey(name: "txnAmt12Mon", defaultValue: "")
-  final String? txnAmt12Mon;
-     @JsonKey(name: "bankAccCustomerName", defaultValue: "")
+  @JsonKey(name: "txnAmt", defaultValue: "")
+  final double? txnAmt;
+  @JsonKey(name: "txnAmt12Mon", defaultValue: "")
+  final double? txnAmt12Mon;
+  @JsonKey(name: "bankAccCustomerName", defaultValue: "")
   final String? bankAccCustomerName;
-     @JsonKey(name: "debitAccountNo", defaultValue: "")
+  @JsonKey(name: "debitAccountNo", defaultValue: "")
   final String? debitAccountNo;
-     @JsonKey(name: "bankName", defaultValue: "")
+  @JsonKey(name: "bankName", defaultValue: "")
   final String? bankName;
-     @JsonKey(name: "beneficiaryName", defaultValue: "")
+  @JsonKey(name: "beneficiaryName", defaultValue: "")
   final String? beneficiaryName;
-     @JsonKey(name: "bankAccount", defaultValue: "")
+  @JsonKey(name: "bankAccount", defaultValue: "")
   final String? bankAccount;
-     @JsonKey(name: "addressDetails", defaultValue: "")
+  @JsonKey(name: "addressDetails", defaultValue: "")
   final List<AddressDetails>? addressDetails;
 
-   CustomerDetails ({
-      this.customerId,
+  CustomerDetails(
+      {this.customerId,
+      this.customerType,
       this.customerName,
       this.mobileNo,
       this.aadharCardNo,
@@ -134,7 +138,7 @@ class AddressDetails {
   @JsonKey(name: "state", defaultValue: "")
   final String? state;
 
-  AddressDetails ({
+  AddressDetails({
     this.pinCode,
     this.townOrCityOrVillage,
     this.addressType,
@@ -151,5 +155,3 @@ class AddressDetails {
     return _$AddressDetailsToJson(this);
   }
 }
-
-

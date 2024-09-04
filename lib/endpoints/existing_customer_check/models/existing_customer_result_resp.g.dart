@@ -26,17 +26,23 @@ ResultCardData _$ResultCardDataFromJson(Map<String, dynamic> json) =>
     ResultCardData(
       customerDetails: (json['customerDetails'] as List<dynamic>?)
           ?.map((e) => CustomerDetails.fromJson(e as Map<String, dynamic>))
-          .toList()
+          .toList(),
+      customerType: (json["customerType"] as List<dynamic>)
+          .map((e) => e.toString())
+          .toList(),
+
     );
 
 Map<String, dynamic> _$ResultCardDataToJson(ResultCardData instance) =>
     <String, dynamic>{
-      'customerDetails': instance.customerDetails
+      'customerDetails': instance.customerDetails,
+      'customerType': instance.customerType,
     };
 
 CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
     CustomerDetails(
       customerId: json['customerId'] as String?,
+      customerType: json['customerType'] as String?,
       customerName: json['customerName'] as String?,
       mobileNo: json['mobileNo'] as String?,
       aadharCardNo: json['aadharCardNo'] as String?,
@@ -48,8 +54,8 @@ CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
       dateOfBirth: json['dateOfBirth'] as String?,
       gender: json['gender'] as String?,
       customerEligibility: json['customerEligibility'] as String?,
-      contractNumber: json['contractNumber'] as String?,
-      txnAmt: json['txnAmt'] as String?,
+      contractNumber: json['contractNumber'] as double?,
+      txnAmt: json['txnAmt'] as double?,
       txnAmt12Mon: json['txnAmt12Mon'] as String?,
       bankAccCustomerName: json['bankAccCustomerName'] as String?,
       debitAccountNo: json['debitAccountNo'] as String?,
@@ -64,6 +70,7 @@ CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$CustomerDetailsToJson(CustomerDetails instance) =>
     <String, dynamic>{
       'customerId': instance.customerId,
+      'customerType': instance.customerType,
       'customerName': instance.customerName,
       'mobileNo': instance.mobileNo,
       'aadharCardNo': instance.aadharCardNo,
