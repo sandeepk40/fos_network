@@ -46,6 +46,7 @@ CustomerDetail _$CustomerDetailFromJson(Map<String, dynamic> json) =>
       mobileNumber: json['mobileNumber'] as String?,
       entityCode: json['entityCode'] as String?,
       customerType: json['customerType'] as String? ?? "",
+      applicantId: json['applicantId'] as String?,
     );
 
 Map<String, dynamic> _$CustomerDetailToJson(CustomerDetail instance) =>
@@ -65,6 +66,7 @@ Map<String, dynamic> _$CustomerDetailToJson(CustomerDetail instance) =>
       'entityCode': instance.entityCode,
       'addresses': instance.addresses,
       'customerType': instance.customerType,
+      'applicantId': instance.applicantId,
     };
 
 Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(

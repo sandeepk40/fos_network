@@ -8,17 +8,19 @@ part of 'save_dde_response.dart';
 
 SaveDDEResponse _$SaveDDEResponseFromJson(Map<String, dynamic> json) =>
     SaveDDEResponse(
+      data: json['data'] == null
+          ? null
+          : DedupeDetailRespData.fromJson(json['data'] as Map<String, dynamic>),
       status: json['status'] as String,
-      errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$SaveDDEResponseToJson(SaveDDEResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'data': instance.data,
+      'errorResponse': instance.errorResponse,
     };
