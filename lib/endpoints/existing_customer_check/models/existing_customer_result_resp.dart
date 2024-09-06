@@ -1,6 +1,6 @@
-import 'package:json_annotation/json_annotation.dart';
+import "package:json_annotation/json_annotation.dart";
 
-part 'existing_customer_result_resp.g.dart';
+part "existing_customer_result_resp.g.dart";
 
 @JsonSerializable()
 class ExistingCustomerResultResp {

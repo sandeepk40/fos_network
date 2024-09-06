@@ -21,10 +21,7 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   @override
   Future<ExistingCustomerResultResp> getExitingCustomerResultData() async {
     const _extra = <String, dynamic>{};
-       final queryParameters = <String, dynamic>{
-      r'customerId': "",
-      r'mobileNo': "7893999299",
-    };
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -41,6 +38,30 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = ExistingCustomerResultResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<InvalidType> saveNewExistingCustomerCheck(
+      {required InvalidType newExistingCustomerCheckReq}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = newExistingCustomerCheckReq;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<InvalidType>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'customer/api/v1/ecc/customer-card',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = InvalidType.fromJson(_result.data!);
     return value;
   }
 
