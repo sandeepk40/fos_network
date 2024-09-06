@@ -575,7 +575,8 @@ CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       name: json['name'] as String,
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
-      verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool,
+      //TODO: Merge Fix - Previously It is not optional.
+      verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool?,
     );
 
 Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>

@@ -855,9 +855,9 @@ class CpvPersona {
 
   @JsonKey(name: "verified")
   final bool verified;
-
+  //TODO: Merge Fix - Previously It is not optional.
   @JsonKey(name: "verifiedOneAddress")
-  final bool verifiedAtleastOneAddress;
+  final bool? verifiedAtleastOneAddress;
   CpvPersona(
       {required this.name,
       required this.customerId,
