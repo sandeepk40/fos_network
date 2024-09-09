@@ -857,7 +857,7 @@ class CpvPersona {
   final bool verified;
 
   @JsonKey(name: "verifiedOneAddress")
-  final bool verifiedAtleastOneAddress;
+  final bool? verifiedAtleastOneAddress;
   CpvPersona(
       {required this.name,
       required this.customerId,
