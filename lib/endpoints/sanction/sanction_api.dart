@@ -10,6 +10,7 @@ import "../leads/models/sanction_isdefferal_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
 import "models/deviations_and_conditions_req.dart";
 import "models/deviations_and_conditions_response.dart";
+import "models/insurance_add_ons/calculate_premium_resp.dart";
 import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
@@ -133,4 +134,7 @@ abstract class SanctionApi {
   @GET("backoffice/api/v1/isDeferralPresent")
   Future<SanctionIsDefferalPresentResp> isDefferalPresent(
       {@Query("leadId") required String leadId});
+
+  @GET("fos/api/v1/offer/mibl-premium-calculation")
+  Future<CalculatePremiumResp> calculatePremium();
 }
