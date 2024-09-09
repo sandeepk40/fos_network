@@ -19,9 +19,22 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   String? baseUrl;
 
   @override
-  Future<ExistingCustomerResultResp> getExitingCustomerResultData() async {
+  Future<ExistingCustomerResultResp> getExitingCustomerResultData({required bool isApplicant,
+    required List<String> customerId,
+    required String registrationNo,required String mobileNo,required String contractNo,required String engineNO,required String proofOfIdentity,required String proofOfAddress,required String vehicleSerialNo,required String chassisNO}) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+     final queryParameters = <String, dynamic>{
+      r'isApplicant': isApplicant,
+      r'customerId': customerId,
+      r'engineNO': engineNO,
+      r'proofOfIdentity': proofOfIdentity,
+      r'registrationNo': registrationNo,
+      r'proofOfAddress': proofOfAddress,
+      r'vehicleSerialNo': vehicleSerialNo,
+      r'chassisNO': chassisNO,
+      r'mobileNo': mobileNo,
+      r'contractNo': contractNo,
+    };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
