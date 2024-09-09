@@ -74,8 +74,10 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
   }
 
   @override
-  Future<SubmitValuationInsuranceResp> completeValuationInsurance(
-      Map<String, dynamic> valuationInsuranceDetailsMap) async {
+  Future<SubmitValuationInsuranceResp> completeValuationInsurance({
+    required String applicationId,
+    required Map<String, dynamic> valuationInsuranceDetailsMap,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -89,7 +91,7 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/cpv/{cpvId}/status/{status}',
+              'fos/api/v1/valuation-insurance/${applicationId}',
               queryParameters: queryParameters,
               data: _data,
             )

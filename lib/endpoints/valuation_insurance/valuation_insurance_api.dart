@@ -27,7 +27,8 @@ abstract class ValuationInsuranceApi {
     @Path("customerId") required String customerId,
   });
 
-  @POST("fos/api/v1/cpv/{cpvId}/status/{status}")
+  @POST("fos/api/v1/valuation-insurance/{applicationId}")
   Future<SubmitValuationInsuranceResp> completeValuationInsurance(
-      @Body() Map<String, dynamic> valuationInsuranceDetailsMap);
+      {@Path("applicationId") required String applicationId,
+      @Body() required Map<String, dynamic> valuationInsuranceDetailsMap});
 }
