@@ -484,6 +484,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       instalment: (json['instalment'] as num).toDouble(),
       isSelected: json['isSelected'] as bool?,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
+      agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
@@ -515,7 +516,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
     )
-      ..agreementValue = (json['agreementValue'] as num?)?.toDouble()
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
           ? null
@@ -676,6 +676,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       dealerPayoutAmount: json['dealerPayoutAmount'] as String?,
       retryCount: json['retryCount'] as int?,
       path: json['path'] as String?,
+      minValue: json['minValue'] as String?,
     );
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
@@ -711,6 +712,7 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'dealerPayoutAmount': instance.dealerPayoutAmount,
       'retryCount': instance.retryCount,
       'path': instance.path,
+      'minValue': instance.minValue,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
