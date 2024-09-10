@@ -8,18 +8,25 @@ part of 'calculate_premium_req.dart';
 
 CalculatePremiumReq _$CalculatePremiumReqFromJson(Map<String, dynamic> json) =>
     CalculatePremiumReq(
-      policy: CalculatePremiumPolicy.fromJson(
-          json['policy'] as Map<String, dynamic>),
-      insured: (json['insured'] as List<dynamic>)
-          .map((e) =>
+      policy: json['policy'] == null
+          ? null
+          : CalculatePremiumPolicy.fromJson(
+              json['policy'] as Map<String, dynamic>),
+      insured: (json['insured'] as List<dynamic>?)
+          ?.map((e) =>
               CalculatePremiumMasInsured.fromJson(e as Map<String, dynamic>))
           .toList(),
-      masNominee: CalculatePremiumNominee.fromJson(
-          json['masNominee'] as Map<String, dynamic>),
+      masNominee: json['masNominee'] == null
+          ? null
+          : CalculatePremiumNominee.fromJson(
+              json['masNominee'] as Map<String, dynamic>),
+      mlsNominee: json['mlsNominee'] == null
+          ? null
+          : CalculatePremiumNominee.fromJson(
+              json['mlsNominee'] as Map<String, dynamic>),
       tenure: json['tenure'] as int,
       financeAmount: (json['financeAmount'] as num).toDouble(),
-    )..mlsNominee = CalculatePremiumNominee.fromJson(
-        json['mlsNominee'] as Map<String, dynamic>);
+    );
 
 Map<String, dynamic> _$CalculatePremiumReqToJson(
         CalculatePremiumReq instance) =>
