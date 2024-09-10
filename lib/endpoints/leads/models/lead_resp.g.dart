@@ -575,6 +575,8 @@ CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       name: json['name'] as String,
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
+      //TODO: Merge Fix - Previously It is not optional.
+      verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool?,
     );
 
 Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
@@ -582,6 +584,7 @@ Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
       'name': instance.name,
       'customerId': instance.customerId,
       'verified': instance.verified,
+      'verifiedOneAddress': instance.verifiedAtleastOneAddress,
     };
 
 CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>
@@ -714,6 +717,8 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
+      applicantId: json['applicantId'] as String?,
+      customerId: json['customerId'] as String?,
       title: json['title'] as String,
       isEditable: json['isEditable'] as bool,
       jsonKey: json['jsonKey'] as String,
@@ -727,6 +732,8 @@ Map<String, dynamic> _$LeadTabsToJson(LeadTabs instance) => <String, dynamic>{
       'title': instance.title,
       'isEditable': instance.isEditable,
       'jsonKey': instance.jsonKey,
+      'applicantId': instance.applicantId,
+      'customerId': instance.customerId,
       'tabFields': instance.tabFields,
     };
 

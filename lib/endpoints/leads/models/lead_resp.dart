@@ -855,9 +855,14 @@ class CpvPersona {
 
   @JsonKey(name: "verified")
   final bool verified;
-
+  //TODO: Merge Fix - Previously It is not optional.
+  @JsonKey(name: "verifiedOneAddress")
+  final bool? verifiedAtleastOneAddress;
   CpvPersona(
-      {required this.name, required this.customerId, required this.verified});
+      {required this.name,
+      required this.customerId,
+      required this.verified,
+      required this.verifiedAtleastOneAddress});
 
   factory CpvPersona.fromJson(Map<String, dynamic> json) =>
       _$CpvPersonaFromJson(json);
@@ -1064,11 +1069,19 @@ class LeadTabs {
   @JsonKey(name: "jsonKey")
   final String jsonKey;
 
+  @JsonKey(name: "applicantId")
+  final String? applicantId;
+
+  @JsonKey(name: "customerId")
+  final String? customerId;
+
   @JsonKey(name: "tabFields")
   late List<LeadTabFields> tabFields;
 
   LeadTabs(
-      {required this.title,
+      {this.applicantId,
+      this.customerId,
+      required this.title,
       required this.isEditable,
       required this.jsonKey,
       this.tabFields = const []});

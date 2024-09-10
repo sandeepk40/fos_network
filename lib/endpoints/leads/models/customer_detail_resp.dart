@@ -77,6 +77,9 @@ class CustomerDetail {
   @JsonKey(name: "customerType")
   String? customerType;
 
+  @JsonKey(name: "applicantId")
+  String? applicantId;
+
   CustomerDetail(
       {required this.customerId,
       this.addresses = const [],
@@ -92,7 +95,8 @@ class CustomerDetail {
       this.emailId,
       required this.mobileNumber,
       required this.entityCode,
-      this.customerType = ""});
+      this.customerType = "",
+      required this.applicantId});
 
   factory CustomerDetail.fromJson(Map<String, dynamic> json) =>
       _$CustomerDetailFromJson(json);
