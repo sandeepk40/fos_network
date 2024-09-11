@@ -484,6 +484,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       instalment: (json['instalment'] as num).toDouble(),
       isSelected: json['isSelected'] as bool?,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
+      agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
@@ -515,7 +516,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
     )
-      ..agreementValue = (json['agreementValue'] as num?)?.toDouble()
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
           ? null
@@ -575,7 +575,6 @@ CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       name: json['name'] as String,
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
-      //TODO: Merge Fix - Previously It is not optional.
       verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool?,
     );
 
@@ -903,6 +902,7 @@ PrimaryInsurerData _$PrimaryInsurerDataFromJson(Map<String, dynamic> json) =>
       json['gender'] as String?,
       json['dob'] as String?,
       json['relationship'] as String?,
+      json['age'] as int?,
     );
 
 Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
@@ -911,4 +911,5 @@ Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
       'gender': instance.gender,
       'dob': instance.dob,
       'relationship': instance.relationship,
+      'age': instance.age,
     };

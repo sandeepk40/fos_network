@@ -1347,8 +1347,11 @@ class PrimaryInsurerData {
   final String? dob;
   @JsonKey(name: "relationship")
   final String? relationship;
+  @JsonKey(name: "age")
+  final int? age;
 
-  PrimaryInsurerData(this.name, this.gender, this.dob, this.relationship);
+  PrimaryInsurerData(
+      this.name, this.gender, this.dob, this.relationship, this.age);
 
   factory PrimaryInsurerData.fromJson(Map<String, dynamic> json) =>
       _$PrimaryInsurerDataFromJson(json);
