@@ -4,7 +4,7 @@ part "cashFlow_options.g.dart";
 @JsonSerializable()
 class CashFlowOptions {
   @JsonKey(name: "key")
-  final int key;
+  final dynamic key;
   @JsonKey(name: "value")
   final String value;
   CashFlowOptions({required this.key, required this.value});

@@ -8,7 +8,7 @@ part of 'cashFlow_options.dart';
 
 CashFlowOptions _$CashFlowOptionsFromJson(Map<String, dynamic> json) =>
     CashFlowOptions(
-      key: json['key'] as int,
+      key: json['key'] as dynamic,
       value: json['value'] as String,
     );
 
