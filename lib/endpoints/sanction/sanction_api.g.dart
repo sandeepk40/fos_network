@@ -529,20 +529,24 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<CalculatePremiumResp> calculatePremium() async {
+  Future<CalculatePremiumResp> calculatePremium({
+    required String offerId,
+    required CalculatePremiumReq calculatePremiumReq,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(calculatePremiumReq.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<CalculatePremiumResp>(Options(
-      method: 'GET',
+      method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'fos/api/v1/offer/mibl-premium-calculation',
+              'fos/api/v1/offer/${offerId}/insurance/mibl-premium-calculation',
               queryParameters: queryParameters,
               data: _data,
             )
