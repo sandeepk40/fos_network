@@ -88,10 +88,10 @@ class EccCustomerDetails {
   late bool? customerEligibility;
 
   @JsonKey(name: "txnAmt")
-  late int? txnAmt;
+  late double? txnAmt;
 
   @JsonKey(name: "txnAmt12Mon")
-  late int? txnAmt12Mon;
+  late double? txnAmt12Mon;
 
   @JsonKey(name: "bankAccCustomerName")
   late String? bankAccCustomerName;
