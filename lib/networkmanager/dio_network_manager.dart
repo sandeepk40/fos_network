@@ -44,13 +44,13 @@ class DioClient {
     } else {
       _dio.interceptors.add(AuthorizationInterceptor());
     }
-    // _dio.interceptors.add(EncryptionInterceptor(
-    //     isEncryptionEnabled: isEncryptionEnabled,
-    //     rsaKey: rsaKey,
-    //     analytics: FirebaseAnalytics.instance));
-    // _dio.interceptors
-    //     .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
-    // _dio.interceptors.add(FirebasePerformanceInterceptor());
+    _dio.interceptors.add(EncryptionInterceptor(
+        isEncryptionEnabled: isEncryptionEnabled,
+        rsaKey: rsaKey,
+        analytics: FirebaseAnalytics.instance));
+    _dio.interceptors
+        .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
+    _dio.interceptors.add(FirebasePerformanceInterceptor());
   }
 
   Dio get dio => _dio;
