@@ -71,6 +71,7 @@ class _DocumentApi implements DocumentApi {
     required String leadId,
     required String applicationId,
     required String customerId,
+    bool isPersonaWiseFetchDoc = true,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -84,7 +85,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'document/api/v1/documents?leadId=${leadId}&applicationNo=${applicationId}&customerId=${customerId}',
+              'document/api/v1/documents?leadId=${leadId}&applicationNo=${applicationId}&customerId=${customerId}&isPersonaWiseFetchDoc=${isPersonaWiseFetchDoc}',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -216,8 +217,10 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<DocumentDeferResponse> getDeferDocument(
-      {required String leadId}) async {
+  Future<DocumentDeferResponse> getDeferDocument({
+    required String leadId,
+    required String customerId,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -230,7 +233,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'document/api/v1/lead/${leadId}/defer-docs',
+              'document/api/v1/lead/${leadId}/defer-docs?customerId=${customerId}',
               queryParameters: queryParameters,
               data: _data,
             )

@@ -29,11 +29,12 @@ abstract class DocumentApi {
       {@Path("documentId") required String documentId});
 
   @GET(
-      "document/api/v1/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
+      "document/api/v1/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}&isPersonaWiseFetchDoc={isPersonaWiseFetchDoc}")
   Future<DocumentCheckListResponse> fetchDocumentCheckList({
     @Path("leadId") required String leadId,
     @Path("applicationId") required String applicationId,
     @Path("customerId") required String customerId,
+    @Path("isPersonaWiseFetchDoc") bool isPersonaWiseFetchDoc = true,
   });
 
   @GET("loan/api/v1/applications/{applicationId}/status")
@@ -55,9 +56,11 @@ abstract class DocumentApi {
   Future<DocumentRenameAndDeleteResponse> documentRenameAndDelete(
       @Body() DocumentRenameAndDeleteRequest request);
 
-  @GET("document/api/v1/lead/{leadId}/defer-docs")
-  Future<DocumentDeferResponse> getDeferDocument(
-      {@Path("leadId") required String leadId});
+  @GET("document/api/v1/lead/{leadId}/defer-docs?customerId={customerId}")
+  Future<DocumentDeferResponse> getDeferDocument({
+    @Path("leadId") required String leadId,
+    @Path("customerId") required String customerId,
+  });
 
   @POST("document/api/v1/documents/{documentId}")
   Future<FileUpdateResponse> updateDocument(
