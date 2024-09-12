@@ -14,13 +14,13 @@ class ExistingCustomerCheckSaveRequest {
   final String? searchParameterValue;
 
   @JsonKey(name: "leadId")
-  final String? leadId;
+  final String leadId;
 
   @JsonKey(name: "persona")
-  final String? persona;
+  final String persona;
 
   @JsonKey(name: "costomerType")
-  final String? costomerType;
+  final String costomerType;
 
   @JsonKey(name: "eccCustomerDetails")
   final List<EccCustomerDetails>? eccCustomerDetails;

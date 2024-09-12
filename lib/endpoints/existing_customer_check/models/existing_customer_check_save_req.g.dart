@@ -12,9 +12,9 @@ ExistingCustomerCheckSaveRequest _$ExistingCustomerCheckSaveRequestFromJson(
       json['contractType'] as String?,
       json['searchParameterType'] as String?,
       json['searchParameterValue'] as String?,
-      json['leadId'] as String?,
-      json['persona'] as String?,
-      json['costomerType'] as String?,
+      json['leadId'] as String,
+      json['persona'] as String,
+      json['costomerType'] as String,
       (json['eccCustomerDetails'] as List<dynamic>?)
           ?.map((e) => EccCustomerDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -48,8 +48,8 @@ EccCustomerDetails _$EccCustomerDetailsFromJson(Map<String, dynamic> json) =>
       dateOfBirth: json['dateOfBirth'] as String?,
       gender: json['gender'] as String?,
       customerEligibility: json['customerEligibility'] as bool?,
-      txnAmt: json['txnAmt'] as double?,
-      txnAmt12Mon: json['txnAmt12Mon'] as double?,
+      txnAmt: (json['txnAmt'] as num?)?.toDouble(),
+      txnAmt12Mon: (json['txnAmt12Mon'] as num?)?.toDouble(),
       bankAccCustomerName: json['bankAccCustomerName'] as String?,
       debitAccountNo: json['debitAccountNo'] as String?,
       bankName: json['bankName'] as String?,
