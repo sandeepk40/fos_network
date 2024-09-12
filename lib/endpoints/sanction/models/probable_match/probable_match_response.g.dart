@@ -118,7 +118,7 @@ DedupeDetailRespData _$DedupeDetailRespDataFromJson(
       json['applicationId'] as String?,
       json['applicationStatus'] as String?,
       json['applicationStage'] as String?,
-      (json['customerStatusResponse'] as List<dynamic>?)
+      (json['customerStatusResponses'] as List<dynamic>?)
           ?.map(
               (e) => CustomerStatusResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -130,7 +130,7 @@ Map<String, dynamic> _$DedupeDetailRespDataToJson(
       'applicationId': instance.applicationId,
       'applicationStatus': instance.applicationStatus,
       'applicationStage': instance.applicationStage,
-      'customerStatusResponse': instance.customerStatusResponse,
+      'customerStatusResponses': instance.customerStatusResponse,
     };
 
 CustomerStatusResponse _$CustomerStatusResponseFromJson(
