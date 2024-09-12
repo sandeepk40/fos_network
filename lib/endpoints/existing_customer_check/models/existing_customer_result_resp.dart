@@ -7,7 +7,7 @@ class ExistingCustomerResultResp {
   @JsonKey(name: "status")
   final String? status;
   @JsonKey(name: "data")
-  final ResultCardData? data;
+  final EccResultData? data;
 
   ExistingCustomerResultResp({
     this.status,
@@ -24,22 +24,22 @@ class ExistingCustomerResultResp {
 }
 
 @JsonSerializable()
-class ResultCardData {
+class EccResultData {
   @JsonKey(name: "customerDetails")
   final List<CustomerDetails>? customerDetails;
   @JsonKey(name: "customerType")
   final List<String>? customerType;
-  ResultCardData({
+  EccResultData({
     this.customerDetails,
     this.customerType,
   });
 
-  factory ResultCardData.fromJson(Map<String, dynamic> json) {
-    return _$ResultCardDataFromJson(json);
+  factory EccResultData.fromJson(Map<String, dynamic> json) {
+    return _$EccResultDataFromJson(json);
   }
 
   Map<String, dynamic> toJson() {
-    return _$ResultCardDataToJson(this);
+    return _$EccResultDataToJson(this);
   }
 }
 

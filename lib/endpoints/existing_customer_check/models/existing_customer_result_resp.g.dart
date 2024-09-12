@@ -12,7 +12,7 @@ ExistingCustomerResultResp _$ExistingCustomerResultRespFromJson(
       status: json['status'] as String?,
       data: json['data'] == null
           ? null
-          : ResultCardData.fromJson(json['data'] as Map<String, dynamic>),
+          : EccResultData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ExistingCustomerResultRespToJson(
@@ -22,8 +22,8 @@ Map<String, dynamic> _$ExistingCustomerResultRespToJson(
       'data': instance.data,
     };
 
-ResultCardData _$ResultCardDataFromJson(Map<String, dynamic> json) =>
-    ResultCardData(
+EccResultData _$EccResultDataFromJson(Map<String, dynamic> json) =>
+    EccResultData(
       customerDetails: (json['customerDetails'] as List<dynamic>?)
           ?.map((e) => CustomerDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -32,7 +32,7 @@ ResultCardData _$ResultCardDataFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$ResultCardDataToJson(ResultCardData instance) =>
+Map<String, dynamic> _$EccResultDataToJson(EccResultData instance) =>
     <String, dynamic>{
       'customerDetails': instance.customerDetails,
       'customerType': instance.customerType,
