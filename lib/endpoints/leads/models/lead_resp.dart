@@ -780,6 +780,9 @@ class OfferData {
   @JsonKey(name: "offerConditions")
   late List<ConditionsData>? offerConditions;
 
+  @JsonKey(name: "enableInsuranceAddOn")
+  final bool? enableInsuranceAddOn;
+
   @JsonKey(name: "primaryInsurer")
   late PrimaryInsurerData? primaryInsurer;
 
@@ -811,6 +814,7 @@ class OfferData {
     this.isDeviationConditionsSubmitted,
     this.needsUnderwriterApproval,
     this.cpvStatusOutcomes,
+    this.enableInsuranceAddOn,
     this.offerDeviations,
     this.offerConditions,
     this.cpv,

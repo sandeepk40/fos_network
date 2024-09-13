@@ -186,7 +186,7 @@ class CalculatePremiumPolicy {
 
   @override
   String toString() {
-    return "comboPremium: $comboPremiumId";
+    return "comboPremiumId: $comboPremiumId";
   }
 
   factory CalculatePremiumPolicy.fromJson(Map<String, dynamic> json) =>
