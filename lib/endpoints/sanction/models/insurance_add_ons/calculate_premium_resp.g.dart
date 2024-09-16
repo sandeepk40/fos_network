@@ -11,13 +11,14 @@ CalculatePremiumResp _$CalculatePremiumRespFromJson(
     CalculatePremiumResp(
       data: json['data'] == null
           ? null
-          : Data.fromJson(json['data'] as Map<String, dynamic>),
+          : CalculatePremiumData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String?,
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-    )..status = json['status'] as String;
+      status: json['status'] as String,
+    );
 
 Map<String, dynamic> _$CalculatePremiumRespToJson(
         CalculatePremiumResp instance) =>
@@ -28,7 +29,9 @@ Map<String, dynamic> _$CalculatePremiumRespToJson(
       'errorResponse': instance.errorResponse,
     };
 
-Data _$DataFromJson(Map<String, dynamic> json) => Data(
+CalculatePremiumData _$CalculatePremiumDataFromJson(
+        Map<String, dynamic> json) =>
+    CalculatePremiumData(
       masResponse: json['masResponse'] == null
           ? null
           : CalculatePremiumDetailsResp.fromJson(
@@ -39,7 +42,9 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
               json['mlsResponse'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+Map<String, dynamic> _$CalculatePremiumDataToJson(
+        CalculatePremiumData instance) =>
+    <String, dynamic>{
       'masResponse': instance.masResponse,
       'mlsResponse': instance.mlsResponse,
     };

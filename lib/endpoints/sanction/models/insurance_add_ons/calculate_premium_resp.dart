@@ -6,7 +6,7 @@ part "calculate_premium_resp.g.dart";
 @JsonSerializable()
 class CalculatePremiumResp {
   @JsonKey(name: "data")
-  late Data? data;
+  late CalculatePremiumData? data;
 
   @JsonKey(name: "status")
   late String status;
@@ -18,9 +18,10 @@ class CalculatePremiumResp {
   ErrorResponse? errorResponse;
 
   CalculatePremiumResp({
-    required this.data,
+    this.data,
     this.errorCode,
     this.errorResponse,
+    required this.status,
   });
 
   factory CalculatePremiumResp.fromJson(Map<String, dynamic> json) =>
@@ -30,8 +31,8 @@ class CalculatePremiumResp {
 }
 
 @JsonSerializable()
-class Data {
-  Data({this.masResponse, this.mlsResponse});
+class CalculatePremiumData {
+  CalculatePremiumData({this.masResponse, this.mlsResponse});
 
   @JsonKey(name: "masResponse")
   final CalculatePremiumDetailsResp? masResponse;
@@ -39,9 +40,10 @@ class Data {
   @JsonKey(name: "mlsResponse")
   final CalculatePremiumDetailsResp? mlsResponse;
 
-  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+  factory CalculatePremiumData.fromJson(Map<String, dynamic> json) =>
+      _$CalculatePremiumDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DataToJson(this);
+  Map<String, dynamic> toJson() => _$CalculatePremiumDataToJson(this);
 }
 
 @JsonSerializable()
