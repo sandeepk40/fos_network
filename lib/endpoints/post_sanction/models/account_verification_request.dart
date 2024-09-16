@@ -25,15 +25,18 @@ class AccountVerificationRequest {
   @JsonKey(name: "accountType")
   final String accountType;
 
+  @JsonKey(name: "bankBranchName")
+  final String bankBranchName;
+
   AccountVerificationRequest(
-    this.customerId,
-    this.ifscCodeUuid,
-    this.ifscCode,
-    this.bankName,
-    this.accountNumber,
-    this.accountHolderName,
-    this.accountType,
-  );
+      this.customerId,
+      this.ifscCodeUuid,
+      this.ifscCode,
+      this.bankName,
+      this.accountNumber,
+      this.accountHolderName,
+      this.accountType,
+      this.bankBranchName);
 
   factory AccountVerificationRequest.fromJson(Map<String, dynamic> json) =>
       _$AccountVerificationRequestFromJson(json);
