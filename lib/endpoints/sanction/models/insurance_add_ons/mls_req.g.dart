@@ -24,12 +24,16 @@ Mls _$MlsFromJson(Map<String, dynamic> json) => Mls(
       nominee: Nominee.fromJson(json['nominee'] as Map<String, dynamic>),
       addInsuranceToLoan: json['addInsuranceToLoan'] as bool,
       premium: (json['premium'] as num?)?.toDouble(),
+      financeAmount: (json['financeAmount'] as num?)?.toDouble(),
+      tenure: json['tenure'] as int?,
     );
 
 Map<String, dynamic> _$MlsToJson(Mls instance) => <String, dynamic>{
       'nominee': instance.nominee,
       'addInsuranceToLoan': instance.addInsuranceToLoan,
       'premium': instance.premium,
+      'tenure': instance.tenure,
+      'financeAmount': instance.financeAmount,
     };
 
 Mas _$MasFromJson(Map<String, dynamic> json) => Mas(
@@ -40,6 +44,8 @@ Mas _$MasFromJson(Map<String, dynamic> json) => Mas(
       nominee: Nominee.fromJson(json['nominee'] as Map<String, dynamic>),
       addInsuranceToLoan: json['addInsuranceToLoan'] as bool,
       premium: (json['premium'] as num?)?.toDouble(),
+      tenure: json['tenure'] as int?,
+      financeAmount: (json['financeAmount'] as num?)?.toDouble(),
     );
 
 Map<String, dynamic> _$MasToJson(Mas instance) => <String, dynamic>{
@@ -48,6 +54,8 @@ Map<String, dynamic> _$MasToJson(Mas instance) => <String, dynamic>{
       'nominee': instance.nominee,
       'addInsuranceToLoan': instance.addInsuranceToLoan,
       'premium': instance.premium,
+      'tenure': instance.tenure,
+      'financeAmount': instance.financeAmount,
     };
 
 Nominee _$NomineeFromJson(Map<String, dynamic> json) => Nominee(
