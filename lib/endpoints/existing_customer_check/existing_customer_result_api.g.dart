@@ -19,13 +19,21 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   String? baseUrl;
 
   @override
-  Future<ExistingCustomerResultResp> getExitingCustomerResultData({required bool isApplicant,
-    required List<String> customerId,
-    required String registrationNo,required String mobileNo,required String contractNo,required String engineNO,required String proofOfIdentity,required String proofOfAddress,required String vehicleSerialNo,required String chassisNO}) async {
+  Future<ExistingCustomerResultResp> getExitingCustomerResultData(
+      {required bool isApplicant,
+      List<String>? customerId,
+      String? registrationNo,
+      String? mobileNo,
+      String? contractNo,
+      String? engineNO,
+      String? proofOfIdentity,
+      String? proofOfAddress,
+      String? vehicleSerialNo,
+      String? chassisNO}) async {
     const _extra = <String, dynamic>{};
-     final queryParameters = <String, dynamic>{
+    final queryParameters = <String, dynamic>{
       r'isApplicant': isApplicant,
-      r'customerId': customerId,
+      r'customerId[]': customerId,
       r'engineNO': engineNO,
       r'proofOfIdentity': proofOfIdentity,
       r'registrationNo': registrationNo,
