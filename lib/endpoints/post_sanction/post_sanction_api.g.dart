@@ -271,7 +271,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<SaveDDEResponse> saveDDEDetails(
+  Future<SaveDDEResponse> checkDDEStageDetails(
       {required Map<String, dynamic> data}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
