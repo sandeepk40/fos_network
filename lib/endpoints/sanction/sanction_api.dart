@@ -60,7 +60,7 @@ abstract class SanctionApi {
       @Body() Map<String, dynamic> request);
 
   @POST(
-      "fos/api/v1/applications/{applicationId}/offers/{offerId}/deviation-conditions")
+      "fos/api/v2/applications/{applicationId}/offers/{offerId}/deviation-conditions")
   Future<DeviationsAndCondtionsResponse> submitDeviationsAndConditions(
       @Path("offerId") String offerId,
       @Path("applicationId") String applicationId,
