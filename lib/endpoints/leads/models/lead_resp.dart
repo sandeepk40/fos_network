@@ -1333,12 +1333,18 @@ class DeviationsData {
   late String deviationDescription;
   @JsonKey(name: "deviationAuthority")
   late String deviationAuthority;
+  @JsonKey(name: "remarks")
+  late String? remarks;
+  @JsonKey(name: "docIds")
+  late List<String>? docId;
 
   DeviationsData(
     this.referStatus,
     this.deviationCode,
     this.deviationDescription,
     this.deviationAuthority,
+    this.remarks,
+    this.docId
   );
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>
