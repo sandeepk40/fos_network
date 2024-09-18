@@ -7,6 +7,7 @@ import "../authorization/queued_authorization_interceptor.dart";
 import "../encryption/encryption_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
 import "firebase_performance_interceptor.dart";
+import "network_interceptor.dart";
 
 /// this is used for sapId comparison during SSO login
 String USER_ID = "";
@@ -39,6 +40,7 @@ class DioClient {
             milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
+    _dio.interceptors.add(NetworkInterceptor());
     if (isNewAuthInterceptorEnabled) {
       _dio.interceptors.add(QueuedAuthorizationInterceptor());
     } else {
