@@ -116,7 +116,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/applications/${applicationId}/offers/${offerId}',
+              'fos/api/v2/applications/${applicationId}/offers/${offerId}',
               queryParameters: queryParameters,
               data: _data,
             )
