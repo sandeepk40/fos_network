@@ -504,6 +504,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       cpvStatusOutcomes: (json['cpvStatusOutcomes'] as List<dynamic>?)
           ?.map((e) => CpvStatusOutcome.fromJson(e as Map<String, dynamic>))
           .toList(),
+      enableInsuranceAddOn: json['enableInsuranceAddOn'] as bool?,
       offerDeviations: (json['offerDeviations'] as List<dynamic>?)
           ?.map((e) => DeviationsData.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -553,6 +554,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'canProceedWithCpv': instance.canProceedWithCpv,
       'offerDeviations': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
+      'enableInsuranceAddOn': instance.enableInsuranceAddOn,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
     };
@@ -575,7 +577,6 @@ CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       name: json['name'] as String,
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
-      //TODO: Merge Fix - Previously It is not optional.
       verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool?,
     );
 
@@ -905,6 +906,7 @@ PrimaryInsurerData _$PrimaryInsurerDataFromJson(Map<String, dynamic> json) =>
       json['gender'] as String?,
       json['dob'] as String?,
       json['relationship'] as String?,
+      json['age'] as int?,
     );
 
 Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
@@ -913,4 +915,5 @@ Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
       'gender': instance.gender,
       'dob': instance.dob,
       'relationship': instance.relationship,
+      'age': instance.age,
     };

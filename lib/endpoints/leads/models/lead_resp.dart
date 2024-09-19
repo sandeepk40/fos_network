@@ -780,6 +780,9 @@ class OfferData {
   @JsonKey(name: "offerConditions")
   late List<ConditionsData>? offerConditions;
 
+  @JsonKey(name: "enableInsuranceAddOn")
+  final bool? enableInsuranceAddOn;
+
   @JsonKey(name: "primaryInsurer")
   late PrimaryInsurerData? primaryInsurer;
 
@@ -811,6 +814,7 @@ class OfferData {
     this.isDeviationConditionsSubmitted,
     this.needsUnderwriterApproval,
     this.cpvStatusOutcomes,
+    this.enableInsuranceAddOn,
     this.offerDeviations,
     this.offerConditions,
     this.cpv,
@@ -1353,8 +1357,11 @@ class PrimaryInsurerData {
   final String? dob;
   @JsonKey(name: "relationship")
   final String? relationship;
+  @JsonKey(name: "age")
+  final int? age;
 
-  PrimaryInsurerData(this.name, this.gender, this.dob, this.relationship);
+  PrimaryInsurerData(
+      this.name, this.gender, this.dob, this.relationship, this.age);
 
   factory PrimaryInsurerData.fromJson(Map<String, dynamic> json) =>
       _$PrimaryInsurerDataFromJson(json);
