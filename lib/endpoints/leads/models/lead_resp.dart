@@ -774,11 +774,14 @@ class OfferData {
   @JsonKey(name: "canProceedWithCpv")
   final bool? canProceedWithCpv;
 
-  @JsonKey(name: "offerDeviations")
-  late List<DeviationsData>? offerDeviations;
+  @JsonKey(name: "offerDeviationsV2")
+  late List<OfferDeviationsData>? offerDeviations;
 
   @JsonKey(name: "offerConditions")
   late List<ConditionsData>? offerConditions;
+
+  @JsonKey(name: "enableInsuranceAddOn")
+  final bool? enableInsuranceAddOn;
 
   @JsonKey(name: "primaryInsurer")
   late PrimaryInsurerData? primaryInsurer;
@@ -811,6 +814,7 @@ class OfferData {
     this.isDeviationConditionsSubmitted,
     this.needsUnderwriterApproval,
     this.cpvStatusOutcomes,
+    this.enableInsuranceAddOn,
     this.offerDeviations,
     this.offerConditions,
     this.cpv,
@@ -1289,6 +1293,32 @@ class BreStatus {
 }
 
 @JsonSerializable()
+class OfferDeviationsData {
+  @JsonKey(name: "personaType")
+  late String personaType;
+  @JsonKey(name: "personaName")
+  late String personaName;
+  @JsonKey(name: "customerId")
+  late String customerId;
+  @JsonKey(name: "remarks")
+  late String? remarks;
+  @JsonKey(name: "docIds")
+  late List<String>? docId;
+  @JsonKey(name: "deviationPersona")
+  late String deviationPersona;
+  @JsonKey(name: "deviations")
+  late List<DeviationsData>? deviations;
+
+  OfferDeviationsData(this.personaType, this.personaName, this.customerId,
+      this.deviationPersona, this.deviations);
+
+  factory OfferDeviationsData.fromJson(Map<String, dynamic> json) =>
+      _$OfferDeviationsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OfferDeviationsDataToJson(this);
+}
+
+@JsonSerializable()
 class DeviationsData {
   @JsonKey(name: "referStatus")
   late String referStatus;
@@ -1298,18 +1328,13 @@ class DeviationsData {
   late String deviationDescription;
   @JsonKey(name: "deviationAuthority")
   late String deviationAuthority;
-  @JsonKey(name: "remarks")
-  late String? remarks;
-  @JsonKey(name: "docIds")
-  late List<String>? docId;
 
   DeviationsData(
-      this.referStatus,
-      this.deviationCode,
-      this.deviationDescription,
-      this.deviationAuthority,
-      this.remarks,
-      this.docId);
+    this.referStatus,
+    this.deviationCode,
+    this.deviationDescription,
+    this.deviationAuthority,
+  );
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>
       _$DeviationsDataFromJson(json);
@@ -1347,8 +1372,11 @@ class PrimaryInsurerData {
   final String? dob;
   @JsonKey(name: "relationship")
   final String? relationship;
+  @JsonKey(name: "age")
+  final int? age;
 
-  PrimaryInsurerData(this.name, this.gender, this.dob, this.relationship);
+  PrimaryInsurerData(
+      this.name, this.gender, this.dob, this.relationship, this.age);
 
   factory PrimaryInsurerData.fromJson(Map<String, dynamic> json) =>
       _$PrimaryInsurerDataFromJson(json);

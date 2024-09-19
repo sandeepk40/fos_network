@@ -271,7 +271,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<SaveDDEResponse> saveDDEDetails(
+  Future<SaveDDEResponse> checkDDEStageDetails(
       {required Map<String, dynamic> data}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -319,6 +319,55 @@ class _PostSanctionAPI implements PostSanctionAPI {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = AccountVerificationResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<CheckDeviationForRepaymentResponse> checkDeviationForRepayment(
+      {required String repaymentMode}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'repaymentMode': repaymentMode};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<CheckDeviationForRepaymentResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'backoffice/api/v2/checkDeviationForRepayment',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = CheckDeviationForRepaymentResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<DeviationForCashResponse> raiseDeviation(
+      {required DeviationForCashRequest deviationForCashRequest}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(deviationForCashRequest.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<DeviationForCashResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'backoffice/api/v1/beRaisedDeviations',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = DeviationForCashResponse.fromJson(_result.data!);
     return value;
   }
 
