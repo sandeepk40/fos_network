@@ -51,7 +51,7 @@ abstract class SanctionApi {
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
-  @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
+  @POST("fos/api/v2/applications/{applicationId}/offers/{offerId}")
   Future<ChangeRequestResp> changeRequest(
       @Path("offerId") String offerId,
       @Path("applicationId") String applicationId,
