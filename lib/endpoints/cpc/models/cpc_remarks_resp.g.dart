@@ -29,8 +29,9 @@ Map<String, dynamic> _$CPCRemarksRespToJson(CPCRemarksResp instance) =>
 
 CPCResponseData _$CPCResponseDataFromJson(Map<String, dynamic> json) =>
     CPCResponseData(
-      cpcRemarks:
-          CPCRemarks.fromJson(json['cpcRemarks'] as Map<String, dynamic>),
+      cpcRemarks: (json['cpcRemarks'] as List<dynamic>)
+          .map((e) => CPCRemarks.fromJson(e as Map<String, dynamic>))
+          .toList(),
       date: json['date'] as String,
     );
 
@@ -47,10 +48,22 @@ CPCRemarks _$CPCRemarksFromJson(Map<String, dynamic> json) => CPCRemarks(
       ),
       dedupe:
           (json['dedupe'] as List<dynamic>).map((e) => e as String).toList(),
+      customerId: json['customerId'] as String,
+      count: json['count'] as int?,
+      customerType: json['customerType'] as String?,
+      firstName: json['firstName'] as String?,
+      lastName: json['lastName'] as String?,
+      middleName: json['middleName'] as String?,
     );
 
 Map<String, dynamic> _$CPCRemarksToJson(CPCRemarks instance) =>
     <String, dynamic>{
+      'customerId': instance.customerId,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'middleName': instance.middleName,
+      'customerType': instance.customerType,
+      'count': instance.count,
       'postSanction': instance.postSanction,
       'dedupe': instance.dedupe,
     };
