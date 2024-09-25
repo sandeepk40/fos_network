@@ -8,6 +8,7 @@ import "../encryption/encryption_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
 import "firebase_performance_interceptor.dart";
 import "network_interceptor.dart";
+import "requestQueue_interceptor.dart";
 
 /// this is used for sapId comparison during SSO login
 String USER_ID = "";
@@ -53,6 +54,7 @@ class DioClient {
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
+    _dio.interceptors.add(RequestQueueInterceptor());
   }
 
   Dio get dio => _dio;
