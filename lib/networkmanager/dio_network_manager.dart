@@ -8,7 +8,7 @@ import "../encryption/encryption_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
 import "firebase_performance_interceptor.dart";
 import "network_interceptor.dart";
-import "requestQueue_interceptor.dart";
+import "request_queue_interceptor.dart";
 
 /// this is used for sapId comparison during SSO login
 String USER_ID = "";
