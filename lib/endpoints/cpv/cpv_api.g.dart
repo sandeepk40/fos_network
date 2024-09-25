@@ -117,7 +117,7 @@ class _CpvApi implements CpvApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/cpv/${cpvId}/status/${status}',
+              'fos/api/v2/cpv/${cpvId}/status/${status}',
               queryParameters: queryParameters,
               data: _data,
             )
