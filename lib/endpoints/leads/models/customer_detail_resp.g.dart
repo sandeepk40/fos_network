@@ -79,7 +79,7 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
       taluka: json['taluka'] as String,
       district: json['district'] as String,
       state: json['state'] as String,
-      isAddressSameAsPrimary: json['isAddressSameAsPrimary'] as bool? ?? false,
+      isAddressSameAsPrimary: json['addressSameAsApplicant'] as bool?,
       residenceOwnership: json['residenceOwnership'] as String?,
       addressProofType: json['addressProofType'] as String?,
       addressProofNumber: json['addressProofNumber'] as String?,
@@ -106,5 +106,5 @@ Map<String, dynamic> _$AddressesToJson(Addresses instance) => <String, dynamic>{
       'noOfYearsInCurrentResidence': instance.noOfYearsInCurrentResidence,
       'geoLocation': instance.geoLocation,
       'cpvStatus': instance.cpvStatus,
-      'isAddressSameAsPrimary': instance.isAddressSameAsPrimary,
+      'addressSameAsApplicant': instance.isAddressSameAsPrimary,
     };

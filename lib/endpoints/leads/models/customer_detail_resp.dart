@@ -154,7 +154,7 @@ class Addresses {
   @JsonKey(name: "cpvStatus")
   final String? cpvStatus;
 
-  @JsonKey(name: "isAddressSameAsPrimary")
+  @JsonKey(name: "addressSameAsApplicant")
   final bool? isAddressSameAsPrimary;
 
   Addresses(
@@ -167,7 +167,7 @@ class Addresses {
       required this.taluka,
       required this.district,
       required this.state,
-      this.isAddressSameAsPrimary = false,
+      this.isAddressSameAsPrimary,
       this.residenceOwnership,
       this.addressProofType,
       this.addressProofNumber,
