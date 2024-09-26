@@ -1,0 +1,64 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'payout_details_get_resp.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+PayoutDetailsGetResp _$PayoutDetailsGetRespFromJson(
+        Map<String, dynamic> json) =>
+    PayoutDetailsGetResp(
+      status: json['status'] as String,
+      data: json['data'] == null
+          ? null
+          : PayoutData.fromJson(json['data'] as Map<String, dynamic>),
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$PayoutDetailsGetRespToJson(
+        PayoutDetailsGetResp instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'data': instance.data,
+      'errorResponse': instance.errorResponse,
+    };
+
+PayoutData _$PayoutDataFromJson(Map<String, dynamic> json) => PayoutData(
+      primaryPayoutData: json['primaryPayout'] == null
+          ? null
+          : PrimaryPayoutData.fromJson(
+              json['primaryPayout'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$PayoutDataToJson(PayoutData instance) =>
+    <String, dynamic>{
+      'primaryPayout': instance.primaryPayoutData,
+    };
+
+PrimaryPayoutData _$PrimaryPayoutDataFromJson(Map<String, dynamic> json) =>
+    PrimaryPayoutData(
+      type: json['type'] as String?,
+      code: json['code'] as String?,
+      payoutAmount: json['payoutAmount'] as String?,
+      salesmanPayout: (json['salesmanPayout'] as List<dynamic>?)
+          ?.map((e) => SalesmanPayout.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      dealerPayout: json['dealerPayout'] as String?,
+      totalPayout: json['totalPayout'] as String?,
+      netPayout: json['netPayout'] as String?,
+    );
+
+Map<String, dynamic> _$PrimaryPayoutDataToJson(PrimaryPayoutData instance) =>
+    <String, dynamic>{
+      'type': instance.type,
+      'code': instance.code,
+      'payoutAmount': instance.payoutAmount,
+      'salesmanPayout': instance.salesmanPayout,
+      'dealerPayout': instance.dealerPayout,
+      'totalPayout': instance.totalPayout,
+      'netPayout': instance.netPayout,
+    };
