@@ -135,6 +135,8 @@ CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
       applicantId: json['applicantId'] as String,
       middleName: json['middleName'] as String? ?? "",
       customerId: json['customerId'] as String? ?? "",
+      age: json['age'] as int?,
+      isRepayer: json['isRepayer'] as bool?,
     );
 
 Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
@@ -145,6 +147,8 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'middleName': instance.middleName,
       'applicantId': instance.applicantId,
       'customerId': instance.customerId,
+      'isRepayer': instance.isRepayer,
+      'age': instance.age,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(

@@ -50,6 +50,9 @@ class Mls {
   @JsonKey(name: "financeAmount")
   late double? financeAmount;
 
+  @JsonKey(name: "applicantType")
+  late String? applicantType;
+
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -58,7 +61,8 @@ class Mls {
             other.addInsuranceToLoan == addInsuranceToLoan &&
             other.premium == premium &&
             other.tenure == tenure &&
-            other.financeAmount == financeAmount;
+            other.financeAmount == financeAmount &&
+            other.applicantType == applicantType;
   }
 
   Mls(
@@ -66,7 +70,8 @@ class Mls {
       required this.addInsuranceToLoan,
       this.premium,
       this.financeAmount,
-      this.tenure});
+      this.tenure,
+      this.applicantType});
 
   factory Mls.fromJson(Map<String, dynamic> json) => _$MlsFromJson(json);
 
@@ -74,7 +79,7 @@ class Mls {
 
   @override
   String toString() {
-    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, tenure: $tenure, financeAmount: $financeAmount}";
+    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, tenure: $tenure, financeAmount: $financeAmount, applicantType: $applicantType}";
   }
 
   @override

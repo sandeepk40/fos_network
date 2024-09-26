@@ -199,13 +199,21 @@ class CoApplicants {
   @JsonKey(name: "customerId")
   final String? customerId;
 
+  @JsonKey(name: "isRepayer")
+  final bool? isRepayer;
+
+  @JsonKey(name: "age")
+  final int? age;
+
   CoApplicants(
       {required this.mobileNumber,
       required this.firstName,
       required this.lastName,
       required this.applicantId,
       this.middleName = "",
-      this.customerId = ""});
+      this.customerId = "",
+      this.age,
+      this.isRepayer});
 
   factory CoApplicants.fromJson(Map<String, dynamic> json) =>
       _$CoApplicantsFromJson(json);
