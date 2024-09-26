@@ -1,7 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
-import "../../cpc_validation/models/cpc_validation_resp.dart";
 
 part "case_history_resp.g.dart";
 
@@ -71,7 +70,7 @@ class Comments {
   late List<TVRRemarksComments>? tvrRemarksComments;
 
   @JsonKey(name: "preDoVerifications")
-  late List<PreDOVerification>? preDoVerifications;
+  late PreDOVerifications? preDoVerifications;
 
   @JsonKey(name: "caseHistoryComments")
   late List<String>? caseHistoryComments;
@@ -125,7 +124,7 @@ class TVRRemarksComments {
   Map<String, dynamic> toJson() => _$TVRRemarksCommentsToJson(this);
 }
 
-/*@JsonSerializable()
+@JsonSerializable()
 class PreDOVerifications {
   @JsonKey(name: "cpcRemarks")
   late List<String?> cpcRemarks;
@@ -136,4 +135,4 @@ class PreDOVerifications {
       _$PreDOVerificationsFromJson(json);
 
   Map<String, dynamic> toJson() => _$PreDOVerificationsToJson(this);
-}*/
+}
