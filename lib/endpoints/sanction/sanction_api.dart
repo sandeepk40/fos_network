@@ -17,6 +17,7 @@ import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
 import "models/loan_update_req.dart";
 import "models/loan_update_res.dart";
+import "models/payout_details/payout_details_get_resp.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
 import "models/qde23_proceed_req.dart";
@@ -141,4 +142,9 @@ abstract class SanctionApi {
     @Path("offerId") required String offerId,
     @Body() required CalculatePremiumReq calculatePremiumReq,
   });
+
+  @GET("loan/api/v2/applications/{applicationId}/payout")
+  Future<PayoutDetailsGetResp> fetchPayoutDetailsData(
+      {@Query("applicationId") required String applicationId});
+
 }
