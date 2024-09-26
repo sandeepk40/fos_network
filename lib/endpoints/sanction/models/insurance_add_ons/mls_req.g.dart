@@ -26,6 +26,7 @@ Mls _$MlsFromJson(Map<String, dynamic> json) => Mls(
       premium: (json['premium'] as num?)?.toDouble(),
       financeAmount: (json['financeAmount'] as num?)?.toDouble(),
       tenure: json['tenure'] as int?,
+      applicantType: json['applicantType'] as String?,
     );
 
 Map<String, dynamic> _$MlsToJson(Mls instance) => <String, dynamic>{
@@ -34,6 +35,7 @@ Map<String, dynamic> _$MlsToJson(Mls instance) => <String, dynamic>{
       'premium': instance.premium,
       'tenure': instance.tenure,
       'financeAmount': instance.financeAmount,
+      'applicantType': instance.applicantType,
     };
 
 Mas _$MasFromJson(Map<String, dynamic> json) => Mas(
