@@ -81,6 +81,8 @@ class EccCustomerDetails {
   late String? beneficiaryName;
   @JsonKey(name: "bankAccount")
   late String? bankAccount;
+  @JsonKey(name: "eccSelectedAs")
+  late String? eccSelectedAs;
   @JsonKey(name: "addressDetails")
   final List<EccAddressDetails>? addressDetails;
   @JsonKey(name: "firstName")
@@ -114,6 +116,7 @@ class EccCustomerDetails {
       this.bankName,
       this.beneficiaryName,
       this.bankAccount,
+      this.eccSelectedAs,
       this.addressDetails,
       this.firstName,
       this.lastName,

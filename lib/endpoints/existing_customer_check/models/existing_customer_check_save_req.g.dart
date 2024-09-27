@@ -12,9 +12,9 @@ ExistingCustomerCheckSaveRequest _$ExistingCustomerCheckSaveRequestFromJson(
       contractType: json['contractType'] as String?,
       searchParameterType: json['searchParameterType'] as String?,
       searchParameterValue: json['searchParameterValue'] as String?,
-      leadId: json['leadId'] as String,
-      persona: json['persona'] as String,
-      customerType: json['customerType'] as String,
+      leadId: json['leadId'] as String?,
+      persona: json['persona'] as String?,
+      customerType: json['customerType'] as String?,
       eccCustomerDetails: (json['eccCustomerDetails'] as List<dynamic>?)
           ?.map((e) => EccCustomerDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -55,6 +55,7 @@ EccCustomerDetails _$EccCustomerDetailsFromJson(Map<String, dynamic> json) =>
       bankName: json['bankName'] as String?,
       beneficiaryName: json['beneficiaryName'] as String?,
       bankAccount: json['bankAccount'] as String?,
+      eccSelectedAs: json['eccSelectedAs'] as String?,
       addressDetails: (json['addressDetails'] as List<dynamic>?)
           ?.map((e) => EccAddressDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -63,6 +64,7 @@ EccCustomerDetails _$EccCustomerDetailsFromJson(Map<String, dynamic> json) =>
       isFinancialIncomeIncluded: json['isFinancialIncomeIncluded'] as bool?,
       middleName: json['middleName'] as String?,
     );
+
 Map<String, dynamic> _$EccCustomerDetailsToJson(EccCustomerDetails instance) =>
     <String, dynamic>{
       'customerType': instance.customerType,
@@ -86,12 +88,14 @@ Map<String, dynamic> _$EccCustomerDetailsToJson(EccCustomerDetails instance) =>
       'bankName': instance.bankName,
       'beneficiaryName': instance.beneficiaryName,
       'bankAccount': instance.bankAccount,
+      'eccSelectedAs': instance.eccSelectedAs,
       'addressDetails': instance.addressDetails,
       'firstName': instance.firstName,
       'lastName': instance.lastName,
       'isFinancialIncomeIncluded': instance.isFinancialIncomeIncluded,
       'middleName': instance.middleName,
     };
+
 EccAddressDetails _$EccAddressDetailsFromJson(Map<String, dynamic> json) =>
     EccAddressDetails(
       pinCode: json['pinCode'] as String?,
@@ -101,6 +105,7 @@ EccAddressDetails _$EccAddressDetailsFromJson(Map<String, dynamic> json) =>
       district: json['district'] as String?,
       state: json['state'] as String?,
     );
+
 Map<String, dynamic> _$EccAddressDetailsToJson(EccAddressDetails instance) =>
     <String, dynamic>{
       'pinCode': instance.pinCode,
