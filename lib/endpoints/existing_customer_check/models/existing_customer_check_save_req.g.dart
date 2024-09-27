@@ -9,13 +9,13 @@ part of 'existing_customer_check_save_req.dart';
 ExistingCustomerCheckSaveRequest _$ExistingCustomerCheckSaveRequestFromJson(
         Map<String, dynamic> json) =>
     ExistingCustomerCheckSaveRequest(
-      json['contractType'] as String?,
-      json['searchParameterType'] as String?,
-      json['searchParameterValue'] as String?,
-      json['leadId'] as String,
-      json['persona'] as String,
-      json['customerType'] as String,
-      (json['eccCustomerDetails'] as List<dynamic>?)
+      contractType: json['contractType'] as String?,
+      searchParameterType: json['searchParameterType'] as String?,
+      searchParameterValue: json['searchParameterValue'] as String?,
+      leadId: json['leadId'] as String,
+      persona: json['persona'] as String,
+      customerType: json['customerType'] as String,
+      eccCustomerDetails: (json['eccCustomerDetails'] as List<dynamic>?)
           ?.map((e) => EccCustomerDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
     );

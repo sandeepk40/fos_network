@@ -1,5 +1,4 @@
 import "package:json_annotation/json_annotation.dart";
-import "package:network/endpoints/existing_customer_check/models/existing_customer_result_resp.dart";
 
 part "existing_customer_check_save_req.g.dart";
 
@@ -7,26 +6,20 @@ part "existing_customer_check_save_req.g.dart";
 class ExistingCustomerCheckSaveRequest {
   @JsonKey(name: "contractType")
   final String? contractType;
-
   @JsonKey(name: "searchParameterType")
   final String? searchParameterType;
-
   @JsonKey(name: "searchParameterValue")
   final String? searchParameterValue;
-
   @JsonKey(name: "leadId")
-  final String leadId;
-
+  final String? leadId;
   @JsonKey(name: "persona")
-  final String persona;
-
+  final String? persona;
   @JsonKey(name: "customerType")
-  final String customerType;
-
+  final String? customerType;
   @JsonKey(name: "eccCustomerDetails")
   final List<EccCustomerDetails>? eccCustomerDetails;
 
-  ExistingCustomerCheckSaveRequest(
+  ExistingCustomerCheckSaveRequest({
     this.contractType,
     this.searchParameterType,
     this.searchParameterValue,
@@ -34,7 +27,7 @@ class ExistingCustomerCheckSaveRequest {
     this.persona,
     this.customerType,
     this.eccCustomerDetails,
-  );
+});
 
   factory ExistingCustomerCheckSaveRequest.fromJson(
           Map<String, dynamic> json) =>
