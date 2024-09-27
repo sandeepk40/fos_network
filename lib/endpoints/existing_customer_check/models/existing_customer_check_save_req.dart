@@ -27,7 +27,7 @@ class ExistingCustomerCheckSaveRequest {
     this.persona,
     this.customerType,
     this.eccCustomerDetails,
-});
+  });
 
   factory ExistingCustomerCheckSaveRequest.fromJson(
           Map<String, dynamic> json) =>
@@ -83,29 +83,42 @@ class EccCustomerDetails {
   late String? bankAccount;
   @JsonKey(name: "addressDetails")
   final List<EccAddressDetails>? addressDetails;
+  @JsonKey(name: "firstName")
+  late String? firstName;
+  @JsonKey(name: "lastName")
+  late String? lastName;
+  @JsonKey(name: "isFinancialIncomeIncluded")
+  late bool? isFinancialIncomeIncluded;
+  @JsonKey(name: "middleName")
+  late String? middleName;
+
   EccCustomerDetails(
-      {required this.customerType,
-      required this.customerId,
-      required this.customerName,
-      required this.contractNumber,
-      required this.mobileNo,
-      required this.aadharCardNo,
-      required this.panCardNo,
-      required this.roleInExistingContract,
-      required this.registrationNumber,
-      required this.assetName,
-      required this.kycCompliant,
-      required this.dateOfBirth,
-      required this.gender,
-      required this.customerEligibility,
-      required this.txnAmt,
-      required this.txnAmt12Mon,
-      required this.bankAccCustomerName,
-      required this.debitAccountNo,
-      required this.bankName,
-      required this.beneficiaryName,
-      required this.bankAccount,
-      required this.addressDetails});
+      {this.customerType,
+      this.customerId,
+      this.customerName,
+      this.contractNumber,
+      this.mobileNo,
+      this.aadharCardNo,
+      this.panCardNo,
+      this.roleInExistingContract,
+      this.registrationNumber,
+      this.assetName,
+      this.kycCompliant,
+      this.dateOfBirth,
+      this.gender,
+      this.customerEligibility,
+      this.txnAmt,
+      this.txnAmt12Mon,
+      this.bankAccCustomerName,
+      this.debitAccountNo,
+      this.bankName,
+      this.beneficiaryName,
+      this.bankAccount,
+      this.addressDetails,
+      this.firstName,
+      this.lastName,
+      this.isFinancialIncomeIncluded,
+      this.middleName});
   factory EccCustomerDetails.fromJson(Map<String, dynamic> json) =>
       _$EccCustomerDetailsFromJson(json);
   Map<String, dynamic> toJson() => _$EccCustomerDetailsToJson(this);

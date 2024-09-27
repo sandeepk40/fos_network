@@ -58,6 +58,10 @@ EccCustomerDetails _$EccCustomerDetailsFromJson(Map<String, dynamic> json) =>
       addressDetails: (json['addressDetails'] as List<dynamic>?)
           ?.map((e) => EccAddressDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
+      firstName: json['firstName'] as String?,
+      lastName: json['lastName'] as String?,
+      isFinancialIncomeIncluded: json['isFinancialIncomeIncluded'] as bool?,
+      middleName: json['middleName'] as String?,
     );
 Map<String, dynamic> _$EccCustomerDetailsToJson(EccCustomerDetails instance) =>
     <String, dynamic>{
@@ -83,6 +87,10 @@ Map<String, dynamic> _$EccCustomerDetailsToJson(EccCustomerDetails instance) =>
       'beneficiaryName': instance.beneficiaryName,
       'bankAccount': instance.bankAccount,
       'addressDetails': instance.addressDetails,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'isFinancialIncomeIncluded': instance.isFinancialIncomeIncluded,
+      'middleName': instance.middleName,
     };
 EccAddressDetails _$EccAddressDetailsFromJson(Map<String, dynamic> json) =>
     EccAddressDetails(
