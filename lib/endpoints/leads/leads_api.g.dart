@@ -64,7 +64,7 @@ class _LeadsApi implements LeadsApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/sdui/leads/${leadId}/applicants/${applicantId}',
+              'fos/api/v2/sdui/leads/${leadId}/applicants/${applicantId}',
               queryParameters: queryParameters,
               data: _data,
             )
