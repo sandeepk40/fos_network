@@ -1,22 +1,22 @@
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
+import "../../sanction/models/probable_match/probable_match_response.dart";
 
 part "save_dde_response.g.dart";
 
 @JsonSerializable()
 class SaveDDEResponse {
   @JsonKey(name: "status")
-  late String status;
+  final String status;
 
-  @JsonKey(name: "errorCode")
-  late String errorCode;
+  @JsonKey(name: "data")
+  final DedupeDetailRespData? data;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  SaveDDEResponse(
-      {required this.status, this.errorCode = "", this.errorResponse});
+  SaveDDEResponse({this.data, required this.status, this.errorResponse});
 
   factory SaveDDEResponse.fromJson(Map<String, dynamic> json) =>
       _$SaveDDEResponseFromJson(json);
