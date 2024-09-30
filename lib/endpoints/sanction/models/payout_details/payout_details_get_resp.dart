@@ -56,19 +56,37 @@ class PrimaryPayoutData {
   @JsonKey(name: "code")
   final String? code;
   @JsonKey(name: "payoutAmount")
-  final String? payoutAmount;
+  final int  payoutAmount;
   @JsonKey(name: "salesmanPayout")
-  final List<SalesmanPayout>? salesmanPayout;
+  final List<Salesman>? salesmanPayout;
   @JsonKey(name: "dealerPayout")
-  ///TODO:SUSHMITA need to check datatype
-  final String? dealerPayout;
+  final List<DealerPayout>? dealerPayout;
   @JsonKey(name: "totalPayout")
-  final String? totalPayout;
+  final String totalPayout;
   @JsonKey(name: "netPayout")
-  final String? netPayout;
+  final String netPayout;
 
   factory PrimaryPayoutData.fromJson(Map<String, dynamic> json) =>
       _$PrimaryPayoutDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PrimaryPayoutDataToJson(this);
+}
+
+@JsonSerializable()
+class DealerPayout {
+  @JsonKey(name: "dealerCode")
+  final String dealerCode;
+
+  @JsonKey(name: "dealerLocationCode")
+  final int dealerLocationCode;
+
+
+  DealerPayout(
+      {required this.dealerCode,
+        required this.dealerLocationCode});
+
+  factory DealerPayout.fromJson(Map<String, dynamic> json) =>
+      _$DealerPayoutFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DealerPayoutToJson(this);
 }

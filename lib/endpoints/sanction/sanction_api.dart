@@ -145,6 +145,6 @@ abstract class SanctionApi {
 
   @GET("loan/api/v2/applications/{applicationId}/payout")
   Future<PayoutDetailsGetResp> fetchPayoutDetailsData(
-      {@Query("applicationId") required String applicationId});
+      {@Path("applicationId") required String applicationId});
 
 }
