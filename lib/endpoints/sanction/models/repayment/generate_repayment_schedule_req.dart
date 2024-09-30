@@ -14,18 +14,18 @@ class GenerateRepaymentScheduleReq {
   String instalmentType;
   @JsonKey(name: "instalmentMode")
   String instalmentMode;
-  @JsonKey(name: "brokenPeriodAdjustment")
-  String brokenPeriodAdjustment;
-  @JsonKey(name: "interestChargeType")
-  String interestChargeType;
-  @JsonKey(name: "moratorium")
-  String moratorium;
+  // @JsonKey(name: "brokenPeriodAdjustment")
+  // String brokenPeriodAdjustment;
+  // @JsonKey(name: "interestChargeType")
+  // String interestChargeType;
+  // @JsonKey(name: "moratorium")
+  // String moratorium;
   @JsonKey(name: "loanApplicationId")
   String loanApplicationId;
   @JsonKey(name: "amount")
   double amount;
-  @JsonKey(name: "rate")
-  double rate;
+  // @JsonKey(name: "rate")
+  // double rate;
   @JsonKey(name: "tenure")
   int tenure;
 
@@ -35,12 +35,12 @@ class GenerateRepaymentScheduleReq {
     required this.firstInstalmentMonth,
     required this.instalmentType,
     required this.instalmentMode,
-    required this.brokenPeriodAdjustment,
-    required this.interestChargeType,
-    required this.moratorium,
+    // required this.brokenPeriodAdjustment,
+    // required this.interestChargeType,
+    // required this.moratorium,
     required this.loanApplicationId,
     required this.amount,
-    required this.rate,
+    // required this.rate,
     required this.tenure,
   });
 
