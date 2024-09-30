@@ -76,7 +76,6 @@ AssetInfo _$AssetInfoFromJson(Map<String, dynamic> json) => AssetInfo(
       manufacturingYear: json['manufacturingYear'] as String?,
       assetCost: json['assetCost'] as int?,
       assetUsage: json['assetUsage'] as String?,
-      isRegistrable: json['isRegistrable'] as dynamic,
       addOnProducts: (json['addOnProducts'] as List<dynamic>?)
           ?.map((e) => AddOnProduct.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -91,7 +90,6 @@ Map<String, dynamic> _$AssetInfoToJson(AssetInfo instance) => <String, dynamic>{
       'assetCost': instance.assetCost,
       'assetUsage': instance.assetUsage,
       'addOnProducts': instance.addOnProducts,
-      'isRegistrable': instance.isRegistrable,
     };
 
 AddOnProduct _$AddOnProductFromJson(Map<String, dynamic> json) => AddOnProduct(

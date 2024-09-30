@@ -77,7 +77,6 @@ class AssetInfo {
     required this.assetCost,
     required this.assetUsage,
     required this.addOnProducts,
-    required this.isRegistrable,
   });
 
   @JsonKey(name: "dealerCode")
@@ -94,8 +93,6 @@ class AssetInfo {
   final int? assetCost;
   @JsonKey(name: "assetUsage")
   final String? assetUsage;
-  @JsonKey(name: "isRegistrable") //Need to check with backend
-  final dynamic isRegistrable;
   @JsonKey(name: "addOnProducts")
   final List<AddOnProduct>? addOnProducts;
 
@@ -126,7 +123,6 @@ class AssetInfo {
           addOnProducts?.isNotEmpty == true ? "Yes" : "No",
       if (addOnsMap.isNotEmpty == true) "add_ons": addOnsMap,
       "asset_usage": assetUsage ?? "",
-      "isRegistrable": isRegistrable ?? "Yes",
     };
   }
 }
