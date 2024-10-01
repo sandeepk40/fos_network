@@ -103,6 +103,11 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
   _i4.Future<void> setConsent({
     bool? adStorageConsentGranted,
     bool? analyticsStorageConsentGranted,
+    bool? adPersonalizationSignalsConsentGranted,
+    bool? adUserDataConsentGranted,
+    bool? functionalityStorageConsentGranted,
+    bool? personalizationStorageConsentGranted,
+    bool? securityStorageConsentGranted,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -111,6 +116,14 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
           {
             #adStorageConsentGranted: adStorageConsentGranted,
             #analyticsStorageConsentGranted: analyticsStorageConsentGranted,
+            #adPersonalizationSignalsConsentGranted:
+                adPersonalizationSignalsConsentGranted,
+            #adUserDataConsentGranted: adUserDataConsentGranted,
+            #functionalityStorageConsentGranted:
+                functionalityStorageConsentGranted,
+            #personalizationStorageConsentGranted:
+                personalizationStorageConsentGranted,
+            #securityStorageConsentGranted: securityStorageConsentGranted,
           },
         ),
         returnValue: _i4.Future<void>.value(),
@@ -216,6 +229,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     double? value,
     List<_i5.AnalyticsEventItem>? items,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -242,6 +256,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? shippingTier,
     List<_i5.AnalyticsEventItem>? items,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -266,6 +281,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     double? value,
     String? currency,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -288,6 +304,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     double? value,
     String? currency,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -357,6 +374,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     double? value,
     String? currency,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -377,7 +395,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
       ) as _i4.Future<void>);
 
   @override
-  _i4.Future<void> logAppOpen({_i5.AnalyticsCallOptions? callOptions}) =>
+  _i4.Future<void> logAppOpen({
+    _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
+  }) =>
       (super.noSuchMethod(
         Invocation.method(
           #logAppOpen,
@@ -395,6 +416,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     List<_i5.AnalyticsEventItem>? items,
     String? coupon,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -422,6 +444,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? aclid,
     String? cp1,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -447,6 +470,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     required String? virtualCurrencyName,
     required num? value,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -517,6 +541,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? currency,
     double? value,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -536,6 +561,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
   _i4.Future<void> logJoinGroup({
     required String? groupId,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -555,6 +581,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     required int? level,
     String? character,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -574,6 +601,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
   _i4.Future<void> logLevelStart({
     required String? levelName,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -593,6 +621,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     required String? levelName,
     int? success,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -612,6 +641,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
   _i4.Future<void> logSetCheckoutOption({
     required int? checkoutStep,
     required String? checkoutOption,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -630,6 +660,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
   _i4.Future<void> logLogin({
     String? loginMethod,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -650,6 +681,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     int? level,
     String? character,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -677,6 +709,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? transactionId,
     String? affiliation,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -704,6 +737,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     double? value,
     List<_i5.AnalyticsEventItem>? items,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -725,6 +759,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? screenClass,
     String? screenName,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -746,6 +781,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? itemListName,
     List<_i5.AnalyticsEventItem>? items,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -771,6 +807,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? promotionId,
     String? promotionName,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -796,6 +833,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     double? value,
     List<_i5.AnalyticsEventItem>? items,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -824,6 +862,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? endDate,
     String? travelClass,
     _i5.AnalyticsCallOptions? callOptions,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -850,6 +889,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
   _i4.Future<void> logSelectContent({
     required String? contentType,
     required String? itemId,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -869,6 +909,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     required String? contentType,
     required String? itemId,
     required String? method,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -885,7 +926,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
       ) as _i4.Future<void>);
 
   @override
-  _i4.Future<void> logSignUp({required String? signUpMethod}) =>
+  _i4.Future<void> logSignUp({
+    required String? signUpMethod,
+    Map<String, Object>? parameters,
+  }) =>
       (super.noSuchMethod(
         Invocation.method(
           #logSignUp,
@@ -901,6 +945,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     required String? itemName,
     required String? virtualCurrencyName,
     required num? value,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -917,7 +962,8 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
       ) as _i4.Future<void>);
 
   @override
-  _i4.Future<void> logTutorialBegin() => (super.noSuchMethod(
+  _i4.Future<void> logTutorialBegin({Map<String, Object>? parameters}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #logTutorialBegin,
           [],
@@ -927,7 +973,8 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
       ) as _i4.Future<void>);
 
   @override
-  _i4.Future<void> logTutorialComplete() => (super.noSuchMethod(
+  _i4.Future<void> logTutorialComplete({Map<String, Object>? parameters}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #logTutorialComplete,
           [],
@@ -937,7 +984,8 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
       ) as _i4.Future<void>);
 
   @override
-  _i4.Future<void> logUnlockAchievement({required String? id}) =>
+  _i4.Future<void> logUnlockAchievement(
+          {required String? id, Map<String, Object>? parameters}) =>
       (super.noSuchMethod(
         Invocation.method(
           #logUnlockAchievement,
@@ -953,6 +1001,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? currency,
     double? value,
     List<_i5.AnalyticsEventItem>? items,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -973,6 +1022,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     List<_i5.AnalyticsEventItem>? items,
     String? itemListId,
     String? itemListName,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -996,6 +1046,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? locationId,
     String? promotionId,
     String? promotionName,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -1015,7 +1066,10 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
       ) as _i4.Future<void>);
 
   @override
-  _i4.Future<void> logViewSearchResults({required String? searchTerm}) =>
+  _i4.Future<void> logViewSearchResults({
+    required String? searchTerm,
+    Map<String, Object>? parameters,
+  }) =>
       (super.noSuchMethod(
         Invocation.method(
           #logViewSearchResults,
@@ -1036,6 +1090,7 @@ class MockFirebaseAnalytics extends _i1.Mock implements _i3.FirebaseAnalytics {
     String? transactionId,
     String? affiliation,
     List<_i5.AnalyticsEventItem>? items,
+    Map<String, Object>? parameters,
   }) =>
       (super.noSuchMethod(
         Invocation.method(

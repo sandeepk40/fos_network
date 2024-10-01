@@ -2,7 +2,6 @@ import "package:json_annotation/json_annotation.dart";
 
 import "../../../common/error_response.dart";
 import "current_address_proof_data.dart";
-import "current_address_proof_details.dart";
 
 part "current_address_report_resp.g.dart";
 

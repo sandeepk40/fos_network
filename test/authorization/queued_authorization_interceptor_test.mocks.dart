@@ -10,6 +10,7 @@ import 'package:network/authentication/apigee/apigee_auth.dart' as _i3;
 import 'package:network/authentication/model/user_info_model.dart' as _i5;
 import 'package:network/endpoints/login/models/apigee_access_token_resp.dart'
     as _i6;
+import "package:uuid/data.dart";
 import 'package:uuid/uuid.dart' as _i2;
 
 // ignore_for_file: type=lint
@@ -42,11 +43,12 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
   }
 
   @override
-  String v1({Map<String, dynamic>? options}) => (super.noSuchMethod(
+  String v1({Map<String, dynamic>? options, V1Options? config}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #v1,
           [],
-          {#options: options},
+          {#options: options, #config: config},
         ),
         returnValue: '',
       ) as String);
@@ -56,6 +58,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
     List<int>? buffer, {
     Map<String, dynamic>? options,
     int? offset = 0,
+    V1Options? config,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -64,34 +67,37 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
           {
             #options: options,
             #offset: offset,
+            #config: config,
           },
         ),
         returnValue: <int>[],
       ) as List<int>);
 
   @override
-  _i2.UuidValue v1obj({Map<String, dynamic>? options}) => (super.noSuchMethod(
+  _i2.UuidValue v1obj({Map<String, dynamic>? options, V1Options? config}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #v1obj,
           [],
-          {#options: options},
+          {#options: options, #config: config},
         ),
         returnValue: _FakeUuidValue_0(
           this,
           Invocation.method(
             #v1obj,
             [],
-            {#options: options},
+            {#options: options, #config: config},
           ),
         ),
       ) as _i2.UuidValue);
 
   @override
-  String v4({Map<String, dynamic>? options}) => (super.noSuchMethod(
+  String v4({Map<String, dynamic>? options, V4Options? config}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #v4,
           [],
-          {#options: options},
+          {#options: options, #config: config},
         ),
         returnValue: '',
       ) as String);
@@ -101,6 +107,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
     List<int>? buffer, {
     Map<String, dynamic>? options,
     int? offset = 0,
+    V4Options? config,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -109,24 +116,26 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
           {
             #options: options,
             #offset: offset,
+            #config: config,
           },
         ),
         returnValue: <int>[],
       ) as List<int>);
 
   @override
-  _i2.UuidValue v4obj({Map<String, dynamic>? options}) => (super.noSuchMethod(
+  _i2.UuidValue v4obj({Map<String, dynamic>? options, V4Options? config}) =>
+      (super.noSuchMethod(
         Invocation.method(
           #v4obj,
           [],
-          {#options: options},
+          {#options: options, #config: config},
         ),
         returnValue: _FakeUuidValue_0(
           this,
           Invocation.method(
             #v4obj,
             [],
-            {#options: options},
+            {#options: options, #config: config},
           ),
         ),
       ) as _i2.UuidValue);
@@ -136,6 +145,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
     String? namespace,
     String? name, {
     Map<String, dynamic>? options,
+    V5Options? config,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -144,7 +154,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
             namespace,
             name,
           ],
-          {#options: options},
+          {#options: options, #config: config},
         ),
         returnValue: '',
       ) as String);
@@ -156,6 +166,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
     List<int>? buffer, {
     Map<String, dynamic>? options,
     int? offset = 0,
+    V5Options? config,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -168,6 +179,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
           {
             #options: options,
             #offset: offset,
+            #config: config,
           },
         ),
         returnValue: <int>[],
@@ -178,6 +190,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
     String? namespace,
     String? name, {
     Map<String, dynamic>? options,
+    V5Options? config,
   }) =>
       (super.noSuchMethod(
         Invocation.method(
@@ -186,7 +199,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
             namespace,
             name,
           ],
-          {#options: options},
+          {#options: options, #config: config},
         ),
         returnValue: _FakeUuidValue_0(
           this,
@@ -196,7 +209,7 @@ class MockUuid extends _i1.Mock implements _i2.Uuid {
               namespace,
               name,
             ],
-            {#options: options},
+            {#options: options, #config: config},
           ),
         ),
       ) as _i2.UuidValue);
