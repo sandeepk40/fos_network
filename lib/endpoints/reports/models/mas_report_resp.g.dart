@@ -42,7 +42,7 @@ MASInput _$MASInputFromJson(Map<String, dynamic> json) => MASInput(
       planOptions: json['planOptions'] as String,
       coverType: json['coverType'] as String,
       coverageOptions: json['coverageOptions'] as String,
-      applicantName: json['applicantName'] as String,
+      applicantName: json['customerName'] as String,
       applicantGender: json['applicantGender'] as String,
       applicantDob: json['applicantDob'] as String,
       mobileNo: json['mobileNo'] as String,
@@ -58,6 +58,8 @@ MASInput _$MASInputFromJson(Map<String, dynamic> json) => MASInput(
       insured: (json['insured'] as List<dynamic>)
           .map((e) => Insured.fromJson(e as Map<String, dynamic>))
           .toList(),
+      applicationNo: json['applicationNo'] as String? ?? '',
+      addInsuranceToLoan: json['addInsuranceToLoan'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$MASInputToJson(MASInput instance) => <String, dynamic>{
@@ -65,7 +67,7 @@ Map<String, dynamic> _$MASInputToJson(MASInput instance) => <String, dynamic>{
       'planOptions': instance.planOptions,
       'coverType': instance.coverType,
       'coverageOptions': instance.coverageOptions,
-      'applicantName': instance.applicantName,
+      'customerName': instance.applicantName,
       'applicantGender': instance.applicantGender,
       'applicantDob': instance.applicantDob,
       'mobileNo': instance.mobileNo,
@@ -79,6 +81,8 @@ Map<String, dynamic> _$MASInputToJson(MASInput instance) => <String, dynamic>{
       'nomineeRelation': instance.nomineeRelation,
       'sumAssured': instance.sumAssured,
       'insured': instance.insured,
+      'applicationNo': instance.applicationNo,
+      'addInsuranceToLoan': instance.addInsuranceToLoan,
     };
 
 Insured _$InsuredFromJson(Map<String, dynamic> json) => Insured(
