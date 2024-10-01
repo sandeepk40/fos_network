@@ -411,8 +411,10 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
-  Future<SaveAccordionStatusRes> sendAccordionSaveInfo(
-      {required SaveAccordionCheckReq saveAccordionCheckReq}) async {
+  Future<SaveAccordionStatusRes> saveAccordionStatus({
+    required String applicationId,
+    required SaveAccordionCheckReq saveAccordionCheckReq,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -426,7 +428,7 @@ class _LeadsApi implements LeadsApi {
     )
             .compose(
               _dio.options,
-              '/api/v1/accordions/{applicationId}/saveAccordions',
+              '/api/v1/accordions/${applicationId}/saveAccordions',
               queryParameters: queryParameters,
               data: _data,
             )

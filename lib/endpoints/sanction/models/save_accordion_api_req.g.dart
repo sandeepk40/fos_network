@@ -9,14 +9,14 @@ part of 'save_accordion_api_req.dart';
 SaveAccordionCheckReq _$SaveAccordionCheckReqFromJson(
         Map<String, dynamic> json) =>
     SaveAccordionCheckReq(
-      applicationId: json['applicationId'] as String,
-      customer: Customer.fromJson(json['customer'] as Map<String, dynamic>),
+      customer: (json['customer'] as List<dynamic>)
+          .map((e) => Customer.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$SaveAccordionCheckReqToJson(
         SaveAccordionCheckReq instance) =>
     <String, dynamic>{
-      'applicationId': instance.applicationId,
       'customer': instance.customer,
     };
 

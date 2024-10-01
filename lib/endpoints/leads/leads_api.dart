@@ -109,7 +109,8 @@ abstract class LeadsApi {
       @Query("offerId") required String offerId});
 
   @POST("/api/v1/accordions/{applicationId}/saveAccordions")
-  Future<SaveAccordionStatusRes> sendAccordionSaveInfo({
+  Future<SaveAccordionStatusRes> saveAccordionStatus({
+    @Path("applicationId") required String applicationId,
     @Body() required SaveAccordionCheckReq saveAccordionCheckReq,
   });
 }

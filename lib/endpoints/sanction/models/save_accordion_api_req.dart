@@ -4,13 +4,11 @@ part "save_accordion_api_req.g.dart";
 
 @JsonSerializable()
 class SaveAccordionCheckReq {
-  @JsonKey(name: "applicationId")
-  late String applicationId;
 
   @JsonKey(name: "customer")
-  late Customer customer;
+  late List<Customer> customer;
 
-  SaveAccordionCheckReq({required this.applicationId, required this.customer});
+  SaveAccordionCheckReq({required this.customer});
 
   factory SaveAccordionCheckReq.fromJson(Map<String, dynamic> json) =>
       _$SaveAccordionCheckReqFromJson(json);
