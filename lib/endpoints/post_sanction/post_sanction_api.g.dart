@@ -323,10 +323,15 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<CheckDeviationForRepaymentResponse> checkDeviationForRepayment(
-      {required String repaymentMode}) async {
+  Future<CheckDeviationForRepaymentResponse> checkDeviationForRepayment({
+    required String repaymentMode,
+    required String applicationId,
+  }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'repaymentMode': repaymentMode};
+    final queryParameters = <String, dynamic>{
+      r'repaymentMode': repaymentMode,
+      r'applicationId': applicationId,
+    };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

@@ -64,10 +64,16 @@ const _$AccountVerificationStateEnumMap = {
   AccountVerificationState.KARZA_VERIFICATION_FAILED:
       'KARZA_VERIFICATION_FAILED',
   AccountVerificationState.KARZA_API_FAILED: 'KARZA_API_FAILED',
+  AccountVerificationState.FUNCTIONAL_FAILURE_MAX_REACHED:
+      'FUNCTIONAL_FAILURE_MAX_REACHED',
+  AccountVerificationState.TECHNICAL_FAILURE_MAX_REACHED:
+      'TECHNICAL_FAILURE_MAX_REACHED',
+  AccountVerificationState.SUCCESS_MAX_REACHED: 'SUCCESS_MAX_REACHED',
   AccountVerificationState.KARZA_VERIFICATION_SUCCESSFUL:
       'KARZA_VERIFICATION_SUCCESSFUL',
   AccountVerificationState.POSIDEX_API_FAILED: 'POSIDEX_API_FAILED',
   AccountVerificationState.NAME_MATCH_SUCCESSFUL: 'NAME_MATCH_SUCCESSFUL',
   AccountVerificationState.NAME_MISMATCH: 'NAME_MISMATCH',
   AccountVerificationState.NAME_MATCH_FAILED: 'NAME_MATCH_FAILED',
+  AccountVerificationState.KARZA_BANK_NOT_FOUND: 'KARZA_BANK_NOT_FOUND',
 };
