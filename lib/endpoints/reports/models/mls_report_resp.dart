@@ -43,7 +43,7 @@ class MLSInput {
   @JsonKey(name: "applicationNo")
   final String applicationNo;
 
-  @JsonKey(name: "applicantName")
+  @JsonKey(name: "customerName")
   final String applicantName;
 
   @JsonKey(name: "mobileNo")
@@ -52,11 +52,23 @@ class MLSInput {
   @JsonKey(name: "applicantDob")
   final String applicantDob;
 
-  @JsonKey(name: "financeAmount")
-  final double financeAmount;
+  @JsonKey(name: "financeAmount", defaultValue: "")
+  final String? financeAmount;
 
   @JsonKey(name: "loanTenure")
   final String loanTenure;
+
+  @JsonKey(name: "mlsFor", defaultValue: "")
+  final String? mlsFor;
+
+  @JsonKey(name: "tenure", defaultValue: "")
+  final String? tenure;
+
+  @JsonKey(name: "financeAmountPercent", defaultValue: "")
+  final String? financeAmountPercent;
+
+  @JsonKey(name: "addInsuranceToLoan", defaultValue: false)
+  final bool? addInsuranceToLoan;
 
   MLSInput({
     required this.applicationDate,
@@ -66,6 +78,10 @@ class MLSInput {
     required this.applicantDob,
     required this.financeAmount,
     required this.loanTenure,
+    required this.mlsFor,
+    required this.tenure,
+    required this.financeAmountPercent,
+    required this.addInsuranceToLoan,
   });
 
   factory MLSInput.fromJson(Map<String, dynamic> json) =>
