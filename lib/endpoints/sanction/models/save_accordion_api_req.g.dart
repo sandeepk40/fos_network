@@ -36,10 +36,10 @@ Map<String, dynamic> _$CustomerToJson(Customer instance) => <String, dynamic>{
 
 Accordion _$AccordionFromJson(Map<String, dynamic> json) => Accordion(
       jsonKey: json['jsonKey'] as String,
-      completed: json['completed'] as bool,
+      accordionCompleted: json['accordionCompleted'] as bool,
     );
 
 Map<String, dynamic> _$AccordionToJson(Accordion instance) => <String, dynamic>{
       'jsonKey': instance.jsonKey,
-      'completed': instance.completed,
+      'accordionCompleted': instance.accordionCompleted,
     };

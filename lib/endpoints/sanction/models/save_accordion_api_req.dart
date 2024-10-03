@@ -44,12 +44,12 @@ class Accordion {
   @JsonKey(name: "jsonKey")
   late String jsonKey;
 
-  @JsonKey(name: "completed")
-  late bool completed;
+  @JsonKey(name: "accordionCompleted")
+  late bool accordionCompleted;
 
   Accordion({
     required this.jsonKey,
-    required this.completed,
+    required this.accordionCompleted,
   });
 
   factory Accordion.fromJson(Map<String, dynamic> json) =>
