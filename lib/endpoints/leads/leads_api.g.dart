@@ -428,7 +428,7 @@ class _LeadsApi implements LeadsApi {
     )
             .compose(
               _dio.options,
-              '/api/v2/accordions/${applicationId}/saveAccordions',
+              'fos/api/v2/accordions/${applicationId}/saveAccordions',
               queryParameters: queryParameters,
               data: _data,
             )

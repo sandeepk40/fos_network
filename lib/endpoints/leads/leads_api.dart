@@ -107,7 +107,7 @@ abstract class LeadsApi {
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
-  @POST("/api/v2/accordions/{applicationId}/saveAccordions")
+  @POST("fos/api/v2/accordions/{applicationId}/saveAccordions")
   Future<SaveAccordionStatusRes> saveAccordionStatus({
     @Path("applicationId") required String applicationId,
     @Body() required SaveAccordionCheckReq saveAccordionCheckReq,
