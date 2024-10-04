@@ -556,14 +556,14 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<PayoutDetailsGetResp> fetchPayoutDetailsData(
+  Future<DealerPayoutDetailsGetResp> fetchPayoutDetailsData(
       {required String applicationId}) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<PayoutDetailsGetResp>(Options(
+        _setStreamType<DealerPayoutDetailsGetResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -575,7 +575,35 @@ class _SanctionApi implements SanctionApi {
               data: _data,
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = PayoutDetailsGetResp.fromJson(_result.data!);
+    final value = DealerPayoutDetailsGetResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData({
+    required String brokerCode,
+    required String verticalCode,
+    required String contractType,
+    required String sanctionedAmount,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<BrokerPayoutDetailsGetResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'master/api/v1/broker?brokerCode=${brokerCode}&verticalCode=${verticalCode}&contractType=${contractType}&amount=${sanctionedAmount}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = BrokerPayoutDetailsGetResp.fromJson(_result.data!);
     return value;
   }
 
