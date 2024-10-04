@@ -33,7 +33,7 @@ abstract class LeadsApi {
   @GET("fos/api/v1/leads")
   Future<ApplicationsResp> fetchApplicationLists();
 
-  @GET("fos/api/v1/sdui/leads/{leadId}/applicants/{applicantId}")
+  @GET("fos/api/v2/sdui/leads/{leadId}/applicants/{applicantId}")
   Future<LeadResp> serverDrivenConsent(
       {@Path("leadId")
           required String leadId,
@@ -41,6 +41,8 @@ abstract class LeadsApi {
           required String applicantType,
       @Query("isMahindraStaffDeclarationFeatureEnabled")
           required bool isMahindraStaffDeclarationFeatureEnabled,
+      @Query("isNewCoAppGuarantor")
+          bool? isNewCoAppGuarantor,
       @Path("applicantId")
           required String applicantId});
 
