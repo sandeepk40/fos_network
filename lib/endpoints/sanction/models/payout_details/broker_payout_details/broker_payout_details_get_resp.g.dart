@@ -9,12 +9,7 @@ part of 'broker_payout_details_get_resp.dart';
 BrokerPayoutDetailsGetResp _$BrokerPayoutDetailsGetRespFromJson(
         Map<String, dynamic> json) =>
     BrokerPayoutDetailsGetResp(
-      entityCode: json['entityCode'] as String,
-      name: json['name'] as String,
-      branchCode: json['branchCode'] as String,
-      branchName: json['branchName'] as String,
-      payoutType: json['payoutType'] as String,
-      payout: json['payout'] as int,
+      data: BrokerPayoutModel.fromJson(json['data'] as Map<String, dynamic>),
     )
       ..status = json['status'] as String
       ..errorResponse = json['errorResponse'] == null
@@ -27,10 +22,5 @@ Map<String, dynamic> _$BrokerPayoutDetailsGetRespToJson(
     <String, dynamic>{
       'status': instance.status,
       'errorResponse': instance.errorResponse,
-      'entityCode': instance.entityCode,
-      'name': instance.name,
-      'branchCode': instance.branchCode,
-      'branchName': instance.branchName,
-      'payoutType': instance.payoutType,
-      'payout': instance.payout,
+      'data': instance.data,
     };
