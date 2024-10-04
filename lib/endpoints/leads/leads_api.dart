@@ -13,6 +13,8 @@ import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
 import "models/execute_bre_resp.dart";
 import "models/lead_resp.dart";
+import "models/rc_limit/rc_limit_status_req.dart";
+import "models/rc_limit/rc_limit_status_resp.dart";
 import "models/registration_req.dart";
 import "models/registration_resp.dart";
 import "models/sanction_details_resp.dart";
@@ -105,4 +107,9 @@ abstract class LeadsApi {
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
+
+  //TODO: Ashvinee| RC limit status api will be update once the api is available
+  @POST("fos/api/v1/rcLimit")
+  Future<RCLimitStatusResponse> getRCLimitStatus(
+      {@Body() required RCLimitStatusRequest rcLimitStatusRequest});
 }
