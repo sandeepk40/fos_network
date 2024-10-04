@@ -79,10 +79,17 @@ class DealerPayout {
   @JsonKey(name: "dealerLocationCode")
   final int dealerLocationCode;
 
+  @JsonKey(name: "salesmanCappingAmt")
+  final String salesmanCappingAmt;
+
+  @JsonKey(name: "name")
+  final String name;
 
   DealerPayout(
       {required this.dealerCode,
-        required this.dealerLocationCode});
+      required this.dealerLocationCode,
+      required this.salesmanCappingAmt,
+      required this.name});
 
   factory DealerPayout.fromJson(Map<String, dynamic> json) =>
       _$DealerPayoutFromJson(json);

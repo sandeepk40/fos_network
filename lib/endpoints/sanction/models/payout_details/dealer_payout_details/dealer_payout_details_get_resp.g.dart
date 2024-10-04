@@ -68,10 +68,14 @@ Map<String, dynamic> _$PrimaryPayoutDataToJson(PrimaryPayoutData instance) =>
 DealerPayout _$DealerPayoutFromJson(Map<String, dynamic> json) => DealerPayout(
       dealerCode: json['dealerCode'] as String,
       dealerLocationCode: json['dealerLocationCode'] as int,
+      salesmanCappingAmt: json['salesmanCappingAmt'] as String,
+      name: json['name'] as String,
     );
 
 Map<String, dynamic> _$DealerPayoutToJson(DealerPayout instance) =>
     <String, dynamic>{
       'dealerCode': instance.dealerCode,
       'dealerLocationCode': instance.dealerLocationCode,
+      'salesmanCappingAmt': instance.salesmanCappingAmt,
+      'name': instance.name,
     };
