@@ -580,6 +580,31 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<SavePayoutiDetailsResp> savePayoutDetailsData(
+      {required PayoutDetailsRequest request}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<SavePayoutiDetailsResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'loan/api/v2/applications/{applicationId}/payout',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = SavePayoutiDetailsResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData({
     required String brokerCode,
     required String verticalCode,

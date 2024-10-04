@@ -19,6 +19,8 @@ import "models/loan_update_req.dart";
 import "models/loan_update_res.dart";
 import "models/payout_details/broker_payout_details/broker_payout_details_get_resp.dart";
 import 'models/payout_details/dealer_payout_details/dealer_payout_details_get_resp.dart';
+import 'models/payout_details/save_payout_details_resp.dart';
+import "models/payout_details/payout_details_request.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
 import "models/qde23_proceed_req.dart";
@@ -147,6 +149,10 @@ abstract class SanctionApi {
   @GET("loan/api/v2/applications/{applicationId}/payout")
   Future<DealerPayoutDetailsGetResp> fetchPayoutDetailsData(
       {@Path("applicationId") required String applicationId});
+
+  @POST("loan/api/v2/applications/{applicationId}/payout")
+  Future<SavePayoutiDetailsResp> savePayoutDetailsData(
+      {@Body() required PayoutDetailsRequest request});
 
   @GET("master/api/v1/broker?brokerCode={brokerCode}&verticalCode={verticalCode}&contractType={contractType}&amount={sanctionedAmount}")
   Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData(
