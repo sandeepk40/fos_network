@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/common/mf_resp.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../files/models/document_checklist_response.dart";
@@ -40,8 +41,11 @@ abstract class CpvApi {
   });
 
   @POST("customer/api/v1/cpv/{cpvId}/distance")
-  Future<FetchLocationDistanceResponse> fetchLocationDistance({
-    @Path("cpvId") required String cpvId,
-    @Body() required Map<String, dynamic> addressDetailsMap
-  });
+  Future<FetchLocationDistanceResponse> fetchLocationDistance(
+      {@Path("cpvId") required String cpvId,
+      @Body() required Map<String, dynamic> addressDetailsMap});
+
+  @POST("backoffice/api/v1/beRaisedDeviations")
+  Future<MfResponse> beRaisedDeviations(
+      {@Body() required Map<String, dynamic> beDeviationRequest});
 }
