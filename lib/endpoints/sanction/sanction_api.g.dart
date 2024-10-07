@@ -98,6 +98,31 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<VahanVerifyRes> vahanVerification(
+      VahanVerifyReq vahanVerifyReq) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(vahanVerifyReq.toJson());
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<VahanVerifyRes>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/asset/verify-asset',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = VahanVerifyRes.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ChangeRequestResp> changeRequest(
     String offerId,
     String applicationId,
@@ -144,7 +169,7 @@ class _SanctionApi implements SanctionApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/applications/${applicationId}/offers/${offerId}/deviation-conditions',
+              'fos/api/v2/applications/${applicationId}/offers/${offerId}/deviation-conditions',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -525,6 +550,33 @@ class _SanctionApi implements SanctionApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = SanctionIsDefferalPresentResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<CalculatePremiumResp> calculatePremium({
+    required String offerId,
+    required CalculatePremiumReq calculatePremiumReq,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(calculatePremiumReq.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<CalculatePremiumResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/offer/${offerId}/insurance/mibl-premium-calculation',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = CalculatePremiumResp.fromJson(_result.data!);
     return value;
   }
 

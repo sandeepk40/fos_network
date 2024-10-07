@@ -135,6 +135,8 @@ CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
       applicantId: json['applicantId'] as String,
       middleName: json['middleName'] as String? ?? "",
       customerId: json['customerId'] as String? ?? "",
+      age: json['age'] as int?,
+      isRepayer: json['isRepayer'] as bool?,
     );
 
 Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
@@ -145,6 +147,8 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'middleName': instance.middleName,
       'applicantId': instance.applicantId,
       'customerId': instance.customerId,
+      'isRepayer': instance.isRepayer,
+      'age': instance.age,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
@@ -484,6 +488,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       instalment: (json['instalment'] as num).toDouble(),
       isSelected: json['isSelected'] as bool?,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
+      agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
@@ -503,8 +508,9 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       cpvStatusOutcomes: (json['cpvStatusOutcomes'] as List<dynamic>?)
           ?.map((e) => CpvStatusOutcome.fromJson(e as Map<String, dynamic>))
           .toList(),
-      offerDeviations: (json['offerDeviations'] as List<dynamic>?)
-          ?.map((e) => DeviationsData.fromJson(e as Map<String, dynamic>))
+      enableInsuranceAddOn: json['enableInsuranceAddOn'] as bool?,
+      offerDeviations: (json['offerDeviationsV2'] as List<dynamic>?)
+          ?.map((e) => OfferDeviationsData.fromJson(e as Map<String, dynamic>))
           .toList(),
       offerConditions: (json['offerConditions'] as List<dynamic>?)
           ?.map((e) => ConditionsData.fromJson(e as Map<String, dynamic>))
@@ -515,7 +521,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
     )
-      ..agreementValue = (json['agreementValue'] as num?)?.toDouble()
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
           ? null
@@ -551,8 +556,9 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'cpvStatusOutcomes': instance.cpvStatusOutcomes,
       'enableCpvNudge': instance.enableCpvNudge,
       'canProceedWithCpv': instance.canProceedWithCpv,
-      'offerDeviations': instance.offerDeviations,
+      'offerDeviationsV2': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
+      'enableInsuranceAddOn': instance.enableInsuranceAddOn,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
     };
@@ -575,6 +581,7 @@ CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       name: json['name'] as String,
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
+      verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool?,
     );
 
 Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
@@ -582,6 +589,7 @@ Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
       'name': instance.name,
       'customerId': instance.customerId,
       'verified': instance.verified,
+      'verifiedOneAddress': instance.verifiedAtleastOneAddress,
     };
 
 CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>
@@ -714,6 +722,8 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
+      applicantId: json['applicantId'] as String?,
+      customerId: json['customerId'] as String?,
       title: json['title'] as String,
       isEditable: json['isEditable'] as bool,
       jsonKey: json['jsonKey'] as String,
@@ -727,6 +737,8 @@ Map<String, dynamic> _$LeadTabsToJson(LeadTabs instance) => <String, dynamic>{
       'title': instance.title,
       'isEditable': instance.isEditable,
       'jsonKey': instance.jsonKey,
+      'applicantId': instance.applicantId,
+      'customerId': instance.customerId,
       'tabFields': instance.tabFields,
     };
 
@@ -854,14 +866,38 @@ Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
       'breNumber': instance.breNumber,
     };
 
+OfferDeviationsData _$OfferDeviationsDataFromJson(Map<String, dynamic> json) =>
+    OfferDeviationsData(
+      json['personaType'] as String,
+      json['personaName'] as String,
+      json['customerId'] as String,
+      json['deviationPersona'] as String,
+      (json['deviations'] as List<dynamic>?)
+          ?.map((e) => DeviationsData.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    )
+      ..remarks = json['remarks'] as String?
+      ..docId =
+          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList();
+
+Map<String, dynamic> _$OfferDeviationsDataToJson(
+        OfferDeviationsData instance) =>
+    <String, dynamic>{
+      'personaType': instance.personaType,
+      'personaName': instance.personaName,
+      'customerId': instance.customerId,
+      'remarks': instance.remarks,
+      'docIds': instance.docId,
+      'deviationPersona': instance.deviationPersona,
+      'deviations': instance.deviations,
+    };
+
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
     DeviationsData(
       json['referStatus'] as String,
       json['deviationCode'] as String,
       json['deviationDescription'] as String,
       json['deviationAuthority'] as String,
-      json['remarks'] as String?,
-      (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
@@ -870,8 +906,6 @@ Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
       'deviationCode': instance.deviationCode,
       'deviationDescription': instance.deviationDescription,
       'deviationAuthority': instance.deviationAuthority,
-      'remarks': instance.remarks,
-      'docIds': instance.docId,
     };
 
 ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>
@@ -896,6 +930,7 @@ PrimaryInsurerData _$PrimaryInsurerDataFromJson(Map<String, dynamic> json) =>
       json['gender'] as String?,
       json['dob'] as String?,
       json['relationship'] as String?,
+      json['age'] as int?,
     );
 
 Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
@@ -904,4 +939,5 @@ Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
       'gender': instance.gender,
       'dob': instance.dob,
       'relationship': instance.relationship,
+      'age': instance.age,
     };

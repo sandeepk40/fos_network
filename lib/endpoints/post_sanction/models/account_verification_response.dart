@@ -29,6 +29,9 @@ class AccountVerificationData {
   @JsonKey(name: "accountName")
   final String? accountName;
 
+  @JsonKey(name: "accountHolderName")
+  final String? accountHolderName;
+
   @JsonKey(name: "accountNumber")
   final String? accountNumber;
 
@@ -55,6 +58,7 @@ class AccountVerificationData {
 
   AccountVerificationData({
     this.accountName,
+    this.accountHolderName,
     this.accountNumber,
     this.ifscCode,
     this.nameMatchStrength,
@@ -74,6 +78,7 @@ class AccountVerificationData {
 enum AccountVerificationState {
   KARZA_VERIFICATION_FAILED,
   KARZA_API_FAILED,
+  KARZA_VERIFICATION_SUCCESSFUL,
   POSIDEX_API_FAILED,
   NAME_MATCH_SUCCESSFUL,
   NAME_MISMATCH,

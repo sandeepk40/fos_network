@@ -10,6 +10,8 @@ import "../leads/models/sanction_isdefferal_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
 import "models/deviations_and_conditions_req.dart";
 import "models/deviations_and_conditions_response.dart";
+import "models/insurance_add_ons/calculate_premium_req.dart";
+import "models/insurance_add_ons/calculate_premium_resp.dart";
 import "models/insurance_add_ons/mls_get_resp.dart";
 import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
@@ -28,6 +30,8 @@ import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
+import "models/vahan_verify/vahan_verify_req.dart";
+import "models/vahan_verify/vahan_verify_res.dart";
 
 part "sanction_api.g.dart";
 
@@ -51,6 +55,11 @@ abstract class SanctionApi {
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
+  @POST("fos/api/v1/asset/verify-asset")
+  Future<VahanVerifyRes> vahanVerification(
+    @Body() VahanVerifyReq vahanVerifyReq,
+  );
+
   @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
   Future<ChangeRequestResp> changeRequest(
       @Path("offerId") String offerId,
@@ -58,7 +67,7 @@ abstract class SanctionApi {
       @Body() Map<String, dynamic> request);
 
   @POST(
-      "fos/api/v1/applications/{applicationId}/offers/{offerId}/deviation-conditions")
+      "fos/api/v2/applications/{applicationId}/offers/{offerId}/deviation-conditions")
   Future<DeviationsAndCondtionsResponse> submitDeviationsAndConditions(
       @Path("offerId") String offerId,
       @Path("applicationId") String applicationId,
@@ -133,4 +142,10 @@ abstract class SanctionApi {
   @GET("backoffice/api/v1/isDeferralPresent")
   Future<SanctionIsDefferalPresentResp> isDefferalPresent(
       {@Query("leadId") required String leadId});
+
+  @POST("fos/api/v1/offer/{offerId}/insurance/mibl-premium-calculation")
+  Future<CalculatePremiumResp> calculatePremium({
+    @Path("offerId") required String offerId,
+    @Body() required CalculatePremiumReq calculatePremiumReq,
+  });
 }

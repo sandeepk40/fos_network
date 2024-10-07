@@ -272,7 +272,7 @@ class DedupeDetailRespData {
   final String? applicationStatus;
   @JsonKey(name: "applicationStage")
   final String? applicationStage;
-  @JsonKey(name: "customerStatusResponse")
+  @JsonKey(name: "customerStatusResponses")
   List<CustomerStatusResponse>? customerStatusResponse;
 
   DedupeDetailRespData(

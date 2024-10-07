@@ -32,6 +32,7 @@ AccountVerificationData _$AccountVerificationDataFromJson(
         Map<String, dynamic> json) =>
     AccountVerificationData(
       accountName: json['accountName'] as String?,
+      accountHolderName: json['accountHolderName'] as String?,
       accountNumber: json['accountNumber'] as String?,
       ifscCode: json['ifscCode'] as String?,
       nameMatchStrength: json['nameMatchStrength'] as String?,
@@ -47,6 +48,7 @@ Map<String, dynamic> _$AccountVerificationDataToJson(
         AccountVerificationData instance) =>
     <String, dynamic>{
       'accountName': instance.accountName,
+      'accountHolderName': instance.accountHolderName,
       'accountNumber': instance.accountNumber,
       'ifscCode': instance.ifscCode,
       'nameMatchStrength': instance.nameMatchStrength,
@@ -62,6 +64,8 @@ const _$AccountVerificationStateEnumMap = {
   AccountVerificationState.KARZA_VERIFICATION_FAILED:
       'KARZA_VERIFICATION_FAILED',
   AccountVerificationState.KARZA_API_FAILED: 'KARZA_API_FAILED',
+  AccountVerificationState.KARZA_VERIFICATION_SUCCESSFUL:
+      'KARZA_VERIFICATION_SUCCESSFUL',
   AccountVerificationState.POSIDEX_API_FAILED: 'POSIDEX_API_FAILED',
   AccountVerificationState.NAME_MATCH_SUCCESSFUL: 'NAME_MATCH_SUCCESSFUL',
   AccountVerificationState.NAME_MISMATCH: 'NAME_MISMATCH',
