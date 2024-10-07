@@ -21,8 +21,14 @@ class DeviationsAndConditionsReq {
 
 @JsonSerializable()
 class DeviationsReq {
+  @JsonKey(name: "deviationPersona")
+  late String deviationPersona;
+
+  @JsonKey(name: "customerId")
+  late String customerId;
+
   @JsonKey(name: "deviationCode")
-  late String deviationCode;
+  late List<String> deviationCode;
 
   @JsonKey(name: "remarks")
   late String remarks;
@@ -33,7 +39,9 @@ class DeviationsReq {
   DeviationsReq(
       {required this.deviationCode,
       required this.remarks,
-      required this.docList});
+      required this.docList,
+      required this.deviationPersona,
+      required this.customerId});
 
   factory DeviationsReq.fromJson(Map<String, dynamic> json) =>
       _$DeviationsReqFromJson(json);

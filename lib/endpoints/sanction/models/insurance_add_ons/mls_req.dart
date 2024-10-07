@@ -44,16 +44,34 @@ class Mls {
   @JsonKey(name: "premium")
   late double? premium;
 
+  @JsonKey(name: "tenure")
+  late int? tenure;
+
+  @JsonKey(name: "financeAmount")
+  late double? financeAmount;
+
+  @JsonKey(name: "applicantType")
+  late String? applicantType;
+
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is Mls &&
             other.nominee == nominee &&
             other.addInsuranceToLoan == addInsuranceToLoan &&
-            other.premium == premium;
+            other.premium == premium &&
+            other.tenure == tenure &&
+            other.financeAmount == financeAmount &&
+            other.applicantType == applicantType;
   }
 
-  Mls({required this.nominee, required this.addInsuranceToLoan, this.premium});
+  Mls(
+      {required this.nominee,
+      required this.addInsuranceToLoan,
+      this.premium,
+      this.financeAmount,
+      this.tenure,
+      this.applicantType});
 
   factory Mls.fromJson(Map<String, dynamic> json) => _$MlsFromJson(json);
 
@@ -61,7 +79,7 @@ class Mls {
 
   @override
   String toString() {
-    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan}";
+    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, tenure: $tenure, financeAmount: $financeAmount, applicantType: $applicantType}";
   }
 
   @override
@@ -87,12 +105,21 @@ class Mas {
   @JsonKey(name: "premium")
   late double? premium;
 
-  Mas(
-      {required this.policy,
-      required this.insured,
-      required this.nominee,
-      required this.addInsuranceToLoan,
-      this.premium});
+  @JsonKey(name: "tenure")
+  late int? tenure;
+
+  @JsonKey(name: "financeAmount")
+  late double? financeAmount;
+
+  Mas({
+    required this.policy,
+    required this.insured,
+    required this.nominee,
+    required this.addInsuranceToLoan,
+    this.premium,
+    this.tenure,
+    this.financeAmount,
+  });
 
   @override
   bool operator ==(Object other) {
@@ -102,12 +129,14 @@ class Mas {
             other.addInsuranceToLoan == addInsuranceToLoan &&
             other.premium == premium &&
             listEquals(other.insured, insured) &&
-            other.policy == policy;
+            other.policy == policy &&
+            other.tenure == tenure &&
+            other.financeAmount == financeAmount;
   }
 
   @override
   String toString() {
-    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, insured: $insured, policy: $policy}";
+    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, insured: $insured, policy: $policy, tenure: $tenure, financeAmount: $financeAmount}";
   }
 
   factory Mas.fromJson(Map<String, dynamic> json) => _$MasFromJson(json);

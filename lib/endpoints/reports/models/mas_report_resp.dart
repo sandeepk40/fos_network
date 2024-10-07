@@ -49,7 +49,7 @@ class MASInput {
   @JsonKey(name: "coverageOptions")
   final String coverageOptions;
 
-  @JsonKey(name: "applicantName")
+  @JsonKey(name: "customerName")
   final String applicantName;
 
   @JsonKey(name: "applicantGender")
@@ -91,6 +91,12 @@ class MASInput {
   @JsonKey(name: "insured")
   final List<Insured> insured;
 
+  @JsonKey(name: "applicationNo", defaultValue: "")
+  final String? applicationNo;
+
+  @JsonKey(name: "addInsuranceToLoan", defaultValue: false)
+  final bool? addInsuranceToLoan;
+
   MASInput({
     required this.masApplicable,
     required this.planOptions,
@@ -110,6 +116,8 @@ class MASInput {
     required this.nomineeRelation,
     required this.sumAssured,
     required this.insured,
+    required this.applicationNo,
+    required this.addInsuranceToLoan,
   });
 
   factory MASInput.fromJson(Map<String, dynamic> json) =>
