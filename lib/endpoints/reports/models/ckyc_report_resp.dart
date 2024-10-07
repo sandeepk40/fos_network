@@ -12,9 +12,9 @@ class CKYCReportsResp {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  late CKYCReportData reports;
+  CKYCReportData? reports;
 
-  CKYCReportsResp({required this.status, this.errorResponse, required this.reports});
+  CKYCReportsResp({required this.status, this.errorResponse, this.reports});
 
   factory CKYCReportsResp.fromJson(Map<String, dynamic> json) =>
       _$CKYCReportsRespFromJson(json);
@@ -85,9 +85,8 @@ class KycData {
   @JsonKey(name: "report_url")
   String? reportUrl;
 
-   @JsonKey(name: "report_details")
-  List<ReportDetails> reportDetails;
-
+  @JsonKey(name: "report_details")
+  List<ReportDetails>? reportDetails;
 
 
 
