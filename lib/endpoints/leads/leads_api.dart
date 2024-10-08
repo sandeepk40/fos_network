@@ -4,6 +4,8 @@ import "package:retrofit/retrofit.dart";
 import "../common/accordion_save_resp.dart";
 import "../common/document_get_resq.dart";
 import "../files/models/loan_status_response.dart";
+import "../sanction/models/save_accordion_api_req.dart";
+import "../sanction/models/save_accordion_api_res.dart";
 import "models/address_verification_resp.dart";
 import "models/applications_resp.dart";
 import "models/asset_details_req.dart";
@@ -105,4 +107,9 @@ abstract class LeadsApi {
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
+  @POST("fos/api/v2/accordions/{applicationId}/saveAccordions")
+  Future<SaveAccordionStatusRes> saveAccordionStatus({
+    @Path("applicationId") required String applicationId,
+    @Body() required SaveAccordionCheckReq saveAccordionCheckReq,
+  });
 }
