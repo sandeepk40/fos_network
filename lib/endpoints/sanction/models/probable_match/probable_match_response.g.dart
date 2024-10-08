@@ -97,6 +97,7 @@ Exposure _$ExposureFromJson(Map<String, dynamic> json) => Exposure(
       json['maxAge'] as String?,
       json['contractNumber'] as String?,
       json['tenure'] as String?,
+      json['regionName'] as String?,
     );
 
 Map<String, dynamic> _$ExposureToJson(Exposure instance) => <String, dynamic>{
@@ -110,6 +111,7 @@ Map<String, dynamic> _$ExposureToJson(Exposure instance) => <String, dynamic>{
       'maxAge': instance.maxAge,
       'tenure': instance.tenure,
       'contractNumber': instance.contractNumber,
+      'regionName': instance.regionName,
     };
 
 DedupeDetailRespData _$DedupeDetailRespDataFromJson(

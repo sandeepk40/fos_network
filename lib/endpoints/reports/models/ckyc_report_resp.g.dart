@@ -13,7 +13,9 @@ CKYCReportsResp _$CKYCReportsRespFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      reports: CKYCReportData.fromJson(json['data'] as Map<String, dynamic>),
+      reports: json['data'] == null
+          ? null
+          : CKYCReportData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$CKYCReportsRespToJson(CKYCReportsResp instance) =>
@@ -58,8 +60,8 @@ Map<String, dynamic> _$CKYCReportDataToJson(CKYCReportData instance) =>
 KycData _$KycDataFromJson(Map<String, dynamic> json) => KycData(
       title: json['title'] as String?,
       reportUrl: json['report_url'] as String?,
-      reportDetails: (json['report_details'] as List<dynamic>)
-          .map((e) => ReportDetails.fromJson(e as Map<String, dynamic>))
+      reportDetails: (json['report_details'] as List<dynamic>?)
+          ?.map((e) => ReportDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
