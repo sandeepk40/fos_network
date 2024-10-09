@@ -4,7 +4,7 @@ part "rc_limit_status_req.g.dart";
 
 @JsonSerializable()
 class RCLimitStatusRequest {
-  @JsonKey(name: "dealer_code")
+  @JsonKey(name: "dealerCode")
   final String dealerCode;
 
   RCLimitStatusRequest({

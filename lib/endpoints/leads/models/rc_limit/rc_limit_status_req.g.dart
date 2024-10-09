@@ -9,11 +9,11 @@ part of 'rc_limit_status_req.dart';
 RCLimitStatusRequest _$RCLimitStatusRequestFromJson(
         Map<String, dynamic> json) =>
     RCLimitStatusRequest(
-      dealerCode: json['dealer_code'] as String,
+      dealerCode: json['dealerCode'] as String,
     );
 
 Map<String, dynamic> _$RCLimitStatusRequestToJson(
         RCLimitStatusRequest instance) =>
     <String, dynamic>{
-      'dealer_code': instance.dealerCode,
+      'dealerCode': instance.dealerCode,
     };
