@@ -37,18 +37,18 @@ part "sanction_api.g.dart";
 abstract class SanctionApi {
   factory SanctionApi(Dio dio) = _SanctionApi;
 
-  @POST("fos/api/v1/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV1> sendSanctionCheck(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
     @Query("isNewOfferRequired") bool? isNewOfferRequired,
   });
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
