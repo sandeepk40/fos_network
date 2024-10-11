@@ -14,20 +14,18 @@ class GenerateRepaymentScheduleReq {
   String instalmentType;
   @JsonKey(name: "instalmentMode")
   String instalmentMode;
-  // @JsonKey(name: "brokenPeriodAdjustment")
-  // String brokenPeriodAdjustment;
-  // @JsonKey(name: "interestChargeType")
-  // String interestChargeType;
-  // @JsonKey(name: "moratorium")
-  // String moratorium;
   @JsonKey(name: "loanApplicationId")
   String loanApplicationId;
   @JsonKey(name: "amount")
   double amount;
-  // @JsonKey(name: "rate")
-  // double rate;
+  @JsonKey(name: "rate")
+  double rate;
   @JsonKey(name: "tenure")
   int tenure;
+  // @JsonKey(name: "nonEquatedBaseOn")
+  // String nonEquatedBaseOn;
+  // @JsonKey(name: "gradeSlabParam")
+  // late List<GradeSlabParamReq> gradeSlabParamReq;
 
   GenerateRepaymentScheduleReq({
     required this.repaymentFrequency,
@@ -35,17 +33,37 @@ class GenerateRepaymentScheduleReq {
     required this.firstInstalmentMonth,
     required this.instalmentType,
     required this.instalmentMode,
-    // required this.brokenPeriodAdjustment,
-    // required this.interestChargeType,
-    // required this.moratorium,
     required this.loanApplicationId,
     required this.amount,
-    // required this.rate,
+    required this.rate,
     required this.tenure,
+    // this.nonEquatedBaseOn,
+    // this.gradeSlabParamReq,
   });
 
   factory GenerateRepaymentScheduleReq.fromJson(Map<String, dynamic> json) =>
       _$GenerateRepaymentScheduleReqFromJson(json);
 
   Map<String, dynamic> toJson() => _$GenerateRepaymentScheduleReqToJson(this);
+}
+
+@JsonSerializable()
+class GradeSlabParamReq {
+  @JsonKey(name: "fromInstallmentNO")
+  String fromInstallmentNO;
+  @JsonKey(name: "toInstallmentNO")
+  String toInstallmentNO;
+  @JsonKey(name: "rateRecoveryInstallmentAmount")
+  String rateRecoveryInstallmentAmount;
+
+  GradeSlabParamReq({
+    required this.fromInstallmentNO,
+    required this.toInstallmentNO,
+    required this.rateRecoveryInstallmentAmount
+  });
+
+  // factory GradeSlabParamReq.fromJson(Map<String, dynamic> json) =>
+  //     _$GradeSlabParamReq(json);
+  //
+  // Map<String, dynamic> toJson() => _$GradeSlabParamReq(this);
 }

@@ -14,13 +14,12 @@ GenerateRepaymentScheduleReq _$GenerateRepaymentScheduleReqFromJson(
       firstInstalmentMonth: json['firstInstalmentMonth'] as String,
       instalmentType: json['instalmentType'] as String,
       instalmentMode: json['instalmentMode'] as String,
-      // brokenPeriodAdjustment: json['brokenPeriodAdjustment'] as String,
-      // interestChargeType: json['interestChargeType'] as String,
-      // moratorium: json['moratorium'] as String,
       loanApplicationId: json['loanApplicationId'] as String,
       amount: (json['amount'] as num).toDouble(),
-      // rate: (json['rate'] as num).toDouble(),
+      rate: (json['rate'] as num).toDouble(),
       tenure: json['tenure'] as int,
+          // nonEquatedBaseOn: json['nonEquatedBaseOn'] as int,
+          // tenure: json['tenure'] as int,
     );
 
 Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
@@ -31,11 +30,8 @@ Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
       'firstInstalmentMonth': instance.firstInstalmentMonth,
       'instalmentType': instance.instalmentType,
       'instalmentMode': instance.instalmentMode,
-      'brokenPeriodAdjustment': /*instance.brokenPeriodAdjustment*/"Yes",
-      'interestChargeType': /*instance.interestChargeType*/"CHARGE_SEPARATELY",
-      'moratorium': /*instance.moratorium*/"No",
       'loanApplicationId': instance.loanApplicationId,
       'amount': instance.amount,
-      'rate': /*instance.rate*/4.5,
+      'rate': instance.rate,
       'tenure': instance.tenure,
     };
