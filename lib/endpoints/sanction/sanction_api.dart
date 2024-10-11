@@ -28,6 +28,7 @@ import "models/repayment/repayment_resp.dart";
 import "models/reset_sanction_status_req.dart";
 import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
+import "models/total_exposure_cad_limit_resp.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
 
@@ -141,4 +142,8 @@ abstract class SanctionApi {
     @Path("offerId") required String offerId,
     @Body() required CalculatePremiumReq calculatePremiumReq,
   });
+
+  @GET("fos/api/v1/cad_limit/{leadId}")
+  Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
+      {@Path("leadId") required String leadId});
 }
