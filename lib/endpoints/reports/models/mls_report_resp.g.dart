@@ -40,21 +40,29 @@ Map<String, dynamic> _$MLSReportDataToJson(MLSReportData instance) =>
 MLSInput _$MLSInputFromJson(Map<String, dynamic> json) => MLSInput(
       applicationDate: json['applicationDate'] as String,
       applicationNo: json['applicationNo'] as String,
-      applicantName: json['applicantName'] as String,
+      applicantName: json['customerName'] as String,
       mobileNo: json['mobileNo'] as String,
       applicantDob: json['applicantDob'] as String,
-      financeAmount: (json['financeAmount'] as num).toDouble(),
+      financeAmount: json['financeAmount'] as String? ?? '',
       loanTenure: json['loanTenure'] as String,
+      mlsFor: json['mlsFor'] as String? ?? '',
+      tenure: json['tenure'] as String? ?? '',
+      financeAmountPercent: json['financeAmountPercent'] as String? ?? '',
+      addInsuranceToLoan: json['addInsuranceToLoan'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$MLSInputToJson(MLSInput instance) => <String, dynamic>{
       'applicationDate': instance.applicationDate,
       'applicationNo': instance.applicationNo,
-      'applicantName': instance.applicantName,
+      'customerName': instance.applicantName,
       'mobileNo': instance.mobileNo,
       'applicantDob': instance.applicantDob,
       'financeAmount': instance.financeAmount,
       'loanTenure': instance.loanTenure,
+      'mlsFor': instance.mlsFor,
+      'tenure': instance.tenure,
+      'financeAmountPercent': instance.financeAmountPercent,
+      'addInsuranceToLoan': instance.addInsuranceToLoan,
     };
 
 MLSResult _$MLSResultFromJson(Map<String, dynamic> json) => MLSResult(

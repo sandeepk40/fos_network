@@ -87,6 +87,8 @@ class CustomerDetails {
   final String? beneficiaryName;
   @JsonKey(name: "bankAccount", defaultValue: "")
   final String? bankAccount;
+  @JsonKey(name: "eccSelectedAs", defaultValue: "")
+  final String? eccSelectedAs;
   @JsonKey(name: "addressDetails", defaultValue: "")
   final List<AddressDetails>? addressDetails;
 
@@ -112,6 +114,7 @@ class CustomerDetails {
       this.bankName,
       this.beneficiaryName,
       this.bankAccount,
+      this.eccSelectedAs,
       this.addressDetails});
 
   factory CustomerDetails.fromJson(Map<String, dynamic> json) {
