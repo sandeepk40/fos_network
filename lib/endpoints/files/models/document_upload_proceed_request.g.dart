@@ -23,6 +23,10 @@ DocumentUploadProceedRequest _$DocumentUploadProceedRequestFromJson(
           ?.map((e) =>
               DeferredDocumentsRequest.fromJson(e as Map<String, dynamic>))
           .toList(),
+      deviationDocuments: (json['deviationDocuments'] as List<dynamic>?)
+          ?.map((e) =>
+              DeviationDocumentsRequest.fromJson(e as Map<String, dynamic>))
+          .toList(),
       sendToCPC: json['performSync'] as bool? ?? false,
     );
 
@@ -35,6 +39,7 @@ Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
       'renamedDocuments': instance.renamedDocuments,
       'deletedDocuments': instance.deletedDocuments,
       'deferredDocuments': instance.deferredDocuments,
+      'deviationDocuments': instance.deviationDocuments,
       'performSync': instance.sendToCPC,
     };
 
@@ -67,6 +72,26 @@ Map<String, dynamic> _$DeferredDocumentsRequestToJson(
         DeferredDocumentsRequest instance) =>
     <String, dynamic>{
       'deferralTillDate': instance.deferralTillDate,
+      'docReferenceId': instance.docReferenceId,
+      'reason': instance.reason,
+      'comments': instance.comments,
+      'approval': instance.approval,
+      'countOfPdcsUploaded': instance.countOfPdcUploaded,
+    };
+
+DeviationDocumentsRequest _$DeviationDocumentsRequestFromJson(
+        Map<String, dynamic> json) =>
+    DeviationDocumentsRequest(
+      docReferenceId: json['docReferenceId'] as String,
+      reason: json['reason'] as String,
+      comments: json['comments'] as String,
+      approval: json['approval'] as String,
+      countOfPdcUploaded: json['countOfPdcsUploaded'] as int?,
+    );
+
+Map<String, dynamic> _$DeviationDocumentsRequestToJson(
+        DeviationDocumentsRequest instance) =>
+    <String, dynamic>{
       'docReferenceId': instance.docReferenceId,
       'reason': instance.reason,
       'comments': instance.comments,
