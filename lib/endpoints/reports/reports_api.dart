@@ -10,6 +10,7 @@ import "models/mas_report_resp.dart";
 import "models/mkyc/mkyc_report_resp.dart";
 import "models/mkyc/pan_report_resp.dart";
 import "models/mls_report_resp.dart";
+import "models/pennydrop_report_resp.dart";
 import "models/repayment_report_resp.dart";
 import "models/reports_resp.dart";
 
@@ -38,6 +39,9 @@ abstract class ReportsApi {
   @GET("{path}")
   Future<MKYCReportResp> fetchMKYCReport({@Path("path") required String path});
 
+  // @GET("{path}")
+  // Future<CKYCReportsResp> fetchCKYCReport({@Path("path") required String path});
+
   @GET("{path}")
   Future<CurrentAddressProofReportResp> fetchCurrentAddressProofReport({
     @Path("path") required String path,
@@ -63,4 +67,8 @@ abstract class ReportsApi {
 
   @GET("{path}")
   Future<PANReportResp> fetchPANReport({@Path("path") required String path});
+
+  @GET("{path}")
+  Future<PennydropReportResponse> fetchPennydropReport(
+      {@Path("path") required String path});
 }
