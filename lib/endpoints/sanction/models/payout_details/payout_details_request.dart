@@ -1,84 +1,63 @@
+import "package:json_annotation/json_annotation.dart";
 
+part "payout_details_request.g.dart";
+
+@JsonSerializable()
 class PayoutDetailsRequest {
-  DealerPayoutReqModel? dealerPayout;
+  @JsonKey(name: "dealerPayout")
+  late DealerPayoutReqModel? dealerPayout;
 
-  PayoutDetailsRequest({ this.dealerPayout});
+  PayoutDetailsRequest({required this.dealerPayout});
 
-  PayoutDetailsRequest.fromJson(Map<String, dynamic> json) {
-    dealerPayout = json['dealerPayout'] != null
-        ? new DealerPayoutReqModel.fromJson(json['dealerPayout'])
-        : null;
-  }
+  factory PayoutDetailsRequest.fromJson(Map<String, dynamic> json) =>
+      _$PayoutDetailsRequestFromJson(json);
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.dealerPayout != null) {
-      data['dealerPayout'] = this.dealerPayout!.toJson();
-    }
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$PayoutDetailsRequestToJson(this);
 }
 
+@JsonSerializable()
 class DealerPayoutReqModel {
-  String? payoutSource;
-  String? name;
-  String? code;
-  int? ploughBack;
-  int? dealerLocationCode;
-  List<SalesmanPayout>? salesmanPayout;
+  @JsonKey(name: "payoutType")
+  late String? payoutType;
+  @JsonKey(name: "payoutSource")
+  late String? payoutSource;
+  @JsonKey(name: "name")
+  late String? name;
+  @JsonKey(name: "code")
+  late String? code;
+  @JsonKey(name: "ploughBack")
+  late int? ploughBack;
+  @JsonKey(name: "dealerLocationCode")
+  late int? dealerLocationCode;
+  @JsonKey(name: "salesmanPayout")
+  List<SalesmanPayoutReqModel>? salesmanPayout;
 
   DealerPayoutReqModel(
-      {this.payoutSource,
-        this.name,
-        this.code,
-        this.ploughBack,
-        this.dealerLocationCode,
-        this.salesmanPayout});
+      {required this.payoutType,
+      required this.payoutSource,
+      required this.name,
+      required this.code,
+      required this.ploughBack,
+      required this.dealerLocationCode,
+      required this.salesmanPayout});
 
-  DealerPayoutReqModel.fromJson(Map<String, dynamic> json) {
-    payoutSource = json['payoutSource'];
-    name = json['name'];
-    code = json['code'];
-    ploughBack = json['ploughBack'];
-    dealerLocationCode = json['dealerLocationCode'];
-    if (json['salesmanPayout'] != null) {
-      salesmanPayout = <SalesmanPayout>[];
-      json['salesmanPayout'].forEach((v) {
-        salesmanPayout!.add(new SalesmanPayout.fromJson(v));
-      });
-    }
-  }
+  factory DealerPayoutReqModel.fromJson(Map<String, dynamic> json) =>
+      _$DealerPayoutReqModelFromJson(json);
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['payoutSource'] = this.payoutSource;
-    data['name'] = this.name;
-    data['code'] = this.code;
-    data['ploughBack'] = this.ploughBack;
-    data['dealerLocationCode'] = this.dealerLocationCode;
-    if (this.salesmanPayout != null) {
-      data['salesmanPayout'] =
-          this.salesmanPayout!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$DealerPayoutReqModelToJson(this);
 }
 
-class SalesmanPayout {
-  String? code;
-  int? payoutAmount;
+@JsonSerializable()
+class SalesmanPayoutReqModel {
+  @JsonKey(name: "code")
+  late String? code;
+  @JsonKey(name: "payoutAmount")
+  late int? payoutAmount;
 
-  SalesmanPayout({this.code, this.payoutAmount});
+  SalesmanPayoutReqModel({this.code, this.payoutAmount});
 
-  SalesmanPayout.fromJson(Map<String, dynamic> json) {
-    code = json['code'];
-    payoutAmount = json['payoutAmount'];
-  }
+  factory SalesmanPayoutReqModel.fromJson(Map<String, dynamic> json) =>
+      _$SalesmanPayoutReqModelFromJson(json);
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['code'] = this.code;
-    data['payoutAmount'] = this.payoutAmount;
-    return data;
-  }
+  Map<String, dynamic> toJson() => _$SalesmanPayoutReqModelToJson(this);
 }
