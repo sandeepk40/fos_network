@@ -18,8 +18,10 @@ GenerateRepaymentScheduleReq _$GenerateRepaymentScheduleReqFromJson(
       amount: (json['amount'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
       tenure: json['tenure'] as int,
-          // nonEquatedBaseOn: json['nonEquatedBaseOn'] as int,
-          // tenure: json['tenure'] as int,
+      nonEquatedBaseOn: json['nonEquatedBaseOn'] as String?,
+      gradeSlabParamReq: (json['gradeSlabParam'] as List<dynamic>?)
+          ?.map((e) => GradeSlabParamReq.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
@@ -34,4 +36,21 @@ Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
       'amount': instance.amount,
       'rate': instance.rate,
       'tenure': instance.tenure,
+      'nonEquatedBaseOn': instance.nonEquatedBaseOn,
+      'gradeSlabParam': instance.gradeSlabParamReq,
+    };
+
+GradeSlabParamReq _$GradeSlabParamReqFromJson(Map<String, dynamic> json) =>
+    GradeSlabParamReq(
+      fromInstallmentNO: json['fromInstallmentNO'] as String,
+      toInstallmentNO: json['toInstallmentNO'] as String,
+      rateRecoveryInstallmentAmount:
+          json['rateRecoveryInstallmentAmount'] as String,
+    );
+
+Map<String, dynamic> _$GradeSlabParamReqToJson(GradeSlabParamReq instance) =>
+    <String, dynamic>{
+      'fromInstallmentNO': instance.fromInstallmentNO,
+      'toInstallmentNO': instance.toInstallmentNO,
+      'rateRecoveryInstallmentAmount': instance.rateRecoveryInstallmentAmount,
     };

@@ -22,10 +22,10 @@ class GenerateRepaymentScheduleReq {
   double rate;
   @JsonKey(name: "tenure")
   int tenure;
-  // @JsonKey(name: "nonEquatedBaseOn")
-  // String nonEquatedBaseOn;
-  // @JsonKey(name: "gradeSlabParam")
-  // late List<GradeSlabParamReq> gradeSlabParamReq;
+  @JsonKey(name: "nonEquatedBaseOn")
+  String? nonEquatedBaseOn;
+  @JsonKey(name: "gradeSlabParam")
+  List<GradeSlabParamReq>? gradeSlabParamReq;
 
   GenerateRepaymentScheduleReq({
     required this.repaymentFrequency,
@@ -37,8 +37,8 @@ class GenerateRepaymentScheduleReq {
     required this.amount,
     required this.rate,
     required this.tenure,
-    // this.nonEquatedBaseOn,
-    // this.gradeSlabParamReq,
+    this.nonEquatedBaseOn,
+    this.gradeSlabParamReq,
   });
 
   factory GenerateRepaymentScheduleReq.fromJson(Map<String, dynamic> json) =>
@@ -62,8 +62,8 @@ class GradeSlabParamReq {
     required this.rateRecoveryInstallmentAmount
   });
 
-  // factory GradeSlabParamReq.fromJson(Map<String, dynamic> json) =>
-  //     _$GradeSlabParamReq(json);
-  //
-  // Map<String, dynamic> toJson() => _$GradeSlabParamReq(this);
+  factory GradeSlabParamReq.fromJson(Map<String, dynamic> json) =>
+      _$GradeSlabParamReqFromJson(json);
+
+  Map<String, dynamic> toJson() => _$GradeSlabParamReqToJson(this);
 }
