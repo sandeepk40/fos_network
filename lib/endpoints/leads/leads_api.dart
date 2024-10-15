@@ -110,7 +110,6 @@ abstract class LeadsApi {
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
 
-  //TODO: Ashvinee| RC limit status api will be update once the api is available
   @POST("fos/api/v1/rcLimit")
   Future<RCLimitStatusResponse> getRCLimitStatus(
       {@Body() required RCLimitStatusRequest rcLimitStatusRequest});
