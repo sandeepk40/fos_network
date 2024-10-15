@@ -33,6 +33,7 @@ OCRData _$OCRDataFromJson(Map<String, dynamic> json) => OCRData(
       nameOnCard: json['nameOnCard'] as String? ?? "",
       documentType: json['documentType'] as String? ?? "",
       fatherName: json['fatherName'] as String? ?? "",
+      address: json['address'] as String? ?? "",
     );
 
 Map<String, dynamic> _$OCRDataToJson(OCRData instance) => <String, dynamic>{
@@ -43,4 +44,5 @@ Map<String, dynamic> _$OCRDataToJson(OCRData instance) => <String, dynamic>{
       'nameOnCard': instance.nameOnCard,
       'documentType': instance.documentType,
       'fatherName': instance.fatherName,
+      'address': instance.address,
     };
