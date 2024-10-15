@@ -47,10 +47,12 @@ class _CpvApi implements CpvApi {
     required String applicationId,
     required String cpvId,
     required bool isCpvFeatureEnabled,
+    required String customerId,
   }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'cpvReferenceEnabled': isCpvFeatureEnabled
+      r'cpvReferenceEnabled': isCpvFeatureEnabled,
+      r'customerId': customerId
     };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;

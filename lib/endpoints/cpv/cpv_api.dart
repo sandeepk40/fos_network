@@ -23,6 +23,7 @@ abstract class CpvApi {
     @Path("applicationId") required String applicationId,
     @Path("cpvId") required String cpvId,
     @Query("cpvReferenceEnabled") required bool isCpvFeatureEnabled,
+    @Query("customerId") required String customerId,
   });
 
   @GET(
