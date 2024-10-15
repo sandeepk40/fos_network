@@ -213,6 +213,7 @@ class LoanInfo {
     required this.repaymentMode,
     required this.branchCode,
     required this.verticalCode,
+    required this.assetOwnership,
   });
 
   @JsonKey(name: "requestedLoanAmount")
@@ -237,6 +238,8 @@ class LoanInfo {
   final dynamic branchCode;
   @JsonKey(name: "verticalCode")
   final dynamic verticalCode;
+  @JsonKey(name: "assetOwnership")
+  final String assetOwnership;
 
   factory LoanInfo.fromJson(Map<String, dynamic> json) =>
       _$LoanInfoFromJson(json);
