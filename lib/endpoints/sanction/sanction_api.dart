@@ -152,5 +152,6 @@ abstract class SanctionApi {
 
   @GET("fos/api/v1/cad_limit/{leadId}")
   Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
-      {@Path("leadId") required String leadId});
+      {@Header("userId") required String userId,
+      @Path("leadId") required String leadId});
 }

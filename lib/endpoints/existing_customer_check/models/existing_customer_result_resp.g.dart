@@ -40,7 +40,7 @@ Map<String, dynamic> _$EccResultDataToJson(EccResultData instance) =>
 
 CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
     CustomerDetails(
-            customerId: json['customerId'] as String?,
+      customerId: json['customerId'] as String?,
       customerType: json['customerType'] as String?,
       customerName: json['customerName'] as String?,
       mobileNo: json['mobileNo'] as String?,
@@ -61,9 +61,9 @@ CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
       bankName: json['bankName'] as String?,
       beneficiaryName: json['beneficiaryName'] as String?,
       bankAccount: json['bankAccount'] as String?,
-          eccSelectedAs: json['eccSelectedAs'] as String?,
+      eccSelectedAs: json['eccSelectedAs'] as String?,
       addressDetails: (json['addressDetails'] as List<dynamic>?)
-                ?.map((e) => AddressDetails.fromJson(e as Map<String, dynamic>))
+          ?.map((e) => AddressDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 

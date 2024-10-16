@@ -581,11 +581,14 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
-      {required String leadId}) async {
+  Future<TotalExposureCadLimitResponse> cadlimitTotalExposure({
+    required String userId,
+    required String leadId,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'userId': userId};
+    _headers.removeWhere((k, v) => v == null);
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<TotalExposureCadLimitResponse>(Options(
