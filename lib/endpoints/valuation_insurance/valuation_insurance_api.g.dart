@@ -37,7 +37,7 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v2/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}',
+              'fos/api/v1/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}',
               queryParameters: queryParameters,
               data: _data,
             )
