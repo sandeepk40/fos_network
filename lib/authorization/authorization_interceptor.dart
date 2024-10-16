@@ -63,7 +63,7 @@ class AuthorizationInterceptor extends Interceptor {
               "headers": options.headers.toString(),
               "error": "Access and Refresh Token is Null",
               "data": options.data.toString(),
-              "user_id": userId,
+              "user_id": userId ?? "",
             });
 
         Logger.log(

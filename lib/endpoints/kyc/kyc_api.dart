@@ -60,9 +60,9 @@ abstract class KycApi {
   @POST("kyc/api/v1/{applicationId}/kycVerificationStatusUpdate/{customerId}")
   Future<KycVerificationResponse> updateKYCVerificationStatus(
       {@Path("applicationId") required String applicationId,
-        @Path("customerId") required String customerId});
+      @Path("customerId") required String customerId});
 
-//TODO : pegasus - revisit CKYC
+  //TODO : pegasus - revisit CKYC
 // @POST("api/v1/l2d/kyc/{leadId}")
 // Future<KYCDetailsResp> sendKYCDetails(
 //     {@Path("leadId") required String leadId,
