@@ -44,15 +44,15 @@ class Data {
   @JsonKey(name: "deferredDocuments")
   final List<DeferredDocumentsResponse> deferredDocuments;
 
-  @JsonKey(name: "deviationDocuments")
-  final List<DeviationDocumentsResponse> deviationDocuments;
+  // @JsonKey(name: "deviationDocuments")
+  // final List<DeviationDocumentsResponse> deviationDocuments;
 
   Data({
     required this.applicationId,
     required this.leadId,
     required this.customerUUID,
     required this.deferredDocuments,
-    required this.deviationDocuments,
+    // required this.deviationDocuments,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);

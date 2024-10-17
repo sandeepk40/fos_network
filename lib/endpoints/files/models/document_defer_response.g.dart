@@ -37,10 +37,6 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
           .map((e) =>
               DeferredDocumentsResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
-      deviationDocuments: (json['deviationDocuments'] as List<dynamic>)
-          .map((e) =>
-              DeviationDocumentsResponse.fromJson(e as Map<String, dynamic>))
-          .toList(),
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
@@ -48,7 +44,6 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'leadId': instance.leadId,
       'customerUUID': instance.customerUUID,
       'deferredDocuments': instance.deferredDocuments,
-      'deviationDocuments': instance.deviationDocuments,
     };
 
 DeferredDocumentsResponse _$DeferredDocumentsResponseFromJson(

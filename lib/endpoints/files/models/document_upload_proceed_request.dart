@@ -25,6 +25,9 @@ class DocumentUploadProceedRequest {
   @JsonKey(name: "deviationDocuments")
   final List<DeviationDocumentsRequest>? deviationDocuments;
 
+  @JsonKey(name: "deviationDeferralChangeRequest")
+  final List<DeviationDeferredChangeRequest>? deviationDeferralChangeRequest;
+
   @JsonKey(name: "performSync")
   final bool sendToCPC;
 
@@ -34,6 +37,7 @@ class DocumentUploadProceedRequest {
       required this.customerUUID,
       required this.renamedDocuments,
       required this.deletedDocuments,
+      this.deviationDeferralChangeRequest,
       this.deferredDocuments,this.deviationDocuments,
       this.sendToCPC = false});
 
@@ -41,6 +45,40 @@ class DocumentUploadProceedRequest {
       _$DocumentUploadProceedRequestFromJson(json);
 
   Map<String, dynamic> toJson() => _$DocumentUploadProceedRequestToJson(this);
+}
+
+@JsonSerializable()
+class DeviationDeferredChangeRequest {
+  @JsonKey(name: "deferralTillDate")
+  late String deferralTillDate;
+
+  @JsonKey(name: "docReferenceId")
+  late String docReferenceId;
+
+  @JsonKey(name: "reason")
+  late String reason;
+
+  @JsonKey(name: "comments")
+  late String comments;
+
+  @JsonKey(name: "approval")
+  late String approval;
+
+  @JsonKey(name: "docType")
+  late String docType;
+
+  DeviationDeferredChangeRequest(
+      {required this.deferralTillDate,
+        required this.docReferenceId,
+        required this.reason,
+        required this.comments,
+        required this.approval,
+        required this.docType});
+
+  factory DeviationDeferredChangeRequest.fromJson(Map<String, dynamic> json) =>
+      _$DeviationDeferredChangeRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeviationDeferredChangeRequestToJson(this);
 }
 
 @JsonSerializable()

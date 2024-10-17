@@ -19,6 +19,11 @@ DocumentUploadProceedRequest _$DocumentUploadProceedRequestFromJson(
       deletedDocuments: (json['deletedDocuments'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
+      deviationDeferralChangeRequest:
+          (json['deviationDeferralChangeRequest'] as List<dynamic>?)
+              ?.map((e) => DeviationDeferredChangeRequest.fromJson(
+                  e as Map<String, dynamic>))
+              .toList(),
       deferredDocuments: (json['deferredDocuments'] as List<dynamic>?)
           ?.map((e) =>
               DeferredDocumentsRequest.fromJson(e as Map<String, dynamic>))
@@ -40,7 +45,30 @@ Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
       'deletedDocuments': instance.deletedDocuments,
       'deferredDocuments': instance.deferredDocuments,
       'deviationDocuments': instance.deviationDocuments,
+      'deviationDeferralChangeRequest': instance.deviationDeferralChangeRequest,
       'performSync': instance.sendToCPC,
+    };
+
+DeviationDeferredChangeRequest _$DeviationDeferredChangeRequestFromJson(
+        Map<String, dynamic> json) =>
+    DeviationDeferredChangeRequest(
+      deferralTillDate: json['deferralTillDate'] as String,
+      docReferenceId: json['docReferenceId'] as String,
+      reason: json['reason'] as String,
+      comments: json['comments'] as String,
+      approval: json['approval'] as String,
+      docType: json['docType'] as String,
+    );
+
+Map<String, dynamic> _$DeviationDeferredChangeRequestToJson(
+        DeviationDeferredChangeRequest instance) =>
+    <String, dynamic>{
+      'deferralTillDate': instance.deferralTillDate,
+      'docReferenceId': instance.docReferenceId,
+      'reason': instance.reason,
+      'comments': instance.comments,
+      'approval': instance.approval,
+      'docType': instance.docType,
     };
 
 RenameDocumentsRequest _$RenameDocumentsRequestFromJson(
