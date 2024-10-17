@@ -32,6 +32,8 @@ import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
 import "models/vahan_verify/vahan_verify_req.dart";
 import "models/vahan_verify/vahan_verify_res.dart";
+import "models/vahan_verify/verify_vahan_req_zoop.dart";
+import "models/vahan_verify/verify_vahan_resp_zoop.dart";
 
 part "sanction_api.g.dart";
 
@@ -147,5 +149,10 @@ abstract class SanctionApi {
   Future<CalculatePremiumResp> calculatePremium({
     @Path("offerId") required String offerId,
     @Body() required CalculatePremiumReq calculatePremiumReq,
+  });
+
+  @POST("loan/api/v1/vehicle/fetch-details")
+  Future<VerifyVahanRespZoop> verifyVahanZoop({
+    @Body() required VerifyVahanReqZoop verifyVahanReq,
   });
 }
