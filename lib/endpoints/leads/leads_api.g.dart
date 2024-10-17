@@ -55,6 +55,7 @@ class _LeadsApi implements LeadsApi {
       r'isMahindraStaffDeclarationFeatureEnabled':
           isMahindraStaffDeclarationFeatureEnabled,
       r'isNewCoAppGuarantor': isNewCoAppGuarantor,
+      r'qde1aEnabled': true, 
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

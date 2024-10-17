@@ -30,6 +30,8 @@ import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
+import "models/vahan_verify/vahan_verify_req.dart";
+import "models/vahan_verify/vahan_verify_res.dart";
 
 part "sanction_api.g.dart";
 
@@ -37,20 +39,25 @@ part "sanction_api.g.dart";
 abstract class SanctionApi {
   factory SanctionApi(Dio dio) = _SanctionApi;
 
-  @POST("fos/api/v1/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV1> sendSanctionCheck(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
     @Query("isNewOfferRequired") bool? isNewOfferRequired,
   });
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
+  );
+
+  @POST("fos/api/v1/asset/verify-asset")
+  Future<VahanVerifyRes> vahanVerification(
+    @Body() VahanVerifyReq vahanVerifyReq,
   );
 
   @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
