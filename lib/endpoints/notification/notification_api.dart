@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:retrofit/http.dart";
+import "package:retrofit/retrofit.dart";
 
 import "model/notification_resp.dart";
 import "model/read_notification_resp.dart";
