@@ -25,7 +25,7 @@ class DocumentUploadProceedRequest {
   @JsonKey(name: "deviationDocuments")
   final List<DeviationDocumentsRequest>? deviationDocuments;
 
-  @JsonKey(name: "deviationDeferralChangeRequest")
+  @JsonKey(name: "deviationDeferralChangeRequests")
   final List<DeviationDeferredChangeRequest>? deviationDeferralChangeRequest;
 
   @JsonKey(name: "performSync")

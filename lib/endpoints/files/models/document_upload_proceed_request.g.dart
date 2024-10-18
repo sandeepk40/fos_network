@@ -20,7 +20,7 @@ DocumentUploadProceedRequest _$DocumentUploadProceedRequestFromJson(
           .map((e) => e as String)
           .toList(),
       deviationDeferralChangeRequest:
-          (json['deviationDeferralChangeRequest'] as List<dynamic>?)
+          (json['deviationDeferralChangeRequests'] as List<dynamic>?)
               ?.map((e) => DeviationDeferredChangeRequest.fromJson(
                   e as Map<String, dynamic>))
               .toList(),
@@ -45,7 +45,8 @@ Map<String, dynamic> _$DocumentUploadProceedRequestToJson(
       'deletedDocuments': instance.deletedDocuments,
       'deferredDocuments': instance.deferredDocuments,
       'deviationDocuments': instance.deviationDocuments,
-      'deviationDeferralChangeRequest': instance.deviationDeferralChangeRequest,
+      'deviationDeferralChangeRequests':
+          instance.deviationDeferralChangeRequest,
       'performSync': instance.sendToCPC,
     };
 
