@@ -31,8 +31,8 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       firstName: json['firstName'] as String? ?? "",
       lastName: json['lastName'] as String? ?? "",
       middleName: json['middleName'] as String? ?? "",
-      createdAt: json['createdAt'] as int,
-      updatedAt: json['updatedAt'] as int,
+      createdAt: (json['createdAt'] as num).toInt(),
+      updatedAt: (json['updatedAt'] as num).toInt(),
       caseHistoryPath: json['caseHistoryPath'] as String?,
       headerCard:
           LeadHeaderCard.fromJson(json['header'] as Map<String, dynamic>),
@@ -262,7 +262,7 @@ FieldsList _$FieldsListFromJson(Map<String, dynamic> json) => FieldsList(
       title: json['title'] as String? ?? "",
       templateType: json['templateType'] as String,
       subTitle: json['subTitle'] as String? ?? "",
-      selectedIndex: json['selectedIndex'] as int? ?? 0,
+      selectedIndex: (json['selectedIndex'] as num?)?.toInt() ?? 0,
       isDealerTaEnabled: json['isDealerTaEnabled'] as bool? ?? false,
       isEnabled: json['isEnabled'] as bool? ?? false,
       optionsList: (json['optionsList'] as List<dynamic>?)
@@ -310,7 +310,7 @@ DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
               ?.map((e) => TemplateOption.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-      selectedIndex: json['selectedIndex'] as int? ?? 0,
+      selectedIndex: (json['selectedIndex'] as num?)?.toInt() ?? 0,
       isEnabled: json['isEnabled'] as bool? ?? true,
       isBiometricEnabled: json['isBiometricEnabled'] as bool? ?? false,
       optionLinksText: (json['optionLinksText'] as List<dynamic>?)
@@ -483,7 +483,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       amountSanctioned: (json['amountSanctioned'] as num).toDouble(),
       availUpto: (json['availUpto'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
-      tenure: json['tenure'] as int,
+      tenure: (json['tenure'] as num).toInt(),
       ltv: (json['ltv'] as num).toDouble(),
       instalment: (json['instalment'] as num).toDouble(),
       isSelected: json['isSelected'] as bool?,
@@ -608,7 +608,7 @@ LeadSubStages _$LeadSubStagesFromJson(Map<String, dynamic> json) =>
       isEditable: json['isEditable'] as bool,
       jsonKey: json['jsonKey'] as String,
       path: json['path'] as String? ?? "",
-      retries: json['retries'] as int? ?? 3,
+      retries: (json['retries'] as num?)?.toInt() ?? 3,
       fields: (json['fields'] as List<dynamic>)
           .map((e) => LeadFields.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -641,7 +641,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       subJsonKey: json['subJsonKey'] as String? ?? "",
       subTitle: json['subTitle'] as String? ?? "",
       value: json['value'] as String? ?? "",
-      fieldLength: json['fieldLength'] as int? ?? 0,
+      fieldLength: (json['fieldLength'] as num?)?.toInt() ?? 0,
       validation: json['validation'] as String? ?? "",
       labelValueList: (json['labelValueList'] as List<dynamic>?)
               ?.map((e) => LabelModel.fromJson(e as Map<String, dynamic>))
@@ -678,7 +678,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
           : SalesmanPayout.fromJson(
               json['subJsonValue'] as Map<String, dynamic>),
       dealerPayoutAmount: json['dealerPayoutAmount'] as String?,
-      retryCount: json['retryCount'] as int?,
+      retryCount: (json['retryCount'] as num?)?.toInt(),
       path: json['path'] as String?,
     );
 
@@ -775,7 +775,7 @@ Map<String, dynamic> _$SalesmanPayoutToJson(SalesmanPayout instance) =>
 
 Salesman _$SalesmanFromJson(Map<String, dynamic> json) => Salesman(
       code: json['code'] as String,
-      payoutAmount: json['payoutAmount'] as int,
+      payoutAmount: (json['payoutAmount'] as num).toInt(),
     );
 
 Map<String, dynamic> _$SalesmanToJson(Salesman instance) => <String, dynamic>{
@@ -793,7 +793,7 @@ LeadTabFields _$LeadTabFieldsFromJson(Map<String, dynamic> json) =>
       subJsonKey: json['subJsonKey'] as String? ?? "",
       subTitle: json['subTitle'] as String? ?? "",
       value: json['value'] as String? ?? "",
-      fieldLength: json['fieldLength'] as int? ?? 0,
+      fieldLength: (json['fieldLength'] as num?)?.toInt() ?? 0,
       validation: json['validation'] as String? ?? "",
       type: json['type'] as String? ?? "",
       prefix: json['prefix'] as String? ?? "",
@@ -848,7 +848,7 @@ BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
       title: json['title'] as String? ?? "",
       subTitle: json['subTitle'] as String? ?? "",
       status: json['status'] as String? ?? "",
-      breNumber: json['breNumber'] as int?,
+      breNumber: (json['breNumber'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{

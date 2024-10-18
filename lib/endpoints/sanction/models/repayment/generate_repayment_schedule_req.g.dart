@@ -20,7 +20,7 @@ GenerateRepaymentScheduleReq _$GenerateRepaymentScheduleReqFromJson(
       loanApplicationId: json['loanApplicationId'] as String,
       amount: (json['amount'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
-      tenure: json['tenure'] as int,
+      tenure: (json['tenure'] as num).toInt(),
     );
 
 Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(

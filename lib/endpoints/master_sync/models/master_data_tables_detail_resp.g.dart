@@ -33,7 +33,7 @@ MasterDataTablesDetail _$MasterDataTablesDetailFromJson(
     MasterDataTablesDetail(
       id: json['id'] as String,
       jobName: json['jobName'] as String?,
-      jobVersion: json['jobVersion'] as int?,
+      jobVersion: (json['jobVersion'] as num?)?.toInt(),
       s3Url: json['s3url'] as String?,
       description: json['description'] as String?,
       error: json['error'] as String?,

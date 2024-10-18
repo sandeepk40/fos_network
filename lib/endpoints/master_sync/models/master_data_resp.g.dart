@@ -69,9 +69,9 @@ Map<String, dynamic> _$AssetMasterToJson(AssetMaster instance) =>
 ZipcodeMaster _$ZipcodeMasterFromJson(Map<String, dynamic> json) =>
     ZipcodeMaster(
       placename: json['placename'] as String,
-      zipcode: json['zipcode'] as int,
-      city: json['city'] as int,
-      state: json['state'] as int,
+      zipcode: (json['zipcode'] as num).toInt(),
+      city: (json['city'] as num).toInt(),
+      state: (json['state'] as num).toInt(),
     );
 
 Map<String, dynamic> _$ZipcodeMasterToJson(ZipcodeMaster instance) =>
@@ -85,7 +85,7 @@ Map<String, dynamic> _$ZipcodeMasterToJson(ZipcodeMaster instance) =>
 DistrictMaster _$DistrictMasterFromJson(Map<String, dynamic> json) =>
     DistrictMaster(
       abbreviation: json['abbreviation'] as String,
-      code: json['code'] as int,
+      code: (json['code'] as num).toInt(),
       name: json['name'] as String,
     );
 

@@ -74,7 +74,7 @@ AssetInfo _$AssetInfoFromJson(Map<String, dynamic> json) => AssetInfo(
       dealerLocation: json['dealerLocation'] as String?,
       assetCode: json['assetCode'] as String?,
       manufacturingYear: json['manufacturingYear'] as String?,
-      assetCost: json['assetCost'] as int?,
+      assetCost: (json['assetCost'] as num?)?.toInt(),
       assetUsage: json['assetUsage'] as String?,
       addOnProducts: (json['addOnProducts'] as List<dynamic>?)
           ?.map((e) => AddOnProduct.fromJson(e as Map<String, dynamic>))
@@ -94,8 +94,8 @@ Map<String, dynamic> _$AssetInfoToJson(AssetInfo instance) => <String, dynamic>{
 
 AddOnProduct _$AddOnProductFromJson(Map<String, dynamic> json) => AddOnProduct(
       type: json['type'] as String?,
-      cost: json['cost'] as int?,
-      financeAmount: json['financeAmount'] as int?,
+      cost: (json['cost'] as num?)?.toInt(),
+      financeAmount: (json['financeAmount'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$AddOnProductToJson(AddOnProduct instance) =>
@@ -141,12 +141,12 @@ Map<String, dynamic> _$KycDetailsToJson(KycDetails instance) =>
     };
 
 LoanInfo _$LoanInfoFromJson(Map<String, dynamic> json) => LoanInfo(
-      requestedLoanAmount: json['requestedLoanAmount'] as int?,
+      requestedLoanAmount: (json['requestedLoanAmount'] as num?)?.toInt(),
       loanTenure: json['loanTenure'] as String?,
       emiFrequency: json['emiFrequency'] as String?,
       dealerSubvention: json['dealerSubvention'] as String?,
-      grossFinanceAmount: json['grossFinanceAmount'] as int?,
-      creditDays: json['creditDays'] as int?,
+      grossFinanceAmount: (json['grossFinanceAmount'] as num?)?.toInt(),
+      creditDays: (json['creditDays'] as num?)?.toInt(),
       emiDueDate: json['emiDueDate'] as String?,
       rePayerCustomerId: json['rePayerCustomerId'] as String?,
       repaymentMode: json['repaymentMode'] as String?,
@@ -185,7 +185,7 @@ PrimaryPayout _$PrimaryPayoutFromJson(Map<String, dynamic> json) =>
       type: json['type'] as String?,
       name: json['name'] as String?,
       code: json['code'] as String?,
-      ploughBack: json['ploughBack'] as int?,
+      ploughBack: (json['ploughBack'] as num?)?.toInt(),
       salesmanPayout: (json['salesmanPayout'] as List<dynamic>?)
           ?.map((e) => SalesmanPayout.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -203,7 +203,7 @@ Map<String, dynamic> _$PrimaryPayoutToJson(PrimaryPayout instance) =>
 SalesmanPayout _$SalesmanPayoutFromJson(Map<String, dynamic> json) =>
     SalesmanPayout(
       code: json['code'] as String?,
-      payoutAmount: json['payoutAmount'] as int?,
+      payoutAmount: (json['payoutAmount'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$SalesmanPayoutToJson(SalesmanPayout instance) =>
