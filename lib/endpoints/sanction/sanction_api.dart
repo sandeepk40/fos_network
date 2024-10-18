@@ -33,6 +33,8 @@ import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
 import "models/vahan_verify/vahan_verify_req.dart";
 import "models/vahan_verify/vahan_verify_res.dart";
+import 'models/verify_vahan/verify_vahan_req.dart';
+import 'models/verify_vahan/verify_vahan_res.dart';
 
 part "sanction_api.g.dart";
 
@@ -40,18 +42,18 @@ part "sanction_api.g.dart";
 abstract class SanctionApi {
   factory SanctionApi(Dio dio) = _SanctionApi;
 
-  @POST("fos/api/v1/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV1> sendSanctionCheck(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
     @Query("isNewOfferRequired") bool? isNewOfferRequired,
   });
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
@@ -154,4 +156,9 @@ abstract class SanctionApi {
   Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
       {@Header("userId") required String userId,
       @Path("leadId") required String leadId});
+
+  @POST("loan/api/v1/vehicle/fetch-details")
+  Future<VerifyVahanResp> verifyVahan({
+    @Body() required VerifyVahanReq verifyVahanReq,
+  });
 }

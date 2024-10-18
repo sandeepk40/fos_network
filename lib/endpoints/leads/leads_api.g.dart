@@ -55,6 +55,7 @@ class _LeadsApi implements LeadsApi {
       r'isMahindraStaffDeclarationFeatureEnabled':
           isMahindraStaffDeclarationFeatureEnabled,
       r'isNewCoAppGuarantor': isNewCoAppGuarantor,
+      r'qde1aEnabled': true, 
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -410,6 +411,31 @@ class _LeadsApi implements LeadsApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = ExecuteBreOfferResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<RCLimitStatusResponse> getRCLimitStatus(
+      {required RCLimitStatusRequest rcLimitStatusRequest}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(rcLimitStatusRequest.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<RCLimitStatusResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/rcLimit',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = RCLimitStatusResponse.fromJson(_result.data!);
     return value;
   }
 

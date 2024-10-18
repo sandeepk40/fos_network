@@ -40,31 +40,31 @@ Map<String, dynamic> _$EccResultDataToJson(EccResultData instance) =>
 
 CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
     CustomerDetails(
-      customerId: json['customerId'] as String?,
-      customerType: json['customerType'] as String?,
-      customerName: json['customerName'] as String?,
-      mobileNo: json['mobileNo'] as String?,
-      aadharCardNo: json['aadharCardNo'] as String?,
-      panCardNo: json['panCardNo'] as String?,
-      roleInExistingContract: json['roleInExistingContract'] as String?,
-      registrationNumber: json['registrationNumber'] as String?,
-      assetName: json['assetName'] as String?,
-      kycCompliant: json['kycCompliant'] as String?,
-      dateOfBirth: json['dateOfBirth'] as String?,
-      gender: json['gender'] as String?,
-      customerEligibility: json['customerEligibility'] as String?,
-      contractNumber: json['contractNumber'] as String?,
+      customerId: json['customerId'] as String? ?? '',
+      customerType: json['customerType'] as String? ?? '',
+      customerName: json['customerName'] as String? ?? '',
+      mobileNo: json['mobileNo'] as String? ?? '',
+      aadharCardNo: json['aadharCardNo'] as String? ?? '',
+      panCardNo: json['panCardNo'] as String? ?? '',
+      roleInExistingContract: json['roleInExistingContract'] as String? ?? '',
+      registrationNumber: json['registrationNumber'] as String? ?? '',
+      assetName: json['assetName'] as String? ?? '',
+      kycCompliant: json['kycCompliant'] as String? ?? '',
+      dateOfBirth: json['dateOfBirth'] as String? ?? '',
+      gender: json['gender'] as String? ?? '',
+      customerEligibility: json['customerEligibility'] as String? ?? '',
+      contractNumber: json['contractNumber'] as String? ?? '',
       txnAmt: json['txnAmt'] as double?,
       txnAmt12Mon: json['txnAmt12Mon'] as double?,
-      bankAccCustomerName: json['bankAccCustomerName'] as String?,
-      debitAccountNo: json['debitAccountNo'] as String?,
-      bankName: json['bankName'] as String?,
-      beneficiaryName: json['beneficiaryName'] as String?,
-      bankAccount: json['bankAccount'] as String?,
-      eccSelectedAs: json['eccSelectedAs'] as String?,
+      bankAccCustomerName: json['bankAccCustomerName'] as String? ?? '',
+      debitAccountNo: json['debitAccountNo'] as String? ?? '',
+      bankName: json['bankName'] as String? ?? '',
+      beneficiaryName: json['beneficiaryName'] as String? ?? '',
+      bankAccount: json['bankAccount'] as String? ?? '',
+      eccSelectedAs: json['eccSelectedAs'] as String? ?? '',
       addressDetails: (json['addressDetails'] as List<dynamic>?)
-          ?.map((e) => AddressDetails.fromJson(e as Map<String, dynamic>))
-          .toList(),
+              ?.map((e) => AddressDetails.fromJson(e as Map<String, dynamic>))
+              .toList(),
     );
 
 Map<String, dynamic> _$CustomerDetailsToJson(CustomerDetails instance) =>
