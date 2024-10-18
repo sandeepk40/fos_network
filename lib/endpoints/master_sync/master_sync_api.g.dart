@@ -42,6 +42,31 @@ class _MasterSyncApi implements MasterSyncApi {
   }
 
   @override
+  Future<MasterDataTablesDetailResp> getMasterDataTablesDetail(
+      {required String userId}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'userId': userId};
+    _headers.removeWhere((k, v) => v == null);
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<MasterDataTablesDetailResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'master/api/v2/getAll/master-metadata',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = MasterDataTablesDetailResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<AssetMasterModel> fetchAllAssets(String nextPage) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

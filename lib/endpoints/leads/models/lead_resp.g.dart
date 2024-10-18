@@ -113,19 +113,19 @@ Map<String, dynamic> _$LeadPrimaryDetailsToJson(LeadPrimaryDetails instance) =>
 
 SecondaryApplicant _$SecondaryApplicantFromJson(Map<String, dynamic> json) =>
     SecondaryApplicant(
-          coApplicants: (json['coApplicants'] as List<dynamic>)
-              .map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
-              .toList(),
-          guarantors: (json['guarantors'] as List<dynamic>?)
+      coApplicants: (json['coApplicants'] as List<dynamic>)
+          .map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      guarantors: (json['guarantors'] as List<dynamic>?)
               ?.map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
               .toList() ??
-              const [],
+          const [],
     );
 
 Map<String, dynamic> _$SecondaryApplicantToJson(SecondaryApplicant instance) =>
     <String, dynamic>{
-          'coApplicants': instance.coApplicants,
-          'guarantors': instance.guarantors,
+      'coApplicants': instance.coApplicants,
+      'guarantors': instance.guarantors,
     };
 
 CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
@@ -135,16 +135,16 @@ CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
       applicantId: json['applicantId'] as String,
       middleName: json['middleName'] as String? ?? "",
       customerId: json['customerId'] as String? ?? "",
-);
+    );
 
 Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
     <String, dynamic>{
-          'mobileNumber': instance.mobileNumber,
-          'firstName': instance.firstName,
-          'lastName': instance.lastName,
-          'middleName': instance.middleName,
-          'applicantId': instance.applicantId,
-          'customerId': instance.customerId,
+      'mobileNumber': instance.mobileNumber,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'middleName': instance.middleName,
+      'applicantId': instance.applicantId,
+      'customerId': instance.customerId,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
@@ -153,15 +153,15 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['path'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String?,
-);
+    );
 
 Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
     <String, dynamic>{
-          'label': instance.label,
-          'date': instance.date,
-          'path': instance.path,
-          'jsonKey': instance.jsonKey,
-          'stage': instance.stage,
+      'label': instance.label,
+      'date': instance.date,
+      'path': instance.path,
+      'jsonKey': instance.jsonKey,
+      'stage': instance.stage,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(
@@ -170,62 +170,62 @@ Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(
       lastName: json['lastName'] as String,
       applicantId: json['applicantId'] as String,
       middleName: json['middleName'] as String? ?? "",
-);
+    );
 
 Map<String, dynamic> _$GuarantorsToJson(Guarantors instance) =>
     <String, dynamic>{
-          'mobileNumber': instance.mobileNumber,
-          'firstName': instance.firstName,
-          'lastName': instance.lastName,
-          'middleName': instance.middleName,
-          'applicantId': instance.applicantId,
+      'mobileNumber': instance.mobileNumber,
+      'firstName': instance.firstName,
+      'lastName': instance.lastName,
+      'middleName': instance.middleName,
+      'applicantId': instance.applicantId,
     };
 
 LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
     LeadPrimaryStages(
-          title: json['title'] as String,
-          subTitle: json['subTitle'] as String,
-          stepperSubTitle: json['stepperSubTitle'] as String,
-          iconTemplate: json['iconTemplate'] as String,
-          status: json['status'] as String,
-          subStages: (json['subStages'] as List<dynamic>)
-              .map((e) => LeadSubStages.fromJson(e as Map<String, dynamic>))
-              .toList(),
-          redirectToDocUploadPage:
+      title: json['title'] as String,
+      subTitle: json['subTitle'] as String,
+      stepperSubTitle: json['stepperSubTitle'] as String,
+      iconTemplate: json['iconTemplate'] as String,
+      status: json['status'] as String,
+      subStages: (json['subStages'] as List<dynamic>)
+          .map((e) => LeadSubStages.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      redirectToDocUploadPage:
           json['redirectToDocUploadPage'] as bool? ?? false,
-          disbursement: json['disbursement'] == null
-              ? null
-              : Disbursement.fromJson(json['disbursement'] as Map<String, dynamic>),
-          path: json['path'] as String? ?? "",
-          offerCardStages: json['offerCardStage'] == null
-              ? null
-              : LeadOfferCards.fromJson(
+      disbursement: json['disbursement'] == null
+          ? null
+          : Disbursement.fromJson(json['disbursement'] as Map<String, dynamic>),
+      path: json['path'] as String? ?? "",
+      offerCardStages: json['offerCardStage'] == null
+          ? null
+          : LeadOfferCards.fromJson(
               json['offerCardStage'] as Map<String, dynamic>),
-          noOfferData: json['noOfferData'] == null
-              ? null
-              : NoOfferData.fromJson(json['noOfferData'] as Map<String, dynamic>),
-          doIssuance: json['doIssuance'] == null
-              ? null
-              : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
+      noOfferData: json['noOfferData'] == null
+          ? null
+          : NoOfferData.fromJson(json['noOfferData'] as Map<String, dynamic>),
+      doIssuance: json['doIssuance'] == null
+          ? null
+          : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'subTitle': instance.subTitle,
-          'redirectToDocUploadPage': instance.redirectToDocUploadPage,
-          'stepperSubTitle': instance.stepperSubTitle,
-          'iconTemplate': instance.iconTemplate,
-          'status': instance.status,
-          'disbursement': instance.disbursement,
-          'subStages': instance.subStages,
-          'offerCardStage': instance.offerCardStages,
-          'noOfferData': instance.noOfferData,
-          'breStatus': instance.breStatus,
-          'path': instance.path,
-          'doIssuance': instance.doIssuance,
+      'title': instance.title,
+      'subTitle': instance.subTitle,
+      'redirectToDocUploadPage': instance.redirectToDocUploadPage,
+      'stepperSubTitle': instance.stepperSubTitle,
+      'iconTemplate': instance.iconTemplate,
+      'status': instance.status,
+      'disbursement': instance.disbursement,
+      'subStages': instance.subStages,
+      'offerCardStage': instance.offerCardStages,
+      'noOfferData': instance.noOfferData,
+      'breStatus': instance.breStatus,
+      'path': instance.path,
+      'doIssuance': instance.doIssuance,
     };
 
 Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
@@ -233,29 +233,29 @@ Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
       generationStatus: json['generationStatus'] as String? ?? "",
       estampStatus: json['estampStatus'] as String? ?? "",
       documents: (json['documents'] as List<dynamic>?)
-          ?.map((e) => DocumentCard.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => DocumentCard.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
-);
+    );
 
 Map<String, dynamic> _$DisbursementToJson(Disbursement instance) =>
     <String, dynamic>{
-          'generationStatus': instance.generationStatus,
-          'estampStatus': instance.estampStatus,
-          'disbursementStatus': instance.disbursementStatus,
-          'documents': instance.documents,
+      'generationStatus': instance.generationStatus,
+      'estampStatus': instance.estampStatus,
+      'disbursementStatus': instance.disbursementStatus,
+      'documents': instance.documents,
     };
 
 DoIssuance _$DoIssuanceFromJson(Map<String, dynamic> json) => DoIssuance(
       fieldsList: (json['fieldsList'] as List<dynamic>?)
-          ?.map((e) => FieldsList.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => FieldsList.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
-);
+    );
 
 Map<String, dynamic> _$DoIssuanceToJson(DoIssuance instance) =>
     <String, dynamic>{
-          'fieldsList': instance.fieldsList,
+      'fieldsList': instance.fieldsList,
     };
 
 FieldsList _$FieldsListFromJson(Map<String, dynamic> json) => FieldsList(
@@ -266,26 +266,26 @@ FieldsList _$FieldsListFromJson(Map<String, dynamic> json) => FieldsList(
       isDealerTaEnabled: json['isDealerTaEnabled'] as bool? ?? false,
       isEnabled: json['isEnabled'] as bool? ?? false,
       optionsList: (json['optionsList'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
+              ?.map((e) => e as String)
+              .toList() ??
           const [],
       comment: json['comment'] as String? ?? "",
       errorCode: json['errorCode'] as String? ?? "",
       errorMessage: json['errorMessage'] as String? ?? "",
-);
+    );
 
 Map<String, dynamic> _$FieldsListToJson(FieldsList instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'templateType': instance.templateType,
-          'subTitle': instance.subTitle,
-          'selectedIndex': instance.selectedIndex,
-          'isDealerTaEnabled': instance.isDealerTaEnabled,
-          'isEnabled': instance.isEnabled,
-          'optionsList': instance.optionsList,
-          'comment': instance.comment,
-          'errorCode': instance.errorCode,
-          'errorMessage': instance.errorMessage,
+      'title': instance.title,
+      'templateType': instance.templateType,
+      'subTitle': instance.subTitle,
+      'selectedIndex': instance.selectedIndex,
+      'isDealerTaEnabled': instance.isDealerTaEnabled,
+      'isEnabled': instance.isEnabled,
+      'optionsList': instance.optionsList,
+      'comment': instance.comment,
+      'errorCode': instance.errorCode,
+      'errorMessage': instance.errorMessage,
     };
 
 DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
@@ -298,102 +298,102 @@ DocumentCard _$DocumentCardFromJson(Map<String, dynamic> json) => DocumentCard(
       mandatory: json['mandatory'] as bool? ?? false,
       status: json['status'] as String? ?? "",
       bankAccounts: (json['bankAccounts'] as List<dynamic>?)
-          ?.map(
-              (e) => BankAccountDetails.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map(
+                  (e) => BankAccountDetails.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       mandateList: (json['mandate'] as List<dynamic>?)
-          ?.map((e) => MandateDetails.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => MandateDetails.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       templateOption: (json['templateOption'] as List<dynamic>?)
-          ?.map((e) => TemplateOption.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => TemplateOption.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       selectedIndex: json['selectedIndex'] as int? ?? 0,
       isEnabled: json['isEnabled'] as bool? ?? true,
       isBiometricEnabled: json['isBiometricEnabled'] as bool? ?? false,
       optionLinksText: (json['optionLinksText'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
+              ?.map((e) => e as String)
+              .toList() ??
           const [],
       optionsLinksStatus: (json['optionsLinksStatus'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
+              ?.map((e) => e as String)
+              .toList() ??
           const [],
       optionsList: (json['optionsList'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
+              ?.map((e) => e as String)
+              .toList() ??
           const [],
-);
+    );
 
 Map<String, dynamic> _$DocumentCardToJson(DocumentCard instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'templateType': instance.templateType,
-          'bankAccounts': instance.bankAccounts,
-          'selectedOption': instance.selectedOption,
-          'selectedIndex': instance.selectedIndex,
-          'isEnabled': instance.isEnabled,
-          'optionLinksText': instance.optionLinksText,
-          'optionsLinksStatus': instance.optionsLinksStatus,
-          'optionsList': instance.optionsList,
-          'bankDetailId': instance.bankDetailId,
-          'customerId': instance.customerId,
-          'mandate': instance.mandateList,
-          'documentURL': instance.documentURL,
-          'mandatory': instance.mandatory,
-          'status': instance.status,
-          'isBiometricEnabled': instance.isBiometricEnabled,
-          'templateOption': instance.templateOption,
+      'title': instance.title,
+      'templateType': instance.templateType,
+      'bankAccounts': instance.bankAccounts,
+      'selectedOption': instance.selectedOption,
+      'selectedIndex': instance.selectedIndex,
+      'isEnabled': instance.isEnabled,
+      'optionLinksText': instance.optionLinksText,
+      'optionsLinksStatus': instance.optionsLinksStatus,
+      'optionsList': instance.optionsList,
+      'bankDetailId': instance.bankDetailId,
+      'customerId': instance.customerId,
+      'mandate': instance.mandateList,
+      'documentURL': instance.documentURL,
+      'mandatory': instance.mandatory,
+      'status': instance.status,
+      'isBiometricEnabled': instance.isBiometricEnabled,
+      'templateOption': instance.templateOption,
     };
 
 MandateDetails _$MandateDetailsFromJson(Map<String, dynamic> json) =>
     MandateDetails(
-          title: json['title'] as String,
-          templateType: json['templateType'] as String,
-          subOptions: (json['subOptions'] as List<dynamic>?)
+      title: json['title'] as String,
+      templateType: json['templateType'] as String,
+      subOptions: (json['subOptions'] as List<dynamic>?)
               ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
               .toList() ??
-              const [],
-          isEditable: json['isEditable'] as bool? ?? false,
-          isMandatory: json['isMandatory'] as bool? ?? false,
-          value: json['value'] as String? ?? "",
-          minValue: json['minValue'] as String? ?? "",
-          maxValue: json['maxValue'] as String? ?? "",
-          tiles: (json['tiles'] as List<dynamic>?)
+          const [],
+      isEditable: json['isEditable'] as bool? ?? false,
+      isMandatory: json['isMandatory'] as bool? ?? false,
+      value: json['value'] as String? ?? "",
+      minValue: json['minValue'] as String? ?? "",
+      maxValue: json['maxValue'] as String? ?? "",
+      tiles: (json['tiles'] as List<dynamic>?)
               ?.map((e) => TileDetails.fromJson(e as Map<String, dynamic>))
               .toList() ??
-              const [],
-          documentURL: json['documentURL'] as String? ?? "",
-          jsonKey: json['jsonKey'] as String? ?? "",
-          documentId: json['documentId'] as String?,
-          isCPCSentback: json['isCPCSentback'] as bool? ?? false,
+          const [],
+      documentURL: json['documentURL'] as String? ?? "",
+      jsonKey: json['jsonKey'] as String? ?? "",
+      documentId: json['documentId'] as String?,
+      isCPCSentback: json['isCPCSentback'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$MandateDetailsToJson(MandateDetails instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'templateType': instance.templateType,
-          'tiles': instance.tiles,
-          'documentURL': instance.documentURL,
-          'documentId': instance.documentId,
-          'isCPCSentback': instance.isCPCSentback,
-          'subOptions': instance.subOptions,
-          'isEditable': instance.isEditable,
-          'isMandatory': instance.isMandatory,
-          'value': instance.value,
-          'minValue': instance.minValue,
-          'maxValue': instance.maxValue,
-          'jsonKey': instance.jsonKey,
+      'title': instance.title,
+      'templateType': instance.templateType,
+      'tiles': instance.tiles,
+      'documentURL': instance.documentURL,
+      'documentId': instance.documentId,
+      'isCPCSentback': instance.isCPCSentback,
+      'subOptions': instance.subOptions,
+      'isEditable': instance.isEditable,
+      'isMandatory': instance.isMandatory,
+      'value': instance.value,
+      'minValue': instance.minValue,
+      'maxValue': instance.maxValue,
+      'jsonKey': instance.jsonKey,
     };
 
 TileDetails _$TileDetailsFromJson(Map<String, dynamic> json) => TileDetails(
       title: json['title'] as String,
       templateType: json['templateType'] as String,
       subOptions: (json['subOptions'] as List<dynamic>?)
-          ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       documentURL: json['documentURL'] as String? ?? "",
       subtitle: json['subTitle'] as String? ?? "",
@@ -401,19 +401,19 @@ TileDetails _$TileDetailsFromJson(Map<String, dynamic> json) => TileDetails(
       documentFormat: json['documentFormat'] as String? ?? "",
       documentId: json['documentId'] as String? ?? "",
       isCPCSentback: json['isCPCSentback'] as bool? ?? false,
-);
+    );
 
 Map<String, dynamic> _$TileDetailsToJson(TileDetails instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'templateType': instance.templateType,
-          'subOptions': instance.subOptions,
-          'documentURL': instance.documentURL,
-          'subTitle': instance.subtitle,
-          'documentType': instance.documentType,
-          'documentFormat': instance.documentFormat,
-          'documentId': instance.documentId,
-          'isCPCSentback': instance.isCPCSentback,
+      'title': instance.title,
+      'templateType': instance.templateType,
+      'subOptions': instance.subOptions,
+      'documentURL': instance.documentURL,
+      'subTitle': instance.subtitle,
+      'documentType': instance.documentType,
+      'documentFormat': instance.documentFormat,
+      'documentId': instance.documentId,
+      'isCPCSentback': instance.isCPCSentback,
     };
 
 SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(
@@ -421,62 +421,62 @@ SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(
       isEnabled: json['isEnabled'] as bool,
       status: json['status'] as String?,
       isResendLink: json['isResendLink'] as bool?,
-);
+    );
 
 Map<String, dynamic> _$SubOptionsToJson(SubOptions instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'isEnabled': instance.isEnabled,
-          'status': instance.status,
-          'isResendLink': instance.isResendLink,
+      'title': instance.title,
+      'isEnabled': instance.isEnabled,
+      'status': instance.status,
+      'isResendLink': instance.isResendLink,
     };
 
 BankAccountDetails _$BankAccountDetailsFromJson(Map<String, dynamic> json) =>
     BankAccountDetails(
-          accountHolderName: json['accountHolderName'] as String,
-          bankName: json['bankName'] as String,
-          accountNumber: json['accountNumber'] as String,
-          customerId: json['customerId'] as String,
-          bankDetailId: json['bankDetailId'] as String,
-          customerType: json['customerType'] as String,
-          isApplicantDefault: json['isApplicantDefault'] as bool,
+      accountHolderName: json['accountHolderName'] as String,
+      bankName: json['bankName'] as String,
+      accountNumber: json['accountNumber'] as String,
+      customerId: json['customerId'] as String,
+      bankDetailId: json['bankDetailId'] as String,
+      customerType: json['customerType'] as String,
+      isApplicantDefault: json['isApplicantDefault'] as bool,
     );
 
 Map<String, dynamic> _$BankAccountDetailsToJson(BankAccountDetails instance) =>
     <String, dynamic>{
-          'accountHolderName': instance.accountHolderName,
-          'bankName': instance.bankName,
-          'accountNumber': instance.accountNumber,
-          'customerId': instance.customerId,
-          'bankDetailId': instance.bankDetailId,
-          'customerType': instance.customerType,
-          'isApplicantDefault': instance.isApplicantDefault,
+      'accountHolderName': instance.accountHolderName,
+      'bankName': instance.bankName,
+      'accountNumber': instance.accountNumber,
+      'customerId': instance.customerId,
+      'bankDetailId': instance.bankDetailId,
+      'customerType': instance.customerType,
+      'isApplicantDefault': instance.isApplicantDefault,
     };
 
 TemplateOption _$TemplateOptionFromJson(Map<String, dynamic> json) =>
     TemplateOption(
-          type: json['type'] as String,
+      type: json['type'] as String,
     );
 
 Map<String, dynamic> _$TemplateOptionToJson(TemplateOption instance) =>
     <String, dynamic>{
-          'type': instance.type,
+      'type': instance.type,
     };
 
 LeadOfferCards _$LeadOfferCardsFromJson(Map<String, dynamic> json) =>
     LeadOfferCards(
-          cardTemplate: json['cardTemplate'] as String,
-          jsonKey: json['jsonKey'] as String,
-          data: (json['data'] as List<dynamic>)
-              .map((e) => OfferData.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      cardTemplate: json['cardTemplate'] as String,
+      jsonKey: json['jsonKey'] as String,
+      data: (json['data'] as List<dynamic>)
+          .map((e) => OfferData.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$LeadOfferCardsToJson(LeadOfferCards instance) =>
     <String, dynamic>{
-          'cardTemplate': instance.cardTemplate,
-          'jsonKey': instance.jsonKey,
-          'data': instance.data,
+      'cardTemplate': instance.cardTemplate,
+      'jsonKey': instance.jsonKey,
+      'data': instance.data,
     };
 
 OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
@@ -501,9 +501,9 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       enableCpvNudge: json['enableCpvNudge'] as bool?,
       canProceedWithCpv: json['canProceedWithCpv'] as bool?,
       repaymentScheduleGeneratedStatus:
-      json['repaymentScheduleGeneratedStatus'] as bool?,
+          json['repaymentScheduleGeneratedStatus'] as bool?,
       isDeviationConditionsSubmitted:
-      json['isDeviationConditionsSubmitted'] as bool?,
+          json['isDeviationConditionsSubmitted'] as bool?,
       needsUnderwriterApproval: json['needsUnderwriterApproval'] as bool?,
       cpvStatusOutcomes: (json['cpvStatusOutcomes'] as List<dynamic>?)
           ?.map((e) => CpvStatusOutcome.fromJson(e as Map<String, dynamic>))
@@ -519,12 +519,12 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
           : CPV.fromJson(json['cpv'] as Map<String, dynamic>),
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
-)
+    )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
           ? null
           : PrimaryInsurerData.fromJson(
-          json['primaryInsurer'] as Map<String, dynamic>);
+              json['primaryInsurer'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'amountSanctioned': instance.amountSanctioned,
@@ -548,7 +548,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'emiDueDate': instance.emiDueDate,
       'cpvWaiver': instance.cpvWaiver,
       'repaymentScheduleGeneratedStatus':
-      instance.repaymentScheduleGeneratedStatus,
+          instance.repaymentScheduleGeneratedStatus,
       'uwApprovalStatus': instance.uwApprovalStatus,
       'isDeviationConditionsSubmitted': instance.isDeviationConditionsSubmitted,
       'needsUnderwriterApproval': instance.needsUnderwriterApproval,
@@ -559,7 +559,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'offerConditions': instance.offerConditions,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
-};
+    };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
       personas: (json['personas'] as List<dynamic>)
@@ -567,61 +567,61 @@ CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
           .toList(),
       enableCpvProceed: json['enableCpvProceed'] as bool,
       isCpvRequired: json['isCpvRequired'] as bool,
-);
+    );
 
 Map<String, dynamic> _$CPVToJson(CPV instance) => <String, dynamic>{
       'personas': instance.personas,
       'enableCpvProceed': instance.enableCpvProceed,
       'isCpvRequired': instance.isCpvRequired,
-};
+    };
 
 CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       name: json['name'] as String,
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
-);
+    );
 
 Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
     <String, dynamic>{
-          'name': instance.name,
-          'customerId': instance.customerId,
-          'verified': instance.verified,
+      'name': instance.name,
+      'customerId': instance.customerId,
+      'verified': instance.verified,
     };
 
 CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>
     CpvStatusOutcome(
-          status: json['status'] as String?,
-          outcome: json['outcome'] as String?,
-          addressType: json['addressType'] as String?,
+      status: json['status'] as String?,
+      outcome: json['outcome'] as String?,
+      addressType: json['addressType'] as String?,
     );
 
 Map<String, dynamic> _$CpvStatusOutcomeToJson(CpvStatusOutcome instance) =>
     <String, dynamic>{
-          'status': instance.status,
-          'outcome': instance.outcome,
-          'addressType': instance.addressType,
+      'status': instance.status,
+      'outcome': instance.outcome,
+      'addressType': instance.addressType,
     };
 
 LeadSubStages _$LeadSubStagesFromJson(Map<String, dynamic> json) =>
     LeadSubStages(
-          title: json['title'] as String,
-          isEditable: json['isEditable'] as bool,
-          jsonKey: json['jsonKey'] as String,
-          path: json['path'] as String? ?? "",
-          retries: json['retries'] as int? ?? 3,
-          fields: (json['fields'] as List<dynamic>)
-              .map((e) => LeadFields.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      title: json['title'] as String,
+      isEditable: json['isEditable'] as bool,
+      jsonKey: json['jsonKey'] as String,
+      path: json['path'] as String? ?? "",
+      retries: json['retries'] as int? ?? 3,
+      fields: (json['fields'] as List<dynamic>)
+          .map((e) => LeadFields.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$LeadSubStagesToJson(LeadSubStages instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'isEditable': instance.isEditable,
-          'jsonKey': instance.jsonKey,
-          'fields': instance.fields,
-          'path': instance.path,
-          'retries': instance.retries,
+      'title': instance.title,
+      'isEditable': instance.isEditable,
+      'jsonKey': instance.jsonKey,
+      'fields': instance.fields,
+      'path': instance.path,
+      'retries': instance.retries,
     };
 
 LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
@@ -631,12 +631,12 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       isEditable: json['isEditable'] as bool,
       jsonKey: json['jsonKey'] as String,
       tabs: (json['tabs'] as List<dynamic>?)
-          ?.map((e) => LeadTabs.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => LeadTabs.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       addOns: (json['addOns'] as List<dynamic>?)
-          ?.map((e) => LeadAddOn.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => LeadAddOn.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       subJsonKey: json['subJsonKey'] as String? ?? "",
       subTitle: json['subTitle'] as String? ?? "",
@@ -644,27 +644,27 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       fieldLength: json['fieldLength'] as int? ?? 0,
       validation: json['validation'] as String? ?? "",
       labelValueList: (json['labelValueList'] as List<dynamic>?)
-          ?.map((e) => LabelModel.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => LabelModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       type: json['type'] as String? ?? "",
       prefix: json['prefix'] as String? ?? "",
       fieldRules: (json['fieldRules'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
+              ?.map((e) => e as String)
+              .toList() ??
           const [],
       options: (json['options'] as List<dynamic>?)
-          ?.map((e) => e as Object)
-          .toList() ??
+              ?.map((e) => e as Object)
+              .toList() ??
           const [],
       dynamicOptions: (json['dynamicOptions'] as List<dynamic>?)
-          ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => SubOptions.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
       defaultOption: json['defaultOption'],
       subOptions: (json['subOptions'] as List<dynamic>?)
-          ?.map((e) => e as Object)
-          .toList() ??
+              ?.map((e) => e as Object)
+              .toList() ??
           const [],
       defaultSubOption: json['defaultSubOption'],
       masterCode: json['masterCode'] as String? ?? "",
@@ -676,45 +676,45 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       salesmanPayout: json['subJsonValue'] == null
           ? null
           : SalesmanPayout.fromJson(
-          json['subJsonValue'] as Map<String, dynamic>),
+              json['subJsonValue'] as Map<String, dynamic>),
       dealerPayoutAmount: json['dealerPayoutAmount'] as String?,
       retryCount: json['retryCount'] as int?,
       path: json['path'] as String?,
-);
+    );
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
     <String, dynamic>{
-          'fieldTemplate': instance.fieldTemplate,
-          'title': instance.title,
-          'isMandatory': instance.isMandatory,
-          'isEditable': instance.isEditable,
-          'jsonKey': instance.jsonKey,
-          'subJsonKey': instance.subJsonKey,
-          'type': instance.type,
-          'subTitle': instance.subTitle,
-          'prefix': instance.prefix,
-          'value': instance.value,
-          'fieldLength': instance.fieldLength,
-          'fieldRules': instance.fieldRules,
-          'validation': instance.validation,
-          'labelValueList': instance.labelValueList,
-          'options': instance.options,
-          'dynamicOptions': instance.dynamicOptions,
-          'defaultOption': instance.defaultOption,
-          'subOptions': instance.subOptions,
-          'defaultSubOption': instance.defaultSubOption,
-          'masterCode': instance.masterCode,
-          'isChecked': instance.isChecked,
-          'isVerified': instance.isVerified,
-          'suffixHelperText': instance.suffixHelperText,
-          'iconTemplate': instance.iconTemplate,
-          'tabs': instance.tabs,
-          'addOns': instance.addOns,
-          'subJsonValue': instance.salesmanPayout,
-          'docId': instance.docId,
-          'dealerPayoutAmount': instance.dealerPayoutAmount,
-          'retryCount': instance.retryCount,
-          'path': instance.path,
+      'fieldTemplate': instance.fieldTemplate,
+      'title': instance.title,
+      'isMandatory': instance.isMandatory,
+      'isEditable': instance.isEditable,
+      'jsonKey': instance.jsonKey,
+      'subJsonKey': instance.subJsonKey,
+      'type': instance.type,
+      'subTitle': instance.subTitle,
+      'prefix': instance.prefix,
+      'value': instance.value,
+      'fieldLength': instance.fieldLength,
+      'fieldRules': instance.fieldRules,
+      'validation': instance.validation,
+      'labelValueList': instance.labelValueList,
+      'options': instance.options,
+      'dynamicOptions': instance.dynamicOptions,
+      'defaultOption': instance.defaultOption,
+      'subOptions': instance.subOptions,
+      'defaultSubOption': instance.defaultSubOption,
+      'masterCode': instance.masterCode,
+      'isChecked': instance.isChecked,
+      'isVerified': instance.isVerified,
+      'suffixHelperText': instance.suffixHelperText,
+      'iconTemplate': instance.iconTemplate,
+      'tabs': instance.tabs,
+      'addOns': instance.addOns,
+      'subJsonValue': instance.salesmanPayout,
+      'docId': instance.docId,
+      'dealerPayoutAmount': instance.dealerPayoutAmount,
+      'retryCount': instance.retryCount,
+      'path': instance.path,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
@@ -722,126 +722,126 @@ LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
       isEditable: json['isEditable'] as bool,
       jsonKey: json['jsonKey'] as String,
       tabFields: (json['tabFields'] as List<dynamic>?)
-          ?.map((e) => LeadTabFields.fromJson(e as Map<String, dynamic>))
-          .toList() ??
+              ?.map((e) => LeadTabFields.fromJson(e as Map<String, dynamic>))
+              .toList() ??
           const [],
-);
+    );
 
 Map<String, dynamic> _$LeadTabsToJson(LeadTabs instance) => <String, dynamic>{
       'title': instance.title,
       'isEditable': instance.isEditable,
       'jsonKey': instance.jsonKey,
       'tabFields': instance.tabFields,
-};
+    };
 
 LeadAddOn _$LeadAddOnFromJson(Map<String, dynamic> json) => LeadAddOn(
       type: json['instrumentType'] as String,
       cost: json['instrumentCost'] as String,
       financialAmount: json['instrumentFinanceAmout'] as String,
-);
+    );
 
 Map<String, dynamic> _$LeadAddOnToJson(LeadAddOn instance) => <String, dynamic>{
       'instrumentType': instance.type,
       'instrumentCost': instance.cost,
       'instrumentFinanceAmout': instance.financialAmount,
-};
+    };
 
 LabelModel _$LabelModelFromJson(Map<String, dynamic> json) => LabelModel(
       name: json['name'] as String,
       amount: json['amount'] as String,
-);
+    );
 
 Map<String, dynamic> _$LabelModelToJson(LabelModel instance) =>
     <String, dynamic>{
-          'name': instance.name,
-          'amount': instance.amount,
+      'name': instance.name,
+      'amount': instance.amount,
     };
 
 SalesmanPayout _$SalesmanPayoutFromJson(Map<String, dynamic> json) =>
     SalesmanPayout(
-          title: json['title'] as String,
-          maxPayout: json['maxPayout'] as String,
-          salesmanList: (json['salesmanList'] as List<dynamic>)
-              .map((e) => Salesman.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      title: json['title'] as String,
+      maxPayout: json['maxPayout'] as String,
+      salesmanList: (json['salesmanList'] as List<dynamic>)
+          .map((e) => Salesman.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$SalesmanPayoutToJson(SalesmanPayout instance) =>
     <String, dynamic>{
-          'title': instance.title,
-          'maxPayout': instance.maxPayout,
-          'salesmanList': instance.salesmanList,
+      'title': instance.title,
+      'maxPayout': instance.maxPayout,
+      'salesmanList': instance.salesmanList,
     };
 
 Salesman _$SalesmanFromJson(Map<String, dynamic> json) => Salesman(
       code: json['code'] as String,
       payoutAmount: json['payoutAmount'] as int,
-);
+    );
 
 Map<String, dynamic> _$SalesmanToJson(Salesman instance) => <String, dynamic>{
       'code': instance.code,
       'payoutAmount': instance.payoutAmount,
-};
+    };
 
 LeadTabFields _$LeadTabFieldsFromJson(Map<String, dynamic> json) =>
     LeadTabFields(
-          fieldTemplate: json['fieldTemplate'] as String,
-          title: json['title'] as String,
-          isMandatory: json['isMandatory'] as bool,
-          isEditable: json['isEditable'] as bool,
-          jsonKey: json['jsonKey'] as String,
-          subJsonKey: json['subJsonKey'] as String? ?? "",
-          subTitle: json['subTitle'] as String? ?? "",
-          value: json['value'] as String? ?? "",
-          fieldLength: json['fieldLength'] as int? ?? 0,
-          validation: json['validation'] as String? ?? "",
-          type: json['type'] as String? ?? "",
-          prefix: json['prefix'] as String? ?? "",
-          fieldRules: (json['fieldRules'] as List<dynamic>?)
+      fieldTemplate: json['fieldTemplate'] as String,
+      title: json['title'] as String,
+      isMandatory: json['isMandatory'] as bool,
+      isEditable: json['isEditable'] as bool,
+      jsonKey: json['jsonKey'] as String,
+      subJsonKey: json['subJsonKey'] as String? ?? "",
+      subTitle: json['subTitle'] as String? ?? "",
+      value: json['value'] as String? ?? "",
+      fieldLength: json['fieldLength'] as int? ?? 0,
+      validation: json['validation'] as String? ?? "",
+      type: json['type'] as String? ?? "",
+      prefix: json['prefix'] as String? ?? "",
+      fieldRules: (json['fieldRules'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
-              const [],
-          options: (json['options'] as List<dynamic>?)
+          const [],
+      options: (json['options'] as List<dynamic>?)
               ?.map((e) => e as Object)
               .toList() ??
-              const [],
-          defaultOption: json['defaultOption'],
-          subOptions: (json['subOptions'] as List<dynamic>?)
+          const [],
+      defaultOption: json['defaultOption'],
+      subOptions: (json['subOptions'] as List<dynamic>?)
               ?.map((e) => e as Object)
               .toList() ??
-              const [],
-          masterCode: json['masterCode'] as String? ?? "",
-          defaultSubOption: json['defaultSubOption'],
-          isChecked: json['isChecked'] as bool? ?? false,
-          isVerified: json['isVerified'] as bool? ?? false,
-          suffixHelperText: json['suffixHelperText'] as String? ?? "",
-          iconTemplate: json['iconTemplate'] as String? ?? "",
+          const [],
+      masterCode: json['masterCode'] as String? ?? "",
+      defaultSubOption: json['defaultSubOption'],
+      isChecked: json['isChecked'] as bool? ?? false,
+      isVerified: json['isVerified'] as bool? ?? false,
+      suffixHelperText: json['suffixHelperText'] as String? ?? "",
+      iconTemplate: json['iconTemplate'] as String? ?? "",
     );
 
 Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
     <String, dynamic>{
-          'fieldTemplate': instance.fieldTemplate,
-          'title': instance.title,
-          'isMandatory': instance.isMandatory,
-          'isEditable': instance.isEditable,
-          'jsonKey': instance.jsonKey,
-          'subJsonKey': instance.subJsonKey,
-          'type': instance.type,
-          'subTitle': instance.subTitle,
-          'prefix': instance.prefix,
-          'value': instance.value,
-          'fieldLength': instance.fieldLength,
-          'fieldRules': instance.fieldRules,
-          'validation': instance.validation,
-          'options': instance.options,
-          'defaultOption': instance.defaultOption,
-          'masterCode': instance.masterCode,
-          'subOptions': instance.subOptions,
-          'defaultSubOption': instance.defaultSubOption,
-          'isChecked': instance.isChecked,
-          'isVerified': instance.isVerified,
-          'suffixHelperText': instance.suffixHelperText,
-          'iconTemplate': instance.iconTemplate,
+      'fieldTemplate': instance.fieldTemplate,
+      'title': instance.title,
+      'isMandatory': instance.isMandatory,
+      'isEditable': instance.isEditable,
+      'jsonKey': instance.jsonKey,
+      'subJsonKey': instance.subJsonKey,
+      'type': instance.type,
+      'subTitle': instance.subTitle,
+      'prefix': instance.prefix,
+      'value': instance.value,
+      'fieldLength': instance.fieldLength,
+      'fieldRules': instance.fieldRules,
+      'validation': instance.validation,
+      'options': instance.options,
+      'defaultOption': instance.defaultOption,
+      'masterCode': instance.masterCode,
+      'subOptions': instance.subOptions,
+      'defaultSubOption': instance.defaultSubOption,
+      'isChecked': instance.isChecked,
+      'isVerified': instance.isVerified,
+      'suffixHelperText': instance.suffixHelperText,
+      'iconTemplate': instance.iconTemplate,
     };
 
 BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
@@ -849,63 +849,63 @@ BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
       subTitle: json['subTitle'] as String? ?? "",
       status: json['status'] as String? ?? "",
       breNumber: json['breNumber'] as int?,
-);
+    );
 
 Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
       'title': instance.title,
       'subTitle': instance.subTitle,
       'status': instance.status,
       'breNumber': instance.breNumber,
-};
+    };
 
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
     DeviationsData(
-          json['referStatus'] as String,
-          json['deviationCode'] as String,
-          json['deviationDescription'] as String,
-          json['deviationAuthority'] as String,
-          json['remarks'] as String?,
-          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      json['referStatus'] as String,
+      json['deviationCode'] as String,
+      json['deviationDescription'] as String,
+      json['deviationAuthority'] as String,
+      json['remarks'] as String?,
+      (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
     <String, dynamic>{
-          'referStatus': instance.referStatus,
-          'deviationCode': instance.deviationCode,
-          'deviationDescription': instance.deviationDescription,
-          'deviationAuthority': instance.deviationAuthority,
-          'remarks': instance.remarks,
-          'docIds': instance.docId,
+      'referStatus': instance.referStatus,
+      'deviationCode': instance.deviationCode,
+      'deviationDescription': instance.deviationDescription,
+      'deviationAuthority': instance.deviationAuthority,
+      'remarks': instance.remarks,
+      'docIds': instance.docId,
     };
 
 ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>
     ConditionsData(
-          json['conditionKey'] as String,
-          json['conditionValue'] as String,
-          json['remarks'] as String?,
-          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      json['conditionKey'] as String,
+      json['conditionValue'] as String,
+      json['remarks'] as String?,
+      (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$ConditionsDataToJson(ConditionsData instance) =>
     <String, dynamic>{
-          'conditionKey': instance.conditionKey,
-          'conditionValue': instance.conditionValue,
-          'remarks': instance.remarks,
-          'docIds': instance.docId,
+      'conditionKey': instance.conditionKey,
+      'conditionValue': instance.conditionValue,
+      'remarks': instance.remarks,
+      'docIds': instance.docId,
     };
 
 PrimaryInsurerData _$PrimaryInsurerDataFromJson(Map<String, dynamic> json) =>
     PrimaryInsurerData(
-          json['name'] as String?,
-          json['gender'] as String?,
-          json['dob'] as String?,
-          json['relationship'] as String?,
+      json['name'] as String?,
+      json['gender'] as String?,
+      json['dob'] as String?,
+      json['relationship'] as String?,
     );
 
 Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
     <String, dynamic>{
-          'name': instance.name,
-          'gender': instance.gender,
-          'dob': instance.dob,
-          'relationship': instance.relationship,
+      'name': instance.name,
+      'gender': instance.gender,
+      'dob': instance.dob,
+      'relationship': instance.relationship,
     };

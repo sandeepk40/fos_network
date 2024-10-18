@@ -111,6 +111,29 @@ class _ReportsApi implements ReportsApi {
   }
 
   @override
+  Future<CKYCReportsResp> fetchCKYCReport({required String path}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<CKYCReportsResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '${path}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = CKYCReportsResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<CurrentAddressProofReportResp> fetchCurrentAddressProofReport(
       {required String path}) async {
     const _extra = <String, dynamic>{};
@@ -247,6 +270,57 @@ class _ReportsApi implements ReportsApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = RepaymentReportResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<CKYCDocumentsResp> fetchDocument({
+    required String path,
+    required String userId,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'userId': userId};
+    _headers.removeWhere((k, v) => v == null);
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<CKYCDocumentsResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '${path}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = CKYCDocumentsResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<PennydropReportResponse> fetchPennydropReport(
+      {required String path}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<PennydropReportResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '${path}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = PennydropReportResponse.fromJson(_result.data!);
     return value;
   }
 

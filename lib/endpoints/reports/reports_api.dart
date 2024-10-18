@@ -1,14 +1,17 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/reports/models/ckyc_document_resp.dart";
 import "package:retrofit/http.dart";
 
 import "../leads/models/dedupe_details_resp.dart";
 import "models/aml_report_resp.dart";
 import "models/bureau_report_resp.dart";
+import "models/ckyc_report_resp.dart";
 import "models/cpv/cpv_report_resp.dart";
 import "models/current_address/current_address_report_resp.dart";
 import "models/mas_report_resp.dart";
 import "models/mkyc/mkyc_report_resp.dart";
 import "models/mls_report_resp.dart";
+import "models/pennydrop_report_resp.dart";
 import "models/repayment_report_resp.dart";
 import "models/reports_resp.dart";
 
@@ -34,6 +37,9 @@ abstract class ReportsApi {
   Future<MKYCReportResp> fetchMKYCReport({@Path("path") required String path});
 
   @GET("{path}")
+  Future<CKYCReportsResp> fetchCKYCReport({@Path("path") required String path});
+
+  @GET("{path}")
   Future<CurrentAddressProofReportResp> fetchCurrentAddressProofReport({
     @Path("path") required String path,
   });
@@ -54,5 +60,14 @@ abstract class ReportsApi {
 
   @GET("{path}")
   Future<RepaymentReportResponse> fetchRepaymentReport(
+      {@Path("path") required String path});
+
+  @GET("{path}")
+  Future<CKYCDocumentsResp> fetchDocument(
+      {@Path("path") required String path,
+      @Header("userId") required String userId});
+
+  @GET("{path}")
+  Future<PennydropReportResponse> fetchPennydropReport(
       {@Path("path") required String path});
 }

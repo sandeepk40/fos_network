@@ -71,4 +71,9 @@ const _$AccountVerificationStateEnumMap = {
   AccountVerificationState.NAME_MISMATCH: 'NAME_MISMATCH',
   AccountVerificationState.NAME_MATCH_FAILED: 'NAME_MATCH_FAILED',
   AccountVerificationState.KARZA_BANK_NOT_FOUND: 'KARZA_BANK_NOT_FOUND',
+  AccountVerificationState.FUNCTIONAL_FAILURE_MAX_REACHED:
+      'FUNCTIONAL_FAILURE_MAX_REACHED',
+  AccountVerificationState.TECHNICAL_FAILURE_MAX_REACHED:
+      'TECHNICAL_FAILURE_MAX_REACHED',
+  AccountVerificationState.SUCCESS_MAX_REACHED: 'SUCCESS_MAX_REACHED',
 };
