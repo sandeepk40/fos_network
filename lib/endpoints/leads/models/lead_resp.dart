@@ -779,6 +779,9 @@ class OfferData {
   @JsonKey(name: "enableCpvNudge")
   final bool? enableCpvNudge;
 
+  @JsonKey(name: "isSubjectToValuationEnabled")
+  final bool? enableValuationInsuranceNudge;
+
   @JsonKey(name: "canProceedWithCpv")
   final bool? canProceedWithCpv;
 
@@ -817,6 +820,7 @@ class OfferData {
     this.cpvWaiver,
     this.uwApprovalStatus,
     this.enableCpvNudge,
+    this.enableValuationInsuranceNudge,
     this.canProceedWithCpv,
     this.repaymentScheduleGeneratedStatus,
     this.isDeviationConditionsSubmitted,
