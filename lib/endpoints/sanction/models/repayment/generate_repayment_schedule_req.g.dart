@@ -27,9 +27,9 @@ GenerateRepaymentScheduleReq _$GenerateRepaymentScheduleReqFromJson(
 Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
         GenerateRepaymentScheduleReq instance) =>
     <String, dynamic>{
-      'repaymentFrequency': instance.repaymentFrequency,
+      'repaymentFrequency': instance.repaymentFrequency.toUpperCase(),
       'dueDay': instance.dueDay,
-      'firstInstalmentMonth': instance.firstInstalmentMonth,
+      'firstInstalmentMonth': instance.firstInstalmentMonth.toUpperCase(),
       'instalmentType': instance.instalmentType,
       'instalmentMode': instance.instalmentMode,
       'loanApplicationId': instance.loanApplicationId,

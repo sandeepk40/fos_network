@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 
 part "generate_repayment_schedule_req.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class GenerateRepaymentScheduleReq {
   @JsonKey(name: "repaymentFrequency")
   String repaymentFrequency;
