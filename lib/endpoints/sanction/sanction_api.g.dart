@@ -98,6 +98,33 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<VehicleDedupeApiResponse> vehicleDedupeCheckReq(
+    Map<String, dynamic> vehicleDedupeCheckReq,
+    String applicationId,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(vehicleDedupeCheckReq);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<VehicleDedupeApiResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/asset/vehicle-dedupe?applicationId=${applicationId}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = VehicleDedupeApiResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<VahanVerifyRes> vahanVerification(
       VahanVerifyReq vahanVerifyReq) async {
     const _extra = <String, dynamic>{};
