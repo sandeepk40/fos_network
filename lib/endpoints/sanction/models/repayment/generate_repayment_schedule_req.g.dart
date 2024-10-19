@@ -17,6 +17,7 @@ GenerateRepaymentScheduleReq _$GenerateRepaymentScheduleReqFromJson(
       loanApplicationId: json['loanApplicationId'] as String,
       amount: (json['amount'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
+      customerRate: (json['customerRate'] as num).toDouble(),
       tenure: json['tenure'] as int,
       nonEquatedBasedOn: json['nonEquatedBasedOn'] as String?,
       gradeSlabParamReq: (json['gradeSlabParam'] as List<dynamic>?)
@@ -37,6 +38,7 @@ Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
       'moratorium': instance.moratorium,
       'amount': instance.amount,
       'rate': instance.rate,
+      'customerRate': instance.customerRate,
       'tenure': instance.tenure,
       'nonEquatedBasedOn': instance.nonEquatedBasedOn,
       'gradeSlabParam':

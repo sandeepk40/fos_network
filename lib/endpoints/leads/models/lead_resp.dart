@@ -731,6 +731,15 @@ class OfferData {
   @JsonKey(name: "serviceCharges")
   late double? serviceCharge;
 
+  @JsonKey(name: "dealerSubvention")
+  late String dealerSubvention;
+
+  @JsonKey(name: "creditDays")
+  late int creditDays;
+
+  @JsonKey(name: "repaymentFrequency")
+  late String repaymentFrequency;
+
   @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
 
@@ -828,6 +837,9 @@ class OfferData {
     this.cpv,
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
+    required this.repaymentFrequency,
+    required this.dealerSubvention,
+    required this.creditDays,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>

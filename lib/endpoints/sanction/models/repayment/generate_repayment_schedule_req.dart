@@ -22,6 +22,8 @@ class GenerateRepaymentScheduleReq {
   double amount;
   @JsonKey(name: "rate")
   double rate;
+  @JsonKey(name: "customerRate")
+  double customerRate;
   @JsonKey(name: "tenure")
   int tenure;
   @JsonKey(name: "nonEquatedBasedOn")
@@ -41,6 +43,7 @@ class GenerateRepaymentScheduleReq {
     required this.tenure,
     required this.nonEquatedBasedOn,
     required this.gradeSlabParamReq,
+    required this.customerRate,
     required this.moratorium, // TODO: Need to remove
   });
 
