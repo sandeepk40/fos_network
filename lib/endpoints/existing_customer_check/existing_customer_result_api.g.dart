@@ -19,17 +19,18 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   String? baseUrl;
 
   @override
-  Future<ExistingCustomerResultResp> getExitingCustomerResultData(
-      {required bool isApplicant,
-      List<String>? customerId,
-      String? registrationNo,
-      String? mobileNo,
-      String? contractNo,
-      String? engineNO,
-      String? proofOfIdentity,
-      String? proofOfAddress,
-      String? vehicleSerialNo,
-      String? chassisNO}) async {
+  Future<ExistingCustomerResultResp> getExitingCustomerResultData({
+    required bool isApplicant,
+    List<String>? customerId,
+    String? engineNO,
+    String? proofOfIdentity,
+    String? registrationNo,
+    String? proofOfAddress,
+    String? vehicleSerialNo,
+    String? chassisNO,
+    String? mobileNo,
+    String? contractNo,
+  }) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'isApplicant': isApplicant,
@@ -43,6 +44,7 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
       r'mobileNo': mobileNo,
       r'contractNo': contractNo,
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
