@@ -16,14 +16,16 @@ class GenerateRepaymentScheduleReq {
   String instalmentMode;
   @JsonKey(name: "loanApplicationId")
   String loanApplicationId;
+  @JsonKey(name: "moratorium") //TODO: Need to remove
+  String moratorium;
   @JsonKey(name: "amount")
   double amount;
   @JsonKey(name: "rate")
   double rate;
   @JsonKey(name: "tenure")
   int tenure;
-  @JsonKey(name: "nonEquatedBaseOn")
-  String? nonEquatedBaseOn;
+  @JsonKey(name: "nonEquatedBasedOn")
+  String? nonEquatedBasedOn;
   @JsonKey(name: "gradeSlabParam")
   List<GradeSlabParamReq>? gradeSlabParamReq;
 
@@ -37,8 +39,9 @@ class GenerateRepaymentScheduleReq {
     required this.amount,
     required this.rate,
     required this.tenure,
-    this.nonEquatedBaseOn,
-    this.gradeSlabParamReq,
+    required this.nonEquatedBasedOn,
+    required this.gradeSlabParamReq,
+    required this.moratorium, // TODO: Need to remove
   });
 
   factory GenerateRepaymentScheduleReq.fromJson(Map<String, dynamic> json) =>
@@ -61,6 +64,27 @@ class GradeSlabParamReq {
     required this.toInstallmentNO,
     required this.rateRecoveryInstallmentAmount
   });
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is GradeSlabParamReq &&
+            other.fromInstallmentNO == fromInstallmentNO &&
+            other.toInstallmentNO == toInstallmentNO &&
+            other.rateRecoveryInstallmentAmount == rateRecoveryInstallmentAmount;
+  }
+
+  @override
+  String toString() {
+    return "{fromInstallmentNO: $fromInstallmentNO, toInstallmentNO: $toInstallmentNO, rateRecoveryInstallmentAmount: $rateRecoveryInstallmentAmount}";
+  }
+
+  @override
+  // TODO: implement hashCode
+  int get hashCode =>
+      fromInstallmentNO.hashCode ^
+      toInstallmentNO.hashCode ^
+      rateRecoveryInstallmentAmount.hashCode;
 
   factory GradeSlabParamReq.fromJson(Map<String, dynamic> json) =>
       _$GradeSlabParamReqFromJson(json);
