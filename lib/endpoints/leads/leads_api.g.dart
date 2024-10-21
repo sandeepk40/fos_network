@@ -32,7 +32,7 @@ class _LeadsApi implements LeadsApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/leads',
+              'fos/api/v2/leads',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -55,7 +55,6 @@ class _LeadsApi implements LeadsApi {
       r'isMahindraStaffDeclarationFeatureEnabled':
           isMahindraStaffDeclarationFeatureEnabled,
       r'isNewCoAppGuarantor': isNewCoAppGuarantor,
-      r'qde1aEnabled': true, 
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
