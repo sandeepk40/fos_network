@@ -44,11 +44,16 @@ class Data {
   @JsonKey(name: "deferredDocuments")
   final List<DeferredDocumentsResponse> deferredDocuments;
 
-  Data(
-      {required this.applicationId,
-      required this.leadId,
-      required this.customerUUID,
-      required this.deferredDocuments});
+  @JsonKey(name: "deviationDocuments")
+  final List<DeviationDocumentsResponse> deviationDocuments;
+
+  Data({
+    required this.applicationId,
+    required this.leadId,
+    required this.customerUUID,
+    required this.deferredDocuments,
+    required this.deviationDocuments,
+  });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 
@@ -83,4 +88,30 @@ class DeferredDocumentsResponse {
       _$DeferredDocumentsResponseFromJson(json);
 
   Map<String, dynamic> toJson() => _$DeferredDocumentsResponseToJson(this);
+}
+
+@JsonSerializable()
+class DeviationDocumentsResponse {
+  @JsonKey(name: "docReferenceId")
+  late String docReferenceId;
+
+  @JsonKey(name: "reason")
+  late String? reason;
+
+  @JsonKey(name: "comments")
+  late String comments;
+
+  @JsonKey(name: "approval")
+  late String? approval;
+
+  DeviationDocumentsResponse(
+      {required this.docReferenceId,
+      required this.reason,
+      required this.comments,
+      required this.approval});
+
+  factory DeviationDocumentsResponse.fromJson(Map<String, dynamic> json) =>
+      _$DeviationDocumentsResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeviationDocumentsResponseToJson(this);
 }
