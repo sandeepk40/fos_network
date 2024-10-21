@@ -797,38 +797,41 @@ class OfferData {
   @JsonKey(name: "cpv")
   late CPV? cpv;
 
-  OfferData({
-    required this.amountSanctioned,
-    required this.availUpto,
-    required this.rate,
-    required this.tenure,
-    required this.ltv,
-    required this.instalment,
-    required this.isSelected,
-    this.processingFee,
-    this.agreementValue,
-    this.documentationCharges,
-    this.serviceCharge,
-    this.stampDutyFee,
-    this.emiAmount,
-    this.assetCode,
-    this.offerId,
-    this.emiDueDate,
-    this.cpvWaiver,
-    this.uwApprovalStatus,
-    this.enableCpvNudge,
-    this.canProceedWithCpv,
-    this.repaymentScheduleGeneratedStatus,
-    this.isDeviationConditionsSubmitted,
-    this.needsUnderwriterApproval,
-    this.cpvStatusOutcomes,
-    this.enableInsuranceAddOn,
-    this.offerDeviations,
-    this.offerConditions,
-    this.cpv,
-    this.sanctionAmountMinCap,
-    this.sanctionAmountMaxCap,
-  });
+  @JsonKey(name: "deductionCharges")
+  late List<DeductionsChargesData>? deductionsData;
+
+  OfferData(
+      {required this.amountSanctioned,
+      required this.availUpto,
+      required this.rate,
+      required this.tenure,
+      required this.ltv,
+      required this.instalment,
+      required this.isSelected,
+      this.processingFee,
+      this.agreementValue,
+      this.documentationCharges,
+      this.serviceCharge,
+      this.stampDutyFee,
+      this.emiAmount,
+      this.assetCode,
+      this.offerId,
+      this.emiDueDate,
+      this.cpvWaiver,
+      this.uwApprovalStatus,
+      this.enableCpvNudge,
+      this.canProceedWithCpv,
+      this.repaymentScheduleGeneratedStatus,
+      this.isDeviationConditionsSubmitted,
+      this.needsUnderwriterApproval,
+      this.cpvStatusOutcomes,
+      this.enableInsuranceAddOn,
+      this.offerDeviations,
+      this.offerConditions,
+      this.cpv,
+      this.sanctionAmountMinCap,
+      this.sanctionAmountMaxCap,
+      this.deductionsData = const []});
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
       _$OfferDataFromJson(json);
@@ -1390,4 +1393,40 @@ class PrimaryInsurerData {
       _$PrimaryInsurerDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PrimaryInsurerDataToJson(this);
+}
+
+@JsonSerializable()
+class DeductionsChargesData {
+  @JsonKey(name: "accountType")
+  final String? accountType;
+  @JsonKey(name: "closureAmount")
+  final String? closureAmount;
+  @JsonKey(name: "chargeTypes")
+  final ChargesData? chargesData;
+
+  DeductionsChargesData(
+      {this.accountType, this.chargesData, this.closureAmount});
+
+  factory DeductionsChargesData.fromJson(Map<String, dynamic> json) =>
+      _$DeductionsChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeductionsChargesDataToJson(this);
+}
+
+@JsonSerializable()
+class ChargesData {
+  @JsonKey(name: "chargeDescription")
+  final String? chargeDescription;
+  @JsonKey(name: "chargeAmount")
+  final String? chargeAmount;
+
+  ChargesData({
+    this.chargeDescription,
+    this.chargeAmount,
+  });
+
+  factory ChargesData.fromJson(Map<String, dynamic> json) =>
+      _$ChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ChargesDataToJson(this);
 }
