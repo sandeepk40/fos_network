@@ -87,5 +87,4 @@ enum AccountVerificationState {
   NAME_MISMATCH,
   NAME_MATCH_FAILED,
   KARZA_BANK_NOT_FOUND,
-
 }
