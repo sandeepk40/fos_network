@@ -49,4 +49,11 @@ abstract class CpvApi {
   @POST("backoffice/api/v1/beRaisedDeviations")
   Future<MfResponse> beRaisedDeviations(
       {@Body() required Map<String, dynamic> beDeviationRequest});
+
+  @POST("customer/api/v1/customers/pushVisitData")
+  Future<MfResponse> pushVisitData({
+    @Body() required Map<String, dynamic> pushVisitData,
+    @Query("applicationId") required String applicationId,
+  });
+
 }
