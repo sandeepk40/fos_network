@@ -52,7 +52,7 @@ class _CpvApi implements CpvApi {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'cpvReferenceEnabled': isCpvFeatureEnabled,
-      r'customerId': customerId
+      r'customerId': customerId,
     };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
@@ -172,6 +172,33 @@ class _CpvApi implements CpvApi {
             .compose(
               _dio.options,
               'backoffice/api/v1/beRaisedDeviations',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = MfResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<MfResponse> pushVisitData({
+    required Map<String, dynamic> pushVisitData,
+    required String applicationId,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'applicationId': applicationId};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(pushVisitData);
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<MfResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'customer/api/v1/customers/pushVisitData',
               queryParameters: queryParameters,
               data: _data,
             )

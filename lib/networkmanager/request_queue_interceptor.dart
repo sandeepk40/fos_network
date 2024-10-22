@@ -8,8 +8,13 @@ class RequestQueueInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final requestKey = _getRequestKey(options);
 
+    ///By passing the check due to cancelling API's issues
     if (_activeRequests.containsKey(requestKey) &&
-        !(requestKey.contains("upload"))) {
+        !(requestKey.contains("upload")) &&
+        !(requestKey.contains("sdui")) &&
+        !(requestKey.contains("dde")) &&
+        !(requestKey.contains("sanction")) &&
+        !(requestKey.contains("banking")) ) {
       // There's an active request, so silently cancel this new one
       debugPrint("Silently cancelling duplicate request: $requestKey");
       // Instead of rejecting, we simply don't call handler.next()
