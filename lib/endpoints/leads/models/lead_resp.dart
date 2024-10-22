@@ -1319,6 +1319,8 @@ class OfferDeviationsData {
   late String deviationPersona;
   @JsonKey(name: "deviations")
   late List<DeviationsData>? deviations;
+  @JsonKey(name: "deferrals")
+  late List<DeferralsData>? deferrals;
 
   OfferDeviationsData(this.personaType, this.personaName, this.customerId,
       this.deviationPersona, this.deviations);
@@ -1351,6 +1353,30 @@ class DeviationsData {
       _$DeviationsDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$DeviationsDataToJson(this);
+}
+
+@JsonSerializable()
+class DeferralsData {
+  @JsonKey(name: "referStatus")
+  late String referStatus;
+  @JsonKey(name: "deviationCode")
+  late String deviationCode;
+  @JsonKey(name: "deviationDescription")
+  late String deviationDescription;
+  @JsonKey(name: "deviationAuthority")
+  late String deviationAuthority;
+
+  DeferralsData(
+      this.referStatus,
+      this.deviationCode,
+      this.deviationDescription,
+      this.deviationAuthority,
+      );
+
+  factory DeferralsData.fromJson(Map<String, dynamic> json) =>
+      _$DeferralsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeferralsDataToJson(this);
 }
 
 @JsonSerializable()
