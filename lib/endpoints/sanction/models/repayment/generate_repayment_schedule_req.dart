@@ -26,8 +26,8 @@ class GenerateRepaymentScheduleReq {
   double customerRate;
   @JsonKey(name: "tenure")
   int tenure;
-  @JsonKey(name: "nonEquatedBasedOn")
-  String? nonEquatedBasedOn;
+  @JsonKey(name: "nonEquatedBaseOn")
+  String? nonEquatedBaseOn;
   @JsonKey(name: "gradeSlabParam")
   List<GradeSlabParamReq>? gradeSlabParamReq;
 
@@ -41,7 +41,7 @@ class GenerateRepaymentScheduleReq {
     required this.amount,
     required this.rate,
     required this.tenure,
-    required this.nonEquatedBasedOn,
+    required this.nonEquatedBaseOn,
     required this.gradeSlabParamReq,
     required this.customerRate,
     required this.moratorium, // TODO: Need to remove

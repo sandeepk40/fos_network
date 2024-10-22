@@ -19,7 +19,7 @@ GenerateRepaymentScheduleReq _$GenerateRepaymentScheduleReqFromJson(
       rate: (json['rate'] as num).toDouble(),
       customerRate: (json['customerRate'] as num).toDouble(),
       tenure: json['tenure'] as int,
-      nonEquatedBasedOn: json['nonEquatedBasedOn'] as String?,
+      nonEquatedBaseOn: json['nonEquatedBaseOn'] as String?,
       gradeSlabParamReq: (json['gradeSlabParam'] as List<dynamic>?)
           ?.map((e) => GradeSlabParamReq.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -40,7 +40,7 @@ Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
       'rate': instance.rate,
       'customerRate': instance.customerRate,
       'tenure': instance.tenure,
-      'nonEquatedBasedOn': instance.nonEquatedBasedOn,
+      'nonEquatedBaseOn': instance.nonEquatedBaseOn,
       'gradeSlabParam':
           instance.gradeSlabParamReq?.map((e) => e.toJson()).toList(),
     };
