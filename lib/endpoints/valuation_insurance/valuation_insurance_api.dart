@@ -11,23 +11,21 @@ part "valuation_insurance_api.g.dart";
 abstract class ValuationInsuranceApi {
   factory ValuationInsuranceApi(Dio dio) = _ValuationInsuranceApi;
 
-  @GET(
-      "fos/api/v2/sdui/valuation-insurance/{applicationId}/lead/{leadId}/userId/{userId}/dealerType/{dealerType}")
+  @GET("fos/api/v1/sdui/valuation-insurance/{applicationId}/lead/{leadId}/userId/{userId}/dealerType/{dealerType}")
   Future<ValuationInsuranceSDUIResp> getValuationInsuranceForm(
       {@Path("applicationId") required String applicationId,
       @Path("leadId") required String leadId,
       @Path("userId") required String userId,
       @Path("dealerType") required String dealerType});
 
-  @GET(
-      "document/api/v2/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
+  @GET("document/api/v2/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
   Future<DocumentCheckListResponse> fetchDocumentCheckList({
     @Path("leadId") required String leadId,
     @Path("applicationId") required String applicationId,
     @Path("customerId") required String customerId,
   });
 
-  @POST("fos/api/v2/valuation-insurance/{applicationId}")
+  @POST("fos/api/v1/valuation-insurance/{applicationId}")
   Future<SubmitValuationInsuranceResp> completeValuationInsurance(
       {@Path("applicationId") required String applicationId,
       @Body() required Map<String, dynamic> valuationInsuranceDetailsMap});
