@@ -880,7 +880,10 @@ OfferDeviationsData _$OfferDeviationsDataFromJson(Map<String, dynamic> json) =>
     )
       ..remarks = json['remarks'] as String?
       ..docId =
-          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList();
+          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList()
+      ..deferrals = (json['deferrals'] as List<dynamic>?)
+          ?.map((e) => DeferralsData.fromJson(e as Map<String, dynamic>))
+          .toList();
 
 Map<String, dynamic> _$OfferDeviationsDataToJson(
         OfferDeviationsData instance) =>
@@ -892,6 +895,7 @@ Map<String, dynamic> _$OfferDeviationsDataToJson(
       'docIds': instance.docId,
       'deviationPersona': instance.deviationPersona,
       'deviations': instance.deviations,
+      'deferrals': instance.deferrals,
     };
 
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
@@ -903,6 +907,22 @@ DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
+    <String, dynamic>{
+      'referStatus': instance.referStatus,
+      'deviationCode': instance.deviationCode,
+      'deviationDescription': instance.deviationDescription,
+      'deviationAuthority': instance.deviationAuthority,
+    };
+
+DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
+    DeferralsData(
+      json['referStatus'] as String,
+      json['deviationCode'] as String,
+      json['deviationDescription'] as String,
+      json['deviationAuthority'] as String,
+    );
+
+Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>
     <String, dynamic>{
       'referStatus': instance.referStatus,
       'deviationCode': instance.deviationCode,
