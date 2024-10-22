@@ -123,6 +123,33 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<VehicleDedupeApiResponse> vehicleDedupeCheckReq(
+    Map<String, dynamic> vehicleDedupeCheckReq,
+    String applicationId,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(vehicleDedupeCheckReq);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<VehicleDedupeApiResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/asset/vehicle-dedupe?applicationId=${applicationId}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = VehicleDedupeApiResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ChangeRequestResp> changeRequest(
     String offerId,
     String applicationId,
@@ -577,6 +604,56 @@ class _SanctionApi implements SanctionApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = CalculatePremiumResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<VerifyVahanResp> verifyVahan(
+      {required VerifyVahanReq verifyVahanReq}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(verifyVahanReq.toJson());
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<VerifyVahanResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'loan/api/v1/vehicle/fetch-details',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = VerifyVahanResp.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<VerifyVahanRespZoop> verifyVahanZoop(
+      {required VerifyVahanReqZoop verifyVahanReq}) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(verifyVahanReq.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<VerifyVahanRespZoop>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'loan/api/v1/vehicle/fetch-details',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = VerifyVahanRespZoop.fromJson(_result.data!);
     return value;
   }
 
