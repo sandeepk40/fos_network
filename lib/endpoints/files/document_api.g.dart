@@ -182,7 +182,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v1/doc-upload/proceed',
+              'fos/api/v2/doc-upload/proceed',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -233,7 +233,7 @@ class _DocumentApi implements DocumentApi {
     )
             .compose(
               _dio.options,
-              'document/api/v1/lead/${leadId}/defer-docs?customerId=${customerId}',
+              'document/api/v2/lead/${leadId}/defer-docs?customerId=${customerId}',
               queryParameters: queryParameters,
               data: _data,
             )
