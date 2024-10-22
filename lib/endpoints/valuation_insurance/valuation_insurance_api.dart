@@ -12,7 +12,7 @@ abstract class ValuationInsuranceApi {
   factory ValuationInsuranceApi(Dio dio) = _ValuationInsuranceApi;
 
   @GET(
-      "fos/api/v2/sdui/valuation-insurance/{applicationId}/lead/{leadId}/userId/{userId}/dealerType/{dealerType}")
+      "fos/api/v1/sdui/valuation-insurance/{applicationId}/lead/{leadId}/userId/{userId}/dealerType/{dealerType}")
   Future<ValuationInsuranceSDUIResp> getValuationInsuranceForm(
       {@Path("applicationId") required String applicationId,
       @Path("leadId") required String leadId,
@@ -27,7 +27,7 @@ abstract class ValuationInsuranceApi {
     @Path("customerId") required String customerId,
   });
 
-  @POST("fos/api/v2/valuation-insurance/{applicationId}")
+  @POST("fos/api/v1/valuation-insurance/{applicationId}")
   Future<SubmitValuationInsuranceResp> completeValuationInsurance(
       {@Path("applicationId") required String applicationId,
       @Body() required Map<String, dynamic> valuationInsuranceDetailsMap});
