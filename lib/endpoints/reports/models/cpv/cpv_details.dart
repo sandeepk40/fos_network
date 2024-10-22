@@ -100,15 +100,6 @@ class CPVDetails {
   @JsonKey(name: "workLocationAccessibility")
   final String? workLocationAccessibility;
 
-  @JsonKey(name: "geoCode")
-  final String? geoCode;
-
-  @JsonKey(name: "addressGeocode")
-  final String? addressGeocode;
-
-  @JsonKey(name: "distance")
-  final String? distance;
-
   CPVDetails(
       {this.cpvId,
       this.name,
@@ -137,9 +128,7 @@ class CPVDetails {
       this.residenceConstruction,
       this.premisesAllowed,
       this.workLocationAccessibility,
-      this.geoCode,
-      this.addressGeocode,
-      this.distance});
+      });
 
   factory CPVDetails.fromJson(Map<String, dynamic> json) =>
       _$CPVDetailsFromJson(json);
