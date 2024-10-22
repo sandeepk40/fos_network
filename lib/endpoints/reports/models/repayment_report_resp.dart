@@ -28,7 +28,7 @@ class RepaymentReportData {
   @JsonKey(name: "input")
   final RepaymentInput input;
   @JsonKey(name: "result")
-  final List<EMIDetails> result;
+  final EMIDetails result;
 
   RepaymentReportData({required this.input, required this.result});
 
@@ -91,18 +91,59 @@ class RepaymentInput {
 
 @JsonSerializable()
 class EMIDetails {
+  @JsonKey(name: "installmentDetails")
+  List<InstallmentDetail> installmentDetails;
+  @JsonKey(name: "installmentsStructure")
+  List<InstallmentsStructure> installmentsStructure;
+
+  EMIDetails({
+    required this.installmentDetails,
+    required this.installmentsStructure,
+  });
+
+  factory EMIDetails.fromJson(Map<String, dynamic> json) => _$EMIDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$EMIDetailsToJson(this);
+}
+@JsonSerializable()
+class InstallmentDetail {
+  @JsonKey(name: "installmentId")
+  String installmentId;
   @JsonKey(name: "installmentNo")
-  final int installmentNo;
+  int installmentNo;
   @JsonKey(name: "installmentDate")
-  final String installmentDate;
+  String installmentDate;
   @JsonKey(name: "installmentAmount")
-  final double installmentAmount;
+  double installmentAmount;
 
-  EMIDetails(
-      {required this.installmentNo,
-      required this.installmentAmount,
-      required this.installmentDate});
+  InstallmentDetail({
+    required this.installmentId,
+    required this.installmentNo,
+    required this.installmentDate,
+    required this.installmentAmount,
+  });
 
-  factory EMIDetails.fromJson(Map<String, dynamic> json) =>
-      _$EMIDetailsFromJson(json);
+  factory InstallmentDetail.fromJson(Map<String, dynamic> json) => _$InstallmentDetailFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InstallmentDetailToJson(this);
+}
+
+@JsonSerializable()
+class InstallmentsStructure {
+  @JsonKey(name: "installmentAmount")
+  int installmentAmount;
+  @JsonKey(name: "fromInstallmentNo")
+  int fromInstallmentNo;
+  @JsonKey(name: "toInstallmentNo")
+  int toInstallmentNo;
+
+  InstallmentsStructure({
+    required this.installmentAmount,
+    required this.fromInstallmentNo,
+    required this.toInstallmentNo,
+  });
+
+  factory InstallmentsStructure.fromJson(Map<String, dynamic> json) => _$InstallmentsStructureFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InstallmentsStructureToJson(this);
 }
