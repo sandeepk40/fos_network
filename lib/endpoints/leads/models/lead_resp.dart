@@ -1291,8 +1291,16 @@ class BreStatus {
   @JsonKey(name: "breNumber")
   late int? breNumber;
 
-  BreStatus(
-      {this.title = "", this.subTitle = "", this.status = "", this.breNumber});
+  @JsonKey(name: "breStage")
+  late String? breStage;
+
+  BreStatus({
+    this.title = "",
+    this.subTitle = "",
+    this.status = "",
+    this.breNumber,
+    this.breStage,
+  });
 
   factory BreStatus.fromJson(Map<String, dynamic> json) =>
       _$BreStatusFromJson(json);
@@ -1364,11 +1372,11 @@ class DeferralsData {
   late String deviationAuthority;
 
   DeferralsData(
-      this.referStatus,
-      this.deviationCode,
-      this.deviationDescription,
-      this.deviationAuthority,
-      );
+    this.referStatus,
+    this.deviationCode,
+    this.deviationDescription,
+    this.deviationAuthority,
+  );
 
   factory DeferralsData.fromJson(Map<String, dynamic> json) =>
       _$DeferralsDataFromJson(json);
