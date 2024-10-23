@@ -11,16 +11,16 @@ FileUploadResponse _$FileUploadResponseFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String,
       data: json['data'] as String?,
       errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$FileUploadResponseToJson(FileUploadResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
       'data': instance.data,
     };

@@ -42,14 +42,14 @@ Map<String, dynamic> _$CPCResponseDataToJson(CPCResponseData instance) =>
     };
 
 CPCRemarks _$CPCRemarksFromJson(Map<String, dynamic> json) => CPCRemarks(
-      postSanction: (json['postSanction'] as Map<String, dynamic>).map(
+      postSanction: (json['postSanction'] as Map<String, dynamic>?)?.map(
         (k, e) =>
             MapEntry(k, (e as List<dynamic>).map((e) => e as String?).toList()),
       ),
       dedupe:
           (json['dedupe'] as List<dynamic>).map((e) => e as String).toList(),
       customerId: json['customerId'] as String,
-      count: json['count'] as int?,
+      count: (json['count'] as num?)?.toInt(),
       customerType: json['customerType'] as String?,
       firstName: json['firstName'] as String?,
       lastName: json['lastName'] as String?,
