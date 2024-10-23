@@ -48,7 +48,7 @@ abstract class DocumentApi {
   @POST("document/api/v1/documents/{documentId}/delete")
   Future<FileUploadResponse> deleteDocument(@Path("documentId") documentId);
 
-  @POST("fos/api/v1/doc-upload/proceed")
+  @POST("fos/api/v2/doc-upload/proceed")
   Future<FileUploadResponse> docUploadProceed(
       @Body() DocumentUploadProceedRequest uploadRequest);
 
@@ -56,7 +56,7 @@ abstract class DocumentApi {
   Future<DocumentRenameAndDeleteResponse> documentRenameAndDelete(
       @Body() DocumentRenameAndDeleteRequest request);
 
-  @GET("document/api/v1/lead/{leadId}/defer-docs?customerId={customerId}")
+  @GET("document/api/v2/lead/{leadId}/defer-docs?customerId={customerId}")
   Future<DocumentDeferResponse> getDeferDocument({
     @Path("leadId") required String leadId,
     @Path("customerId") required String customerId,
