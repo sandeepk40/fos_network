@@ -8,7 +8,7 @@ part of 'asset_update_req.dart';
 
 AssetUpdateReq _$AssetUpdateReqFromJson(Map<String, dynamic> json) =>
     AssetUpdateReq(
-      dealerSubvention: (json['dealerSubvention'] as String),
+      dealerSubvention: (json['dealerSubvention'] as int),
       creditDays: json['creditDays'] as int,
     );
 

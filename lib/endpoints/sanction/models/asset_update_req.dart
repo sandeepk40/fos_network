@@ -5,7 +5,7 @@ part "asset_update_req.g.dart";
 @JsonSerializable()
 class AssetUpdateReq {
   @JsonKey(name: "dealerSubvention")
-  final String dealerSubvention;
+  final int dealerSubvention;
 
   @JsonKey(name: "creditDays")
   final int creditDays;
