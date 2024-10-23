@@ -103,7 +103,7 @@ abstract class LeadsApi {
   Future<LoanStatusResponse> getLoanStageStatus(
       {@Path("applicationId") required String applicationId});
 
-  @POST("offer/api/v1/executeBre")
+  @POST("offer/api/v2/executeBre")
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
