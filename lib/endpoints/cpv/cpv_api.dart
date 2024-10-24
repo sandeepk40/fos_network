@@ -34,7 +34,7 @@ abstract class CpvApi {
     @Path("customerId") required String customerId,
   });
 
-  @POST("fos/api/v2/cpv/{cpvId}/status/{status}")
+  @POST("fos/api/v1/cpv/{cpvId}/status/{status}")
   Future<SubmitCpvResp> completeCpv({
     @Path("cpvId") required String cpvId,
     @Path("status") required String status,
@@ -55,5 +55,4 @@ abstract class CpvApi {
     @Body() required Map<String, dynamic> pushVisitData,
     @Query("applicationId") required String applicationId,
   });
-
 }
