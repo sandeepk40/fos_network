@@ -16,8 +16,6 @@ class GenerateRepaymentScheduleReq {
   String instalmentMode;
   @JsonKey(name: "loanApplicationId")
   String loanApplicationId;
-  @JsonKey(name: "moratorium") //TODO: Need to remove
-  String moratorium;
   @JsonKey(name: "amount")
   double amount;
   @JsonKey(name: "rate")
@@ -44,7 +42,6 @@ class GenerateRepaymentScheduleReq {
     required this.nonEquatedBaseOn,
     required this.gradeSlabParamReq,
     required this.customerRate,
-    required this.moratorium, // TODO: Need to remove
   });
 
   factory GenerateRepaymentScheduleReq.fromJson(Map<String, dynamic> json) =>

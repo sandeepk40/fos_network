@@ -732,13 +732,16 @@ class OfferData {
   late double? serviceCharge;
 
   @JsonKey(name: "dealerSubvention")
-  late String? dealerSubvention;
+  late String dealerSubvention;
+
+  @JsonKey(name: "customerAIR")
+  late String customerAir;
 
   @JsonKey(name: "creditDays")
-  late int? creditDays;
+  late String creditDays;
 
   @JsonKey(name: "repaymentFrequency")
-  late String? repaymentFrequency;
+  late String repaymentFrequency;
 
   @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
@@ -814,9 +817,10 @@ class OfferData {
     required this.ltv,
     required this.instalment,
     required this.isSelected,
-    this.repaymentFrequency,
-    this.dealerSubvention,
-    this.creditDays,
+    required this.repaymentFrequency,
+    required this.dealerSubvention,
+    required this.creditDays,
+    required this.customerAir,
     this.processingFee,
     this.agreementValue,
     this.documentationCharges,
