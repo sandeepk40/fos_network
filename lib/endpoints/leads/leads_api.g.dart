@@ -47,6 +47,7 @@ class _LeadsApi implements LeadsApi {
     required String applicantType,
     required bool isMahindraStaffDeclarationFeatureEnabled,
     bool? isNewCoAppGuarantor,
+    bool? qde1aEnabled,
     required String applicantId,
   }) async {
     const _extra = <String, dynamic>{};
@@ -55,7 +56,7 @@ class _LeadsApi implements LeadsApi {
       r'isMahindraStaffDeclarationFeatureEnabled':
           isMahindraStaffDeclarationFeatureEnabled,
       r'isNewCoAppGuarantor': isNewCoAppGuarantor,
-      r'qde1aEnabled': true,
+      r'qde1aEnabled': qde1aEnabled,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
