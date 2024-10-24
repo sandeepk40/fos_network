@@ -152,7 +152,7 @@ LoanInfo _$LoanInfoFromJson(Map<String, dynamic> json) => LoanInfo(
       repaymentMode: json['repaymentMode'] as String?,
       branchCode: json['branchCode'],
       verticalCode: json['verticalCode'],
-      assetOwnership: (json['assetOwnership'] == null) ? "No" : json['assetOwnership'] as String,
+      assetOwnership: json['assetOwnership'] as String,
     );
 
 Map<String, dynamic> _$LoanInfoToJson(LoanInfo instance) => <String, dynamic>{
