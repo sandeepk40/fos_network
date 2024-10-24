@@ -31,7 +31,7 @@ DefferredDocuments _$DefferredDocumentsFromJson(Map<String, dynamic> json) =>
       reason: json['reason'] as String,
       comments: json['comments'] as String,
       approval: json['approval'] as String,
-      countOfPdcsUploaded: json['countOfPdcsUploaded'] as int,
+      countOfPdcsUploaded: (json['countOfPdcsUploaded'] as num).toInt(),
     );
 
 Map<String, dynamic> _$DefferredDocumentsToJson(DefferredDocuments instance) =>

@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:retrofit/http.dart";
+import "package:retrofit/retrofit.dart";
 
 import "../consent/models/get_document_from_url_resp.dart";
 import "model/kyc_accept_resp.dart";

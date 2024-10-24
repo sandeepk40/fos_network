@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:retrofit/http.dart";
+import "package:retrofit/retrofit.dart";
 
 import "models/do_issuance_basic_resp.dart";
 import "models/ta_adjustment_proceed_req.dart";

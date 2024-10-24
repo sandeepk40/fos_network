@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:retrofit/http.dart";
+import "package:retrofit/retrofit.dart";
 
 import "models/consent_link_resp.dart";
 import "models/consent_manual_resp.dart";
