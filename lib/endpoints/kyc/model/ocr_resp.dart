@@ -1,6 +1,9 @@
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
+import "../../leads/models/customer_detail_resp.dart";
+import "../../reports/models/cpv/cpv_details.dart";
+import "kyc_loan_application_req.dart";
 
 part "ocr_resp.g.dart";
 
@@ -54,7 +57,7 @@ class OCRData {
   late String fatherName;
 
   @JsonKey(name: "address")
-  late String address;
+  late OcrAddressModel? address;
 
   OCRData(
       {required this.documentNumber,
@@ -63,10 +66,39 @@ class OCRData {
       this.fileNumber = "",
       this.nameOnCard = "",
       this.documentType = "",
-      this.fatherName = "", this.address=""});
+      this.fatherName = "", this.address});
 
   factory OCRData.fromJson(Map<String, dynamic> json) =>
       _$OCRDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$OCRDataToJson(this);
 }
+
+@JsonSerializable()
+class OcrAddressModel {
+  OcrAddressModel({
+    required this.addressType,
+    required this.addressLine1,
+    required this.addressLine2,
+    required this.addressLine3,
+  });
+
+  final String? addressType;
+  static const String addressTypeKey = "addressType";
+
+  final String? addressLine1;
+  static const String addressLine1Key = "addressLine1";
+
+  final String? addressLine2;
+  static const String addressLine2Key = "addressLine2";
+
+  final String? addressLine3;
+  static const String addressLine3Key = "addressLine3";
+
+
+  factory OcrAddressModel.fromJson(Map<String, dynamic> json) => _$OcrAddressModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OcrAddressModelToJson(this);
+
+}
+

@@ -401,7 +401,7 @@ class _LeadsApi implements LeadsApi {
     )
             .compose(
               _dio.options,
-              'offer/api/v1/executeBre',
+              'offer/api/v2/executeBre',
               queryParameters: queryParameters,
               data: _data,
             )
