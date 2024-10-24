@@ -823,6 +823,8 @@ class OfferData {
     this.agreementValue,
     this.documentationCharges,
     this.serviceCharge,
+    this.cashHandlingCharges,
+    this.rcDepositCharges,
     this.stampDutyFee,
     this.emiAmount,
     this.assetCode,
