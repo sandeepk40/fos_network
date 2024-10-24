@@ -38,8 +38,10 @@ class PayloadDecrypter {
     final decrypter = Encrypter(
       AES(Key.fromUtf8(newAesKey), mode: AESMode.cbc),
     );
+
     final nonce = payload.split(".")[0];
-    final encryptedData = payload.split(".")[1];
+    final encryptedData =
+        payload.split(".").length <= 2 ? payload.split(".")[1] : "";
     final nonceBytes = hex.decode(nonce);
     final iv = IV(nonceBytes as Uint8List);
     Encrypted encrypted = Encrypted.fromBase64(encryptedData);
