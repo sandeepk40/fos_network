@@ -713,6 +713,12 @@ class OfferData {
   @JsonKey(name: "tenure")
   final int tenure;
 
+  @JsonKey(name: "maximumTenure")
+  final double maximumTenure;
+
+  @JsonKey(name: "noOfCoApp")
+  final int noOfCoApplicants;
+
   @JsonKey(name: "ltv")
   final double ltv;
 
@@ -808,6 +814,8 @@ class OfferData {
     required this.availUpto,
     required this.rate,
     required this.tenure,
+    required this.maximumTenure,
+    required this.noOfCoApplicants,
     required this.ltv,
     required this.instalment,
     required this.isSelected,
