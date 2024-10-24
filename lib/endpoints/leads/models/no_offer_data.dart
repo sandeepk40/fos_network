@@ -68,9 +68,21 @@ class NoOfferDocument {
 
   @JsonKey(name: "isMandatory")
   bool? isMandatory;
+  ///TODO:Sushmita-need to recheck key before raising PR
+  @JsonKey(name: "isChoice")
+  bool? isChoice;
+
+  @JsonKey(name: "isConditionalMandatory")
+  bool? isConditionalMandatory;
 
   NoOfferDocument(
-      this.refId, this.docName, this.period, this.status, this.isMandatory);
+      {this.refId,
+      this.docName,
+      this.period,
+      this.status,
+      this.isMandatory,
+      this.isChoice,
+      this.isConditionalMandatory});
 
   Map<String, dynamic> toJson() => _$NoOfferDocumentToJson(this);
 
