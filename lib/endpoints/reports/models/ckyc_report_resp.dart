@@ -25,16 +25,16 @@ class CKYCReportsResp {
 @JsonSerializable()
 class CKYCReportData {
   @JsonKey(name: "req_status")
-   String? reqStatus;
+  String? reqStatus;
 
   @JsonKey(name: "kyc_status")
-   String? kycStatus;
+  String? kycStatus;
 
   @JsonKey(name: "kyc_mode")
-   String? kycMode;
+  String? kycMode;
 
   @JsonKey(name: "kyc_remarks")
-   String? kycRemarks;
+  String? kycRemarks;
 
   @JsonKey(name: "mobile_number")
   String? mobileNumber;
@@ -57,19 +57,18 @@ class CKYCReportData {
   @JsonKey(name: "kyc_data")
   List<KycData> kycData;
 
-  CKYCReportData({required this.reqStatus,
-    required this.kycStatus,
-    required this.kycMode,
-    required this.kycRemarks,
-    required this.mobileNumber,
-    required this.applicationId,
-    required this.ckycNumber,
-    required this.ckycIdType,
-    required this.entityType,
-    required this.pan,
-    required this.kycData
-
-  });
+  CKYCReportData(
+      {required this.reqStatus,
+      required this.kycStatus,
+      required this.kycMode,
+      required this.kycRemarks,
+      required this.mobileNumber,
+      required this.applicationId,
+      required this.ckycNumber,
+      required this.ckycIdType,
+      required this.entityType,
+      required this.pan,
+      required this.kycData});
 
   factory CKYCReportData.fromJson(Map<String, dynamic> json) =>
       _$CKYCReportDataFromJson(json);
@@ -88,18 +87,12 @@ class KycData {
   @JsonKey(name: "report_details")
   List<ReportDetails>? reportDetails;
 
-
-
-  KycData({required this.title,
-    required this.reportUrl,
-    required this.reportDetails
-  });
+  KycData({required this.title, this.reportUrl, this.reportDetails});
 
   factory KycData.fromJson(Map<String, dynamic> json) =>
       _$KycDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$KycDataToJson(this);
-
 }
 
 @JsonSerializable()
@@ -110,8 +103,8 @@ class ReportDetails {
   @JsonKey(name: "value")
   String? value;
 
-
-  ReportDetails({required this.title,
+  ReportDetails({
+    required this.title,
     required this.value,
   });
 
@@ -119,5 +112,4 @@ class ReportDetails {
       _$ReportDetailsFromJson(json);
 
   Map<String, dynamic> toJson() => _$ReportDetailsToJson(this);
-
 }

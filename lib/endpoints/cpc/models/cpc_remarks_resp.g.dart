@@ -49,7 +49,7 @@ CPCRemarks _$CPCRemarksFromJson(Map<String, dynamic> json) => CPCRemarks(
       dedupe:
           (json['dedupe'] as List<dynamic>).map((e) => e as String).toList(),
       customerId: json['customerId'] as String,
-      count: json['count'] as int?,
+      count: (json['count'] as num?)?.toInt(),
       customerType: json['customerType'] as String?,
       firstName: json['firstName'] as String?,
       lastName: json['lastName'] as String?,

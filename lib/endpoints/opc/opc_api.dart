@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:retrofit/http.dart";
+import "package:retrofit/retrofit.dart";
 
 import "models/get_opc_content_resp.dart";
 import "models/opc_submit_req.dart";
