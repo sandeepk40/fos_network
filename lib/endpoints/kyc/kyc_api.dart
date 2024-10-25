@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:retrofit/error_logger.dart";
 import "package:retrofit/http.dart";
 
 import "../consent/models/get_document_from_url_resp.dart";
