@@ -43,6 +43,8 @@ abstract class LeadsApi {
           required bool isMahindraStaffDeclarationFeatureEnabled,
       @Query("isNewCoAppGuarantor")
           bool? isNewCoAppGuarantor,
+      @Query("qde1aEnabled")
+          bool? qde1aEnabled,
       @Path("applicantId")
           required String applicantId});
 
