@@ -38,8 +38,6 @@ class RepaymentReportData {
 
 @JsonSerializable()
 class RepaymentInput {
-  @JsonKey(name: "brokenPeriodAdjustment")
-  final String brokenPeriodAdjustment;
 
   @JsonKey(name: "dueDay")
   final int dueDay;
@@ -52,12 +50,6 @@ class RepaymentInput {
 
   @JsonKey(name: "installmentMode")
   final String installmentMode;
-
-  @JsonKey(name: "interestChargeType")
-  final String interestChargeType;
-
-  @JsonKey(name: "moratorium")
-  final String moratorium;
 
   @JsonKey(name: "rate")
   final double rate;
@@ -72,13 +64,10 @@ class RepaymentInput {
   final String installmentType;
 
   RepaymentInput({
-    required this.brokenPeriodAdjustment,
     required this.dueDay,
     required this.amountSanctioned,
     required this.firstInstallmentMonth,
     required this.installmentMode,
-    required this.interestChargeType,
-    required this.moratorium,
     required this.rate,
     required this.repaymentFrequency,
     required this.tenure,

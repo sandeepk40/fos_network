@@ -494,6 +494,10 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
       emiAmount: (json['emiAmount'] as num?)?.toDouble(),
       assetCode: json['assetCode'] as String?,
+      dealerSubvention: json['dealerSubvention'] as String,
+      creditDays: json['creditDays'] as String,
+      repaymentFrequency: json['repaymentFrequency'] as String,
+      customerAir: json['customerAIR'] as String,
       offerId: json['offerId'] as String?,
       emiDueDate: json['emiDueDate'] as String?,
       cpvWaiver: json['cpvWaiver'] as bool?,
@@ -564,6 +568,10 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'enableInsuranceAddOn': instance.enableInsuranceAddOn,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
+      'repaymentFrequency': instance.repaymentFrequency,
+      'dealerSubvention': instance.dealerSubvention,
+      'creditDays': instance.creditDays,
+      'customerAIR': instance.customerAir,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(

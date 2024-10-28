@@ -8,6 +8,8 @@ import "../leads/models/no_offer_resp.dart";
 import "../leads/models/offer_select_save_resp.dart";
 import "../leads/models/sanction_isdefferal_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
+import "models/asset_update_req.dart";
+import "models/asset_update_res.dart";
 import "models/deviations_and_conditions_req.dart";
 import "models/deviations_and_conditions_response.dart";
 import "models/insurance_add_ons/calculate_premium_req.dart";
@@ -146,6 +148,12 @@ abstract class SanctionApi {
   Future<LoanUpdateRes> loanUpdate({
     @Path("applicationId") required String applicationId,
     @Body() required LoanUpdateReq loanUpdateReq,
+  });
+
+  @POST("loan/api/v1/applications/{applicationId}/asset/update")
+  Future<AssetUpdateRes> assetUpdate({
+    @Path("applicationId") required String applicationId,
+    @Body() required AssetUpdateReq assetUpdateReq,
   });
 
   @GET("backoffice/api/v1/isDeferralPresent")
