@@ -731,6 +731,18 @@ class OfferData {
   @JsonKey(name: "serviceCharges")
   late double? serviceCharge;
 
+  @JsonKey(name: "dealerSubvention")
+  late String dealerSubvention;
+
+  @JsonKey(name: "customerAIR")
+  late String customerAir;
+
+  @JsonKey(name: "creditDays")
+  late String creditDays;
+
+  @JsonKey(name: "repaymentFrequency")
+  late String repaymentFrequency;
+
   @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
 
@@ -742,6 +754,9 @@ class OfferData {
 
   @JsonKey(name: "sanctionAmountMinCap")
   late double? sanctionAmountMinCap;
+
+  @JsonKey(name: "totalExposureValue")
+  late double? totalExposureValue;
 
   @JsonKey(name: "isInvalidOffer")
   late bool? isInvalidOffer;
@@ -800,38 +815,44 @@ class OfferData {
   @JsonKey(name: "deductionCharges")
   late List<DeductionsChargesData>? deductionsData;
 
-  OfferData(
-      {required this.amountSanctioned,
-      required this.availUpto,
-      required this.rate,
-      required this.tenure,
-      required this.ltv,
-      required this.instalment,
-      required this.isSelected,
-      this.processingFee,
-      this.agreementValue,
-      this.documentationCharges,
-      this.serviceCharge,
-      this.stampDutyFee,
-      this.emiAmount,
-      this.assetCode,
-      this.offerId,
-      this.emiDueDate,
-      this.cpvWaiver,
-      this.uwApprovalStatus,
-      this.enableCpvNudge,
-      this.canProceedWithCpv,
-      this.repaymentScheduleGeneratedStatus,
-      this.isDeviationConditionsSubmitted,
-      this.needsUnderwriterApproval,
-      this.cpvStatusOutcomes,
-      this.enableInsuranceAddOn,
-      this.offerDeviations,
-      this.offerConditions,
-      this.cpv,
-      this.sanctionAmountMinCap,
-      this.sanctionAmountMaxCap,
-      this.deductionsData = const []});
+  OfferData({
+    required this.amountSanctioned,
+    required this.availUpto,
+    required this.rate,
+    required this.tenure,
+    required this.ltv,
+    required this.instalment,
+    required this.isSelected,
+    required this.repaymentFrequency,
+    required this.dealerSubvention,
+    required this.creditDays,
+    required this.customerAir,
+    this.processingFee,
+    this.agreementValue,
+    this.documentationCharges,
+    this.serviceCharge,
+    this.stampDutyFee,
+    this.emiAmount,
+    this.assetCode,
+    this.offerId,
+    this.emiDueDate,
+    this.cpvWaiver,
+    this.uwApprovalStatus,
+    this.enableCpvNudge,
+    this.canProceedWithCpv,
+    this.repaymentScheduleGeneratedStatus,
+    this.isDeviationConditionsSubmitted,
+    this.needsUnderwriterApproval,
+    this.cpvStatusOutcomes,
+    this.enableInsuranceAddOn,
+    this.offerDeviations,
+    this.offerConditions,
+    this.cpv,
+    this.sanctionAmountMinCap,
+    this.sanctionAmountMaxCap,
+    this.totalExposureValue,
+    this.deductionsData = const []
+  });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
       _$OfferDataFromJson(json);
@@ -1294,8 +1315,16 @@ class BreStatus {
   @JsonKey(name: "breNumber")
   late int? breNumber;
 
-  BreStatus(
-      {this.title = "", this.subTitle = "", this.status = "", this.breNumber});
+  @JsonKey(name: "breStage")
+  late String? breStage;
+
+  BreStatus({
+    this.title = "",
+    this.subTitle = "",
+    this.status = "",
+    this.breNumber,
+    this.breStage,
+  });
 
   factory BreStatus.fromJson(Map<String, dynamic> json) =>
       _$BreStatusFromJson(json);
@@ -1367,11 +1396,11 @@ class DeferralsData {
   late String deviationAuthority;
 
   DeferralsData(
-      this.referStatus,
-      this.deviationCode,
-      this.deviationDescription,
-      this.deviationAuthority,
-      );
+    this.referStatus,
+    this.deviationCode,
+    this.deviationDescription,
+    this.deviationAuthority,
+  );
 
   factory DeferralsData.fromJson(Map<String, dynamic> json) =>
       _$DeferralsDataFromJson(json);

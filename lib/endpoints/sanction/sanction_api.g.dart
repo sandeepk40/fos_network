@@ -123,6 +123,33 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<VehicleDedupeApiResponse> vehicleDedupeCheckReq(
+    Map<String, dynamic> vehicleDedupeCheckReq,
+    String applicationId,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(vehicleDedupeCheckReq);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<VehicleDedupeApiResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/asset/vehicle-dedupe?applicationId=${applicationId}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = VehicleDedupeApiResponse.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ChangeRequestResp> changeRequest(
     String offerId,
     String applicationId,
@@ -530,6 +557,33 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<AssetUpdateRes> assetUpdate({
+    required String applicationId,
+    required AssetUpdateReq assetUpdateReq,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(assetUpdateReq.toJson());
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<AssetUpdateRes>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'loan/api/v1/applications/${applicationId}/asset/update',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = AssetUpdateRes.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<SanctionIsDefferalPresentResp> isDefferalPresent(
       {required String leadId}) async {
     const _extra = <String, dynamic>{};
@@ -627,6 +681,33 @@ class _SanctionApi implements SanctionApi {
             )
             .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
     final value = VerifyVahanRespZoop.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<TotalExposureCadLimitResponse> cadlimitTotalExposure({
+    required String userId,
+    required String leadId,
+  }) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'userId': userId};
+    _headers.removeWhere((k, v) => v == null);
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<TotalExposureCadLimitResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'fos/api/v1/cad_limit/${leadId}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
+    final value = TotalExposureCadLimitResponse.fromJson(_result.data!);
     return value;
   }
 
