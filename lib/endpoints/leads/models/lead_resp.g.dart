@@ -865,6 +865,7 @@ BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
       subTitle: json['subTitle'] as String? ?? "",
       status: json['status'] as String? ?? "",
       breNumber: json['breNumber'] as int?,
+      breStage: json['breStage'] as String?,
     );
 
 Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
@@ -872,6 +873,7 @@ Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
       'subTitle': instance.subTitle,
       'status': instance.status,
       'breNumber': instance.breNumber,
+      'breStage': instance.breStage,
     };
 
 OfferDeviationsData _$OfferDeviationsDataFromJson(Map<String, dynamic> json) =>

@@ -30,7 +30,7 @@ part "leads_api.g.dart";
 abstract class LeadsApi {
   factory LeadsApi(Dio dio) = _LeadsApi;
 
-  @GET("fos/api/v2/leads")
+  @GET("fos/api/v1/leads")
   Future<ApplicationsResp> fetchApplicationLists();
 
   @GET("fos/api/v2/sdui/leads/{leadId}/applicants/{applicantId}")
@@ -43,6 +43,8 @@ abstract class LeadsApi {
           required bool isMahindraStaffDeclarationFeatureEnabled,
       @Query("isNewCoAppGuarantor")
           bool? isNewCoAppGuarantor,
+      @Query("qde1aEnabled")
+          bool? qde1aEnabled,
       @Path("applicantId")
           required String applicantId});
 

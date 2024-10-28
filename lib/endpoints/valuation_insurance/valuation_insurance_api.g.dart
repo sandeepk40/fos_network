@@ -91,7 +91,7 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     )
             .compose(
               _dio.options,
-              'fos/api/v2/valuation-insurance/${applicationId}',
+              'fos/api/v1/valuation-insurance/${applicationId}',
               queryParameters: queryParameters,
               data: _data,
             )
