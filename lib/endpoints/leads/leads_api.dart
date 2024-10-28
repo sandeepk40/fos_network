@@ -40,10 +40,13 @@ abstract class LeadsApi {
       {@Path("leadId") required String leadId,
       @Query("applicantType") required String applicantType,
       @Query("isMahindraStaffDeclarationFeatureEnabled")
-      required bool isMahindraStaffDeclarationFeatureEnabled,
-      @Query("isNewCoAppGuarantor") bool? isNewCoAppGuarantor,
-      @Query("qde1aEnabled") bool qde1aEnabled = true,
-      @Path("applicantId") required String applicantId});
+          required bool isMahindraStaffDeclarationFeatureEnabled,
+      @Query("isNewCoAppGuarantor")
+          bool? isNewCoAppGuarantor,
+      @Query("qde1aEnabled")
+          bool? qde1aEnabled,
+      @Path("applicantId")
+          required String applicantId});
 
   @POST("fos/api/v1/device")
   Future<RegistrationResp> registerDevice(

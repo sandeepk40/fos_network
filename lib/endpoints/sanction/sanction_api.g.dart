@@ -836,6 +836,43 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<TotalExposureCadLimitResponse> cadlimitTotalExposure({
+    required String userId,
+    required String leadId,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'userId': userId};
+    _headers.removeWhere((k, v) => v == null);
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<TotalExposureCadLimitResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'fos/api/v1/cad_limit/${leadId}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late TotalExposureCadLimitResponse _value;
+    try {
+      _value = TotalExposureCadLimitResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<VerifyVahanResp> verifyVahan(
       {required VerifyVahanReq verifyVahanReq}) async {
     final _extra = <String, dynamic>{};

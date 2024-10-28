@@ -60,7 +60,7 @@ class _LeadsApi implements LeadsApi {
     required String applicantType,
     required bool isMahindraStaffDeclarationFeatureEnabled,
     bool? isNewCoAppGuarantor,
-    bool qde1aEnabled = true,
+    bool? qde1aEnabled,
     required String applicantId,
   }) async {
     final _extra = <String, dynamic>{};

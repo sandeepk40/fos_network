@@ -26,6 +26,7 @@ import "models/repayment/generate_repayment_schedule_resp.dart";
 import "models/reset_sanction_status_req.dart";
 import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
+import "models/total_exposure_cad_limit_resp.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
 import "models/vahan_verify/vahan_verify_req.dart";
@@ -157,6 +158,11 @@ abstract class SanctionApi {
     @Path("offerId") required String offerId,
     @Body() required CalculatePremiumReq calculatePremiumReq,
   });
+
+  @GET("fos/api/v1/cad_limit/{leadId}")
+  Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
+      {@Header("userId") required String userId,
+      @Path("leadId") required String leadId});
 
   @POST("loan/api/v1/vehicle/fetch-details")
   Future<VerifyVahanResp> verifyVahan({

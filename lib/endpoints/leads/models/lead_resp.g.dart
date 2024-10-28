@@ -524,6 +524,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
           : CPV.fromJson(json['cpv'] as Map<String, dynamic>),
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
+      totalExposureValue: (json['totalExposureValue'] as num?)?.toDouble(),
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -546,6 +547,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'emiAmount': instance.emiAmount,
       'sanctionAmountMaxCap': instance.sanctionAmountMaxCap,
       'sanctionAmountMinCap': instance.sanctionAmountMinCap,
+      'totalExposureValue': instance.totalExposureValue,
       'isInvalidOffer': instance.isInvalidOffer,
       'isSelected': instance.isSelected,
       'assetCode': instance.assetCode,

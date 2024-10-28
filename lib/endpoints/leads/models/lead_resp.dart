@@ -752,6 +752,9 @@ class OfferData {
   @JsonKey(name: "sanctionAmountMinCap")
   late double? sanctionAmountMinCap;
 
+  @JsonKey(name: "totalExposureValue")
+  late double? totalExposureValue;
+
   @JsonKey(name: "isInvalidOffer")
   late bool? isInvalidOffer;
 
@@ -837,6 +840,7 @@ class OfferData {
     this.cpv,
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
+    this.totalExposureValue,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
