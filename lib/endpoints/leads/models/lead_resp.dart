@@ -1428,7 +1428,7 @@ class DeductionsChargesData {
   @JsonKey(name: "closureAmount")
   final String? closureAmount;
   @JsonKey(name: "chargeTypes")
-  final ChargesData? chargesData;
+  final List<ChargesData>? chargesData;
 
   DeductionsChargesData(
       {this.accountType, this.chargesData, this.closureAmount});

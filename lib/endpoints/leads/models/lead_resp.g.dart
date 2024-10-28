@@ -972,9 +972,9 @@ DeductionsChargesData _$DeductionsChargesDataFromJson(
         Map<String, dynamic> json) =>
     DeductionsChargesData(
       accountType: json['accountType'] as String?,
-      chargesData: json['chargeTypes'] == null
-          ? null
-          : ChargesData.fromJson(json['chargeTypes'] as Map<String, dynamic>),
+      chargesData: (json['chargeTypes'] as List<dynamic>?)
+          ?.map((e) => ChargesData.fromJson(e as Map<String, dynamic>))
+          .toList(),
       closureAmount: json['closureAmount'] as String?,
     );
 
