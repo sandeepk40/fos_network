@@ -44,47 +44,47 @@ class DedupeData {
 
 @JsonSerializable()
 class VehicleDedupeMatch {
-  @JsonKey(name: "CONTRACT_STATUS")
+  @JsonKey(name: "contractStatus")
   final String? contractStatus;
-  @JsonKey(name: "Sub_Status_Desc")
+  @JsonKey(name: "subStatusDesc")
   final String? subStatusDesc;
   @JsonKey(name: "vehicleDedupeStatus")
   final String? vehicleDedupeStatus;
-  @JsonKey(name: "AFC_RECEIVABLE")
+  @JsonKey(name: "afcReceivable")
   final String? afcReceivable;
-  @JsonKey(name: "AFC_RECEIVED")
+  @JsonKey(name: "afcReceived")
   final String? afcReceived;
-  @JsonKey(name: "REGNO")
+  @JsonKey(name: "regNo")
   final String? regNo;
-  @JsonKey(name: "MAX_AGE")
+  @JsonKey(name: "maxAge")
   final String? maxAge;
-  @JsonKey(name: "HPA_DATE")
+  @JsonKey(name: "hpaDate")
   final String? hpaDate;
-  @JsonKey(name: "CHSNO")
+  @JsonKey(name: "chsNo")
   final String? chassisNo;
-  @JsonKey(name: "ENGNO")
+  @JsonKey(name: "engNo")
   final String? engineNo;
-  @JsonKey(name: "NAME")
+  @JsonKey(name: "name")
   final String? name;
-  @JsonKey(name: "OD_AMOUNT")
+  @JsonKey(name: "odAmount")
   final String? odAmount;
-  @JsonKey(name: "LOSS_BOOKED")
+  @JsonKey(name: "lossBooked")
   final String? lossBooked;
-  @JsonKey(name: "Number_of_Instalment_Pending")
+  @JsonKey(name: "numberOfInstalmentPending")
   final String? futureMonths;
-  @JsonKey(name: "MAX_DPD")
+  @JsonKey(name: "maxDpd")
   final String? maxPdp;
-  @JsonKey(name: "reportDate") // "reportDate": "2021-09-30 00:00:00
+  @JsonKey(name: "reportdate") // "reportDate": "2021-09-30 00:00:00
   final String? reportDate;
-  @JsonKey(name: "contractNo")
+  @JsonKey(name: "contractNumber")
   final String? contractNo;
   @JsonKey(name: "HPA_NO")
   final String? hpaNum;
-  @JsonKey(name: "MIS_GROUP_MM")
+  @JsonKey(name: "misGroupMm")
   final String? assetName;
-  @JsonKey(name: "SOH")
+  @JsonKey(name: "soh")
   final String? soh;
-  @JsonKey(name: "WSERIAL_NO")
+  @JsonKey(name: "wserialNo")
   final String? wSerialNo;
 
   VehicleDedupeMatch(
