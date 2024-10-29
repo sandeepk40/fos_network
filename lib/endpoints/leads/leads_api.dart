@@ -4,6 +4,8 @@ import "package:retrofit/retrofit.dart";
 import "../common/accordion_save_resp.dart";
 import "../common/document_get_resq.dart";
 import "../files/models/loan_status_response.dart";
+import "../sanction/models/save_accordion_api_req.dart";
+import "../sanction/models/save_accordion_api_res.dart";
 import "models/address_verification_resp.dart";
 import "models/applications_resp.dart";
 import "models/asset_details_req.dart";
@@ -35,14 +37,14 @@ abstract class LeadsApi {
 
   @GET("fos/api/v2/sdui/leads/{leadId}/applicants/{applicantId}")
   Future<LeadResp> serverDrivenConsent(
-      {@Path("leadId")
-          required String leadId,
-      @Query("applicantType")
-          required String applicantType,
+      {@Path("leadId") required String leadId,
+      @Query("applicantType") required String applicantType,
       @Query("isMahindraStaffDeclarationFeatureEnabled")
           required bool isMahindraStaffDeclarationFeatureEnabled,
       @Query("isNewCoAppGuarantor")
           bool? isNewCoAppGuarantor,
+      @Query("qde1aEnabled")
+          bool? qde1aEnabled,
       @Path("applicantId")
           required String applicantId});
 
@@ -105,7 +107,7 @@ abstract class LeadsApi {
   Future<LoanStatusResponse> getLoanStageStatus(
       {@Path("applicationId") required String applicationId});
 
-  @POST("offer/api/v1/executeBre")
+  @POST("offer/api/v2/executeBre")
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
@@ -113,4 +115,10 @@ abstract class LeadsApi {
   @POST("fos/api/v1/rcLimit")
   Future<RCLimitStatusResponse> getRCLimitStatus(
       {@Body() required RCLimitStatusRequest rcLimitStatusRequest});
+
+  @POST("fos/api/v2/accordions/{applicationId}/saveAccordions")
+  Future<SaveAccordionStatusRes> saveAccordionStatus({
+    @Path("applicationId") required String applicationId,
+    @Body() required SaveAccordionCheckReq saveAccordionCheckReq,
+  });
 }

@@ -12,8 +12,8 @@ PostLatLongRequest _$PostLatLongRequestFromJson(Map<String, dynamic> json) =>
       long: (json['longitude'] as num).toDouble(),
       eventType: json['eventType'] as String,
       eventTime: json['eventTime'] as String,
-      offlinePeriod: json['offlinePeriod'] as int,
-      offlineUsageLockDays: json['offlineUsageLockDays'] as int,
+      offlinePeriod: (json['offlinePeriod'] as num).toInt(),
+      offlineUsageLockDays: (json['offlineUsageLockDays'] as num).toInt(),
       isOffline: json['isOffline'] as bool?,
     );
 

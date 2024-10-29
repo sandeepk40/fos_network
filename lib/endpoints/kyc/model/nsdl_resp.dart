@@ -42,6 +42,9 @@ class NsdlData {
   @JsonKey(name: "dob")
   late String? dob;
 
+  @JsonKey(name: "strength")
+  late String? nameMatchStrength;
+
   @JsonKey(name: "key")
   late String? key;
 
@@ -52,6 +55,7 @@ class NsdlData {
     this.panVerifyStatus,
     this.fullName,
     this.dob,
+    this.nameMatchStrength,
     this.key,
     this.message,
   });

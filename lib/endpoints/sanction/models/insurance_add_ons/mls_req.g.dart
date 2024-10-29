@@ -25,7 +25,7 @@ Mls _$MlsFromJson(Map<String, dynamic> json) => Mls(
       addInsuranceToLoan: json['addInsuranceToLoan'] as bool,
       premium: (json['premium'] as num?)?.toDouble(),
       financeAmount: (json['financeAmount'] as num?)?.toDouble(),
-      tenure: json['tenure'] as int?,
+      tenure: (json['tenure'] as num?)?.toInt(),
       applicantType: json['applicantType'] as String?,
     );
 
@@ -46,7 +46,7 @@ Mas _$MasFromJson(Map<String, dynamic> json) => Mas(
       nominee: Nominee.fromJson(json['nominee'] as Map<String, dynamic>),
       addInsuranceToLoan: json['addInsuranceToLoan'] as bool,
       premium: (json['premium'] as num?)?.toDouble(),
-      tenure: json['tenure'] as int?,
+      tenure: (json['tenure'] as num?)?.toInt(),
       financeAmount: (json['financeAmount'] as num?)?.toDouble(),
     );
 

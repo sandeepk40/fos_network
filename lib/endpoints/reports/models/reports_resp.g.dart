@@ -12,12 +12,17 @@ ReportsResp _$ReportsRespFromJson(Map<String, dynamic> json) => ReportsResp(
           ?.map(
               (e) => IndividualEntityReport.fromJson(e as Map<String, dynamic>))
           .toList(),
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ReportsRespToJson(ReportsResp instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
+      'errorResponse': instance.errorResponse,
     };
 
 IndividualEntityReport _$IndividualEntityReportFromJson(

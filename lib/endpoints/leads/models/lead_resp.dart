@@ -402,6 +402,12 @@ class FieldsList {
   @JsonKey(name: "comment")
   final String comment;
 
+  @JsonKey(name: "errorCode")
+  final String errorCode;
+
+  @JsonKey(name: "errorMessage")
+  final String errorMessage;
+
   FieldsList(
       {this.title = "",
       required this.templateType,
@@ -410,7 +416,10 @@ class FieldsList {
       this.isDealerTaEnabled = false,
       this.isEnabled = false,
       this.optionsList = const [],
-      this.comment = ""});
+      this.comment = "",
+      this.errorCode = "",
+      this.errorMessage = ""});
+
 
   factory FieldsList.fromJson(Map<String, dynamic> json) =>
       _$FieldsListFromJson(json);
@@ -731,6 +740,18 @@ class OfferData {
   @JsonKey(name: "serviceCharges")
   late double? serviceCharge;
 
+  @JsonKey(name: "dealerSubvention")
+  late String dealerSubvention;
+
+  @JsonKey(name: "customerAIR")
+  late String customerAir;
+
+  @JsonKey(name: "creditDays")
+  late String creditDays;
+
+  @JsonKey(name: "repaymentFrequency")
+  late String repaymentFrequency;
+
   @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
 
@@ -742,6 +763,9 @@ class OfferData {
 
   @JsonKey(name: "sanctionAmountMinCap")
   late double? sanctionAmountMinCap;
+
+  @JsonKey(name: "totalExposureValue")
+  late double? totalExposureValue;
 
   @JsonKey(name: "isInvalidOffer")
   late bool? isInvalidOffer;
@@ -805,6 +829,10 @@ class OfferData {
     required this.ltv,
     required this.instalment,
     required this.isSelected,
+    required this.repaymentFrequency,
+    required this.dealerSubvention,
+    required this.creditDays,
+    required this.customerAir,
     this.processingFee,
     this.agreementValue,
     this.documentationCharges,
@@ -828,6 +856,7 @@ class OfferData {
     this.cpv,
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
+    this.totalExposureValue,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
@@ -1346,12 +1375,18 @@ class DeviationsData {
   late String deviationDescription;
   @JsonKey(name: "deviationAuthority")
   late String deviationAuthority;
+  @JsonKey(name: "remarks")
+  late String? remarks;
+  @JsonKey(name: "docIds")
+  late List<String>? docId;
 
   DeviationsData(
     this.referStatus,
     this.deviationCode,
     this.deviationDescription,
     this.deviationAuthority,
+    this.remarks,
+    this.docId
   );
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>

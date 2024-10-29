@@ -29,6 +29,8 @@ Map<String, dynamic> _$GenerateRepaymentScheduleRespToJson(
 
 Data _$DataFromJson(Map<String, dynamic> json) => Data(
       totalAmount: (json['totalAmount'] as num?)?.toDouble(),
+      bankIRR: json['bankIRR'] as String?,
+      customerIRR: json['customerIRR'] as String?,
       repaymentScheduleDetails: (json['installmentDetails'] as List<dynamic>?)
               ?.map((e) =>
                   RepaymentScheduleDetail.fromJson(e as Map<String, dynamic>))
@@ -38,13 +40,15 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'totalAmount': instance.totalAmount,
+      'bankIRR': instance.bankIRR,
+      'customerIRR': instance.customerIRR,
       'installmentDetails': instance.repaymentScheduleDetails,
     };
 
 RepaymentScheduleDetail _$RepaymentScheduleDetailFromJson(
         Map<String, dynamic> json) =>
     RepaymentScheduleDetail(
-      installmentNo: json['installmentNo'] as int,
+      installmentNo: (json['installmentNo'] as num).toInt(),
       installmentDate: json['installmentDate'] as String,
       installmentAmount: (json['installmentAmount'] as num).toDouble(),
     );
