@@ -39,6 +39,8 @@ abstract class LeadsApi {
           required String applicantType,
       @Query("isMahindraStaffDeclarationFeatureEnabled")
           required bool isMahindraStaffDeclarationFeatureEnabled,
+      @Query("reqStage")
+          String? reqStage,
       @Path("applicantId")
           required String applicantId});
 

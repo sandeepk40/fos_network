@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/common/mf_resp.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../files/models/document_checklist_response.dart";
