@@ -13,6 +13,8 @@ import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
 import "models/execute_bre_resp.dart";
 import "models/lead_resp.dart";
+import "models/rc_limit/rc_limit_status_req.dart";
+import "models/rc_limit/rc_limit_status_resp.dart";
 import "models/registration_req.dart";
 import "models/registration_resp.dart";
 import "models/sanction_details_resp.dart";
@@ -28,7 +30,7 @@ part "leads_api.g.dart";
 abstract class LeadsApi {
   factory LeadsApi(Dio dio) = _LeadsApi;
 
-  @GET("fos/api/v2/leads")
+  @GET("fos/api/v1/leads")
   Future<ApplicationsResp> fetchApplicationLists();
 
   @GET("fos/api/v2/sdui/leads/{leadId}/applicants/{applicantId}")
@@ -41,6 +43,8 @@ abstract class LeadsApi {
           required bool isMahindraStaffDeclarationFeatureEnabled,
       @Query("isNewCoAppGuarantor")
           bool? isNewCoAppGuarantor,
+      @Query("qde1aEnabled")
+          bool? qde1aEnabled,
       @Path("applicantId")
           required String applicantId});
 
@@ -107,4 +111,8 @@ abstract class LeadsApi {
   Future<ExecuteBreOfferResp> executeBre(
       {@Query("applicationId") required String applicationId,
       @Query("offerId") required String offerId});
+
+  @POST("fos/api/v1/rcLimit")
+  Future<RCLimitStatusResponse> getRCLimitStatus(
+      {@Body() required RCLimitStatusRequest rcLimitStatusRequest});
 }

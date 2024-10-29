@@ -27,11 +27,19 @@ class Data {
   @JsonKey(name: "totalAmount")
   double? totalAmount;
 
+  @JsonKey(name: "bankIRR")
+  String? bankIRR;
+
+  @JsonKey(name: "customerIRR")
+  String? customerIRR;
+
   @JsonKey(name: "installmentDetails")
   List<RepaymentScheduleDetail> repaymentScheduleDetails;
 
   Data({
     this.totalAmount,
+    this.bankIRR,
+    this.customerIRR,
     this.repaymentScheduleDetails = const [],
   });
 

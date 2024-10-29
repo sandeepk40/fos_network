@@ -56,9 +56,6 @@ class DataResp {
   @JsonKey(name: "rate")
   double? rate;
 
-  @JsonKey(name: "moratorium")
-  String? moratorium;
-
   @JsonKey(name: "repaymentFrequency")
   String? repaymentFrequency;
 
@@ -79,7 +76,6 @@ class DataResp {
     required this.firstInstallmentMonth,
     required this.installmentMode,
     required this.interestChargeType,
-    required this.moratorium,
     required this.rate,
     required this.repaymentFrequency,
     required this.tenure,

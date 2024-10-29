@@ -499,6 +499,10 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
       emiAmount: (json['emiAmount'] as num?)?.toDouble(),
       assetCode: json['assetCode'] as String?,
+      dealerSubvention: json['dealerSubvention'] as String,
+      creditDays: json['creditDays'] as String,
+      repaymentFrequency: json['repaymentFrequency'] as String,
+      customerAir: json['customerAIR'] as String,
       offerId: json['offerId'] as String?,
       emiDueDate: json['emiDueDate'] as String?,
       cpvWaiver: json['cpvWaiver'] as bool?,
@@ -525,6 +529,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
           : CPV.fromJson(json['cpv'] as Map<String, dynamic>),
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
+      totalExposureValue: (json['totalExposureValue'] as num?)?.toDouble(),
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -547,6 +552,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'emiAmount': instance.emiAmount,
       'sanctionAmountMaxCap': instance.sanctionAmountMaxCap,
       'sanctionAmountMinCap': instance.sanctionAmountMinCap,
+      'totalExposureValue': instance.totalExposureValue,
       'isInvalidOffer': instance.isInvalidOffer,
       'isSelected': instance.isSelected,
       'assetCode': instance.assetCode,
@@ -566,6 +572,10 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'enableInsuranceAddOn': instance.enableInsuranceAddOn,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
+      'repaymentFrequency': instance.repaymentFrequency,
+      'dealerSubvention': instance.dealerSubvention,
+      'creditDays': instance.creditDays,
+      'customerAIR': instance.customerAir,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
@@ -862,6 +872,7 @@ BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
       subTitle: json['subTitle'] as String? ?? "",
       status: json['status'] as String? ?? "",
       breNumber: json['breNumber'] as int?,
+      breStage: json['breStage'] as String?,
     );
 
 Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
@@ -869,6 +880,7 @@ Map<String, dynamic> _$BreStatusToJson(BreStatus instance) => <String, dynamic>{
       'subTitle': instance.subTitle,
       'status': instance.status,
       'breNumber': instance.breNumber,
+      'breStage': instance.breStage,
     };
 
 OfferDeviationsData _$OfferDeviationsDataFromJson(Map<String, dynamic> json) =>
@@ -883,7 +895,10 @@ OfferDeviationsData _$OfferDeviationsDataFromJson(Map<String, dynamic> json) =>
     )
       ..remarks = json['remarks'] as String?
       ..docId =
-          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList();
+          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList()
+      ..deferrals = (json['deferrals'] as List<dynamic>?)
+          ?.map((e) => DeferralsData.fromJson(e as Map<String, dynamic>))
+          .toList();
 
 Map<String, dynamic> _$OfferDeviationsDataToJson(
         OfferDeviationsData instance) =>
@@ -895,6 +910,7 @@ Map<String, dynamic> _$OfferDeviationsDataToJson(
       'docIds': instance.docId,
       'deviationPersona': instance.deviationPersona,
       'deviations': instance.deviations,
+      'deferrals': instance.deferrals,
     };
 
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
@@ -906,6 +922,22 @@ DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
+    <String, dynamic>{
+      'referStatus': instance.referStatus,
+      'deviationCode': instance.deviationCode,
+      'deviationDescription': instance.deviationDescription,
+      'deviationAuthority': instance.deviationAuthority,
+    };
+
+DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
+    DeferralsData(
+      json['referStatus'] as String,
+      json['deviationCode'] as String,
+      json['deviationDescription'] as String,
+      json['deviationAuthority'] as String,
+    );
+
+Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>
     <String, dynamic>{
       'referStatus': instance.referStatus,
       'deviationCode': instance.deviationCode,
