@@ -420,7 +420,6 @@ class FieldsList {
       this.errorCode = "",
       this.errorMessage = ""});
 
-
   factory FieldsList.fromJson(Map<String, dynamic> json) =>
       _$FieldsListFromJson(json);
 
@@ -743,8 +742,8 @@ class OfferData {
   @JsonKey(name: "dealerSubvention")
   late String dealerSubvention;
 
-  @JsonKey(name: "customerAIR")
-  late String customerAir;
+  @JsonKey(name: "customerAIR", defaultValue: "")
+  late String? customerAir;
 
   @JsonKey(name: "creditDays")
   late String creditDays;
@@ -832,7 +831,7 @@ class OfferData {
     required this.repaymentFrequency,
     required this.dealerSubvention,
     required this.creditDays,
-    required this.customerAir,
+    this.customerAir,
     this.processingFee,
     this.agreementValue,
     this.documentationCharges,
@@ -1381,13 +1380,12 @@ class DeviationsData {
   late List<String>? docId;
 
   DeviationsData(
-    this.referStatus,
-    this.deviationCode,
-    this.deviationDescription,
-    this.deviationAuthority,
-    this.remarks,
-    this.docId
-  );
+      this.referStatus,
+      this.deviationCode,
+      this.deviationDescription,
+      this.deviationAuthority,
+      this.remarks,
+      this.docId);
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>
       _$DeviationsDataFromJson(json);
