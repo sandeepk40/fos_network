@@ -487,6 +487,10 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       ltv: (json['ltv'] as num).toDouble(),
       instalment: (json['instalment'] as num).toDouble(),
       isSelected: json['isSelected'] as bool?,
+      repaymentFrequency: json['repaymentFrequency'] as String,
+      dealerSubvention: json['dealerSubvention'] as String,
+      creditDays: json['creditDays'] as String,
+      customerAir: json['customerAIR'] as String,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
       agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
@@ -494,10 +498,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
       emiAmount: (json['emiAmount'] as num?)?.toDouble(),
       assetCode: json['assetCode'] as String?,
-      dealerSubvention: json['dealerSubvention'] as String,
-      creditDays: json['creditDays'] as String,
-      repaymentFrequency: json['repaymentFrequency'] as String,
-      customerAir: json['customerAIR'] as String,
       offerId: json['offerId'] as String?,
       emiDueDate: json['emiDueDate'] as String?,
       cpvWaiver: json['cpvWaiver'] as bool?,
@@ -525,6 +525,11 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
       totalExposureValue: (json['totalExposureValue'] as num?)?.toDouble(),
+      deductionsData: (json['deductionCharges'] as List<dynamic>?)
+              ?.map((e) =>
+                  DeductionsChargesData.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -543,6 +548,10 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'processingFee': instance.processingFee,
       'documentationCharges': instance.documentationCharges,
       'serviceCharges': instance.serviceCharge,
+      'dealerSubvention': instance.dealerSubvention,
+      'customerAIR': instance.customerAir,
+      'creditDays': instance.creditDays,
+      'repaymentFrequency': instance.repaymentFrequency,
       'stampDuty': instance.stampDutyFee,
       'emiAmount': instance.emiAmount,
       'sanctionAmountMaxCap': instance.sanctionAmountMaxCap,
@@ -567,10 +576,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'enableInsuranceAddOn': instance.enableInsuranceAddOn,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
-      'repaymentFrequency': instance.repaymentFrequency,
-      'dealerSubvention': instance.dealerSubvention,
-      'creditDays': instance.creditDays,
-      'customerAIR': instance.customerAir,
+      'deductionCharges': instance.deductionsData,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
@@ -972,4 +978,33 @@ Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
       'dob': instance.dob,
       'relationship': instance.relationship,
       'age': instance.age,
+    };
+
+DeductionsChargesData _$DeductionsChargesDataFromJson(
+        Map<String, dynamic> json) =>
+    DeductionsChargesData(
+      accountType: json['accountType'] as String?,
+      chargesData: (json['chargeTypes'] as List<dynamic>?)
+          ?.map((e) => ChargesData.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      closureAmount: json['closureAmount'] as String?,
+    );
+
+Map<String, dynamic> _$DeductionsChargesDataToJson(
+        DeductionsChargesData instance) =>
+    <String, dynamic>{
+      'accountType': instance.accountType,
+      'closureAmount': instance.closureAmount,
+      'chargeTypes': instance.chargesData,
+    };
+
+ChargesData _$ChargesDataFromJson(Map<String, dynamic> json) => ChargesData(
+      chargeDescription: json['chargeDescription'] as String?,
+      chargeAmount: json['chargeAmount'] as String?,
+    );
+
+Map<String, dynamic> _$ChargesDataToJson(ChargesData instance) =>
+    <String, dynamic>{
+      'chargeDescription': instance.chargeDescription,
+      'chargeAmount': instance.chargeAmount,
     };
