@@ -6,17 +6,20 @@ part of 'existing_customer_result_api.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element
 
 class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   _ExistingCustomerResultApi(
     this._dio, {
     this.baseUrl,
+    this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
+
+  final ParseErrorLogger? errorLogger;
 
   @override
   Future<ExistingCustomerResultResp> getExitingCustomerResultData({
@@ -31,7 +34,7 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
     String? mobileNo,
     String? contractNo,
   }) async {
-    const _extra = <String, dynamic>{};
+    final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'isApplicant': isApplicant,
       r'customerId[]': customerId,
@@ -46,48 +49,68 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ExistingCustomerResultResp>(Options(
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<ExistingCustomerResultResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              'backoffice/api/v1/ecc/get-data',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ExistingCustomerResultResp.fromJson(_result.data!);
-    return value;
+        .compose(
+          _dio.options,
+          'backoffice/api/v1/ecc/get-data',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ExistingCustomerResultResp _value;
+    try {
+      _value = ExistingCustomerResultResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
   }
 
   @override
   Future<ExistingCustomerCheckSaveResp> saveNewExistingCustomerCheck(
       {required ExistingCustomerCheckSaveRequest
           newExistingCustomerCheckReq}) async {
-    const _extra = <String, dynamic>{};
+    final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(newExistingCustomerCheckReq.toJson());
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ExistingCustomerCheckSaveResp>(Options(
+    final _options = _setStreamType<ExistingCustomerCheckSaveResp>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              'customer/api/v1/ecc/customer-card',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = ExistingCustomerCheckSaveResp.fromJson(_result.data!);
-    return value;
+        .compose(
+          _dio.options,
+          'customer/api/v1/ecc/customer-card',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ExistingCustomerCheckSaveResp _value;
+    try {
+      _value = ExistingCustomerCheckSaveResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
@@ -101,5 +124,22 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
       }
     }
     return requestOptions;
+  }
+
+  String _combineBaseUrls(
+    String dioBaseUrl,
+    String? baseUrl,
+  ) {
+    if (baseUrl == null || baseUrl.trim().isEmpty) {
+      return dioBaseUrl;
+    }
+
+    final url = Uri.parse(baseUrl);
+
+    if (url.isAbsolute) {
+      return url.toString();
+    }
+
+    return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
 }

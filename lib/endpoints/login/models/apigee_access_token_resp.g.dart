@@ -9,7 +9,7 @@ part of 'apigee_access_token_resp.dart';
 ApigeeAccessTokenResp _$ApigeeAccessTokenRespFromJson(
         Map<String, dynamic> json) =>
     ApigeeAccessTokenResp(
-      json['refresh_token_expires_in'] as int,
+      (json['refresh_token_expires_in'] as num).toInt(),
       json['id_token'] as String,
       json['token_type'] as String,
       json['issued_at'] as String,

@@ -28,9 +28,9 @@ Map<String, dynamic> _$EmiDetailsRespToJson(EmiDetailsResp instance) =>
 DataResp _$DataRespFromJson(Map<String, dynamic> json) => DataResp(
       repaymentId: json['repaymentId'] as String?,
       emiAmount: (json['emiAmount'] as num?)?.toDouble(),
-      emiCount: json['emiCount'] as int?,
+      emiCount: (json['emiCount'] as num?)?.toInt(),
       brokenPeriodAdjustment: json['brokenPeriodAdjustment'] as String?,
-      dueDay: json['dueDay'] as int?,
+      dueDay: (json['dueDay'] as num?)?.toInt(),
       amountSanctioned: (json['amountSanctioned'] as num?)?.toDouble(),
       processingFee: (json['processingFee'] as num?)?.toDouble(),
       firstInstallmentMonth: json['firstInstallmentMonth'] as String?,
@@ -38,7 +38,7 @@ DataResp _$DataRespFromJson(Map<String, dynamic> json) => DataResp(
       interestChargeType: json['interestChargeType'] as String?,
       rate: (json['rate'] as num?)?.toDouble(),
       repaymentFrequency: json['repaymentFrequency'] as String?,
-      tenure: json['tenure'] as int?,
+      tenure: (json['tenure'] as num?)?.toInt(),
       installmentType: json['installmentType'] as String?,
     );
 

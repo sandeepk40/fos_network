@@ -218,6 +218,8 @@ class Exposure {
   final String? tenure;
   @JsonKey(name: "contractNumber")
   final String? contractNumber;
+  @JsonKey(name:"regionName")
+  final String? regionName;
 
   Exposure(
       this.branch,
@@ -229,7 +231,8 @@ class Exposure {
       this.ageing,
       this.maxAge,
       this.contractNumber,
-      this.tenure);
+      this.tenure,
+      this.regionName);
 
   @override
   bool operator ==(Object other) =>
@@ -244,7 +247,8 @@ class Exposure {
           totalReceivable == other.totalReceivable &&
           maxAge == other.maxAge &&
           tenure == other.tenure &&
-          ageing == other.ageing;
+          ageing == other.ageing &&
+          regionName==other.regionName;
 
   @override
   int get hashCode =>
@@ -256,7 +260,8 @@ class Exposure {
       ageing.hashCode ^
       maxAge.hashCode ^
       tenure.hashCode ^
-      contractStatus.hashCode;
+      contractStatus.hashCode ^
+      regionName.hashCode;
 
   factory Exposure.fromJson(Map<String, dynamic> json) =>
       _$ExposureFromJson(json);

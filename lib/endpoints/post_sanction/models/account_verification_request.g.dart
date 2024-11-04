@@ -16,6 +16,7 @@ AccountVerificationRequest _$AccountVerificationRequestFromJson(
       json['accountNumber'] as String,
       json['accountHolderName'] as String,
       json['accountType'] as String,
+      json['bankBranchName'] as String,
     );
 
 Map<String, dynamic> _$AccountVerificationRequestToJson(
@@ -28,4 +29,5 @@ Map<String, dynamic> _$AccountVerificationRequestToJson(
       'accountNumber': instance.accountNumber,
       'accountHolderName': instance.accountHolderName,
       'accountType': instance.accountType,
+      'bankBranchName': instance.bankBranchName,
     };
