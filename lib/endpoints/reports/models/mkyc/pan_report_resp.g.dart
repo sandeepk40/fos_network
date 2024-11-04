@@ -35,6 +35,7 @@ PANReportData _$PANReportDataFromJson(Map<String, dynamic> json) =>
       panNameEntered: json['panNameEntered'] as String?,
       panDobEntered: json['panDobEntered'] as String?,
       panRemarks: json['panRemarks'] as String?,
+      nameMatchPercentage: json['nameMatchPercentage'] as String?,
     );
 
 Map<String, dynamic> _$PANReportDataToJson(PANReportData instance) =>
@@ -47,4 +48,5 @@ Map<String, dynamic> _$PANReportDataToJson(PANReportData instance) =>
       'panNameEntered': instance.panNameEntered,
       'panDobEntered': instance.panDobEntered,
       'panRemarks': instance.panRemarks,
+      'nameMatchPercentage': instance.nameMatchPercentage,
     };
