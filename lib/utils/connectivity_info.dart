@@ -20,8 +20,8 @@ class NetworkConnectivityInfo {
   Future<bool> isConnected() async {
     final connectivityResult = await _connectivity.checkConnectivity();
 
-    if (connectivityResult == ConnectivityResult.mobile ||
-        connectivityResult == ConnectivityResult.wifi) {
+    if (connectivityResult.first == ConnectivityResult.mobile ||
+        connectivityResult.first == ConnectivityResult.wifi) {
       return true;
     }
 

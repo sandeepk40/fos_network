@@ -31,6 +31,8 @@ class Fail<T> extends Result<T> {
 
   Fail.apiFailure(Object? e) : super._(Status.Failure) {
     this.errorMessage = e != null ? e.toString() : "API Failure";
+    this.errorCode =
+        getHttpStatusCode == null ? null : getHttpStatusCode.toString();
   }
 }
 

@@ -73,11 +73,11 @@ class CustomerDetails {
   final String? customerEligibility;
   @JsonKey(name: "contractNumber", defaultValue: "")
   final String? contractNumber;
-  @JsonKey(name: "txnAmt", defaultValue: "")
+  @JsonKey(name: "txnAmt")
   final double? txnAmt;
-  @JsonKey(name: "txnAmt12Mon", defaultValue: "")
+  @JsonKey(name: "txnAmt12Mon")
   final double? txnAmt12Mon;
-  @JsonKey(name: "bankAccCustomerName", defaultValue: "")
+  @JsonKey(name: "bankAccCustomerName")
   final String? bankAccCustomerName;
   @JsonKey(name: "debitAccountNo", defaultValue: "")
   final String? debitAccountNo;
@@ -89,7 +89,7 @@ class CustomerDetails {
   final String? bankAccount;
   @JsonKey(name: "eccSelectedAs", defaultValue: "")
   final String? eccSelectedAs;
-  @JsonKey(name: "addressDetails", defaultValue: "")
+  @JsonKey(name: "addressDetails")
   final List<AddressDetails>? addressDetails;
 
   CustomerDetails(

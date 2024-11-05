@@ -44,28 +44,22 @@ Map<String, dynamic> _$RepaymentReportDataToJson(
 
 RepaymentInput _$RepaymentInputFromJson(Map<String, dynamic> json) =>
     RepaymentInput(
-      brokenPeriodAdjustment: json['brokenPeriodAdjustment'] as String,
-      dueDay: json['dueDay'] as int,
+      dueDay: (json['dueDay'] as num).toInt(),
       amountSanctioned: (json['amountSanctioned'] as num).toDouble(),
       firstInstallmentMonth: json['firstInstallmentMonth'] as String,
       installmentMode: json['installmentMode'] as String,
-      interestChargeType: json['interestChargeType'] as String,
-      moratorium: json['moratorium'] as String,
       rate: (json['rate'] as num).toDouble(),
       repaymentFrequency: json['repaymentFrequency'] as String,
-      tenure: json['tenure'] as int,
+      tenure: (json['tenure'] as num).toInt(),
       installmentType: json['installmentType'] as String,
     );
 
 Map<String, dynamic> _$RepaymentInputToJson(RepaymentInput instance) =>
     <String, dynamic>{
-      'brokenPeriodAdjustment': instance.brokenPeriodAdjustment,
       'dueDay': instance.dueDay,
       'amountSanctioned': instance.amountSanctioned,
       'firstInstallmentMonth': instance.firstInstallmentMonth,
       'installmentMode': instance.installmentMode,
-      'interestChargeType': instance.interestChargeType,
-      'moratorium': instance.moratorium,
       'rate': instance.rate,
       'repaymentFrequency': instance.repaymentFrequency,
       'tenure': instance.tenure,
@@ -73,7 +67,7 @@ Map<String, dynamic> _$RepaymentInputToJson(RepaymentInput instance) =>
     };
 
 EMIDetails _$EMIDetailsFromJson(Map<String, dynamic> json) => EMIDetails(
-      installmentNo: json['installmentNo'] as int,
+      installmentNo: (json['installmentNo'] as num).toInt(),
       installmentAmount: (json['installmentAmount'] as num).toDouble(),
       installmentDate: json['installmentDate'] as String,
     );

@@ -21,9 +21,13 @@ const String CORRELATION_ID = "correlation-id";
 const String IS_ENCRYPTION_ENABLED = "IS_ENCRYPTION_ENABLED";
 const String IS_AUTH_ENABLED = "IS_AUTH_ENABLED";
 const String MPIN_KEY = "MPIN_KEY";
-const String USER_VERTICAL_CODE = "USER_VERTICAL_CODE";    
+const String USER_VERTICAL_CODE = "USER_VERTICAL_CODE";
 const String MPIN_EXPIRY_KEY = "MPIN_EXPIRY_KEY";
 const String MPIN_ATTEMPT_KEY = "MPIN_ATTEMPT_KEY";
+const String VEHICLE_DEDUPE_STATE = "VEHICLE_DEDUPE_STATE";
+const String vehicleDedupeCompleted = "DEDUPE_COMPLETED";
+const String vehicleDedupeNotCompleted = "DEDUPE_NOT_COMPLETED";
+
 const String userID = "USER_ID";
 const String pushTokenKey = "PUSH_TOKEN";
 const String apigeeDevHostPath = "oauth/cc/v1/token-dynamic-user?sapid=";

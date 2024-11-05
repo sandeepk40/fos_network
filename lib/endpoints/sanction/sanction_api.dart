@@ -8,6 +8,8 @@ import "../leads/models/no_offer_resp.dart";
 import "../leads/models/offer_select_save_resp.dart";
 import "../leads/models/sanction_isdefferal_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
+import "models/asset_update_req.dart";
+import "models/asset_update_res.dart";
 import "models/deviations_and_conditions_req.dart";
 import "models/deviations_and_conditions_response.dart";
 import "models/insurance_add_ons/calculate_premium_req.dart";
@@ -21,17 +23,21 @@ import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
 import "models/qde23_proceed_req.dart";
 import "models/qde23_proceed_res.dart";
-import "models/repayment/emi_details_resp.dart";
 import "models/repayment/generate_repayment_schedule_req.dart";
 import "models/repayment/generate_repayment_schedule_resp.dart";
-import "models/repayment/repayment_resp.dart";
 import "models/reset_sanction_status_req.dart";
 import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
+import "models/total_exposure_cad_limit_resp.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
 import "models/vahan_verify/vahan_verify_req.dart";
 import "models/vahan_verify/vahan_verify_res.dart";
+import "models/vehicle_dedupe/vehicle_dedupe_api_response.dart";
+import 'models/verify_vahan/verify_vahan_req.dart';
+import 'models/verify_vahan/verify_vahan_res.dart';
+import "models/vahan_verify/verify_vahan_req_zoop.dart";
+import "models/vahan_verify/verify_vahan_resp_zoop.dart";
 
 part "sanction_api.g.dart";
 
@@ -39,20 +45,26 @@ part "sanction_api.g.dart";
 abstract class SanctionApi {
   factory SanctionApi(Dio dio) = _SanctionApi;
 
-  @POST("fos/api/v1/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV1> sendSanctionCheck(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
     @Query("isNewOfferRequired") bool? isNewOfferRequired,
   });
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
   );
 
-  @POST("fos/api/v2/sanction")
+  @POST("fos/api/v3/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
     @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
+  );
+
+  @POST("fos/api/v1/asset/vehicle-dedupe?applicationId={applicationId}")
+  Future<VehicleDedupeApiResponse> vehicleDedupeCheckReq(
+    @Body() Map<String, dynamic> vehicleDedupeCheckReq,
+    @Path("applicationId") String applicationId,
   );
 
   @POST("fos/api/v1/asset/verify-asset")
@@ -60,7 +72,7 @@ abstract class SanctionApi {
     @Body() VahanVerifyReq vahanVerifyReq,
   );
 
-  @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
+  @POST("fos/api/v2/applications/{applicationId}/offers/{offerId}")
   Future<ChangeRequestResp> changeRequest(
       @Path("offerId") String offerId,
       @Path("applicationId") String applicationId,
@@ -139,6 +151,12 @@ abstract class SanctionApi {
     @Body() required LoanUpdateReq loanUpdateReq,
   });
 
+  @POST("loan/api/v1/applications/{applicationId}/asset/update")
+  Future<AssetUpdateRes> assetUpdate({
+    @Path("applicationId") required String applicationId,
+    @Body() required AssetUpdateReq assetUpdateReq,
+  });
+
   @GET("backoffice/api/v1/isDeferralPresent")
   Future<SanctionIsDefferalPresentResp> isDefferalPresent(
       {@Query("leadId") required String leadId});
@@ -147,5 +165,20 @@ abstract class SanctionApi {
   Future<CalculatePremiumResp> calculatePremium({
     @Path("offerId") required String offerId,
     @Body() required CalculatePremiumReq calculatePremiumReq,
+  });
+
+  @GET("fos/api/v1/cad_limit/{leadId}")
+  Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
+      {@Header("userId") required String userId,
+      @Path("leadId") required String leadId});
+
+  @POST("loan/api/v1/vehicle/fetch-details")
+  Future<VerifyVahanResp> verifyVahan({
+    @Body() required VerifyVahanReq verifyVahanReq,
+  });
+
+  @POST("loan/api/v1/vehicle/fetch-details")
+  Future<VerifyVahanRespZoop> verifyVahanZoop({
+    @Body() required VerifyVahanReqZoop verifyVahanReq,
   });
 }

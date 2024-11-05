@@ -402,6 +402,12 @@ class FieldsList {
   @JsonKey(name: "comment")
   final String comment;
 
+  @JsonKey(name: "errorCode")
+  final String errorCode;
+
+  @JsonKey(name: "errorMessage")
+  final String errorMessage;
+
   FieldsList(
       {this.title = "",
       required this.templateType,
@@ -410,7 +416,9 @@ class FieldsList {
       this.isDealerTaEnabled = false,
       this.isEnabled = false,
       this.optionsList = const [],
-      this.comment = ""});
+      this.comment = "",
+      this.errorCode = "",
+      this.errorMessage = ""});
 
   factory FieldsList.fromJson(Map<String, dynamic> json) =>
       _$FieldsListFromJson(json);
@@ -731,6 +739,18 @@ class OfferData {
   @JsonKey(name: "serviceCharges")
   late double? serviceCharge;
 
+  @JsonKey(name: "dealerSubvention")
+  late String dealerSubvention;
+
+  @JsonKey(name: "customerAIR", defaultValue: "")
+  late String? customerAir;
+
+  @JsonKey(name: "creditDays")
+  late String creditDays;
+
+  @JsonKey(name: "repaymentFrequency")
+  late String repaymentFrequency;
+
   @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
 
@@ -742,6 +762,9 @@ class OfferData {
 
   @JsonKey(name: "sanctionAmountMinCap")
   late double? sanctionAmountMinCap;
+
+  @JsonKey(name: "totalExposureValue")
+  late double? totalExposureValue;
 
   @JsonKey(name: "isInvalidOffer")
   late bool? isInvalidOffer;
@@ -805,6 +828,10 @@ class OfferData {
     required this.ltv,
     required this.instalment,
     required this.isSelected,
+    required this.repaymentFrequency,
+    required this.dealerSubvention,
+    required this.creditDays,
+    this.customerAir,
     this.processingFee,
     this.agreementValue,
     this.documentationCharges,
@@ -828,6 +855,7 @@ class OfferData {
     this.cpv,
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
+    this.totalExposureValue,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
@@ -1297,8 +1325,16 @@ class BreStatus {
   @JsonKey(name: "breNumber")
   late int? breNumber;
 
-  BreStatus(
-      {this.title = "", this.subTitle = "", this.status = "", this.breNumber});
+  @JsonKey(name: "breStage")
+  late String? breStage;
+
+  BreStatus({
+    this.title = "",
+    this.subTitle = "",
+    this.status = "",
+    this.breNumber,
+    this.breStage,
+  });
 
   factory BreStatus.fromJson(Map<String, dynamic> json) =>
       _$BreStatusFromJson(json);
@@ -1322,6 +1358,8 @@ class OfferDeviationsData {
   late String deviationPersona;
   @JsonKey(name: "deviations")
   late List<DeviationsData>? deviations;
+  @JsonKey(name: "deferrals")
+  late List<DeferralsData>? deferrals;
 
   OfferDeviationsData(this.personaType, this.personaName, this.customerId,
       this.deviationPersona, this.deviations);
@@ -1342,18 +1380,47 @@ class DeviationsData {
   late String deviationDescription;
   @JsonKey(name: "deviationAuthority")
   late String deviationAuthority;
+  @JsonKey(name: "remarks")
+  late String? remarks;
+  @JsonKey(name: "docIds")
+  late List<String>? docId;
 
   DeviationsData(
+      this.referStatus,
+      this.deviationCode,
+      this.deviationDescription,
+      this.deviationAuthority,
+      this.remarks,
+      this.docId);
+
+  factory DeviationsData.fromJson(Map<String, dynamic> json) =>
+      _$DeviationsDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeviationsDataToJson(this);
+}
+
+@JsonSerializable()
+class DeferralsData {
+  @JsonKey(name: "referStatus")
+  late String referStatus;
+  @JsonKey(name: "deviationCode")
+  late String deviationCode;
+  @JsonKey(name: "deviationDescription")
+  late String deviationDescription;
+  @JsonKey(name: "deviationAuthority")
+  late String deviationAuthority;
+
+  DeferralsData(
     this.referStatus,
     this.deviationCode,
     this.deviationDescription,
     this.deviationAuthority,
   );
 
-  factory DeviationsData.fromJson(Map<String, dynamic> json) =>
-      _$DeviationsDataFromJson(json);
+  factory DeferralsData.fromJson(Map<String, dynamic> json) =>
+      _$DeferralsDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$DeviationsDataToJson(this);
+  Map<String, dynamic> toJson() => _$DeferralsDataToJson(this);
 }
 
 @JsonSerializable()

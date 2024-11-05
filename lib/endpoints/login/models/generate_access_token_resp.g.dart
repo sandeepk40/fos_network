@@ -9,9 +9,9 @@ part of 'generate_access_token_resp.dart';
 GenerateAccessTokenResp _$GenerateAccessTokenRespFromJson(
         Map<String, dynamic> json) =>
     GenerateAccessTokenResp(
-      json['refresh_token_expires_in'] as int,
+      (json['refresh_token_expires_in'] as num).toInt(),
       json['refresh_token'] as String,
-      json['expires_in'] as int,
+      (json['expires_in'] as num).toInt(),
       json['access_token'] as String,
       json['id_token'] as String,
     )
