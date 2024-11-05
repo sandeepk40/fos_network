@@ -402,6 +402,12 @@ class FieldsList {
   @JsonKey(name: "comment")
   final String comment;
 
+  @JsonKey(name: "errorCode")
+  final String errorCode;
+
+  @JsonKey(name: "errorMessage")
+  final String errorMessage;
+
   FieldsList(
       {this.title = "",
       required this.templateType,
@@ -410,7 +416,9 @@ class FieldsList {
       this.isDealerTaEnabled = false,
       this.isEnabled = false,
       this.optionsList = const [],
-      this.comment = ""});
+      this.comment = "",
+      this.errorCode = "",
+      this.errorMessage = ""});
 
   factory FieldsList.fromJson(Map<String, dynamic> json) =>
       _$FieldsListFromJson(json);
@@ -743,8 +751,8 @@ class OfferData {
   @JsonKey(name: "dealerSubvention")
   late String dealerSubvention;
 
-  @JsonKey(name: "customerAIR")
-  late String customerAir;
+  @JsonKey(name: "customerAIR", defaultValue: "")
+  late String? customerAir;
 
   @JsonKey(name: "creditDays")
   late String creditDays;
@@ -841,7 +849,7 @@ class OfferData {
     required this.repaymentFrequency,
     required this.dealerSubvention,
     required this.creditDays,
-    required this.customerAir,
+    this.customerAir,
     this.processingFee,
     this.agreementValue,
     this.documentationCharges,
@@ -1386,13 +1394,18 @@ class DeviationsData {
   late String deviationDescription;
   @JsonKey(name: "deviationAuthority")
   late String deviationAuthority;
+  @JsonKey(name: "remarks")
+  late String? remarks;
+  @JsonKey(name: "docIds")
+  late List<String>? docId;
 
   DeviationsData(
-    this.referStatus,
-    this.deviationCode,
-    this.deviationDescription,
-    this.deviationAuthority,
-  );
+      this.referStatus,
+      this.deviationCode,
+      this.deviationDescription,
+      this.deviationAuthority,
+      this.remarks,
+      this.docId);
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>
       _$DeviationsDataFromJson(json);

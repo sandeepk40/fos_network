@@ -23,8 +23,9 @@ CpcValidationData _$CpcValidationDataFromJson(Map<String, dynamic> json) =>
       tvrRemarks: (json['tvrRemarks'] as List<dynamic>)
           .map((e) => TVRRemarks.fromJson(e as Map<String, dynamic>))
           .toList(),
-      preDoVerifications: PreDOVerification.fromJson(
-          json['preDoVerifications'] as Map<String, dynamic>),
+      preDoVerifications: (json['preDoVerifications'] as List<dynamic>?)
+          ?.map((e) => PreDOVerification.fromJson(e as Map<String, dynamic>))
+          .toList(),
       date: json['date'] as String,
     );
 
@@ -52,12 +53,24 @@ Map<String, dynamic> _$TVRRemarksToJson(TVRRemarks instance) =>
 
 PreDOVerification _$PreDOVerificationFromJson(Map<String, dynamic> json) =>
     PreDOVerification(
-      cpcRemarks: (json['cpcRemarks'] as List<dynamic>)
-          .map((e) => e as String?)
+      customerId: json['customerId'] as String?,
+      firstName: json['firstName'] as String?,
+      middleName: json['middleName'] as String?,
+      lastName: json['lastName'] as String?,
+      customerType: json['customerType'] as String?,
+      count: (json['count'] as num?)?.toInt(),
+      cpcRemarks: (json['cpcRemarks'] as List<dynamic>?)
+          ?.map((e) => e as String?)
           .toList(),
     );
 
 Map<String, dynamic> _$PreDOVerificationToJson(PreDOVerification instance) =>
     <String, dynamic>{
+      'customerId': instance.customerId,
+      'firstName': instance.firstName,
+      'middleName': instance.middleName,
+      'lastName': instance.lastName,
+      'customerType': instance.customerType,
+      'count': instance.count,
       'cpcRemarks': instance.cpcRemarks,
     };
