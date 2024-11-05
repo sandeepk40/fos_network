@@ -17,20 +17,20 @@ GenerateRepaymentScheduleReq _$GenerateRepaymentScheduleReqFromJson(
       loanApplicationId: json['loanApplicationId'] as String,
       amount: (json['amount'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
-      customerRate: (json['customerRate'] as num).toDouble(),
-      tenure: json['tenure'] as int,
+      tenure: (json['tenure'] as num).toInt(),
       nonEquatedBaseOn: json['nonEquatedBaseOn'] as String?,
       gradeSlabParamReq: (json['gradeSlabParam'] as List<dynamic>?)
           ?.map((e) => GradeSlabParamReq.fromJson(e as Map<String, dynamic>))
           .toList(),
+      customerRate: (json['customerRate'] as num).toDouble(),
     );
 
 Map<String, dynamic> _$GenerateRepaymentScheduleReqToJson(
         GenerateRepaymentScheduleReq instance) =>
     <String, dynamic>{
-      'repaymentFrequency': instance.repaymentFrequency.toUpperCase(),
+      'repaymentFrequency': instance.repaymentFrequency,
       'dueDay': instance.dueDay,
-      'firstInstalmentMonth': instance.firstInstalmentMonth.toUpperCase(),
+      'firstInstalmentMonth': instance.firstInstalmentMonth,
       'instalmentType': instance.instalmentType,
       'instalmentMode': instance.instalmentMode,
       'loanApplicationId': instance.loanApplicationId,

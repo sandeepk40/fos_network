@@ -5,6 +5,7 @@ import "package:firebase_analytics/firebase_analytics.dart";
 import "../authorization/authorization_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
 import "firebase_performance_interceptor.dart";
+import "network_interceptor.dart";
 
 class MasterSyncDioClient {
   static MasterSyncDioClient? _dioClient;
@@ -43,7 +44,7 @@ class MasterSyncDioClient {
             milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
-
+    _dio.interceptors.add(NetworkInterceptor());
     _dio.interceptors.add(AuthorizationInterceptor());
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));

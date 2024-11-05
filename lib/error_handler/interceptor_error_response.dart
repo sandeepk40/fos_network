@@ -6,4 +6,12 @@ class ErrorInterceptorConstants {
       "messages": ["No response received from Server"]
     }
   };
+
+  static const kNetworkConnectivityError = {
+    "status": "network error",
+    "errorResponse": {
+      "code": "",
+      "messages": ["No Network found\n Please connect to mobile data or WIFI to continue using the app"]
+    }
+  };
 }
