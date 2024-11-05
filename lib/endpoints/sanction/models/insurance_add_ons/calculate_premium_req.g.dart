@@ -24,7 +24,7 @@ CalculatePremiumReq _$CalculatePremiumReqFromJson(Map<String, dynamic> json) =>
           ? null
           : CalculatePremiumNominee.fromJson(
               json['mlsNominee'] as Map<String, dynamic>),
-      tenure: json['tenure'] as int,
+      tenure: (json['tenure'] as num).toInt(),
       financeAmount: (json['financeAmount'] as num).toDouble(),
     );
 

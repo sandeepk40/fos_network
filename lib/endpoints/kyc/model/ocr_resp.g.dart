@@ -33,6 +33,9 @@ OCRData _$OCRDataFromJson(Map<String, dynamic> json) => OCRData(
       nameOnCard: json['nameOnCard'] as String? ?? "",
       documentType: json['documentType'] as String? ?? "",
       fatherName: json['fatherName'] as String? ?? "",
+      address: json['address'] == null
+          ? null
+          : OcrAddressModel.fromJson(json['address'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$OCRDataToJson(OCRData instance) => <String, dynamic>{
@@ -43,4 +46,21 @@ Map<String, dynamic> _$OCRDataToJson(OCRData instance) => <String, dynamic>{
       'nameOnCard': instance.nameOnCard,
       'documentType': instance.documentType,
       'fatherName': instance.fatherName,
+      'address': instance.address,
+    };
+
+OcrAddressModel _$OcrAddressModelFromJson(Map<String, dynamic> json) =>
+    OcrAddressModel(
+      addressType: json['addressType'] as String?,
+      addressLine1: json['addressLine1'] as String?,
+      addressLine2: json['addressLine2'] as String?,
+      addressLine3: json['addressLine3'] as String?,
+    );
+
+Map<String, dynamic> _$OcrAddressModelToJson(OcrAddressModel instance) =>
+    <String, dynamic>{
+      'addressType': instance.addressType,
+      'addressLine1': instance.addressLine1,
+      'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
     };

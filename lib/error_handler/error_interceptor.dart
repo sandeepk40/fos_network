@@ -76,7 +76,9 @@ class ErrorInterceptor extends Interceptor {
           "headers": err.requestOptions.headers.toString(),
           "error": e.toString(),
           "data": "${err.response?.data.toString()}",
-          "user_id": err.requestOptions.extra["USER_ID"],
+          "user_id": err.requestOptions.extra.isEmpty
+              ? ""
+              : err.requestOptions.extra["USER_ID"] ?? "",
         });
       }
     }
@@ -91,11 +93,13 @@ class ErrorInterceptor extends Interceptor {
       response?.data = errorResponse;
     }
     analytics.logEvent(name: "NETWORK_API_FAILED", parameters: {
-      "path": err.requestOptions.uri.toString(),
+      "paath": err.requestOptions.uri.toString(),
       "http_status_code": "${err.response?.statusCode}",
       "headers": err.requestOptions.headers.toString(),
       "error_type": err.type.toString(),
-      "user_id": err.requestOptions.extra["USER_ID"],
+      "user_id": err.requestOptions.extra.isEmpty
+          ? ""
+          : err.requestOptions.extra["USER_ID"] ?? "",
       "data": "${err.response?.data.toString()}"
     });
     if (response == null || response.data is Uint8List) {

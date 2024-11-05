@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:retrofit/error_logger.dart";
 import "package:retrofit/http.dart";
 
 import "models/do_issuance_basic_resp.dart";

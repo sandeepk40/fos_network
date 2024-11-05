@@ -47,6 +47,12 @@ class CustomerDetail {
   @JsonKey(name: "middleName")
   final String? middleName;
 
+  @JsonKey(name: "fatherName")
+  final String? fatherName;
+
+  @JsonKey(name: "spouseName")
+  final String? spouseName;
+
   @JsonKey(name: "lastName")
   final String? lastName;
 
@@ -87,6 +93,8 @@ class CustomerDetail {
       required this.salutation,
       required this.firstName,
       required this.middleName,
+      this.fatherName,
+      this.spouseName,
       required this.lastName,
       required this.dob,
       required this.gender,
@@ -158,8 +166,8 @@ class Addresses {
       {required this.addressType,
       required this.addressLine1,
       required this.addressLine2,
-      this.addressLine3,
       required this.pincode,
+      this.addressLine3,
       required this.city,
       required this.taluka,
       required this.district,
