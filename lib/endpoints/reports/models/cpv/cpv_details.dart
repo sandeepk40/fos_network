@@ -55,6 +55,9 @@ class CPVDetails {
   @JsonKey(name: "residentStability")
   final bool? residentStability;
 
+  @JsonKey(name: "residenceStabilityDuration")
+  final String? residenceStabilityDuration;
+
   @JsonKey(name: "working")
   final bool? working;
 
@@ -122,6 +125,7 @@ class CPVDetails {
       this.residenceOwnership,
       this.residencyType,
       this.residentStability,
+      this.residenceStabilityDuration,
       this.working,
       this.subsidyReceipt,
       this.pincode,
