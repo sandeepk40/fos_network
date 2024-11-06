@@ -67,16 +67,16 @@ abstract class SanctionApi {
 
   @POST("fos/api/v1/asset/vehicle-dedupe?applicationId={applicationId}")
   Future<VehicleDedupeApiResponse> vehicleDedupeCheckReq(
-      @Body() Map<String, dynamic> vehicleDedupeCheckReq,
-      @Path("applicationId") String applicationId,
-      );
+    @Body() Map<String, dynamic> vehicleDedupeCheckReq,
+    @Path("applicationId") String applicationId,
+  );
 
   @POST("fos/api/v1/asset/verify-asset")
   Future<VahanVerifyRes> vahanVerification(
     @Body() VahanVerifyReq vahanVerifyReq,
   );
 
-  @POST("fos/api/v1/applications/{applicationId}/offers/{offerId}")
+  @POST("fos/api/v2/applications/{applicationId}/offers/{offerId}")
   Future<ChangeRequestResp> changeRequest(
       @Path("offerId") String offerId,
       @Path("applicationId") String applicationId,

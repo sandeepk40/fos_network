@@ -54,17 +54,17 @@ CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
       gender: json['gender'] as String? ?? '',
       customerEligibility: json['customerEligibility'] as String? ?? '',
       contractNumber: json['contractNumber'] as String? ?? '',
-      txnAmt: json['txnAmt'] as double?,
-      txnAmt12Mon: json['txnAmt12Mon'] as double?,
-      bankAccCustomerName: json['bankAccCustomerName'] as String? ?? '',
+      txnAmt: (json['txnAmt'] as num?)?.toDouble(),
+      txnAmt12Mon: (json['txnAmt12Mon'] as num?)?.toDouble(),
+      bankAccCustomerName: json['bankAccCustomerName'] as String?,
       debitAccountNo: json['debitAccountNo'] as String? ?? '',
       bankName: json['bankName'] as String? ?? '',
       beneficiaryName: json['beneficiaryName'] as String? ?? '',
       bankAccount: json['bankAccount'] as String? ?? '',
       eccSelectedAs: json['eccSelectedAs'] as String? ?? '',
       addressDetails: (json['addressDetails'] as List<dynamic>?)
-              ?.map((e) => AddressDetails.fromJson(e as Map<String, dynamic>))
-              .toList(),
+          ?.map((e) => AddressDetails.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$CustomerDetailsToJson(CustomerDetails instance) =>

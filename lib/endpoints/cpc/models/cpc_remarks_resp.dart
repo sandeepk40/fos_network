@@ -67,7 +67,7 @@ class CPCRemarks {
   final int? count;
 
   @JsonKey(name: "postSanction")
-  late Map<String, List<String?>> postSanction;
+  late Map<String, List<String?>>? postSanction;
 
   @JsonKey(name: "dedupe")
   late List<String> dedupe;

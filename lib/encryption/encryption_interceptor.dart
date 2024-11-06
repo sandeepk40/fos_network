@@ -94,8 +94,10 @@ class EncryptionInterceptor extends Interceptor {
             .logEvent(name: "NETWORK_SUCCESS_DECRYPTION_FAILED", parameters: {
           "path": response.requestOptions.uri.toString(),
           "headers": response.requestOptions.headers.toString(),
-          "http_status_code": response.statusCode,
-          "user_id": response.requestOptions.extra["USER_ID"],
+          "http_status_code": response.statusCode ?? 0,
+          "user_id": response.requestOptions.extra.isEmpty
+              ? ""
+              : response.requestOptions.extra["USER_ID"] ?? "",
           "error": e.toString(),
           "stacktrace": s.toString()
         });

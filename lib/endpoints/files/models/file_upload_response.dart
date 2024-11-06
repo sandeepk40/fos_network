@@ -12,7 +12,7 @@ class FileUploadResponse {
   @JsonKey(name: "errorCode")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")

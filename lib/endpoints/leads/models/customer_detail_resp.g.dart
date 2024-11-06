@@ -37,6 +37,8 @@ CustomerDetail _$CustomerDetailFromJson(Map<String, dynamic> json) =>
       salutation: json['salutation'] as String?,
       firstName: json['firstName'] as String?,
       middleName: json['middleName'] as String?,
+      fatherName: json['fatherName'] as String?,
+      spouseName: json['spouseName'] as String?,
       lastName: json['lastName'] as String?,
       dob: json['dob'] as String?,
       gender: json['gender'] as String?,
@@ -56,6 +58,8 @@ Map<String, dynamic> _$CustomerDetailToJson(CustomerDetail instance) =>
       'salutation': instance.salutation,
       'firstName': instance.firstName,
       'middleName': instance.middleName,
+      'fatherName': instance.fatherName,
+      'spouseName': instance.spouseName,
       'lastName': instance.lastName,
       'dob': instance.dob,
       'gender': instance.gender,
@@ -73,8 +77,8 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
       addressType: json['addressType'] as String,
       addressLine1: json['addressLine1'] as String,
       addressLine2: json['addressLine2'] as String,
-      addressLine3: json['addressLine3'] as String?,
       pincode: json['pincode'] as String,
+      addressLine3: json['addressLine3'] as String?,
       city: json['city'] as String,
       taluka: json['taluka'] as String,
       district: json['district'] as String,
@@ -84,7 +88,8 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
       addressProofNumber: json['addressProofNumber'] as String?,
       cpvStatus: json['cpvStatus'] as String?,
       addressProofReferenceId: json['addressProofReferenceId'] as String?,
-      noOfYearsInCurrentResidence: json['noOfYearsInCurrentResidence'] as int?,
+      noOfYearsInCurrentResidence:
+          (json['noOfYearsInCurrentResidence'] as num?)?.toInt(),
       geoLocation: json['geoLocation'] as String?,
     );
 

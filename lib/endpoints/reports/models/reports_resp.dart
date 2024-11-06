@@ -1,5 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "../../common/error_response.dart";
+
 part "reports_resp.g.dart";
 
 @JsonSerializable()
@@ -7,6 +9,7 @@ class ReportsResp {
   ReportsResp({
     required this.status,
     required this.data,
+    this.errorResponse,
   });
   @JsonKey(name: "status")
   final String status;
@@ -14,13 +17,20 @@ class ReportsResp {
   @JsonKey(name: "data")
   final List<IndividualEntityReport>? data;
 
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+
   ReportsResp copyWith({
     required String status,
     List<IndividualEntityReport>? data,
+    ErrorResponse? errorResponse,
   }) {
     return ReportsResp(
       status: status,
       data: data,
+      errorResponse: errorResponse,
     );
   }
 

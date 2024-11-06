@@ -52,7 +52,7 @@ MASInput _$MASInputFromJson(Map<String, dynamic> json) => MASInput(
       nomineeName: json['nomineeName'] as String,
       nomineeGender: json['nomineeGender'] as String,
       nomineeDob: json['nomineeDob'] as String,
-      nomineeAge: json['nomineeAge'] as int,
+      nomineeAge: (json['nomineeAge'] as num).toInt(),
       nomineeRelation: json['nomineeRelation'] as String,
       sumAssured: (json['sumAssured'] as num).toDouble(),
       insured: (json['insured'] as List<dynamic>)

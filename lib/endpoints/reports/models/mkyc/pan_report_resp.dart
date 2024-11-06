@@ -48,6 +48,9 @@ class PANReportData {
   @JsonKey(name: "panRemarks")
   final String? panRemarks;
 
+  @JsonKey(name: "nameMatchPercentage")
+  final String? nameMatchPercentage;
+
   PANReportData(
       {this.panNumber,
       this.panStatus,
@@ -56,7 +59,9 @@ class PANReportData {
       this.aadhaarSeedingStatus,
       this.panNameEntered,
       this.panDobEntered,
-      this.panRemarks});
+      this.panRemarks,
+      this.nameMatchPercentage,
+      });
 
   factory PANReportData.fromJson(Map<String, dynamic> json) =>
       _$PANReportDataFromJson(json);
