@@ -721,14 +721,14 @@ class OfferData {
   @JsonKey(name: "tenure")
   final int tenure;
 
-  @JsonKey(name: "maximumTenure")
-  final int maximumTenure;
+  @JsonKey(name: "maximumTenure",defaultValue: 0)
+  final int? maximumTenure;
 
-  @JsonKey(name: "noOfCoApp")
-  final int noOfCoApplicants;
+  @JsonKey(name: "noOfCoApp", defaultValue: 0)
+  final int? noOfCoApplicants;
 
-  @JsonKey(name: "maxNoOfCoApp")
-  final int maxNoOfCoApplicants;
+  @JsonKey(name: "maxNoOfCoApp", defaultValue: 0)
+  final int? maxNoOfCoApplicants;
 
   @JsonKey(name: "ltv")
   final double ltv;
@@ -748,22 +748,22 @@ class OfferData {
   @JsonKey(name: "serviceCharges")
   late double? serviceCharge;
 
-  @JsonKey(name: "dealerSubvention")
-  late String dealerSubvention;
+  @JsonKey(name: "dealerSubvention", defaultValue: "")
+  late String?  dealerSubvention;
 
   @JsonKey(name: "customerAIR", defaultValue: "")
   late String? customerAir;
 
-  @JsonKey(name: "creditDays")
-  late String creditDays;
+  @JsonKey(name: "creditDays", defaultValue: "")
+  late String? creditDays;
 
-  @JsonKey(name: "repaymentFrequency")
-  late String repaymentFrequency;
+  @JsonKey(name: "repaymentFrequency", defaultValue: "")
+  late String? repaymentFrequency;
 
-  @JsonKey(name: "cashHandlingCharges")
+  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
   late double? cashHandlingCharges;
 
-  @JsonKey(name: "rcDepositCharges")
+  @JsonKey(name: "rcDepositCharges", defaultValue: 0.0)
   late double? rcDepositCharges;
 
   @JsonKey(name: "stampDuty")
