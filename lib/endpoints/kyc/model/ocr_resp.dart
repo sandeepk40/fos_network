@@ -56,6 +56,9 @@ class OCRData {
   @JsonKey(name: "fatherName")
   late String fatherName;
 
+  @JsonKey(name: "pincode")
+  late String pincode;
+
   @JsonKey(name: "address")
   late OcrAddressModel? address;
 
@@ -66,7 +69,8 @@ class OCRData {
       this.fileNumber = "",
       this.nameOnCard = "",
       this.documentType = "",
-      this.fatherName = "", this.address});
+      this.fatherName = "",
+        this.pincode="",this.address});
 
   factory OCRData.fromJson(Map<String, dynamic> json) =>
       _$OCRDataFromJson(json);
