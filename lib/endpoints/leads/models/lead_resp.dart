@@ -742,7 +742,7 @@ class OfferData {
   @JsonKey(name: "dealerSubvention")
   late String dealerSubvention;
 
-  @JsonKey(name: "customerAIR", defaultValue: 0.0)
+  @JsonKey(name: "customerAIR")
   late double? customerAir;
 
   @JsonKey(name: "creditDays")
