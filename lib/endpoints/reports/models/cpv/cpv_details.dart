@@ -55,6 +55,18 @@ class CPVDetails {
   @JsonKey(name: "residentStability")
   final bool? residentStability;
 
+  @JsonKey(name: "residenceStabilityDuration")
+  final String? residenceStabilityDuration;
+
+  @JsonKey(name: "fiDoneBy")
+  final String? fiDoneBy;
+
+  @JsonKey(name: "dateOfFISubmission")
+  final String? dateOfFISubmission;
+
+  @JsonKey(name: "addressProofType")
+  final String? addressProofType;
+
   @JsonKey(name: "working")
   final bool? working;
 
@@ -122,6 +134,7 @@ class CPVDetails {
       this.residenceOwnership,
       this.residencyType,
       this.residentStability,
+      this.residenceStabilityDuration,
       this.working,
       this.subsidyReceipt,
       this.pincode,
@@ -139,7 +152,10 @@ class CPVDetails {
       this.workLocationAccessibility,
       this.geoCode,
       this.addressGeocode,
-      this.distance});
+      this.distance,
+      this.fiDoneBy,
+      this.dateOfFISubmission,
+      this.addressProofType});
 
   factory CPVDetails.fromJson(Map<String, dynamic> json) =>
       _$CPVDetailsFromJson(json);
