@@ -873,6 +873,115 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<DealerPayoutDetailsGetResp> fetchPayoutDetailsData(
+      {required String applicationId}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<DealerPayoutDetailsGetResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'loan/api/v2/applications/${applicationId}/payout',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DealerPayoutDetailsGetResp _value;
+    try {
+      _value = DealerPayoutDetailsGetResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<SavePayoutiDetailsResp> savePayoutDetailsData({
+    required String applicationId,
+    required PayoutDetailsRequest request,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
+    final _options = _setStreamType<SavePayoutiDetailsResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'loan/api/v2/applications/${applicationId}/payout',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SavePayoutiDetailsResp _value;
+    try {
+      _value = SavePayoutiDetailsResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData({
+    required String brokerCode,
+    required String verticalCode,
+    required String contractType,
+    required String sanctionedAmount,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<BrokerPayoutDetailsGetResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'master/api/v1/broker?brokerCode=${brokerCode}&verticalCode=${verticalCode}&contractType=${contractType}&amount=${sanctionedAmount}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BrokerPayoutDetailsGetResp _value;
+    try {
+      _value = BrokerPayoutDetailsGetResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<TotalExposureCadLimitResponse> cadlimitTotalExposure({
     required String userId,
     required String leadId,
@@ -977,83 +1086,6 @@ class _SanctionApi implements SanctionApi {
       rethrow;
     }
     return _value;
-  }
-
-  @override
-  Future<DealerPayoutDetailsGetResp> fetchPayoutDetailsData(
-      {required String applicationId}) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<DealerPayoutDetailsGetResp>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'loan/api/v2/applications/${applicationId}/payout',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = DealerPayoutDetailsGetResp.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<SavePayoutiDetailsResp> savePayoutDetailsData(
-      {required PayoutDetailsRequest request}) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(request.toJson());
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<SavePayoutiDetailsResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'loan/api/v2/applications/{applicationId}/payout',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = SavePayoutiDetailsResp.fromJson(_result.data!);
-    return value;
-  }
-
-  @override
-  Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData({
-    required String brokerCode,
-    required String verticalCode,
-    required String contractType,
-    required String sanctionedAmount,
-  }) async {
-    const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<BrokerPayoutDetailsGetResp>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-            .compose(
-              _dio.options,
-              'master/api/v1/broker?brokerCode=${brokerCode}&verticalCode=${verticalCode}&contractType=${contractType}&amount=${sanctionedAmount}',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = BrokerPayoutDetailsGetResp.fromJson(_result.data!);
-    return value;
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

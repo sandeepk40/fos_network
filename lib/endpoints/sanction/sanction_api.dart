@@ -177,7 +177,8 @@ abstract class SanctionApi {
 
   @POST("loan/api/v2/applications/{applicationId}/payout")
   Future<SavePayoutiDetailsResp> savePayoutDetailsData(
-      {@Body() required PayoutDetailsRequest request});
+      {@Path("applicationId") required String applicationId,
+        @Body() required PayoutDetailsRequest request});
 
   @GET("master/api/v1/broker?brokerCode={brokerCode}&verticalCode={verticalCode}&contractType={contractType}&amount={sanctionedAmount}")
   Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData(

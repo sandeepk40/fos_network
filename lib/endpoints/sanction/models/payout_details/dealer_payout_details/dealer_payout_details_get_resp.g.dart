@@ -43,7 +43,7 @@ PrimaryPayoutData _$PrimaryPayoutDataFromJson(Map<String, dynamic> json) =>
     PrimaryPayoutData(
       type: json['type'] as String?,
       code: json['code'] as String?,
-      payoutAmount: json['payoutAmount'] as int,
+      payoutAmount: (json['payoutAmount'] as num).toInt(),
       salesmanPayout: (json['salesmanPayout'] as List<dynamic>?)
           ?.map((e) => Salesman.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -67,7 +67,7 @@ Map<String, dynamic> _$PrimaryPayoutDataToJson(PrimaryPayoutData instance) =>
 
 DealerPayout _$DealerPayoutFromJson(Map<String, dynamic> json) => DealerPayout(
       dealerCode: json['dealerCode'] as String,
-      dealerLocationCode: json['dealerLocationCode'] as int,
+      dealerLocationCode: (json['dealerLocationCode'] as num).toInt(),
       salesmanCappingAmt: json['salesmanCappingAmt'] as String,
       name: json['name'] as String,
     );

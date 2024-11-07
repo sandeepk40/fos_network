@@ -28,8 +28,8 @@ DealerPayoutReqModel _$DealerPayoutReqModelFromJson(
       payoutSource: json['payoutSource'] as String?,
       name: json['name'] as String?,
       code: json['code'] as String?,
-      ploughBack: json['ploughBack'] as int?,
-      dealerLocationCode: json['dealerLocationCode'] as int?,
+      ploughBack: (json['ploughBack'] as num?)?.toInt(),
+      dealerLocationCode: (json['dealerLocationCode'] as num?)?.toInt(),
       salesmanPayout: (json['salesmanPayout'] as List<dynamic>?)
           ?.map(
               (e) => SalesmanPayoutReqModel.fromJson(e as Map<String, dynamic>))
@@ -52,7 +52,7 @@ SalesmanPayoutReqModel _$SalesmanPayoutReqModelFromJson(
         Map<String, dynamic> json) =>
     SalesmanPayoutReqModel(
       code: json['code'] as String?,
-      payoutAmount: json['payoutAmount'] as int?,
+      payoutAmount: (json['payoutAmount'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$SalesmanPayoutReqModelToJson(
