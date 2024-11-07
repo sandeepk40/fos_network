@@ -740,16 +740,16 @@ class OfferData {
   late double? serviceCharge;
 
   @JsonKey(name: "dealerSubvention")
-  late String dealerSubvention;
+  late String? dealerSubvention;
 
   @JsonKey(name: "customerAIR")
   late double? customerAir;
 
   @JsonKey(name: "creditDays")
-  late String creditDays;
+  late String? creditDays;
 
   @JsonKey(name: "repaymentFrequency")
-  late String repaymentFrequency;
+  late String? repaymentFrequency;
 
   @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
