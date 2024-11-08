@@ -41,6 +41,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
           .toList(),
       currentApplicationStatus:
           json['currentApplicationStatus'] as String? ?? "",
+      applicationStage: json['applicationStage'] as String? ?? "",
       coApplicants: (json['coApplicants'] as List<dynamic>?)
               ?.map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -74,6 +75,7 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'applicantId': instance.applicantId,
       'caseHistoryPath': instance.caseHistoryPath,
       'currentApplicationStatus': instance.currentApplicationStatus,
+      'applicationStage': instance.applicationStage,
       'coApplicants': instance.coApplicants,
       'guarantors': instance.guarantors,
       'nudgeHeader': instance.nudgeHeader,
