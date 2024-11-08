@@ -239,7 +239,7 @@ class LoanInfo {
   @JsonKey(name: "verticalCode")
   final dynamic verticalCode;
   @JsonKey(name: "assetOwnership")
-  final String assetOwnership;
+  final String? assetOwnership;
 
   factory LoanInfo.fromJson(Map<String, dynamic> json) =>
       _$LoanInfoFromJson(json);
