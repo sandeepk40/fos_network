@@ -211,6 +211,9 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       doIssuance: json['doIssuance'] == null
           ? null
           : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
+      enableRepaymentSchedule:
+          json['enableRepaymentSchedule'] as bool? ?? false,
+      enablePayoutDetail: json['enablePayoutDetail'] as bool? ?? false,
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
@@ -230,6 +233,8 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'breStatus': instance.breStatus,
       'path': instance.path,
       'doIssuance': instance.doIssuance,
+      'enableRepaymentSchedule': instance.enableRepaymentSchedule,
+      'enablePayoutDetail': instance.enablePayoutDetail,
     };
 
 Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
