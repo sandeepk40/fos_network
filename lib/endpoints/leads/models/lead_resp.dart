@@ -321,6 +321,12 @@ class LeadPrimaryStages {
   @JsonKey(name: "doIssuance")
   late DoIssuance? doIssuance;
 
+  @JsonKey(name: "enableRepaymentSchedule")
+  late bool enableRepaymentSchedule;
+
+  @JsonKey(name: "enablePayoutDetail")
+  late bool enablePayoutDetail;
+
   LeadPrimaryStages(
       {required this.title,
       required this.subTitle,
@@ -333,7 +339,9 @@ class LeadPrimaryStages {
       this.path = "",
       this.offerCardStages,
       this.noOfferData,
-      this.doIssuance});
+      this.doIssuance,
+      this.enableRepaymentSchedule = false,
+      this.enablePayoutDetail = false});
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
@@ -725,6 +733,15 @@ class OfferData {
   @JsonKey(name: "tenure")
   final int tenure;
 
+  @JsonKey(name: "maximumTenure",defaultValue: 0)
+  final int? maximumTenure;
+
+  @JsonKey(name: "noOfCoApp", defaultValue: 0)
+  final int? noOfCoApplicants;
+
+  @JsonKey(name: "maxNoOfCoApp", defaultValue: 0)
+  final int? maxNoOfCoApplicants;
+
   @JsonKey(name: "ltv")
   final double ltv;
 
@@ -743,17 +760,23 @@ class OfferData {
   @JsonKey(name: "serviceCharges")
   late double? serviceCharge;
 
-  @JsonKey(name: "dealerSubvention")
-  late String dealerSubvention;
+  @JsonKey(name: "dealerSubvention", defaultValue: "")
+  late String?  dealerSubvention;
 
-  @JsonKey(name: "customerAIR", defaultValue: "")
-  late String? customerAir;
+  @JsonKey(name: "customerAIR", defaultValue: 0.0)
+  late double? customerAir;
 
-  @JsonKey(name: "creditDays")
-  late String creditDays;
+  @JsonKey(name: "creditDays", defaultValue: "")
+  late String? creditDays;
 
-  @JsonKey(name: "repaymentFrequency")
-  late String repaymentFrequency;
+  @JsonKey(name: "repaymentFrequency", defaultValue: "")
+  late String? repaymentFrequency;
+
+  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
+  late double? cashHandlingCharges;
+
+  @JsonKey(name: "rcDepositCharges", defaultValue: 0.0)
+  late double? rcDepositCharges;
 
   @JsonKey(name: "stampDuty")
   late double? stampDutyFee;
@@ -829,6 +852,9 @@ class OfferData {
     required this.availUpto,
     required this.rate,
     required this.tenure,
+    required this.maximumTenure,
+    required this.noOfCoApplicants,
+    required this.maxNoOfCoApplicants,
     required this.ltv,
     required this.instalment,
     required this.isSelected,
@@ -840,6 +866,8 @@ class OfferData {
     this.agreementValue,
     this.documentationCharges,
     this.serviceCharge,
+    this.cashHandlingCharges,
+    this.rcDepositCharges,
     this.stampDutyFee,
     this.emiAmount,
     this.assetCode,

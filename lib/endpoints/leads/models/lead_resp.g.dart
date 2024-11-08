@@ -213,6 +213,9 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       doIssuance: json['doIssuance'] == null
           ? null
           : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
+      enableRepaymentSchedule:
+          json['enableRepaymentSchedule'] as bool? ?? false,
+      enablePayoutDetail: json['enablePayoutDetail'] as bool? ?? false,
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
@@ -232,6 +235,8 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'breStatus': instance.breStatus,
       'path': instance.path,
       'doIssuance': instance.doIssuance,
+      'enableRepaymentSchedule': instance.enableRepaymentSchedule,
+      'enablePayoutDetail': instance.enablePayoutDetail,
     };
 
 Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
@@ -490,17 +495,23 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       availUpto: (json['availUpto'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
       tenure: (json['tenure'] as num).toInt(),
+      maximumTenure: (json['maximumTenure'] as num?)?.toInt() ?? 0,
+      noOfCoApplicants: (json['noOfCoApp'] as num?)?.toInt() ?? 0,
+      maxNoOfCoApplicants: (json['maxNoOfCoApp'] as num?)?.toInt() ?? 0,
       ltv: (json['ltv'] as num).toDouble(),
       instalment: (json['instalment'] as num).toDouble(),
       isSelected: json['isSelected'] as bool?,
-      repaymentFrequency: json['repaymentFrequency'] as String,
-      dealerSubvention: json['dealerSubvention'] as String,
-      creditDays: json['creditDays'] as String,
-      customerAir: json['customerAIR'] as String? ?? '',
+      repaymentFrequency: json['repaymentFrequency'] as String? ?? '',
+      dealerSubvention: json['dealerSubvention'] as String? ?? '',
+      creditDays: json['creditDays'] as String? ?? '',
+      customerAir: (json['customerAIR'] as num?)?.toDouble() ?? 0.0,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
       agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
+      cashHandlingCharges:
+          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
+      rcDepositCharges: (json['rcDepositCharges'] as num?)?.toDouble() ?? 0.0,
       stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
       emiAmount: (json['emiAmount'] as num?)?.toDouble(),
       assetCode: json['assetCode'] as String?,
@@ -543,6 +554,9 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'availUpto': instance.availUpto,
       'rate': instance.rate,
       'tenure': instance.tenure,
+      'maximumTenure': instance.maximumTenure,
+      'noOfCoApp': instance.noOfCoApplicants,
+      'maxNoOfCoApp': instance.maxNoOfCoApplicants,
       'ltv': instance.ltv,
       'instalment': instance.instalment,
       'agreementValue': instance.agreementValue,
@@ -553,6 +567,8 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'customerAIR': instance.customerAir,
       'creditDays': instance.creditDays,
       'repaymentFrequency': instance.repaymentFrequency,
+      'cashHandlingCharges': instance.cashHandlingCharges,
+      'rcDepositCharges': instance.rcDepositCharges,
       'stampDuty': instance.stampDutyFee,
       'emiAmount': instance.emiAmount,
       'sanctionAmountMaxCap': instance.sanctionAmountMaxCap,
