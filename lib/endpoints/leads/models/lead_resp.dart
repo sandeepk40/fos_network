@@ -317,6 +317,12 @@ class LeadPrimaryStages {
   @JsonKey(name: "doIssuance")
   late DoIssuance? doIssuance;
 
+  @JsonKey(name: "enableRepaymentSchedule")
+  late bool enableRepaymentSchedule;
+
+  @JsonKey(name: "enablePayoutDetail")
+  late bool enablePayoutDetail;
+
   LeadPrimaryStages(
       {required this.title,
       required this.subTitle,
@@ -329,7 +335,9 @@ class LeadPrimaryStages {
       this.path = "",
       this.offerCardStages,
       this.noOfferData,
-      this.doIssuance});
+      this.doIssuance,
+      this.enableRepaymentSchedule = false,
+      this.enablePayoutDetail = false});
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
