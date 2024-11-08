@@ -836,7 +836,7 @@ class OfferData {
   late double? rcDepositCharges;
 
   @JsonKey(name: "schemeType")
-  late String? schemeType ;
+  late String? schemeType;
 
 
   OfferData({

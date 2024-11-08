@@ -529,6 +529,12 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
       totalExposureValue: (json['totalExposureValue'] as num?)?.toDouble(),
+      verify: json['verify'] as bool?,
+      validUpto: json['validUpto'] as String?,
+      valuationCharges: (json['valuationCharges'] as num?)?.toDouble(),
+      payoutDetails: (json['payoutDetails'] as num?)?.toDouble(),
+      rcDepositCharges: (json['rcDepositCharges'] as num?)?.toDouble(),
+      schemeType: json['schemeType'] as String?,
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -575,6 +581,12 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'enableInsuranceAddOn': instance.enableInsuranceAddOn,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
+      'verify': instance.verify,
+      'validUpto': instance.validUpto,
+      'valuationCharges': instance.valuationCharges,
+      'payoutDetails': instance.payoutDetails,
+      'rcDepositCharges': instance.rcDepositCharges,
+      'schemeType': instance.schemeType,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
