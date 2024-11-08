@@ -4,6 +4,7 @@ import "package:retrofit/retrofit.dart";
 import "models/existing_customer_check_save_req.dart";
 import "models/existing_customer_check_save_resp.dart";
 import "models/existing_customer_result_resp.dart";
+import "models/parent_contract_detail_resp.dart";
 
 part "existing_customer_result_api.g.dart";
 
@@ -30,4 +31,9 @@ abstract class ExistingCustomerResultApi {
       {@Body()
           required ExistingCustomerCheckSaveRequest
               newExistingCustomerCheckReq});
+
+  @GET("fos/api/v1/ecc/parent-contract-details")
+  Future<ParentContractDetailResp> getParentContractDetails({
+    @Query("contractNo") String? contractNo,
+  });
 }
