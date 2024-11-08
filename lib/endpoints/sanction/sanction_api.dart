@@ -19,6 +19,10 @@ import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
 import "models/loan_update_req.dart";
 import "models/loan_update_res.dart";
+import "models/payout_details/broker_payout_details/broker_payout_details_get_resp.dart";
+import 'models/payout_details/dealer_payout_details/dealer_payout_details_get_resp.dart';
+import 'models/payout_details/save_payout_details_resp.dart';
+import "models/payout_details/payout_details_request.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
 import "models/qde23_proceed_req.dart";
@@ -166,6 +170,23 @@ abstract class SanctionApi {
     @Path("offerId") required String offerId,
     @Body() required CalculatePremiumReq calculatePremiumReq,
   });
+
+  @GET("loan/api/v2/applications/{applicationId}/payout")
+  Future<DealerPayoutDetailsGetResp> fetchPayoutDetailsData(
+      {@Path("applicationId") required String applicationId});
+
+  @POST("loan/api/v2/applications/{applicationId}/payout")
+  Future<SavePayoutiDetailsResp> savePayoutDetailsData(
+      {@Path("applicationId") required String applicationId,
+        @Body() required PayoutDetailsRequest request});
+
+  @GET("master/api/v1/broker?brokerCode={brokerCode}&verticalCode={verticalCode}&contractType={contractType}&amount={sanctionedAmount}")
+  Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData(
+      {@Path("brokerCode") required String brokerCode,
+        @Path("verticalCode") required String verticalCode,
+        @Path("contractType") required String contractType,
+        @Path("sanctionedAmount") required String sanctionedAmount,
+      });
 
   @GET("fos/api/v1/cad_limit/{leadId}")
   Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
