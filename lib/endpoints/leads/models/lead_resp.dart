@@ -847,9 +847,6 @@ class OfferData {
   @JsonKey(name: "payoutDetails")
   late double? payoutDetails;
 
-  @JsonKey(name: "rcDepositCharges")
-  late double? rcDepositCharges;
-
   @JsonKey(name: "schemeType")
   late String? schemeType;
 
@@ -899,7 +896,6 @@ class OfferData {
     this.validUpto,
     this.valuationCharges,
     this.payoutDetails,
-    this.rcDepositCharges,
     this.schemeType
   });
 
