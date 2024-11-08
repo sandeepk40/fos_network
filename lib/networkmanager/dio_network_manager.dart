@@ -54,7 +54,7 @@ class DioClient {
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
-    _dio.interceptors.add(RequestQueueInterceptor());
+   // _dio.interceptors.add(RequestQueueInterceptor());
   }
 
   Dio get dio => _dio;

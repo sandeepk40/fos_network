@@ -8,9 +8,10 @@ import "package:logger/logger.dart";
 import "../assets/constants.dart";
 import "../authentication/apigee/apigee_auth.dart";
 import "../encryption/payload_decrypter.dart";
+import "../networkmanager/request_queue_interceptor.dart";
 import "interceptor_error_response.dart";
 
-class ErrorInterceptor extends Interceptor {
+class ErrorInterceptor extends RequestQueueInterceptor {
   final FirebaseAnalytics analytics;
   final ApigeeAuth _apigeeAuth;
 
@@ -27,7 +28,7 @@ class ErrorInterceptor extends Interceptor {
       DioException err, ErrorInterceptorHandler handler) async {
     var errorResponse = {};
     var aesKey = err.requestOptions.extra[AES_KEY];
-
+    super.onError(err, handler);
     Logger.log(
         level: FOSLogLevel.error,
         module: "Error Interceptor",

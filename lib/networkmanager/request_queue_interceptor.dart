@@ -15,7 +15,7 @@ class RequestQueueInterceptor extends Interceptor {
       // Instead of rejecting, we simply don't call handler.next()
       // This effectively "swallows" the request without throwing an error
       // prduction bug fixed as duplicate request handled.
-      return;
+       return;
     }
 
     // No active request, so let this one proceed
@@ -35,7 +35,7 @@ class RequestQueueInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     _completeRequest(err.requestOptions);
-    handler.next(err);
+    //handler.next(err);
   }
 
   void _completeRequest(RequestOptions options) {
