@@ -88,6 +88,9 @@ class ApplicationsDetails {
   @JsonKey(name: "contractType")
   String? contractType;
 
+  @JsonKey(name: "existingContractNo")
+  String? existingContractNo;
+
   @JsonKey(name: "contractCode")
   String? contractCode;
 
@@ -120,6 +123,7 @@ class ApplicationsDetails {
     required this.createdAt,
     required this.updatedAt,
     required this.contractType,
+    required this.existingContractNo,
     required this.contractCode,
     required this.vertical,
     this.fiIndicator,
