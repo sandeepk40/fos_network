@@ -211,9 +211,8 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       doIssuance: json['doIssuance'] == null
           ? null
           : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
-      enableRepaymentSchedule:
-          json['enableRepaymentSchedule'] as bool? ?? false,
-      enablePayoutDetail: json['enablePayoutDetail'] as bool? ?? false,
+      enableRepaymentSchedule: json['enableRepaymentSchedule'] as bool?,
+      enablePayoutDetail: json['enablePayoutDetail'] as bool?,
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
