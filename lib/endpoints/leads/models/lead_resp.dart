@@ -318,10 +318,10 @@ class LeadPrimaryStages {
   late DoIssuance? doIssuance;
 
   @JsonKey(name: "enableRepaymentSchedule")
-  late bool enableRepaymentSchedule;
+  late bool? enableRepaymentSchedule;
 
   @JsonKey(name: "enablePayoutDetail")
-  late bool enablePayoutDetail;
+  late bool? enablePayoutDetail;
 
   LeadPrimaryStages(
       {required this.title,
@@ -336,8 +336,8 @@ class LeadPrimaryStages {
       this.offerCardStages,
       this.noOfferData,
       this.doIssuance,
-      this.enableRepaymentSchedule = false,
-      this.enablePayoutDetail = false});
+      this.enableRepaymentSchedule,
+      this.enablePayoutDetail});
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
@@ -825,6 +825,9 @@ class OfferData {
   @JsonKey(name: "enableCpvNudge")
   final bool? enableCpvNudge;
 
+  @JsonKey(name: "isSubjectToValuationEnabled")
+  final bool? enableValuationInsuranceNudge;
+
   @JsonKey(name: "canProceedWithCpv")
   final bool? canProceedWithCpv;
 
@@ -888,6 +891,7 @@ class OfferData {
     this.cpvWaiver,
     this.uwApprovalStatus,
     this.enableCpvNudge,
+    this.enableValuationInsuranceNudge,
     this.canProceedWithCpv,
     this.repaymentScheduleGeneratedStatus,
     this.isDeviationConditionsSubmitted,
