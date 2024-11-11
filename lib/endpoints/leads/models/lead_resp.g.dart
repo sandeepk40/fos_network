@@ -501,7 +501,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       repaymentFrequency: json['repaymentFrequency'] as String? ?? '',
       dealerSubvention: json['dealerSubvention'] as String? ?? '',
       creditDays: json['creditDays'] as String? ?? '',
-      customerAir: (json['customerAIR'] as num?)?.toDouble() ?? 0.0,
+      customerAir: json['customerAIR'] as String?,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
       agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
@@ -958,10 +958,10 @@ Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
 
 DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
     DeferralsData(
-      json['referStatus'] as String,
-      json['deviationCode'] as String,
-      json['deviationDescription'] as String,
-      json['deviationAuthority'] as String,
+      json['referStatus'] as String?,
+      json['deviationCode'] as String?,
+      json['deviationDescription'] as String?,
+      json['deviationAuthority'] as String?,
     );
 
 Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>

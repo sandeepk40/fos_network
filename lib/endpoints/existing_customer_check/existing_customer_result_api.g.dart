@@ -114,13 +114,10 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
   }
 
   @override
-  Future<ParentContractDetailResp> getParentContractDetails({
-    String? contractNo,
-  }) async {
+  Future<ParentContractDetailResp> getParentContractDetails(
+      {String? contractNo}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'contractNo': contractNo,
-    };
+    final queryParameters = <String, dynamic>{r'contractNo': contractNo};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
