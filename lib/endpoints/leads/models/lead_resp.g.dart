@@ -211,9 +211,8 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       doIssuance: json['doIssuance'] == null
           ? null
           : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
-      enableRepaymentSchedule:
-          json['enableRepaymentSchedule'] as bool? ?? false,
-      enablePayoutDetail: json['enablePayoutDetail'] as bool? ?? false,
+      enableRepaymentSchedule: json['enableRepaymentSchedule'] as bool?,
+      enablePayoutDetail: json['enablePayoutDetail'] as bool?,
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
@@ -518,6 +517,8 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       cpvWaiver: json['cpvWaiver'] as bool?,
       uwApprovalStatus: json['uwApprovalStatus'] as bool?,
       enableCpvNudge: json['enableCpvNudge'] as bool?,
+      enableValuationInsuranceNudge:
+          json['isSubjectToValuationEnabled'] as bool?,
       canProceedWithCpv: json['canProceedWithCpv'] as bool?,
       repaymentScheduleGeneratedStatus:
           json['repaymentScheduleGeneratedStatus'] as bool?,
@@ -590,6 +591,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'needsUnderwriterApproval': instance.needsUnderwriterApproval,
       'cpvStatusOutcomes': instance.cpvStatusOutcomes,
       'enableCpvNudge': instance.enableCpvNudge,
+      'isSubjectToValuationEnabled': instance.enableValuationInsuranceNudge,
       'canProceedWithCpv': instance.canProceedWithCpv,
       'offerDeviationsV2': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
