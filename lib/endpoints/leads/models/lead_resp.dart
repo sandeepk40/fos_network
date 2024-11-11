@@ -729,7 +729,7 @@ class OfferData {
   @JsonKey(name: "tenure")
   final int tenure;
 
-  @JsonKey(name: "maximumTenure",defaultValue: 0)
+  @JsonKey(name: "maximumTenure", defaultValue: 0)
   final int? maximumTenure;
 
   @JsonKey(name: "noOfCoApp", defaultValue: 0)
@@ -757,7 +757,7 @@ class OfferData {
   late double? serviceCharge;
 
   @JsonKey(name: "dealerSubvention", defaultValue: "")
-  late String?  dealerSubvention;
+  late String? dealerSubvention;
 
   @JsonKey(name: "customerAIR")
   late String? customerAir;
@@ -1428,13 +1428,13 @@ class DeviationsData {
 @JsonSerializable()
 class DeferralsData {
   @JsonKey(name: "referStatus")
-  late String referStatus;
+  late String? referStatus;
   @JsonKey(name: "deviationCode")
-  late String deviationCode;
+  late String? deviationCode;
   @JsonKey(name: "deviationDescription")
-  late String deviationDescription;
+  late String? deviationDescription;
   @JsonKey(name: "deviationAuthority")
-  late String deviationAuthority;
+  late String? deviationAuthority;
 
   DeferralsData(
     this.referStatus,
