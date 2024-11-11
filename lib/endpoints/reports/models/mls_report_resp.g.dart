@@ -48,7 +48,7 @@ MLSInput _$MLSInputFromJson(Map<String, dynamic> json) => MLSInput(
       mlsFor: json['mlsFor'] as String? ?? '',
       tenure: json['tenure'] as String? ?? '',
       financeAmountPercent: json['financeAmountPercent'] as String? ?? '',
-      addInsuranceToLoan: json['addInsuranceToLoan'] as bool? ?? false,
+      addInsuranceToLoan: json['addInsuranceToLoan'] as String? ?? '',
     );
 
 Map<String, dynamic> _$MLSInputToJson(MLSInput instance) => <String, dynamic>{
