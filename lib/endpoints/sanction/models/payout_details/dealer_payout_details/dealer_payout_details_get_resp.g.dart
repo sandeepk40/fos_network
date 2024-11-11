@@ -45,14 +45,16 @@ PrimaryPayoutData _$PrimaryPayoutDataFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String?,
       code: json['code'] as String?,
       payoutAmount: (json['payoutAmount'] as num).toInt(),
+      ploughBack: (json['ploughBack'] as num?)?.toInt(),
+      netPayoutPloughBack: (json['netPayoutPloughBack'] as num?)?.toInt(),
       salesmanPayout: (json['salesmanPayout'] as List<dynamic>?)
           ?.map((e) => Salesman.fromJson(e as Map<String, dynamic>))
           .toList(),
       dealerPayout: (json['dealerPayout'] as List<dynamic>?)
           ?.map((e) => DealerPayout.fromJson(e as Map<String, dynamic>))
           .toList(),
-      totalPayout: json['totalPayout'] as String,
-      netPayout: json['netPayout'] as String,
+      totalPayout: (json['totalPayout'] as num).toInt(),
+      netPayout: (json['netPayout'] as num).toInt(),
     );
 
 Map<String, dynamic> _$PrimaryPayoutDataToJson(PrimaryPayoutData instance) =>
@@ -61,6 +63,8 @@ Map<String, dynamic> _$PrimaryPayoutDataToJson(PrimaryPayoutData instance) =>
       'name': instance.name,
       'code': instance.code,
       'payoutAmount': instance.payoutAmount,
+      'ploughBack': instance.ploughBack,
+      'netPayoutPloughBack': instance.netPayoutPloughBack,
       'salesmanPayout': instance.salesmanPayout,
       'dealerPayout': instance.dealerPayout,
       'totalPayout': instance.totalPayout,
