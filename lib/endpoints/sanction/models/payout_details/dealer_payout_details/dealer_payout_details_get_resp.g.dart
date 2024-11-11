@@ -42,6 +42,7 @@ Map<String, dynamic> _$PayoutDataToJson(PayoutData instance) =>
 PrimaryPayoutData _$PrimaryPayoutDataFromJson(Map<String, dynamic> json) =>
     PrimaryPayoutData(
       type: json['type'] as String?,
+      name: json['name'] as String?,
       code: json['code'] as String?,
       payoutAmount: (json['payoutAmount'] as num).toInt(),
       salesmanPayout: (json['salesmanPayout'] as List<dynamic>?)
@@ -57,6 +58,7 @@ PrimaryPayoutData _$PrimaryPayoutDataFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$PrimaryPayoutDataToJson(PrimaryPayoutData instance) =>
     <String, dynamic>{
       'type': instance.type,
+      'name': instance.name,
       'code': instance.code,
       'payoutAmount': instance.payoutAmount,
       'salesmanPayout': instance.salesmanPayout,
