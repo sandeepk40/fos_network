@@ -954,10 +954,10 @@ Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
 
 DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
     DeferralsData(
-      json['referStatus'] as String,
-      json['deviationCode'] as String,
-      json['deviationDescription'] as String,
-      json['deviationAuthority'] as String,
+      json['referStatus'] as String?,
+      json['deviationCode'] as String?,
+      json['deviationDescription'] as String?,
+      json['deviationAuthority'] as String?,
     );
 
 Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>

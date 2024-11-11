@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 
 part "deviations_and_conditions_req.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class DeviationsAndConditionsReq {
   @JsonKey(name: "deviationRequests")
   late List<DeviationsReq> deviationRequests;

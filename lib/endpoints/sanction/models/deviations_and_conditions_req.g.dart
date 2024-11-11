@@ -20,8 +20,10 @@ DeviationsAndConditionsReq _$DeviationsAndConditionsReqFromJson(
 Map<String, dynamic> _$DeviationsAndConditionsReqToJson(
         DeviationsAndConditionsReq instance) =>
     <String, dynamic>{
-      'deviationRequests': instance.deviationRequests,
-      'conditionRequests': instance.conditionRequests,
+      'deviationRequests':
+          instance.deviationRequests.map((e) => e.toJson()).toList(),
+      'conditionRequests':
+          instance.conditionRequests.map((e) => e.toJson()).toList(),
     };
 
 DeviationsReq _$DeviationsReqFromJson(Map<String, dynamic> json) =>

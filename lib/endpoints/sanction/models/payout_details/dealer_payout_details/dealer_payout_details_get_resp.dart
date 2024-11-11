@@ -14,7 +14,8 @@ class DealerPayoutDetailsGetResp {
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
-  DealerPayoutDetailsGetResp({required this.status, this.data, this.errorResponse});
+  DealerPayoutDetailsGetResp(
+      {required this.status, this.data, this.errorResponse});
 
   factory DealerPayoutDetailsGetResp.fromJson(Map<String, dynamic> json) =>
       _$DealerPayoutDetailsGetRespFromJson(json);
@@ -41,29 +42,37 @@ class PayoutData {
 class PrimaryPayoutData {
   PrimaryPayoutData({
     required this.type,
+    required this.name,
     required this.code,
     required this.payoutAmount,
+    this.ploughBack,
+    this.netPayoutPloughBack,
     required this.salesmanPayout,
     required this.dealerPayout,
     required this.totalPayout,
     required this.netPayout,
-
   });
 
   @JsonKey(name: "type")
   final String? type;
+  @JsonKey(name: "name")
+  final String? name;
   @JsonKey(name: "code")
   final String? code;
   @JsonKey(name: "payoutAmount")
-  final int  payoutAmount;
+  final int payoutAmount;
+  @JsonKey(name: "ploughBack")
+  final int? ploughBack;
+  @JsonKey(name: "netPayoutPloughBack")
+  final int? netPayoutPloughBack;
   @JsonKey(name: "salesmanPayout")
   final List<Salesman>? salesmanPayout;
   @JsonKey(name: "dealerPayout")
   final List<DealerPayout>? dealerPayout;
   @JsonKey(name: "totalPayout")
-  final String totalPayout;
+  final int totalPayout;
   @JsonKey(name: "netPayout")
-  final String netPayout;
+  final int netPayout;
 
   factory PrimaryPayoutData.fromJson(Map<String, dynamic> json) =>
       _$PrimaryPayoutDataFromJson(json);
