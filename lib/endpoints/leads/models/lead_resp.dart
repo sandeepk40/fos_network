@@ -323,6 +323,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "enablePayoutDetail")
   late bool? enablePayoutDetail;
 
+  @JsonKey(name: "assetCategory")
+  String? assetCategory;
+
   LeadPrimaryStages(
       {required this.title,
       required this.subTitle,
@@ -337,7 +340,8 @@ class LeadPrimaryStages {
       this.noOfferData,
       this.doIssuance,
       this.enableRepaymentSchedule,
-      this.enablePayoutDetail});
+      this.enablePayoutDetail,
+        this.assetCategory});
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
@@ -846,6 +850,9 @@ class OfferData {
   @JsonKey(name: "cpv")
   late CPV? cpv;
 
+  @JsonKey(name: "deductionCharges")
+  late List<DeductionsChargesData>? deductionsData;
+
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -888,6 +895,7 @@ class OfferData {
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
     this.totalExposureValue,
+    this.deductionsData = const []
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
@@ -1495,4 +1503,40 @@ class PrimaryInsurerData {
       _$PrimaryInsurerDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PrimaryInsurerDataToJson(this);
+}
+
+@JsonSerializable()
+class DeductionsChargesData {
+  @JsonKey(name: "accountType")
+  final String? accountType;
+  @JsonKey(name: "closureAmount")
+  final String? closureAmount;
+  @JsonKey(name: "chargeTypes")
+  final List<ChargesData>? chargesData;
+
+  DeductionsChargesData(
+      {this.accountType, this.chargesData, this.closureAmount});
+
+  factory DeductionsChargesData.fromJson(Map<String, dynamic> json) =>
+      _$DeductionsChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeductionsChargesDataToJson(this);
+}
+
+@JsonSerializable()
+class ChargesData {
+  @JsonKey(name: "chargeDescription")
+  final String? chargeDescription;
+  @JsonKey(name: "chargeAmount")
+  final String? chargeAmount;
+
+  ChargesData({
+    this.chargeDescription,
+    this.chargeAmount,
+  });
+
+  factory ChargesData.fromJson(Map<String, dynamic> json) =>
+      _$ChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ChargesDataToJson(this);
 }
