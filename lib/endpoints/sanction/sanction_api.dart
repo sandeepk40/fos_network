@@ -41,13 +41,15 @@ abstract class SanctionApi {
 
   @POST("fos/api/v2/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
-    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
-  );
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    @Query("isNewOfferRequired") bool? isNewOfferRequired,
+  });
 
   @POST("fos/api/v2/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
-    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
-  );
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    @Query("isNewOfferRequired") bool? isNewOfferRequired,
+  });
 
   @POST("fos/api/v2/applications/{applicationId}/offers/{offerId}")
   Future<ChangeRequestResp> changeRequest(
@@ -86,10 +88,9 @@ abstract class SanctionApi {
 
   @POST("offer/api/v1/offers/{offerId}/repayment-schedule/generate")
   Future<GenerateRepaymentScheduleResp> generateRepaymentSchedule(
-      {@Path("offerId")
-          required String offerId,
+      {@Path("offerId") required String offerId,
       @Body()
-          required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
+      required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
 
   @GET("customer/api/v1/customers/{customerId}/dedupe")
   Future<DedupeDetailsRespV1> getProbableMatches(
