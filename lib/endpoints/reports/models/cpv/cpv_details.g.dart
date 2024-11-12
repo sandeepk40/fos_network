@@ -33,6 +33,7 @@ CPVDetails _$CPVDetailsFromJson(Map<String, dynamic> json) => CPVDetails(
       residenceOwnership: json['residenceOwnership'] as String?,
       residencyType: json['residencyType'] as String?,
       residentStability: json['residentStability'] as bool?,
+      residenceStabilityDuration: json['residenceStabilityDuration'] as String?,
       working: json['working'] as bool?,
       subsidyReceipt: json['subsidyReceipt'] as bool?,
       pincode: json['pincode'] as String?,
@@ -52,6 +53,9 @@ CPVDetails _$CPVDetailsFromJson(Map<String, dynamic> json) => CPVDetails(
       geoCode: json['geoCode'] as String?,
       addressGeocode: json['addressGeocode'] as String?,
       distance: json['distance'] as String?,
+      fiDoneBy: json['fiDoneBy'] as String?,
+      dateOfFISubmission: json['dateOfFISubmission'] as String?,
+      addressProofType: json['addressProofType'] as String?,
     );
 
 Map<String, dynamic> _$CPVDetailsToJson(CPVDetails instance) =>
@@ -68,6 +72,10 @@ Map<String, dynamic> _$CPVDetailsToJson(CPVDetails instance) =>
       'residenceOwnership': instance.residenceOwnership,
       'residencyType': instance.residencyType,
       'residentStability': instance.residentStability,
+      'residenceStabilityDuration': instance.residenceStabilityDuration,
+      'fiDoneBy': instance.fiDoneBy,
+      'dateOfFISubmission': instance.dateOfFISubmission,
+      'addressProofType': instance.addressProofType,
       'working': instance.working,
       'subsidyReceipt': instance.subsidyReceipt,
       'pincode': instance.pincode,

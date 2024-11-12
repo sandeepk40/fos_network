@@ -67,8 +67,8 @@ class MLSInput {
   @JsonKey(name: "financeAmountPercent", defaultValue: "")
   final String? financeAmountPercent;
 
-  @JsonKey(name: "addInsuranceToLoan", defaultValue: false)
-  final bool? addInsuranceToLoan;
+  @JsonKey(name: "addInsuranceToLoan", defaultValue: "")
+  final String? addInsuranceToLoan;
 
   MLSInput({
     required this.applicationDate,
