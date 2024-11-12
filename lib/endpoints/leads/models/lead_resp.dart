@@ -733,7 +733,7 @@ class OfferData {
   @JsonKey(name: "tenure")
   final int tenure;
 
-  @JsonKey(name: "maximumTenure",defaultValue: 0)
+  @JsonKey(name: "maximumTenure", defaultValue: 0)
   final int? maximumTenure;
 
   @JsonKey(name: "noOfCoApp", defaultValue: 0)
@@ -761,10 +761,10 @@ class OfferData {
   late double? serviceCharge;
 
   @JsonKey(name: "dealerSubvention", defaultValue: "")
-  late String?  dealerSubvention;
+  late String? dealerSubvention;
 
-  @JsonKey(name: "customerAIR", defaultValue: 0.0)
-  late double? customerAir;
+  @JsonKey(name: "customerAIR")
+  late String? customerAir;
 
   @JsonKey(name: "creditDays", defaultValue: "")
   late String? creditDays;
@@ -829,6 +829,9 @@ class OfferData {
   @JsonKey(name: "enableCpvNudge")
   final bool? enableCpvNudge;
 
+  @JsonKey(name: "isSubjectToValuationEnabled")
+  final bool? enableValuationInsuranceNudge;
+
   @JsonKey(name: "canProceedWithCpv")
   final bool? canProceedWithCpv;
 
@@ -846,6 +849,9 @@ class OfferData {
 
   @JsonKey(name: "cpv")
   late CPV? cpv;
+
+  @JsonKey(name: "deductionCharges")
+  late List<DeductionsChargesData>? deductionsData;
 
   OfferData({
     required this.amountSanctioned,
@@ -876,6 +882,7 @@ class OfferData {
     this.cpvWaiver,
     this.uwApprovalStatus,
     this.enableCpvNudge,
+    this.enableValuationInsuranceNudge,
     this.canProceedWithCpv,
     this.repaymentScheduleGeneratedStatus,
     this.isDeviationConditionsSubmitted,
@@ -888,6 +895,7 @@ class OfferData {
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
     this.totalExposureValue,
+    this.deductionsData = const []
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
@@ -1428,13 +1436,13 @@ class DeviationsData {
 @JsonSerializable()
 class DeferralsData {
   @JsonKey(name: "referStatus")
-  late String referStatus;
+  late String? referStatus;
   @JsonKey(name: "deviationCode")
-  late String deviationCode;
+  late String? deviationCode;
   @JsonKey(name: "deviationDescription")
-  late String deviationDescription;
+  late String? deviationDescription;
   @JsonKey(name: "deviationAuthority")
-  late String deviationAuthority;
+  late String? deviationAuthority;
 
   DeferralsData(
     this.referStatus,
@@ -1489,4 +1497,40 @@ class PrimaryInsurerData {
       _$PrimaryInsurerDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PrimaryInsurerDataToJson(this);
+}
+
+@JsonSerializable()
+class DeductionsChargesData {
+  @JsonKey(name: "accountType")
+  final String? accountType;
+  @JsonKey(name: "closureAmount")
+  final String? closureAmount;
+  @JsonKey(name: "chargeTypes")
+  final List<ChargesData>? chargesData;
+
+  DeductionsChargesData(
+      {this.accountType, this.chargesData, this.closureAmount});
+
+  factory DeductionsChargesData.fromJson(Map<String, dynamic> json) =>
+      _$DeductionsChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeductionsChargesDataToJson(this);
+}
+
+@JsonSerializable()
+class ChargesData {
+  @JsonKey(name: "chargeDescription")
+  final String? chargeDescription;
+  @JsonKey(name: "chargeAmount")
+  final String? chargeAmount;
+
+  ChargesData({
+    this.chargeDescription,
+    this.chargeAmount,
+  });
+
+  factory ChargesData.fromJson(Map<String, dynamic> json) =>
+      _$ChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ChargesDataToJson(this);
 }
