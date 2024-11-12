@@ -22,7 +22,7 @@ class BrokerPayoutModel {
   late String payoutType;
 
   @JsonKey(name: "payout")
-  late int payout;
+  late double payout;
 
   BrokerPayoutModel({
     required this.entityCode,
