@@ -68,7 +68,7 @@ class NoOfferDocument {
 
   @JsonKey(name: "isMandatory")
   bool? isMandatory;
-  ///TODO:Sushmita-need to recheck key before raising PR
+
   @JsonKey(name: "isChoice")
   bool? isChoice;
 
