@@ -53,6 +53,7 @@ ApplicationsDetails _$ApplicationsDetailsFromJson(Map<String, dynamic> json) =>
       vertical: json['vertical'] as String?,
       fiIndicator: json['fiIndicator'] as bool?,
       pan: json['pan'] as String?,
+      leadSource: json['leadSource'] as String?,
     );
 
 Map<String, dynamic> _$ApplicationsDetailsToJson(
@@ -82,4 +83,5 @@ Map<String, dynamic> _$ApplicationsDetailsToJson(
       'vertical': instance.vertical,
       'fiIndicator': instance.fiIndicator,
       'pan': instance.pan,
+      'leadSource': instance.leadSource,
     };

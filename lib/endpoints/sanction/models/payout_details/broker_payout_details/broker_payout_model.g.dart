@@ -13,7 +13,7 @@ BrokerPayoutModel _$BrokerPayoutModelFromJson(Map<String, dynamic> json) =>
       branchCode: json['branchCode'] as String,
       branchName: json['branchName'] as String,
       payoutType: json['payoutType'] as String,
-      payout: (json['payout'] as num).toInt(),
+      payout: (json['payout'] as num).toDouble(),
     );
 
 Map<String, dynamic> _$BrokerPayoutModelToJson(BrokerPayoutModel instance) =>

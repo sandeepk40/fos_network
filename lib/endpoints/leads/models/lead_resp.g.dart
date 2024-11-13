@@ -213,6 +213,7 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
           : DoIssuance.fromJson(json['doIssuance'] as Map<String, dynamic>),
       enableRepaymentSchedule: json['enableRepaymentSchedule'] as bool?,
       enablePayoutDetail: json['enablePayoutDetail'] as bool?,
+      assetCategory: json['assetCategory'] as String?,
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
@@ -234,6 +235,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'doIssuance': instance.doIssuance,
       'enableRepaymentSchedule': instance.enableRepaymentSchedule,
       'enablePayoutDetail': instance.enablePayoutDetail,
+      'assetCategory': instance.assetCategory,
     };
 
 Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
@@ -541,6 +543,11 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       sanctionAmountMinCap: (json['sanctionAmountMinCap'] as num?)?.toDouble(),
       sanctionAmountMaxCap: (json['sanctionAmountMaxCap'] as num?)?.toDouble(),
       totalExposureValue: (json['totalExposureValue'] as num?)?.toDouble(),
+      deductionsData: (json['deductionCharges'] as List<dynamic>?)
+              ?.map((e) =>
+                  DeductionsChargesData.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
       verify: json['verify'] as bool?,
       validUpto: json['validUpto'] as String?,
       valuationCharges: (json['valuationCharges'] as num?)?.toDouble(),
@@ -598,6 +605,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'enableInsuranceAddOn': instance.enableInsuranceAddOn,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
+      'deductionCharges': instance.deductionsData,
       'verify': instance.verify,
       'validUpto': instance.validUpto,
       'valuationCharges': instance.valuationCharges,
@@ -726,6 +734,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       dealerPayoutAmount: json['dealerPayoutAmount'] as String?,
       retryCount: (json['retryCount'] as num?)?.toInt(),
       path: json['path'] as String?,
+      minValue: json['minValue'] as String?,
     );
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
@@ -761,6 +770,7 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'dealerPayoutAmount': instance.dealerPayoutAmount,
       'retryCount': instance.retryCount,
       'path': instance.path,
+      'minValue': instance.minValue,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
@@ -1008,4 +1018,33 @@ Map<String, dynamic> _$PrimaryInsurerDataToJson(PrimaryInsurerData instance) =>
       'dob': instance.dob,
       'relationship': instance.relationship,
       'age': instance.age,
+    };
+
+DeductionsChargesData _$DeductionsChargesDataFromJson(
+        Map<String, dynamic> json) =>
+    DeductionsChargesData(
+      accountType: json['accountType'] as String?,
+      chargesData: (json['chargeTypes'] as List<dynamic>?)
+          ?.map((e) => ChargesData.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      closureAmount: json['closureAmount'] as String?,
+    );
+
+Map<String, dynamic> _$DeductionsChargesDataToJson(
+        DeductionsChargesData instance) =>
+    <String, dynamic>{
+      'accountType': instance.accountType,
+      'closureAmount': instance.closureAmount,
+      'chargeTypes': instance.chargesData,
+    };
+
+ChargesData _$ChargesDataFromJson(Map<String, dynamic> json) => ChargesData(
+      chargeDescription: json['chargeDescription'] as String?,
+      chargeAmount: json['chargeAmount'] as String?,
+    );
+
+Map<String, dynamic> _$ChargesDataToJson(ChargesData instance) =>
+    <String, dynamic>{
+      'chargeDescription': instance.chargeDescription,
+      'chargeAmount': instance.chargeAmount,
     };
