@@ -548,6 +548,12 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
                   DeductionsChargesData.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      verify: json['verify'] as bool?,
+      validUpto: json['validUpto'] as String?,
+      valuationCharges: (json['valuationCharges'] as num?)?.toDouble(),
+      payoutDetails: (json['payoutDetails'] as num?)?.toDouble(),
+      schemeType: json['schemeType'] as String?,
+      isRepaymentModeCash: json['isRepaymentModeCash'] as bool?,
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -601,6 +607,12 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
       'deductionCharges': instance.deductionsData,
+      'verify': instance.verify,
+      'validUpto': instance.validUpto,
+      'valuationCharges': instance.valuationCharges,
+      'payoutDetails': instance.payoutDetails,
+      'schemeType': instance.schemeType,
+      'isRepaymentModeCash': instance.isRepaymentModeCash,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
@@ -652,6 +664,8 @@ LeadSubStages _$LeadSubStagesFromJson(Map<String, dynamic> json) =>
       isEditable: json['isEditable'] as bool,
       jsonKey: json['jsonKey'] as String,
       path: json['path'] as String? ?? "",
+      customerState: json['customerState'] as String?,
+      applicationState: json['applicationState'] as String?,
       retries: (json['retries'] as num?)?.toInt() ?? 3,
       fields: (json['fields'] as List<dynamic>)
           .map((e) => LeadFields.fromJson(e as Map<String, dynamic>))
@@ -665,6 +679,8 @@ Map<String, dynamic> _$LeadSubStagesToJson(LeadSubStages instance) =>
       'jsonKey': instance.jsonKey,
       'fields': instance.fields,
       'path': instance.path,
+      'customerState': instance.customerState,
+      'applicationState': instance.applicationState,
       'retries': instance.retries,
     };
 
