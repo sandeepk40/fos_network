@@ -59,6 +59,7 @@ class _LeadsApi implements LeadsApi {
     required String leadId,
     required String applicantType,
     required bool isMahindraStaffDeclarationFeatureEnabled,
+    String? reqStage,
     required String applicantId,
   }) async {
     final _extra = <String, dynamic>{};
@@ -66,7 +67,9 @@ class _LeadsApi implements LeadsApi {
       r'applicantType': applicantType,
       r'isMahindraStaffDeclarationFeatureEnabled':
           isMahindraStaffDeclarationFeatureEnabled,
+      r'reqStage': reqStage,
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<LeadResp>(Options(
