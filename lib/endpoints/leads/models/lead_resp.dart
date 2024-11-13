@@ -853,6 +853,25 @@ class OfferData {
   @JsonKey(name: "deductionCharges")
   late List<DeductionsChargesData>? deductionsData;
 
+  @JsonKey(name: "verify")
+  late bool? verify;
+
+  @JsonKey(name: "validUpto")
+  late String? validUpto;
+
+  @JsonKey(name: "valuationCharges")
+  late double? valuationCharges;
+
+  @JsonKey(name: "payoutDetails")
+  late double? payoutDetails;
+
+  @JsonKey(name: "schemeType")
+  late String? schemeType;
+
+  @JsonKey(name: "isRepaymentModeCash")
+  final bool? isRepaymentModeCash;
+
+
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -895,7 +914,13 @@ class OfferData {
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
     this.totalExposureValue,
-    this.deductionsData = const []
+    this.deductionsData = const [],
+    this.verify,
+    this.validUpto,
+    this.valuationCharges,
+    this.payoutDetails,
+    this.schemeType,
+    this.isRepaymentModeCash,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
