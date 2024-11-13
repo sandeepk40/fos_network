@@ -911,7 +911,7 @@ class OfferData {
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
     this.totalExposureValue,
-    this.deductionsData = const []
+    this.deductionsData = const [],
     this.verify,
     this.validUpto,
     this.valuationCharges,
