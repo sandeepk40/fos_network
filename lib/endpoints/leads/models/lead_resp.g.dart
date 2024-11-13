@@ -664,6 +664,8 @@ LeadSubStages _$LeadSubStagesFromJson(Map<String, dynamic> json) =>
       isEditable: json['isEditable'] as bool,
       jsonKey: json['jsonKey'] as String,
       path: json['path'] as String? ?? "",
+      customerState: json['customerState'] as String?,
+      applicationState: json['applicationState'] as String?,
       retries: (json['retries'] as num?)?.toInt() ?? 3,
       fields: (json['fields'] as List<dynamic>)
           .map((e) => LeadFields.fromJson(e as Map<String, dynamic>))
@@ -677,6 +679,8 @@ Map<String, dynamic> _$LeadSubStagesToJson(LeadSubStages instance) =>
       'jsonKey': instance.jsonKey,
       'fields': instance.fields,
       'path': instance.path,
+      'customerState': instance.customerState,
+      'applicationState': instance.applicationState,
       'retries': instance.retries,
     };
 
