@@ -553,6 +553,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       valuationCharges: (json['valuationCharges'] as num?)?.toDouble(),
       payoutDetails: (json['payoutDetails'] as num?)?.toDouble(),
       schemeType: json['schemeType'] as String?,
+      isRepaymentModeCash: json['isRepaymentModeCash'] as bool?,
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -611,6 +612,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'valuationCharges': instance.valuationCharges,
       'payoutDetails': instance.payoutDetails,
       'schemeType': instance.schemeType,
+      'isRepaymentModeCash': instance.isRepaymentModeCash,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(

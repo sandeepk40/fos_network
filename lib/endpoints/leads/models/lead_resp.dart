@@ -868,6 +868,9 @@ class OfferData {
   @JsonKey(name: "schemeType")
   late String? schemeType;
 
+  @JsonKey(name: "isRepaymentModeCash")
+  final bool? isRepaymentModeCash;
+
 
   OfferData({
     required this.amountSanctioned,
@@ -916,7 +919,8 @@ class OfferData {
     this.validUpto,
     this.valuationCharges,
     this.payoutDetails,
-    this.schemeType
+    this.schemeType,
+    this.isRepaymentModeCash,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
