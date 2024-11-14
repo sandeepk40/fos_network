@@ -509,7 +509,7 @@ class _LeadsApi implements LeadsApi {
     )
         .compose(
           _dio.options,
-          'loan/api/v1/applications/${applicationId}/status',
+          'loan/api/v1/applications/${applicationId} /status',
           queryParameters: queryParameters,
           data: _data,
         )

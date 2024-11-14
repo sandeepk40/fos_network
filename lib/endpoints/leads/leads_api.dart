@@ -103,7 +103,7 @@ abstract class LeadsApi {
       {@Path("customerId") required String customerId,
       @Body() required CpvReqModel customerDetailsMap});
 
-  @GET("loan/api/v1/applications/{applicationId}/status")
+  @GET("loan/api/v1/applications/{applicationId} /status")
   Future<LoanStatusResponse> getLoanStageStatus(
       {@Path("applicationId") required String applicationId});
 

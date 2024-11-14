@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import "package:network/endpoints/common/error_response.dart";
 part 'kebab_enable_disable_resp.g.dart';
 
 @JsonSerializable()
@@ -9,7 +10,10 @@ class ApiResponse {
   @JsonKey(name: "data")
   late KebabEnableDisableResp data;
 
-  ApiResponse({required this.status, required this.data});
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorResponse;
+
+  ApiResponse({required this.status, required this.data,this.errorResponse});
 
   factory ApiResponse.fromJson(Map<String, dynamic> json) =>
       _$ApiResponseFromJson(json);
@@ -29,13 +33,13 @@ class KebabEnableDisableResp {
   late String stage;
 
   @JsonKey(name: "kebabMenuDisplay")
-  final List<KebabMenuDisplay> kebabMenuDisplay;
+  final List<KebabMenuDisplay>? kebabMenuDisplay;
 
   KebabEnableDisableResp({
     required this.verticalCode,
     required this.contractType,
     required this.stage,
-    required this.kebabMenuDisplay,
+    this.kebabMenuDisplay,
   });
 
   factory KebabEnableDisableResp.fromJson(Map<String, dynamic> json) =>

@@ -1,6 +1,6 @@
 import "package:dio/dio.dart";
 import "package:network/endpoints/kebab/kebab_enable_disable_resp.dart";
-import "package:retrofit/http.dart";
+import "package:retrofit/retrofit.dart";
 
 part "kebab_api.g.dart";
 
@@ -8,9 +8,9 @@ part "kebab_api.g.dart";
 abstract class KebabApi {
   factory KebabApi(Dio dio) = _KebabApi;
 
-  @POST("fos/api/v1/applications/{applicationId}") //Dummy Url
-  Future<KebabEnableDisableResp> getKebabResponse({
-    @Path("applicationId") String? applicationId,
+  @GET("fos/api/v1/kebabMenu")
+  Future<ApiResponse> getKebabResponse({
+    @Query("leadId") required String leadId,
     @Query("stage") required String stage,
   });
 }

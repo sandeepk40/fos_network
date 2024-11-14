@@ -10,12 +10,17 @@ ApiResponse _$ApiResponseFromJson(Map<String, dynamic> json) => ApiResponse(
       status: json['status'] as String,
       data:
           KebabEnableDisableResp.fromJson(json['data'] as Map<String, dynamic>),
+      errorResponse: json['errorResponse'] == null
+          ? null
+          : ErrorResponse.fromJson(
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ApiResponseToJson(ApiResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
       'data': instance.data,
+      'errorResponse': instance.errorResponse,
     };
 
 KebabEnableDisableResp _$KebabEnableDisableRespFromJson(
@@ -24,8 +29,8 @@ KebabEnableDisableResp _$KebabEnableDisableRespFromJson(
       verticalCode: json['verticalCode'] as String,
       contractType: json['contractType'] as String,
       stage: json['stage'] as String,
-      kebabMenuDisplay: (json['kebabMenuDisplay'] as List<dynamic>)
-          .map((e) => KebabMenuDisplay.fromJson(e as Map<String, dynamic>))
+      kebabMenuDisplay: (json['kebabMenuDisplay'] as List<dynamic>?)
+          ?.map((e) => KebabMenuDisplay.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
