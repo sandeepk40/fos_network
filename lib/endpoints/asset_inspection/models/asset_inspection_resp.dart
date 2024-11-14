@@ -28,7 +28,25 @@ class AssetInspectionData {
   @JsonKey(name: "applicationId")
   final String? applicationId;
 
-  @JsonKey(name: "mfgYearMonth")
+  @JsonKey(name: "userId")
+  final String? userId;
+
+  @JsonKey(name: "leadId")
+  final String? leadId;
+
+  @JsonKey(name: "customerId")
+  final String? customerId;
+
+  @JsonKey(name: "firstName")
+  final String? firstName;
+
+  @JsonKey(name: "lastName")
+  final String? lastName;
+
+  @JsonKey(name: "assetCode")
+  final String? assetCode;
+
+  @JsonKey(name: "manufacturingYear&Month")
   final String? mfgYearMonth;
 
   @JsonKey(name: "registrationNumber")
@@ -40,8 +58,8 @@ class AssetInspectionData {
   @JsonKey(name: "chassisNo")
   final String? chassisNo;
 
-  @JsonKey(name: "serialNumber")
-  final String? serialNumber;
+  @JsonKey(name: "serialNo")
+  final String? serialNo;
 
   @JsonKey(name: "assetName")
   final String? assetName;
@@ -52,13 +70,27 @@ class AssetInspectionData {
   @JsonKey(name: "colour")
   final String? colour;
 
+  @JsonKey(name: "odometerReading")
+  final String? odometerReading;
+
+  @JsonKey(name: "applicantId")
+  final String? applicantId;
+
   AssetInspectionData(
       {this.applicationId,
+      this.odometerReading,
+      this.userId,
+      this.leadId,
+      this.customerId,
+      this.firstName,
+      this.lastName,
+      this.assetCode,
       this.assetName,
       this.registrationNumber,
       this.engineNo,
       this.chassisNo,
-      this.serialNumber,
+      this.serialNo,
+      this.applicantId,
       this.mfgYearMonth,
       this.tyreCondition,
       this.colour});
