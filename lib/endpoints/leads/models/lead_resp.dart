@@ -848,6 +848,9 @@ class OfferData {
   @JsonKey(name: "enableInsuranceAddOn")
   final bool? enableInsuranceAddOn;
 
+  @JsonKey(name: "hardValuation")
+  final bool? hardValuation;
+
   @JsonKey(name: "primaryInsurer")
   late PrimaryInsurerData? primaryInsurer;
 
@@ -924,6 +927,7 @@ class OfferData {
     this.payoutDetails,
     this.schemeType,
     this.isRepaymentModeCash,
+    this.hardValuation,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
