@@ -29,13 +29,13 @@ class _AssetInspectionAPI implements AssetInspectionAPI {
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<AssetInspectionResp>(Options(
-      method: 'POST',
+      method: 'GET',
       headers: _headers,
       extra: _extra,
     )
         .compose(
           _dio.options,
-          'asset-inspection/${applicationId}',
+          'loan/api/v1/applications/asset-inspection/${applicationId}',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -72,7 +72,7 @@ class _AssetInspectionAPI implements AssetInspectionAPI {
     )
         .compose(
           _dio.options,
-          '${applicationId}/update-asset',
+          'loan/api/v1/applications/${applicationId}/update-asset',
           queryParameters: queryParameters,
           data: _data,
         )

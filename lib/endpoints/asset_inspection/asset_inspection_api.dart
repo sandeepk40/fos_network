@@ -12,11 +12,11 @@ part "asset_inspection_api.g.dart";
 abstract class AssetInspectionAPI {
   factory AssetInspectionAPI(Dio dio) = _AssetInspectionAPI;
 
-  @POST("asset-inspection/{applicationId}")
+  @GET("loan/api/v1/applications/asset-inspection/{applicationId}")
   Future<AssetInspectionResp> fetchAssetInspectionDetails(
       {@Path("applicationId") required String applicationId});
 
-  @POST("{applicationId}/update-asset")
+  @POST("loan/api/v1/applications/{applicationId}/update-asset")
   Future<AssetInspectionUpdateResp> updateAssetInspectionDetails(
       {@Path("applicationId") required String applicationId,
       @Body() required AssetInspectionReq assetInspectionRequest});

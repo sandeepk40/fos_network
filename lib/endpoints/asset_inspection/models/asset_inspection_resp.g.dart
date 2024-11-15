@@ -29,7 +29,7 @@ Map<String, dynamic> _$AssetInspectionRespToJson(
 AssetInspectionData _$AssetInspectionDataFromJson(Map<String, dynamic> json) =>
     AssetInspectionData(
       applicationId: json['applicationId'] as String?,
-      odometerReading: json['odometerReading'] as String?,
+      odometerReading: (json['odometerReading'] as num?)?.toInt(),
       userId: json['userId'] as String?,
       leadId: json['leadId'] as String?,
       customerId: json['customerId'] as String?,
@@ -42,7 +42,7 @@ AssetInspectionData _$AssetInspectionDataFromJson(Map<String, dynamic> json) =>
       chassisNo: json['chassisNo'] as String?,
       serialNo: json['serialNo'] as String?,
       applicantId: json['applicantId'] as String?,
-      mfgYearMonth: json['manufacturingYear&Month'] as String?,
+      mfgYearMonth: json['mfgYearMonth'] as String?,
       tyreCondition: json['tyreCondition'] as String?,
       colour: json['colour'] as String?,
     );
@@ -57,7 +57,7 @@ Map<String, dynamic> _$AssetInspectionDataToJson(
       'firstName': instance.firstName,
       'lastName': instance.lastName,
       'assetCode': instance.assetCode,
-      'manufacturingYear&Month': instance.mfgYearMonth,
+      'mfgYearMonth': instance.mfgYearMonth,
       'registrationNumber': instance.registrationNumber,
       'engineNo': instance.engineNo,
       'chassisNo': instance.chassisNo,

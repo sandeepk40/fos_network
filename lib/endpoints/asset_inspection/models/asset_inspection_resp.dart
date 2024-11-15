@@ -46,7 +46,7 @@ class AssetInspectionData {
   @JsonKey(name: "assetCode")
   final String? assetCode;
 
-  @JsonKey(name: "manufacturingYear&Month")
+  @JsonKey(name: "mfgYearMonth")
   final String? mfgYearMonth;
 
   @JsonKey(name: "registrationNumber")
@@ -71,7 +71,7 @@ class AssetInspectionData {
   final String? colour;
 
   @JsonKey(name: "odometerReading")
-  final String? odometerReading;
+  final int? odometerReading;
 
   @JsonKey(name: "applicantId")
   final String? applicantId;
