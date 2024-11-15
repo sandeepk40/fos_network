@@ -28,6 +28,12 @@ Map<String, dynamic> _$CpvReqModelToJson(CpvReqModel instance) =>
       'assignedTo': instance.assignedTo,
       'isMandatory': instance.isMandatory,
       'originOfRequest': instance.originOfRequest,
+      'isAssigned': instance.isAssigned,
+      'assignerName': instance.assignerName,
+      'assignerRemarks': instance.assignerRemarks,
+      'assignerContact': instance.assignerContact,
+      'assigneeName': instance.assigneeName,
+      'assigneeContact': instance.assigneeContact,
     };
 
 VerificationAddressReq _$VerificationAddressReqFromJson(

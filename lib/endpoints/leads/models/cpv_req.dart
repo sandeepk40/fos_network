@@ -20,6 +20,18 @@ class CpvReqModel {
   final bool isMandatory;
   @JsonKey(name: "originOfRequest")
   final String? originOfRequest;
+  @JsonKey(name: "isAssigned")
+  final bool? isAssigned;
+  @JsonKey(name: "assignerName")
+  final String? assignerName;
+  @JsonKey(name: "assignerRemarks")
+  final String? assignerRemarks;
+  @JsonKey(name: "assignerContact")
+  final String? assignerContact;
+  @JsonKey(name: "assigneeName")
+  final String? assigneeName;
+  @JsonKey(name: "assigneeContact")
+  final String? assigneeContact;
 
   CpvReqModel({
     required this.entityType,
@@ -30,6 +42,12 @@ class CpvReqModel {
     required this.createdBy,
     required this.assignedTo,
     required this.isMandatory,
+    this.isAssigned,
+    this.assignerName,
+    this.assignerRemarks,
+    this.assignerContact,
+    this.assigneeName,
+    this.assigneeContact,
   });
 
   factory CpvReqModel.fromJson(Map<String, dynamic> json) =>
@@ -48,7 +66,13 @@ class CpvReqModel {
           verificationAddress == other.verificationAddress &&
           createdBy == other.createdBy &&
           assignedTo == other.assignedTo &&
-          isMandatory == other.isMandatory;
+          isMandatory == other.isMandatory &&
+          isAssigned == other.isAssigned &&
+          assignerName == other.assignerName &&
+          assignerRemarks == other.assignerRemarks &&
+          assignerContact == other.assignerContact &&
+          assigneeName == other.assigneeName &&
+          assigneeContact == other.assigneeContact;
 
   @override
   int get hashCode =>
@@ -58,7 +82,13 @@ class CpvReqModel {
       verificationAddress.hashCode ^
       createdBy.hashCode ^
       assignedTo.hashCode ^
-      isMandatory.hashCode;
+      isMandatory.hashCode ^
+      isAssigned.hashCode ^
+      assignerName.hashCode ^
+      assignerRemarks.hashCode ^
+      assignerContact.hashCode ^
+      assigneeName.hashCode ^
+      assigneeContact.hashCode;
 }
 
 @JsonSerializable()
