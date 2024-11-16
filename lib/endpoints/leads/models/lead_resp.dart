@@ -875,6 +875,16 @@ class OfferData {
   @JsonKey(name: "isRepaymentModeCash")
   final bool? isRepaymentModeCash;
 
+  @JsonKey(name: "hardValuation")
+  final bool? hardValuation;
+
+  @JsonKey(name: "enableSubValInsNudge")
+  final bool? enableSubValInsNudge;
+
+  @JsonKey(name: "isSubjectToValuationVerified")
+  final bool? isSubjectToValuationVerified;
+
+
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -924,6 +934,10 @@ class OfferData {
     this.payoutDetails,
     this.schemeType,
     this.isRepaymentModeCash,
+    this.hardValuation,
+    this.enableSubValInsNudge,
+    this.isSubjectToValuationVerified,
+
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
