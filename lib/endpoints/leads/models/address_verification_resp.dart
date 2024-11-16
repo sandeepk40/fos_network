@@ -1,4 +1,5 @@
 import "dart:convert";
+
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
@@ -57,6 +58,23 @@ class Data {
   String? cpvTaskStatus;
   @JsonKey(name: "isMandatory")
   bool? isMandatory;
+  // Newly added fields
+  @JsonKey(name: "isAssigned")
+  bool? isAssigned;
+  @JsonKey(name: "isReassigned")
+  bool? isReassigned;
+  @JsonKey(name: "assignerName")
+  String? assignerName;
+  @JsonKey(name: "assignerRemarks")
+  String? assignerRemarks;
+  @JsonKey(name: "assignerContact")
+  String? assignerContact;
+  @JsonKey(name: "assigneeName")
+  String? assigneeName;
+  @JsonKey(name: "assigneeContact")
+  String? assigneeContact;
+  @JsonKey(name: "originOfRequest")
+  String? originOfRequest;
 
   Data({
     this.entityType,
@@ -68,6 +86,14 @@ class Data {
     this.cpvId,
     this.cpvTaskStatus,
     this.isMandatory,
+    this.isAssigned,
+    this.isReassigned,
+    this.assignerName,
+    this.assignerRemarks,
+    this.assignerContact,
+    this.assigneeName,
+    this.assigneeContact,
+    this.originOfRequest,
   });
 
   @override
@@ -82,7 +108,15 @@ class Data {
           assignedTo == other.assignedTo &&
           cpvId == other.cpvId &&
           cpvTaskStatus == other.cpvTaskStatus &&
-          isMandatory == other.isMandatory;
+          isMandatory == other.isMandatory &&
+          isAssigned == other.isAssigned &&
+          isReassigned == other.isReassigned &&
+          assignerName == other.assignerName &&
+          assignerRemarks == other.assignerRemarks &&
+          assignerContact == other.assignerContact &&
+          assigneeName == other.assigneeName &&
+          assigneeContact == other.assigneeContact &&
+          originOfRequest == other.originOfRequest;
 
   @override
   int get hashCode =>
@@ -93,7 +127,15 @@ class Data {
       assignedTo.hashCode ^
       cpvId.hashCode ^
       cpvTaskStatus.hashCode ^
-      isMandatory.hashCode;
+      isMandatory.hashCode ^
+      isAssigned.hashCode ^
+      isReassigned.hashCode ^
+      assignerName.hashCode ^
+      assignerRemarks.hashCode ^
+      assignerContact.hashCode ^
+      assigneeName.hashCode ^
+      assigneeContact.hashCode ^
+      originOfRequest.hashCode;
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 

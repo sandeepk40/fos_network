@@ -13,10 +13,14 @@ class UserInfoModel {
   @JsonKey(name: "sub")
   String? sub;
 
+  @JsonKey(name: "mobileNo")
+  String? mobileNo;
+
   UserInfoModel({
     this.name,
     this.email,
     this.sub,
+    this.mobileNo,
   });
 
   factory UserInfoModel.fromJson(Map<String, dynamic> json) =>
