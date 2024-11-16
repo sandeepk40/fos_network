@@ -53,6 +53,8 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
               ?.map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      caseOnHold: json['caseOnHold'] as bool?,
+      isCustomerNotEligible: json['isCustomerNotEligible'] as bool?,
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -79,6 +81,8 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'coApplicants': instance.coApplicants,
       'guarantors': instance.guarantors,
       'nudgeHeader': instance.nudgeHeader,
+      'caseOnHold': instance.caseOnHold,
+      'isCustomerNotEligible': instance.isCustomerNotEligible,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -558,6 +562,9 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       payoutDetails: (json['payoutDetails'] as num?)?.toDouble(),
       schemeType: json['schemeType'] as String?,
       isRepaymentModeCash: json['isRepaymentModeCash'] as bool?,
+      hardValuation: json['hardValuation'] as bool?,
+      caseOnHold: json['caseOnHold'] as bool?,
+      isCustomerNotEligible: json['isCustomerNotEligible'] as bool?,
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -608,6 +615,9 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'offerDeviationsV2': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
       'enableInsuranceAddOn': instance.enableInsuranceAddOn,
+      'hardValuation': instance.hardValuation,
+      'caseOnHold': instance.caseOnHold,
+      'isCustomerNotEligible': instance.isCustomerNotEligible,
       'primaryInsurer': instance.primaryInsurer,
       'cpv': instance.cpv,
       'deductionCharges': instance.deductionsData,

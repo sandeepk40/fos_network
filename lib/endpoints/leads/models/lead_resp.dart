@@ -93,6 +93,12 @@ class LeadDetails {
   @JsonKey(name: "nudgeHeader")
   List<NudgeHeader>? nudgeHeader;
 
+  @JsonKey(name: "caseOnHold")
+  final bool? caseOnHold;
+
+  @JsonKey(name: "isCustomerNotEligible")
+  final bool? isCustomerNotEligible;
+
   LeadDetails(
       {required this.leadId,
       required this.sapCode,
@@ -112,7 +118,7 @@ class LeadDetails {
       this.customerUUID = "",
       required this.applicantId,
       this.applicationId = "",
-      this.guarantors = const []});
+      this.guarantors = const [],this.caseOnHold,this.isCustomerNotEligible});
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -855,6 +861,12 @@ class OfferData {
   @JsonKey(name: "hardValuation")
   final bool? hardValuation;
 
+  @JsonKey(name: "caseOnHold")
+  final bool? caseOnHold;
+
+  @JsonKey(name: "isCustomerNotEligible")
+  final bool? isCustomerNotEligible;
+
   @JsonKey(name: "primaryInsurer")
   late PrimaryInsurerData? primaryInsurer;
 
@@ -932,6 +944,8 @@ class OfferData {
     this.schemeType,
     this.isRepaymentModeCash,
     this.hardValuation,
+    this.caseOnHold,
+    this.isCustomerNotEligible,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
