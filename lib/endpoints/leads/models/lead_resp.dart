@@ -118,7 +118,9 @@ class LeadDetails {
       this.customerUUID = "",
       required this.applicantId,
       this.applicationId = "",
-      this.guarantors = const [],this.caseOnHold,this.isCustomerNotEligible});
+      this.guarantors = const [],
+      this.caseOnHold,
+      this.isCustomerNotEligible});
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -339,23 +341,24 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableAddIncomeDetails")
   late bool? enableAddIncomeDetails;
 
-  LeadPrimaryStages(
-      {required this.title,
-      required this.subTitle,
-      required this.stepperSubTitle,
-      required this.iconTemplate,
-      required this.status,
-      required this.subStages,
-      this.redirectToDocUploadPage = false,
-      this.disbursement,
-      this.path = "",
-      this.offerCardStages,
-      this.noOfferData,
-      this.doIssuance,
-      this.enableRepaymentSchedule,
-      this.enablePayoutDetail,
-      this.assetCategory,
-      this.enableAddIncomeDetails,});
+  LeadPrimaryStages({
+    required this.title,
+    required this.subTitle,
+    required this.stepperSubTitle,
+    required this.iconTemplate,
+    required this.status,
+    required this.subStages,
+    this.redirectToDocUploadPage = false,
+    this.disbursement,
+    this.path = "",
+    this.offerCardStages,
+    this.noOfferData,
+    this.doIssuance,
+    this.enableRepaymentSchedule,
+    this.enablePayoutDetail,
+    this.assetCategory,
+    this.enableAddIncomeDetails,
+  });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
