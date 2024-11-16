@@ -89,6 +89,24 @@ class CpvReqModel {
       assignerContact.hashCode ^
       assigneeName.hashCode ^
       assigneeContact.hashCode;
+
+  @override
+  String toString() {
+    return "entityType: $entityType, "
+        "name: $name, "
+        "mobileNumber: $mobileNumber, "
+        "verificationAddress: $verificationAddress, "
+        "createdBy: $createdBy, "
+        "assignedTo: $assignedTo, "
+        "isMandatory: $isMandatory, "
+        "originOfRequest: $originOfRequest, "
+        "isAssigned: $isAssigned,"
+        " assignerName: $assignerName, "
+        "assignerRemarks: $assignerRemarks, "
+        "assignerContact: $assignerContact,"
+        " assigneeName: $assigneeName, "
+        "assigneeContact: $assigneeContact";
+  }
 }
 
 @JsonSerializable()
@@ -155,4 +173,17 @@ class VerificationAddressReq {
       taluk.hashCode ^
       district.hashCode ^
       state.hashCode;
+
+  @override
+  String toString() {
+    return "addressType: $addressType, "
+        "addressLine1: $addressLine1, "
+        "addressLine2: $addressLine2, "
+        "addressLine3: $addressLine3, "
+        "pincode: $pincode, "
+        "city: $city, "
+        "taluk: $taluk, "
+        "district: $district, "
+        "state: $state";
+  }
 }
