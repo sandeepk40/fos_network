@@ -20,6 +20,7 @@ import "models/lead_resp.dart";
 import "models/rc_limit/rc_limit_status_req.dart";
 import "models/rc_limit/rc_limit_status_resp.dart";
 import "models/registration_req.dart";
+import "models/user_search_resp.dart";
 import "models/registration_resp.dart";
 import "models/sanction_details_resp.dart";
 import "models/secondary_applicant/create_customer_req.dart";
@@ -101,6 +102,10 @@ abstract class LeadsApi {
   Future<AddressVerificationResp> verifyCustomerAddress(
       {@Path("customerId") required String customerId,
       @Body() required CpvReqModel customerDetailsMap});
+
+  @GET("fos/api/v1/users/{userId}")
+  Future<UserSearchResp> searchForSAPID(
+      {@Path("userId") required String userId});
 
   @GET("loan/api/v1/applications/{applicationId}/status")
   Future<LoanStatusResponse> getLoanStageStatus(
