@@ -59,10 +59,14 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
   }
 
   @override
-  Future<AccountDetailsResp> getAccountDetails(
-      {required String applicationId}) async {
+  Future<AccountDetailsResp> getAccountDetails({
+    required String dealerCode,
+    required String disbursementTo,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'disbursementTo': disbursementTo
+    };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<AccountDetailsResp>(Options(
@@ -72,7 +76,7 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/${applicationId}/account_details',
+          '/master/api/v1/dealer/bankDetails/${dealerCode}',
           queryParameters: queryParameters,
           data: _data,
         )

@@ -27,14 +27,20 @@ Map<String, dynamic> _$AccountDetailsRespToJson(AccountDetailsResp instance) =>
 
 AccountDetailsData _$AccountDetailsDataFromJson(Map<String, dynamic> json) =>
     AccountDetailsData(
-      applicationId: json['applicationId'] as String,
-      leadId: json['leadId'] as String,
-      customerUUID: json['customerUUID'] as String,
+      accountType: json['accountType'] as String?,
+      accountHolderName: json['accountHolderName'] as String?,
+      accountNumber: json['accountNumber'] as String?,
+      bankName: json['bankName'] as String?,
+      branch: json['branch'] as String?,
+      ifscCode: json['ifscCode'] as String?,
     );
 
 Map<String, dynamic> _$AccountDetailsDataToJson(AccountDetailsData instance) =>
     <String, dynamic>{
-      'applicationId': instance.applicationId,
-      'leadId': instance.leadId,
-      'customerUUID': instance.customerUUID,
+      'ifscCode': instance.ifscCode,
+      'bankName': instance.bankName,
+      'branch': instance.branch,
+      'accountNumber': instance.accountNumber,
+      'accountHolderName': instance.accountHolderName,
+      'accountType': instance.accountType,
     };

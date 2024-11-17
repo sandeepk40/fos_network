@@ -17,7 +17,8 @@ abstract class DoIssuanceAPI {
       {@Path("applicationId") required String applicationId,
       @Body() required TaAdjustmentProceedReq taAdjustmentProceedReq});
 
-  @GET("fos/api/v1/{applicationId}/account_details")
+  @GET("/master/api/v1/dealer/bankDetails/{dealerCode}")
   Future<AccountDetailsResp> getAccountDetails(
-      {@Path("applicationId") required String applicationId});
+      {@Path("dealerCode") required String dealerCode,
+      @Query("disbursementTo") required String disbursementTo});
 }

@@ -25,20 +25,31 @@ class AccountDetailsResp {
 
 @JsonSerializable()
 class AccountDetailsData {
-  @JsonKey(name: "applicationId")
-  late String applicationId;
+  @JsonKey(name: "ifscCode")
+  late String? ifscCode;
 
-  @JsonKey(name: "leadId")
-  late String leadId;
+  @JsonKey(name: "bankName")
+  late String? bankName;
 
-  @JsonKey(name: "customerUUID")
-  String customerUUID;
+  @JsonKey(name: "branch")
+  String? branch;
 
-  AccountDetailsData({
-    required this.applicationId,
-    required this.leadId,
-    required this.customerUUID,
-  });
+  @JsonKey(name: "accountNumber")
+  String? accountNumber;
+
+  @JsonKey(name: "accountHolderName")
+  String? accountHolderName;
+
+  @JsonKey(name: "accountType")
+  String? accountType;
+
+  AccountDetailsData(
+      {this.accountType,
+      this.accountHolderName,
+      this.accountNumber,
+      this.bankName,
+      this.branch,
+      this.ifscCode});
 
   factory AccountDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AccountDetailsDataFromJson(json);
