@@ -45,7 +45,7 @@ Map<String, dynamic> _$SOAAnalysisRequestToJson(SOAAnalysisRequest instance) =>
 
 UploadSOADoc _$UploadSOADocFromJson(Map<String, dynamic> json) => UploadSOADoc(
       imageTitle: json['imageTitle'] as String,
-      imageDocId: (json['imageDocId'] as num).toInt(),
+      imageDocId: json['imageDocId'] as String,
       imageName: json['imageName'] as String,
     );
 

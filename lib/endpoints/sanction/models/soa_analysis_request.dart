@@ -67,7 +67,7 @@ class UploadSOADoc {
   late String imageTitle;
 
   @JsonKey(name: "imageDocId")
-  late int imageDocId;
+  late String imageDocId;
 
   @JsonKey(name: "imageName")
   late String imageName;
