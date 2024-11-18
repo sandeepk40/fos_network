@@ -4,6 +4,8 @@ import "package:retrofit/retrofit.dart";
 import "../common/accordion_save_resp.dart";
 import "../common/document_get_resq.dart";
 import "../files/models/loan_status_response.dart";
+import "../sanction/models/reset_accordion_check_res_model.dart";
+import "../sanction/models/reset_accordion_check_req_model.dart";
 import "../sanction/models/save_accordion_api_req.dart";
 import "../sanction/models/save_accordion_api_res.dart";
 import "models/address_verification_resp.dart";
@@ -40,13 +42,10 @@ abstract class LeadsApi {
       {@Path("leadId") required String leadId,
       @Query("applicantType") required String applicantType,
       @Query("isMahindraStaffDeclarationFeatureEnabled")
-          required bool isMahindraStaffDeclarationFeatureEnabled,
-      @Query("isNewCoAppGuarantor")
-          bool? isNewCoAppGuarantor,
-      @Query("qde1aEnabled")
-          bool? qde1aEnabled,
-      @Path("applicantId")
-          required String applicantId});
+      required bool isMahindraStaffDeclarationFeatureEnabled,
+      @Query("isNewCoAppGuarantor") bool? isNewCoAppGuarantor,
+      @Query("qde1aEnabled") bool? qde1aEnabled,
+      @Path("applicantId") required String applicantId});
 
   @POST("fos/api/v1/device")
   Future<RegistrationResp> registerDevice(
@@ -121,4 +120,8 @@ abstract class LeadsApi {
     @Path("applicationId") required String applicationId,
     @Body() required SaveAccordionCheckReq saveAccordionCheckReq,
   });
+
+  @POST("fos/api/v1/sanction/qde2/proceed")
+  Future<ResetAccordionCheckResModel> resetAccordionCheck(
+      {@Body() required ResetAccordionCheckReqModel resetAccordionCheckReq});
 }

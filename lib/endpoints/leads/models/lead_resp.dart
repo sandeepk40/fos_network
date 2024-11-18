@@ -81,6 +81,9 @@ class LeadDetails {
   @JsonKey(name: "currentApplicationStatus")
   final String? currentApplicationStatus;
 
+  @JsonKey(name: "applicationStage")
+  final String? applicationStage;
+
   @JsonKey(name: "coApplicants")
   final List<CoApplicants> coApplicants;
 
@@ -104,6 +107,7 @@ class LeadDetails {
       required this.headerCard,
       required this.stages,
       this.currentApplicationStatus = "",
+      this.applicationStage = "",
       this.coApplicants = const [],
       this.customerUUID = "",
       required this.applicantId,
@@ -323,6 +327,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "enablePayoutDetail")
   late bool? enablePayoutDetail;
 
+  @JsonKey(name: "assetCategory")
+  String? assetCategory;
+
   LeadPrimaryStages(
       {required this.title,
       required this.subTitle,
@@ -337,7 +344,8 @@ class LeadPrimaryStages {
       this.noOfferData,
       this.doIssuance,
       this.enableRepaymentSchedule,
-      this.enablePayoutDetail});
+      this.enablePayoutDetail,
+      this.assetCategory});
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
@@ -846,6 +854,27 @@ class OfferData {
   @JsonKey(name: "cpv")
   late CPV? cpv;
 
+  @JsonKey(name: "deductionCharges")
+  late List<DeductionsChargesData>? deductionsData;
+
+  @JsonKey(name: "verify")
+  late bool? verify;
+
+  @JsonKey(name: "validUpto")
+  late String? validUpto;
+
+  @JsonKey(name: "valuationCharges")
+  late double? valuationCharges;
+
+  @JsonKey(name: "payoutDetails")
+  late double? payoutDetails;
+
+  @JsonKey(name: "schemeType")
+  late String? schemeType;
+
+  @JsonKey(name: "isRepaymentModeCash")
+  final bool? isRepaymentModeCash;
+
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -888,6 +917,13 @@ class OfferData {
     this.sanctionAmountMinCap,
     this.sanctionAmountMaxCap,
     this.totalExposureValue,
+    this.deductionsData = const [],
+    this.verify,
+    this.validUpto,
+    this.valuationCharges,
+    this.payoutDetails,
+    this.schemeType,
+    this.isRepaymentModeCash,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>
@@ -978,6 +1014,12 @@ class LeadSubStages {
   @JsonKey(name: "path")
   late String path;
 
+  @JsonKey(name: "customerState")
+  late String? customerState;
+
+  @JsonKey(name: "applicationState")
+  late String? applicationState;
+
   @JsonKey(name: "retries")
   final int retries;
 
@@ -986,6 +1028,8 @@ class LeadSubStages {
       required this.isEditable,
       required this.jsonKey,
       this.path = "",
+      this.customerState,
+      this.applicationState,
       this.retries = 3,
       required this.fields});
 
@@ -1090,39 +1134,42 @@ class LeadFields {
   @JsonKey(name: "path")
   late String? path;
 
-  LeadFields({
-    required this.fieldTemplate,
-    required this.title,
-    required this.isMandatory,
-    required this.isEditable,
-    required this.jsonKey,
-    this.tabs = const [],
-    this.addOns = const [],
-    this.subJsonKey = "",
-    this.subTitle = "",
-    this.value = "",
-    this.fieldLength = 0,
-    this.validation = "",
-    this.labelValueList = const [],
-    this.type = "",
-    this.prefix = "",
-    this.fieldRules = const [],
-    this.options = const [],
-    this.dynamicOptions = const [],
-    this.defaultOption,
-    this.subOptions = const [],
-    this.defaultSubOption,
-    this.masterCode = "",
-    this.isChecked = false,
-    this.isVerified = false,
-    this.suffixHelperText = "",
-    this.iconTemplate = "",
-    this.docId = "",
-    this.salesmanPayout,
-    this.dealerPayoutAmount,
-    this.retryCount,
-    this.path,
-  });
+  @JsonKey(name: "minValue")
+  late String? minValue;
+
+  LeadFields(
+      {required this.fieldTemplate,
+      required this.title,
+      required this.isMandatory,
+      required this.isEditable,
+      required this.jsonKey,
+      this.tabs = const [],
+      this.addOns = const [],
+      this.subJsonKey = "",
+      this.subTitle = "",
+      this.value = "",
+      this.fieldLength = 0,
+      this.validation = "",
+      this.labelValueList = const [],
+      this.type = "",
+      this.prefix = "",
+      this.fieldRules = const [],
+      this.options = const [],
+      this.dynamicOptions = const [],
+      this.defaultOption,
+      this.subOptions = const [],
+      this.defaultSubOption,
+      this.masterCode = "",
+      this.isChecked = false,
+      this.isVerified = false,
+      this.suffixHelperText = "",
+      this.iconTemplate = "",
+      this.docId = "",
+      this.salesmanPayout,
+      this.dealerPayoutAmount,
+      this.retryCount,
+      this.path,
+      this.minValue});
 
   factory LeadFields.fromJson(Map<String, dynamic> json) =>
       _$LeadFieldsFromJson(json);
@@ -1489,4 +1536,40 @@ class PrimaryInsurerData {
       _$PrimaryInsurerDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$PrimaryInsurerDataToJson(this);
+}
+
+@JsonSerializable()
+class DeductionsChargesData {
+  @JsonKey(name: "accountType")
+  final String? accountType;
+  @JsonKey(name: "closureAmount")
+  final String? closureAmount;
+  @JsonKey(name: "chargeTypes")
+  final List<ChargesData>? chargesData;
+
+  DeductionsChargesData(
+      {this.accountType, this.chargesData, this.closureAmount});
+
+  factory DeductionsChargesData.fromJson(Map<String, dynamic> json) =>
+      _$DeductionsChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DeductionsChargesDataToJson(this);
+}
+
+@JsonSerializable()
+class ChargesData {
+  @JsonKey(name: "chargeDescription")
+  final String? chargeDescription;
+  @JsonKey(name: "chargeAmount")
+  final String? chargeAmount;
+
+  ChargesData({
+    this.chargeDescription,
+    this.chargeAmount,
+  });
+
+  factory ChargesData.fromJson(Map<String, dynamic> json) =>
+      _$ChargesDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ChargesDataToJson(this);
 }

@@ -2,6 +2,8 @@ import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../common/document_get_resq.dart";
+import "../sanction/models/verify_vahan/verify_vahan_req.dart";
+import "../sanction/models/verify_vahan/verify_vahan_res.dart";
 import "models/account_verification_request.dart";
 import "models/account_verification_response.dart";
 import "models/check_deviation_for_repayment_response.dart";
@@ -81,5 +83,10 @@ abstract class PostSanctionAPI {
   @POST("backoffice/api/v1/beRaisedDeviations")
   Future<DeviationForCashResponse> raiseDeviation({
     @Body() required DeviationForCashRequest deviationForCashRequest,
+  });
+
+  @POST("loan/api/v1/vehicle/fetch-details")
+  Future<VerifyVahanResp> verifyVahan({
+    @Body() required VerifyVahanReq verifyVahanReq,
   });
 }

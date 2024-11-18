@@ -45,11 +45,13 @@ Map<String, dynamic> _$PersonaDocumentsToJson(PersonaDocuments instance) =>
 
 NoOfferDocument _$NoOfferDocumentFromJson(Map<String, dynamic> json) =>
     NoOfferDocument(
-      json['refId'] as String?,
-      json['docName'] as String?,
-      json['period'] as String?,
-      json['status'] as String?,
-      json['isMandatory'] as bool?,
+      refId: json['refId'] as String?,
+      docName: json['docName'] as String?,
+      period: json['period'] as String?,
+      status: json['status'] as String?,
+      isMandatory: json['isMandatory'] as bool?,
+      isChoice: json['isChoice'] as bool?,
+      isConditionalMandatory: json['isConditionalMandatory'] as bool?,
     );
 
 Map<String, dynamic> _$NoOfferDocumentToJson(NoOfferDocument instance) =>
@@ -59,4 +61,6 @@ Map<String, dynamic> _$NoOfferDocumentToJson(NoOfferDocument instance) =>
       'period': instance.period,
       'status': instance.status,
       'isMandatory': instance.isMandatory,
+      'isChoice': instance.isChoice,
+      'isConditionalMandatory': instance.isConditionalMandatory,
     };
