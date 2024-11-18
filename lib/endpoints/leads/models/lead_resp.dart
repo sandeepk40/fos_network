@@ -93,6 +93,12 @@ class LeadDetails {
   @JsonKey(name: "nudgeHeader")
   List<NudgeHeader>? nudgeHeader;
 
+  @JsonKey(name: "caseOnHold")
+  final bool? caseOnHold;
+
+  @JsonKey(name: "isCustomerNotEligible")
+  final bool? isCustomerNotEligible;
+
   LeadDetails(
       {required this.leadId,
       required this.sapCode,
@@ -112,7 +118,9 @@ class LeadDetails {
       this.customerUUID = "",
       required this.applicantId,
       this.applicationId = "",
-      this.guarantors = const []});
+      this.guarantors = const [],
+      this.caseOnHold,
+      this.isCustomerNotEligible});
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -330,22 +338,27 @@ class LeadPrimaryStages {
   @JsonKey(name: "assetCategory")
   String? assetCategory;
 
-  LeadPrimaryStages(
-      {required this.title,
-      required this.subTitle,
-      required this.stepperSubTitle,
-      required this.iconTemplate,
-      required this.status,
-      required this.subStages,
-      this.redirectToDocUploadPage = false,
-      this.disbursement,
-      this.path = "",
-      this.offerCardStages,
-      this.noOfferData,
-      this.doIssuance,
-      this.enableRepaymentSchedule,
-      this.enablePayoutDetail,
-      this.assetCategory});
+  @JsonKey(name: "enableAddIncomeDetails")
+  late bool? enableAddIncomeDetails;
+
+  LeadPrimaryStages({
+    required this.title,
+    required this.subTitle,
+    required this.stepperSubTitle,
+    required this.iconTemplate,
+    required this.status,
+    required this.subStages,
+    this.redirectToDocUploadPage = false,
+    this.disbursement,
+    this.path = "",
+    this.offerCardStages,
+    this.noOfferData,
+    this.doIssuance,
+    this.enableRepaymentSchedule,
+    this.enablePayoutDetail,
+    this.assetCategory,
+    this.enableAddIncomeDetails,
+  });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
       _$LeadPrimaryStagesFromJson(json);
@@ -848,6 +861,15 @@ class OfferData {
   @JsonKey(name: "enableInsuranceAddOn")
   final bool? enableInsuranceAddOn;
 
+  @JsonKey(name: "hardValuation")
+  final bool? hardValuation;
+
+  @JsonKey(name: "caseOnHold")
+  final bool? caseOnHold;
+
+  @JsonKey(name: "isCustomerNotEligible")
+  final bool? isCustomerNotEligible;
+
   @JsonKey(name: "primaryInsurer")
   late PrimaryInsurerData? primaryInsurer;
 
@@ -924,6 +946,9 @@ class OfferData {
     this.payoutDetails,
     this.schemeType,
     this.isRepaymentModeCash,
+    this.hardValuation,
+    this.caseOnHold,
+    this.isCustomerNotEligible,
   });
 
   factory OfferData.fromJson(Map<String, dynamic> json) =>

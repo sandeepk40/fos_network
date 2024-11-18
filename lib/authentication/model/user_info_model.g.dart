@@ -11,6 +11,7 @@ UserInfoModel _$UserInfoModelFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String?,
       email: json['email'] as String?,
       sub: json['sub'] as String?,
+      mobileNo: json['mobileNo'] as String?,
     );
 
 Map<String, dynamic> _$UserInfoModelToJson(UserInfoModel instance) =>
@@ -18,4 +19,5 @@ Map<String, dynamic> _$UserInfoModelToJson(UserInfoModel instance) =>
       'name': instance.name,
       'email': instance.email,
       'sub': instance.sub,
+      'mobileNo': instance.mobileNo,
     };
