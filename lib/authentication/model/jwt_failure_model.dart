@@ -11,6 +11,9 @@ class JWTFailureModel implements UserInfoModel {
   String? sub;
 
   @override
+  String? mobileNo;
+
+  @override
   Map<String, dynamic> toJson() {
     return {};
   }
