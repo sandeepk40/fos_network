@@ -884,6 +884,12 @@ class OfferData {
   @JsonKey(name: "isSubjectToValuationVerified")
   final bool? isSubjectToValuationVerified;
 
+  @JsonKey(name: "financeAmountRequested")
+  final double? financeAmountRequested;
+
+  @JsonKey(name: "tentativeLoanAmount")
+  final double? tentativeLoanAmount;
+
 
   OfferData({
     required this.amountSanctioned,
@@ -937,6 +943,8 @@ class OfferData {
     this.hardValuation,
     this.enableSubValInsNudge,
     this.isSubjectToValuationVerified,
+    this.financeAmountRequested,
+    this.tentativeLoanAmount,
 
   });
 
