@@ -31,10 +31,11 @@ MandatoryDocument _$MandatoryDocumentFromJson(Map<String, dynamic> json) =>
     MandatoryDocument(
       documentRefId: json['docRefId'] as String,
       docStatus: json['docStatus'] as String,
-    );
+    )..mandatory = json['mandatory'] as bool;
 
 Map<String, dynamic> _$MandatoryDocumentToJson(MandatoryDocument instance) =>
     <String, dynamic>{
       'docRefId': instance.documentRefId,
       'docStatus': instance.docStatus,
+      'mandatory': instance.mandatory,
     };
