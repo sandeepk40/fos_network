@@ -59,24 +59,20 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
   }
 
   @override
-  Future<AccountDetailsResp> getAccountDetails({
-    required String dealerCode,
-    required String disbursementTo,
-  }) async {
+  Future<TaAdjustmentConfigResp> getTaAdjustmentConfiguration(
+      {required String applicationId}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'disbursementTo': disbursementTo
-    };
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<AccountDetailsResp>(Options(
+    final _options = _setStreamType<TaAdjustmentConfigResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
         .compose(
           _dio.options,
-          '/master/api/v1/dealer/bankDetails/${dealerCode}',
+          '/master/api/v1/dealer/bankDetails/${applicationId}',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -86,9 +82,9 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late AccountDetailsResp _value;
+    late TaAdjustmentConfigResp _value;
     try {
-      _value = AccountDetailsResp.fromJson(_result.data!);
+      _value = TaAdjustmentConfigResp.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
