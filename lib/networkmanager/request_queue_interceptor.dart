@@ -9,7 +9,7 @@ class RequestQueueInterceptor extends Interceptor {
     final requestKey = _getRequestKey(options);
 
     if (_activeRequests.containsKey(requestKey) &&
-        !(requestKey.contains("upload"))) {
+        !(requestKey.contains("upload")) && !(requestKey.contains("sdui"))) {
       // There's an active request, so silently cancel this new one
       debugPrint("Silently cancelling duplicate request: $requestKey");
       // Instead of rejecting, we simply don't call handler.next()
