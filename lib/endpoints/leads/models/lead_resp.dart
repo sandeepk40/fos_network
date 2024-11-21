@@ -81,8 +81,8 @@ class LeadDetails {
   @JsonKey(name: "currentApplicationStatus")
   final String? currentApplicationStatus;
 
-  @JsonKey(name: "applicationStage")
-  final String? applicationStage;
+  @JsonKey(name: "applicationState")
+  final String? applicationState;
 
   @JsonKey(name: "coApplicants")
   final List<CoApplicants> coApplicants;
@@ -113,7 +113,7 @@ class LeadDetails {
       required this.headerCard,
       required this.stages,
       this.currentApplicationStatus = "",
-      this.applicationStage = "",
+      this.applicationState = "",
       this.coApplicants = const [],
       this.customerUUID = "",
       required this.applicantId,
@@ -897,6 +897,19 @@ class OfferData {
   @JsonKey(name: "isRepaymentModeCash")
   final bool? isRepaymentModeCash;
 
+  @JsonKey(name: "enableSubValInsNudge")
+  final bool? enableSubValInsNudge;
+
+  @JsonKey(name: "isSubjectToValuationVerified")
+  final bool? isSubjectToValuationVerified;
+
+  @JsonKey(name: "financeAmountRequested")
+  final double? financeAmountRequested;
+
+  @JsonKey(name: "tentativeLoanAmount")
+  final double? tentativeLoanAmount;
+
+
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -947,6 +960,10 @@ class OfferData {
     this.schemeType,
     this.isRepaymentModeCash,
     this.hardValuation,
+    this.enableSubValInsNudge,
+    this.isSubjectToValuationVerified,
+    this.financeAmountRequested,
+    this.tentativeLoanAmount,
     this.caseOnHold,
     this.isCustomerNotEligible,
   });
