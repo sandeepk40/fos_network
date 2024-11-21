@@ -846,7 +846,7 @@ class OfferData {
   @JsonKey(name: "enableCpvNudge")
   final bool? enableCpvNudge;
 
-  @JsonKey(name: "isSubjectToValuationEnabled")
+  @JsonKey(name: "enableSubValInsNudge")
   final bool? enableValuationInsuranceNudge;
 
   @JsonKey(name: "canProceedWithCpv")
