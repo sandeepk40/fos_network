@@ -27,6 +27,7 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     required String leadId,
     required String userId,
     required String dealerType,
+    required bool isAllFieldsMandatory,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -39,7 +40,7 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}',
+          'fos/api/v1/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}/isAllFieldsMandatory/${isAllFieldsMandatory}',
           queryParameters: queryParameters,
           data: _data,
         )
