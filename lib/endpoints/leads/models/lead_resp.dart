@@ -341,6 +341,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableAddIncomeDetails")
   late bool? enableAddIncomeDetails;
 
+  @JsonKey(name: "enableAddCoApplicant")
+  late bool? enableAddCoApplicant;
+
   LeadPrimaryStages({
     required this.title,
     required this.subTitle,
@@ -358,6 +361,7 @@ class LeadPrimaryStages {
     this.enablePayoutDetail,
     this.assetCategory,
     this.enableAddIncomeDetails,
+    this.enableAddCoApplicant,
   });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
