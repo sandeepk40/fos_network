@@ -907,6 +907,19 @@ class OfferData {
   @JsonKey(name: "isRepaymentModeCash")
   final bool? isRepaymentModeCash;
 
+  @JsonKey(name: "enableSubValInsNudge")
+  final bool? enableSubValInsNudge;
+
+  @JsonKey(name: "isSubjectToValuationVerified")
+  final bool? isSubjectToValuationVerified;
+
+  @JsonKey(name: "financeAmountRequested")
+  final double? financeAmountRequested;
+
+  @JsonKey(name: "tentativeLoanAmount")
+  final double? tentativeLoanAmount;
+
+
   OfferData({
     required this.amountSanctioned,
     required this.financeAmountRequested,
@@ -959,6 +972,10 @@ class OfferData {
     this.schemeType,
     this.isRepaymentModeCash,
     this.hardValuation,
+    this.enableSubValInsNudge,
+    this.isSubjectToValuationVerified,
+    this.financeAmountRequested,
+    this.tentativeLoanAmount,
     this.caseOnHold,
     this.isCustomerNotEligible,
   });
