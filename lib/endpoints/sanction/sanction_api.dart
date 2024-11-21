@@ -34,6 +34,7 @@ import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
 import "models/soa_analysis_request.dart";
 import "models/soa_analysis_response.dart";
+import "models/soa_analysis_summary_response.dart";
 import "models/total_exposure_cad_limit_resp.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
@@ -210,4 +211,9 @@ abstract class SanctionApi {
     @Body() required SOAAnalysisRequest soaAnalysisRequest,
     @Path("customerId") required String customerId,
   });
+
+  @GET("customer/api/v1/customers/{customerId}/soaAnalysis")
+  Future<SoaAnalysisSummaryResponse> fetchSOAAnalysisData(
+      {@Path("customerId") required String customerId});
+
 }

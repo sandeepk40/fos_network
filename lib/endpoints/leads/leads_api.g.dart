@@ -496,28 +496,36 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
-  Future<UserSearchResp> searchForSAPID({
-    required String userId,
-  }) async {
-    const _extra = <String, dynamic>{};
+  Future<UserSearchResp> searchForSAPID({required String userId}) async {
+    final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    final _result = await _dio
-        .fetch<Map<String, dynamic>>(_setStreamType<UserSearchResp>(Options(
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<UserSearchResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              'fos/api/v1/users/$userId',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(baseUrl: baseUrl ?? _dio.options.baseUrl)));
-    final value = UserSearchResp.fromJson(_result.data!);
-    return value;
+        .compose(
+          _dio.options,
+          'fos/api/v1/users/${userId}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late UserSearchResp _value;
+    try {
+      _value = UserSearchResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
   }
 
   @override
