@@ -745,6 +745,12 @@ class OfferData {
   @JsonKey(name: "amountSanctioned")
   final double amountSanctioned;
 
+  @JsonKey(name: "financeAmountRequested")
+  final double financeAmountRequested;
+
+  @JsonKey(name: "tentativeLoanAmount")
+  final double tentativeLoanAmount;
+
   @JsonKey(name: "availUpto")
   final double availUpto;
 
@@ -903,6 +909,8 @@ class OfferData {
 
   OfferData({
     required this.amountSanctioned,
+    required this.financeAmountRequested,
+    required this.tentativeLoanAmount,
     required this.availUpto,
     required this.rate,
     required this.tenure,
