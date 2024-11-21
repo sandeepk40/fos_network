@@ -501,9 +501,6 @@ Map<String, dynamic> _$LeadOfferCardsToJson(LeadOfferCards instance) =>
 
 OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       amountSanctioned: (json['amountSanctioned'] as num).toDouble(),
-      financeAmountRequested:
-          (json['financeAmountRequested'] as num).toDouble(),
-      tentativeLoanAmount: (json['tentativeLoanAmount'] as num).toDouble(),
       availUpto: (json['availUpto'] as num).toDouble(),
       rate: (json['rate'] as num).toDouble(),
       tenure: (json['tenure'] as num).toInt(),
@@ -568,14 +565,14 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       schemeType: json['schemeType'] as String?,
       isRepaymentModeCash: json['isRepaymentModeCash'] as bool?,
       hardValuation: json['hardValuation'] as bool?,
-      caseOnHold: json['caseOnHold'] as bool?,
-      isCustomerNotEligible: json['isCustomerNotEligible'] as bool?,
       enableSubValInsNudge: json['enableSubValInsNudge'] as bool?,
       isSubjectToValuationVerified:
           json['isSubjectToValuationVerified'] as bool?,
       financeAmountRequested:
           (json['financeAmountRequested'] as num?)?.toDouble(),
       tentativeLoanAmount: (json['tentativeLoanAmount'] as num?)?.toDouble(),
+      caseOnHold: json['caseOnHold'] as bool?,
+      isCustomerNotEligible: json['isCustomerNotEligible'] as bool?,
     )
       ..isInvalidOffer = json['isInvalidOffer'] as bool?
       ..primaryInsurer = json['primaryInsurer'] == null
@@ -585,8 +582,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
 
 Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'amountSanctioned': instance.amountSanctioned,
-      'financeAmountRequested': instance.financeAmountRequested,
-      'tentativeLoanAmount': instance.tentativeLoanAmount,
       'availUpto': instance.availUpto,
       'rate': instance.rate,
       'tenure': instance.tenure,
