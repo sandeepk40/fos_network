@@ -221,6 +221,7 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       enablePayoutDetail: json['enablePayoutDetail'] as bool?,
       assetCategory: json['assetCategory'] as String?,
       enableAddIncomeDetails: json['enableAddIncomeDetails'] as bool?,
+      enableAddCoApplicant: json['enableAddCoApplicant'] as bool?,
     )..breStatus = json['breStatus'] == null
         ? null
         : BreStatus.fromJson(json['breStatus'] as Map<String, dynamic>);
@@ -244,6 +245,7 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'enablePayoutDetail': instance.enablePayoutDetail,
       'assetCategory': instance.assetCategory,
       'enableAddIncomeDetails': instance.enableAddIncomeDetails,
+      'enableAddCoApplicant': instance.enableAddCoApplicant,
     };
 
 Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
@@ -563,6 +565,12 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       schemeType: json['schemeType'] as String?,
       isRepaymentModeCash: json['isRepaymentModeCash'] as bool?,
       hardValuation: json['hardValuation'] as bool?,
+      enableSubValInsNudge: json['enableSubValInsNudge'] as bool?,
+      isSubjectToValuationVerified:
+          json['isSubjectToValuationVerified'] as bool?,
+      financeAmountRequested:
+          (json['financeAmountRequested'] as num?)?.toDouble(),
+      tentativeLoanAmount: (json['tentativeLoanAmount'] as num?)?.toDouble(),
       caseOnHold: json['caseOnHold'] as bool?,
       isCustomerNotEligible: json['isCustomerNotEligible'] as bool?,
     )
@@ -627,6 +635,10 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'payoutDetails': instance.payoutDetails,
       'schemeType': instance.schemeType,
       'isRepaymentModeCash': instance.isRepaymentModeCash,
+      'enableSubValInsNudge': instance.enableSubValInsNudge,
+      'isSubjectToValuationVerified': instance.isSubjectToValuationVerified,
+      'financeAmountRequested': instance.financeAmountRequested,
+      'tentativeLoanAmount': instance.tentativeLoanAmount,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(

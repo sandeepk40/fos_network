@@ -341,6 +341,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableAddIncomeDetails")
   late bool? enableAddIncomeDetails;
 
+  @JsonKey(name: "enableAddCoApplicant")
+  late bool? enableAddCoApplicant;
+
   LeadPrimaryStages({
     required this.title,
     required this.subTitle,
@@ -358,6 +361,7 @@ class LeadPrimaryStages {
     this.enablePayoutDetail,
     this.assetCategory,
     this.enableAddIncomeDetails,
+    this.enableAddCoApplicant,
   });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
@@ -897,6 +901,19 @@ class OfferData {
   @JsonKey(name: "isRepaymentModeCash")
   final bool? isRepaymentModeCash;
 
+  @JsonKey(name: "enableSubValInsNudge")
+  final bool? enableSubValInsNudge;
+
+  @JsonKey(name: "isSubjectToValuationVerified")
+  final bool? isSubjectToValuationVerified;
+
+  @JsonKey(name: "financeAmountRequested")
+  final double? financeAmountRequested;
+
+  @JsonKey(name: "tentativeLoanAmount")
+  final double? tentativeLoanAmount;
+
+
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -947,6 +964,10 @@ class OfferData {
     this.schemeType,
     this.isRepaymentModeCash,
     this.hardValuation,
+    this.enableSubValInsNudge,
+    this.isSubjectToValuationVerified,
+    this.financeAmountRequested,
+    this.tentativeLoanAmount,
     this.caseOnHold,
     this.isCustomerNotEligible,
   });
