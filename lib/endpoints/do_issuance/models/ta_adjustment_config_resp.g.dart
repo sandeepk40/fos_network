@@ -29,6 +29,8 @@ Map<String, dynamic> _$TaAdjustmentConfigRespToJson(
 
 TaAdjustmentData _$TaAdjustmentDataFromJson(Map<String, dynamic> json) =>
     TaAdjustmentData(
+      isTaDealer: json['isTaDealer'] as bool,
+      isAssetInspected: json['isAssetInspected'] as bool,
       taAdjustmentConfig: json['taAdjustmentConfig'] == null
           ? null
           : TaAdjustmentConfig.fromJson(
@@ -54,6 +56,8 @@ TaAdjustmentData _$TaAdjustmentDataFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$TaAdjustmentDataToJson(TaAdjustmentData instance) =>
     <String, dynamic>{
+      'isTaDealer': instance.isTaDealer,
+      'isAssetInspected': instance.isAssetInspected,
       'taAdjustmentConfig': instance.taAdjustmentConfig,
       'dealer': instance.dealer,
       'oem': instance.oem,
