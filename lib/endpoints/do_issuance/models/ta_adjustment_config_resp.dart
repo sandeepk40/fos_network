@@ -29,7 +29,7 @@ class TaAdjustmentData {
   final bool isTaDealer;
 
   @JsonKey(name: "isAssetInspected")
-  final bool isAssetInspected;
+  bool isAssetInspected;
 
   @JsonKey(name: "taAdjustmentConfig")
   final TaAdjustmentConfig? taAdjustmentConfig;
