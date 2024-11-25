@@ -15,12 +15,15 @@ class DeviationForCashRequest {
   String approvingAuthorityLevel;
   @JsonKey(name: "remarks",defaultValue: "")
   String? remarks;
+  @JsonKey(name: "isDeviation")
+  bool isDeviation;
 
   DeviationForCashRequest({
     required this.applicationId,
     required this.customerId,
     required this.typeOfDeviation,
     required this.approvingAuthorityLevel,
+    required this.isDeviation,
     this.remarks,
   });
 
