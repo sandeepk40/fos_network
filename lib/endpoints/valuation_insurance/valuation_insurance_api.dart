@@ -30,4 +30,8 @@ abstract class ValuationInsuranceApi {
   Future<SubmitValuationInsuranceResp> completeValuationInsurance(
       {@Path("applicationId") required String applicationId,
       @Body() required Map<String, dynamic> valuationInsuranceDetailsMap});
+
+  @POST("fos/api/v1/sanction/submitHardValuation")
+  Future<SubmitValuationInsuranceResp> submitHardValuationInsurance(
+      {@Body() required Map<String, dynamic> hardValuationRequest});
 }
