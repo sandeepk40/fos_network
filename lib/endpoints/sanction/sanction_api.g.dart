@@ -63,9 +63,14 @@ class _SanctionApi implements SanctionApi {
 
   @override
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
-      SanctionCheckDetailsReq sanctionCheckDetailsReq) async {
+    SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    bool? isNewOfferRequired,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'isNewOfferRequired': isNewOfferRequired
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(sanctionCheckDetailsReq.toJson());
@@ -98,9 +103,14 @@ class _SanctionApi implements SanctionApi {
 
   @override
   Future<dynamic> sendSanctionCheckDynamicV2(
-      SanctionCheckDetailsReq sanctionCheckDetailsReq) async {
+    SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    bool? isNewOfferRequired,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'isNewOfferRequired': isNewOfferRequired
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(sanctionCheckDetailsReq.toJson());

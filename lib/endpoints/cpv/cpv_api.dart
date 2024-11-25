@@ -55,5 +55,4 @@ abstract class CpvApi {
     @Body() required Map<String, dynamic> pushVisitData,
     @Query("applicationId") required String applicationId,
   });
-
 }
