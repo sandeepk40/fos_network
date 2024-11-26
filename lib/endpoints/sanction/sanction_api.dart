@@ -60,13 +60,15 @@ abstract class SanctionApi {
 
   @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
-    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
-  );
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    @Query("isNewOfferRequired") bool? isNewOfferRequired,
+  });
 
   @POST("fos/api/v3/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
-    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
-  );
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    @Query("isNewOfferRequired") bool? isNewOfferRequired,
+  });
 
   @POST("fos/api/v1/asset/vehicle-dedupe?applicationId={applicationId}")
   Future<VehicleDedupeApiResponse> vehicleDedupeCheckReq(

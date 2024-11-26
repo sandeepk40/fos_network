@@ -21,6 +21,12 @@ class MyHttpOverrides extends HttpOverrides {
       ..badCertificateCallback =
           (X509Certificate cert, String host, int port) =>
               (host.contains("storage.idfy.com"));
-    ;
+
+ /*   return super.createHttpClient(context)
+      ..findProxy = (uri) {
+        return "PROXY 172.20.10.4:8088;";
+      }
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;*/
   }
 }

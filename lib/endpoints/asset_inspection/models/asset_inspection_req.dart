@@ -17,6 +17,12 @@ class AssetInspectionReq {
   @JsonKey(name: "chassisNo")
   late String? chassisNo;
 
+  @JsonKey(name: "serialNumber")
+  late String? serialNumber;
+
+ @JsonKey(name: "bodyCondition")
+  late String? bodyCondition;
+
   @JsonKey(name: "odometerReading")
   late String? odometerReading;
 
@@ -30,6 +36,8 @@ class AssetInspectionReq {
       {this.registrationNumber,
         this.engineNo,
         this.chassisNo,
+        this.serialNumber,
+        this.bodyCondition,
         this.tyreCondition,
         this.colour,
         this.documentUploadId,
