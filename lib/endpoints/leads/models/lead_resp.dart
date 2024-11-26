@@ -93,6 +93,12 @@ class LeadDetails {
   @JsonKey(name: "nudgeHeader")
   List<NudgeHeader>? nudgeHeader;
 
+  @JsonKey(name: "isCoappAndGuarEditable")
+  late bool isCoAppAndGuarEditable;
+
+  @JsonKey(name: "isEditApplication")
+  late bool isEditApplicationEnable;
+
   @JsonKey(name: "caseOnHold")
   final bool? caseOnHold;
 
@@ -114,6 +120,8 @@ class LeadDetails {
       required this.stages,
       this.currentApplicationStatus = "",
       this.applicationState = "",
+      this.isEditApplicationEnable = true,
+      this.isCoAppAndGuarEditable = true,
       this.coApplicants = const [],
       this.customerUUID = "",
       required this.applicantId,
