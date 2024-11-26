@@ -415,6 +415,7 @@ class _DocumentApi implements DocumentApi {
     required String verticalCode,
     required String contractType,
     required String customerType,
+    required String applicantId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -427,7 +428,7 @@ class _DocumentApi implements DocumentApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v2/mandatory-docs?applicationId=${applicationId}&verticalCode=${verticalCode}&contractType=${contractType}&customerType=${customerType}',
+          'fos/api/v2/mandatory-docs?applicationId=${applicationId}&verticalCode=${verticalCode}&contractType=${contractType}&customerType=${customerType}&applicantId=${applicantId}',
           queryParameters: queryParameters,
           data: _data,
         )
