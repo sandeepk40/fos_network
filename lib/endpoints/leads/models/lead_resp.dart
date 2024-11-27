@@ -105,6 +105,12 @@ class LeadDetails {
   @JsonKey(name: "isCustomerNotEligible")
   final bool? isCustomerNotEligible;
 
+  @JsonKey(name: "dealerCode")
+  final String? dealerCode;
+
+  @JsonKey(name: "dealerLocationCode")
+  final String? dealerLocationCode;
+
   LeadDetails(
       {required this.leadId,
       required this.sapCode,
@@ -128,7 +134,9 @@ class LeadDetails {
       this.applicationId = "",
       this.guarantors = const [],
       this.caseOnHold,
-      this.isCustomerNotEligible});
+      this.isCustomerNotEligible,
+      this.dealerCode,
+      this.dealerLocationCode});
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);

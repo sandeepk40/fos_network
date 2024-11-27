@@ -57,6 +57,8 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
           const [],
       caseOnHold: json['caseOnHold'] as bool?,
       isCustomerNotEligible: json['isCustomerNotEligible'] as bool?,
+      dealerCode: json['dealerCode'] as String?,
+      dealerLocationCode: json['dealerLocationCode'] as String?,
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -87,6 +89,8 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'isEditApplication': instance.isEditApplicationEnable,
       'caseOnHold': instance.caseOnHold,
       'isCustomerNotEligible': instance.isCustomerNotEligible,
+      'dealerCode': instance.dealerCode,
+      'dealerLocationCode': instance.dealerLocationCode,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
