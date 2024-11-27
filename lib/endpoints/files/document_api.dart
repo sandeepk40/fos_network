@@ -74,4 +74,14 @@ abstract class DocumentApi {
     @Path("customerId") required String customerId,
     @Path("leadId") required String leadId,
   });
+
+  @GET(
+      "fos/api/v2/mandatory-docs?applicationId={applicationId}&verticalCode={verticalCode}&contractType={contractType}&customerType={customerType}&applicantId={applicantId}")
+  Future<MandatoryDocumentsResponse> getMandatoryDocumentsCheckList({
+    @Path("applicationId") required String applicationId,
+    @Path("verticalCode") required String verticalCode,
+    @Path("contractType") required String contractType,
+    @Path("customerType") required String customerType,
+    @Path("applicantId") required String applicantId,
+  });
 }

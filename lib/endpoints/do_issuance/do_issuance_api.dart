@@ -2,6 +2,7 @@ import "package:dio/dio.dart";
 import "package:retrofit/error_logger.dart";
 import "package:retrofit/http.dart";
 
+import "models/ta_adjustment_config_resp.dart";
 import "models/do_issuance_basic_resp.dart";
 import "models/ta_adjustment_proceed_req.dart";
 
@@ -15,4 +16,8 @@ abstract class DoIssuanceAPI {
   Future<DoIssuanceBasicResp> taAdjustmentProceed(
       {@Path("applicationId") required String applicationId,
       @Body() required TaAdjustmentProceedReq taAdjustmentProceedReq});
+
+  @GET("/master/api/v1/dealer/bankDetails/{applicationId}")
+  Future<TaAdjustmentConfigResp> getTaAdjustmentConfiguration(
+      {@Path("applicationId") required String applicationId});
 }

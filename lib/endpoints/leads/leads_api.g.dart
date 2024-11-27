@@ -496,6 +496,39 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
+  Future<UserSearchResp> searchForSAPID({required String userId}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<UserSearchResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'fos/api/v1/users/${userId}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late UserSearchResp _value;
+    try {
+      _value = UserSearchResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<LoanStatusResponse> getLoanStageStatus(
       {required String applicationId}) async {
     final _extra = <String, dynamic>{};
@@ -633,6 +666,41 @@ class _LeadsApi implements LeadsApi {
     late SaveAccordionStatusRes _value;
     try {
       _value = SaveAccordionStatusRes.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ResetAccordionCheckResModel> resetAccordionCheck(
+      {required ResetAccordionCheckReqModel resetAccordionCheckReq}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(resetAccordionCheckReq.toJson());
+    final _options = _setStreamType<ResetAccordionCheckResModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'fos/api/v1/sanction/qde2/proceed',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ResetAccordionCheckResModel _value;
+    try {
+      _value = ResetAccordionCheckResModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

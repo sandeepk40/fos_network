@@ -4,6 +4,8 @@ import "package:retrofit/retrofit.dart";
 import "../common/accordion_save_resp.dart";
 import "../common/document_get_resq.dart";
 import "../files/models/loan_status_response.dart";
+import "../sanction/models/reset_accordion_check_res_model.dart";
+import "../sanction/models/reset_accordion_check_req_model.dart";
 import "../sanction/models/save_accordion_api_req.dart";
 import "../sanction/models/save_accordion_api_res.dart";
 import "models/address_verification_resp.dart";
@@ -18,6 +20,7 @@ import "models/lead_resp.dart";
 import "models/rc_limit/rc_limit_status_req.dart";
 import "models/rc_limit/rc_limit_status_resp.dart";
 import "models/registration_req.dart";
+import "models/user_search_resp.dart";
 import "models/registration_resp.dart";
 import "models/sanction_details_resp.dart";
 import "models/secondary_applicant/create_customer_req.dart";
@@ -40,13 +43,10 @@ abstract class LeadsApi {
       {@Path("leadId") required String leadId,
       @Query("applicantType") required String applicantType,
       @Query("isMahindraStaffDeclarationFeatureEnabled")
-          required bool isMahindraStaffDeclarationFeatureEnabled,
-      @Query("isNewCoAppGuarantor")
-          bool? isNewCoAppGuarantor,
-      @Query("qde1aEnabled")
-          bool? qde1aEnabled,
-      @Path("applicantId")
-          required String applicantId});
+      required bool isMahindraStaffDeclarationFeatureEnabled,
+      @Query("isNewCoAppGuarantor") bool? isNewCoAppGuarantor,
+      @Query("qde1aEnabled") bool? qde1aEnabled,
+      @Path("applicantId") required String applicantId});
 
   @POST("fos/api/v1/device")
   Future<RegistrationResp> registerDevice(
@@ -103,6 +103,10 @@ abstract class LeadsApi {
       {@Path("customerId") required String customerId,
       @Body() required CpvReqModel customerDetailsMap});
 
+  @GET("fos/api/v1/users/{userId}")
+  Future<UserSearchResp> searchForSAPID(
+      {@Path("userId") required String userId});
+
   @GET("loan/api/v1/applications/{applicationId}/status")
   Future<LoanStatusResponse> getLoanStageStatus(
       {@Path("applicationId") required String applicationId});
@@ -121,4 +125,8 @@ abstract class LeadsApi {
     @Path("applicationId") required String applicationId,
     @Body() required SaveAccordionCheckReq saveAccordionCheckReq,
   });
+
+  @POST("fos/api/v1/sanction/qde2/proceed")
+  Future<ResetAccordionCheckResModel> resetAccordionCheck(
+      {@Body() required ResetAccordionCheckReqModel resetAccordionCheckReq});
 }

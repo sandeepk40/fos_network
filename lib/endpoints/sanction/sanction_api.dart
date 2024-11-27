@@ -19,6 +19,10 @@ import "models/insurance_add_ons/mls_req.dart";
 import "models/insurance_add_ons/mls_resp.dart";
 import "models/loan_update_req.dart";
 import "models/loan_update_res.dart";
+import "models/payout_details/broker_payout_details/broker_payout_details_get_resp.dart";
+import 'models/payout_details/dealer_payout_details/dealer_payout_details_get_resp.dart';
+import 'models/payout_details/save_payout_details_resp.dart';
+import "models/payout_details/payout_details_request.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
 import "models/qde23_proceed_req.dart";
@@ -28,6 +32,9 @@ import "models/repayment/generate_repayment_schedule_resp.dart";
 import "models/reset_sanction_status_req.dart";
 import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
+import "models/soa_analysis_request.dart";
+import "models/soa_analysis_response.dart";
+import "models/soa_analysis_summary_response.dart";
 import "models/total_exposure_cad_limit_resp.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
@@ -53,13 +60,15 @@ abstract class SanctionApi {
 
   @POST("fos/api/v3/sanction")
   Future<DedupeDetailsRespV2> sendSanctionCheckV2(
-    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
-  );
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    @Query("isNewOfferRequired") bool? isNewOfferRequired,
+  });
 
   @POST("fos/api/v3/sanction")
   Future<dynamic> sendSanctionCheckDynamicV2(
-    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq,
-  );
+    @Body() SanctionCheckDetailsReq sanctionCheckDetailsReq, {
+    @Query("isNewOfferRequired") bool? isNewOfferRequired,
+  });
 
   @POST("fos/api/v1/asset/vehicle-dedupe?applicationId={applicationId}")
   Future<VehicleDedupeApiResponse> vehicleDedupeCheckReq(
@@ -109,10 +118,9 @@ abstract class SanctionApi {
 
   @POST("offer/api/v1/offers/{offerId}/repayment-schedule/generate")
   Future<GenerateRepaymentScheduleResp> generateRepaymentSchedule(
-      {@Path("offerId")
-          required String offerId,
+      {@Path("offerId") required String offerId,
       @Body()
-          required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
+      required GenerateRepaymentScheduleReq generateRepaymentScheduleReq});
 
   @GET("customer/api/v1/customers/{customerId}/dedupe")
   Future<DedupeDetailsRespV1> getProbableMatches(
@@ -167,6 +175,24 @@ abstract class SanctionApi {
     @Body() required CalculatePremiumReq calculatePremiumReq,
   });
 
+  @GET("loan/api/v2/applications/{applicationId}/payout")
+  Future<DealerPayoutDetailsGetResp> fetchPayoutDetailsData(
+      {@Path("applicationId") required String applicationId});
+
+  @POST("loan/api/v2/applications/{applicationId}/payout")
+  Future<SavePayoutiDetailsResp> savePayoutDetailsData(
+      {@Path("applicationId") required String applicationId,
+      @Body() required PayoutDetailsRequest request});
+
+  @GET(
+      "master/api/v1/broker?brokerCode={brokerCode}&verticalCode={verticalCode}&contractType={contractType}&amount={sanctionedAmount}")
+  Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData({
+    @Path("brokerCode") required String brokerCode,
+    @Path("verticalCode") required String verticalCode,
+    @Path("contractType") required String contractType,
+    @Path("sanctionedAmount") required String sanctionedAmount,
+  });
+
   @GET("fos/api/v1/cad_limit/{leadId}")
   Future<TotalExposureCadLimitResponse> cadlimitTotalExposure(
       {@Header("userId") required String userId,
@@ -181,4 +207,15 @@ abstract class SanctionApi {
   Future<VerifyVahanRespZoop> verifyVahanZoop({
     @Body() required VerifyVahanReqZoop verifyVahanReq,
   });
+
+  @POST("customer/api/v1/customers/{customerId}/soaAnalysis")
+  Future<SOAAnalysisResponse> soaAnalysisRequest({
+    @Body() required SOAAnalysisRequest soaAnalysisRequest,
+    @Path("customerId") required String customerId,
+  });
+
+  @GET("customer/api/v1/customers/{customerId}/soaAnalysis")
+  Future<SoaAnalysisSummaryResponse> fetchSOAAnalysisData(
+      {@Path("customerId") required String customerId});
+
 }
