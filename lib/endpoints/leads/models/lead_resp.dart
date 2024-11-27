@@ -93,6 +93,12 @@ class LeadDetails {
   @JsonKey(name: "nudgeHeader")
   List<NudgeHeader>? nudgeHeader;
 
+  @JsonKey(name: "isCoappAndGuarEditable")
+  late bool isCoAppAndGuarEditable;
+
+  @JsonKey(name: "isEditApplication")
+  late bool isEditApplicationEnable;
+
   @JsonKey(name: "caseOnHold")
   final bool? caseOnHold;
 
@@ -114,6 +120,8 @@ class LeadDetails {
       required this.stages,
       this.currentApplicationStatus = "",
       this.applicationState = "",
+      this.isEditApplicationEnable = true,
+      this.isCoAppAndGuarEditable = true,
       this.coApplicants = const [],
       this.customerUUID = "",
       required this.applicantId,
@@ -850,9 +858,6 @@ class OfferData {
   @JsonKey(name: "enableCpvNudge")
   final bool? enableCpvNudge;
 
-  @JsonKey(name: "isSubjectToValuationEnabled")
-  final bool? enableValuationInsuranceNudge;
-
   @JsonKey(name: "canProceedWithCpv")
   final bool? canProceedWithCpv;
 
@@ -943,7 +948,6 @@ class OfferData {
     this.cpvWaiver,
     this.uwApprovalStatus,
     this.enableCpvNudge,
-    this.enableValuationInsuranceNudge,
     this.canProceedWithCpv,
     this.repaymentScheduleGeneratedStatus,
     this.isDeviationConditionsSubmitted,

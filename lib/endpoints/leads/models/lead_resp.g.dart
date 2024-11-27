@@ -42,6 +42,8 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       currentApplicationStatus:
           json['currentApplicationStatus'] as String? ?? "",
       applicationState: json['applicationState'] as String? ?? "",
+      isEditApplicationEnable: json['isEditApplication'] as bool? ?? true,
+      isCoAppAndGuarEditable: json['isCoappAndGuarEditable'] as bool? ?? true,
       coApplicants: (json['coApplicants'] as List<dynamic>?)
               ?.map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
               .toList() ??
@@ -81,6 +83,8 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'coApplicants': instance.coApplicants,
       'guarantors': instance.guarantors,
       'nudgeHeader': instance.nudgeHeader,
+      'isCoappAndGuarEditable': instance.isCoAppAndGuarEditable,
+      'isEditApplication': instance.isEditApplicationEnable,
       'caseOnHold': instance.caseOnHold,
       'isCustomerNotEligible': instance.isCustomerNotEligible,
     };
@@ -529,8 +533,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       cpvWaiver: json['cpvWaiver'] as bool?,
       uwApprovalStatus: json['uwApprovalStatus'] as bool?,
       enableCpvNudge: json['enableCpvNudge'] as bool?,
-      enableValuationInsuranceNudge:
-          json['isSubjectToValuationEnabled'] as bool?,
       canProceedWithCpv: json['canProceedWithCpv'] as bool?,
       repaymentScheduleGeneratedStatus:
           json['repaymentScheduleGeneratedStatus'] as bool?,
@@ -618,7 +620,6 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'needsUnderwriterApproval': instance.needsUnderwriterApproval,
       'cpvStatusOutcomes': instance.cpvStatusOutcomes,
       'enableCpvNudge': instance.enableCpvNudge,
-      'isSubjectToValuationEnabled': instance.enableValuationInsuranceNudge,
       'canProceedWithCpv': instance.canProceedWithCpv,
       'offerDeviationsV2': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
