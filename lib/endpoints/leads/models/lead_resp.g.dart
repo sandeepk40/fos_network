@@ -537,8 +537,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       cpvWaiver: json['cpvWaiver'] as bool?,
       uwApprovalStatus: json['uwApprovalStatus'] as bool?,
       enableCpvNudge: json['enableCpvNudge'] as bool?,
-      enableValuationInsuranceNudge:
-          json['isSubjectToValuationEnabled'] as bool?,
       canProceedWithCpv: json['canProceedWithCpv'] as bool?,
       repaymentScheduleGeneratedStatus:
           json['repaymentScheduleGeneratedStatus'] as bool?,
@@ -626,7 +624,6 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'needsUnderwriterApproval': instance.needsUnderwriterApproval,
       'cpvStatusOutcomes': instance.cpvStatusOutcomes,
       'enableCpvNudge': instance.enableCpvNudge,
-      'isSubjectToValuationEnabled': instance.enableValuationInsuranceNudge,
       'canProceedWithCpv': instance.canProceedWithCpv,
       'offerDeviationsV2': instance.offerDeviations,
       'offerConditions': instance.offerConditions,
