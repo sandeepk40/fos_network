@@ -99,11 +99,11 @@ class LeadDetails {
   @JsonKey(name: "isEditApplication")
   late bool isEditApplicationEnable;
 
-  @JsonKey(name: "caseOnHold")
-  final bool? caseOnHold;
+  @JsonKey(name: "enableCaseOnHold")
+  final bool? enableCaseOnHold;
 
-  @JsonKey(name: "isCustomerNotEligible")
-  final bool? isCustomerNotEligible;
+  @JsonKey(name: "enableCustomerNotEligible")
+  final bool? enableCustomerNotEligible;
 
   @JsonKey(name: "dealerCode")
   final String? dealerCode;
@@ -133,8 +133,8 @@ class LeadDetails {
       required this.applicantId,
       this.applicationId = "",
       this.guarantors = const [],
-      this.caseOnHold,
-      this.isCustomerNotEligible,
+      this.enableCaseOnHold,
+      this.enableCustomerNotEligible,
       this.dealerCode,
       this.dealerLocationCode});
 
@@ -360,6 +360,12 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableAddCoApplicant")
   late bool? enableAddCoApplicant;
 
+  @JsonKey(name: "enableCaseOnHold")
+  late bool? enableCaseOnHold;
+
+  @JsonKey(name: "enableCustomerNotEligible")
+  late bool? enableCustomerNotEligible;
+
   LeadPrimaryStages({
     required this.title,
     required this.subTitle,
@@ -378,6 +384,8 @@ class LeadPrimaryStages {
     this.assetCategory,
     this.enableAddIncomeDetails,
     this.enableAddCoApplicant,
+    this.enableCaseOnHold,
+    this.enableCustomerNotEligible,
   });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
