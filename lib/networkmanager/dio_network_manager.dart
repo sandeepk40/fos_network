@@ -6,6 +6,7 @@ import "../authorization/authorization_interceptor.dart";
 import "../authorization/queued_authorization_interceptor.dart";
 import "../encryption/encryption_interceptor.dart";
 import "../error_handler/error_interceptor.dart";
+import "../network.dart";
 import "firebase_performance_interceptor.dart";
 import "network_interceptor.dart";
 import "request_queue_interceptor.dart";
@@ -18,11 +19,14 @@ class DioClient {
   static DioClient? _dioClient;
   static late Dio _dio;
   late bool isNewAuthInterceptorEnabled = false;
+  late RequestOptions _requestOptions;
 
   factory DioClient() {
     _dioClient ??= DioClient._internal();
+
     return _dioClient!;
   }
+
 
   DioClient._internal() {
     var cfg = Config.manager;
@@ -54,10 +58,14 @@ class DioClient {
     _dio.interceptors
         .add(ErrorInterceptor(analytics: FirebaseAnalytics.instance));
     _dio.interceptors.add(FirebasePerformanceInterceptor());
-   // _dio.interceptors.add(RequestQueueInterceptor());
+    // _dio.interceptors.add(RequestQueueInterceptor());
+    _dio.interceptors.add(RetryInterceptor(dio: _dio));
+
   }
 
   Dio get dio => _dio;
+
+  RequestOptions get requestOptions  => _requestOptions;
 
   void dispose() {
     _dio.close();
