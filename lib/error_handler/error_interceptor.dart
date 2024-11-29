@@ -28,7 +28,7 @@ class ErrorInterceptor extends RequestQueueInterceptor {
       DioException err, ErrorInterceptorHandler handler) async {
     var errorResponse = {};
     var aesKey = err.requestOptions.extra[AES_KEY];
-    super.onError(err, handler);
+    // super.onError(err, handler);
     Logger.log(
         level: FOSLogLevel.error,
         module: "Error Interceptor",
