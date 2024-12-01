@@ -89,7 +89,8 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
       addressProofNumber: json['addressProofNumber'] as String?,
       cpvStatus: json['cpvStatus'] as String?,
       addressProofReferenceId: json['addressProofReferenceId'] as String?,
-      noOfYearsInCurrentResidence: json['noOfYearsInCurrentResidence'] as int?,
+      noOfYearsInCurrentResidence:
+          (json['noOfYearsInCurrentResidence'] as num?)?.toInt(),
       geoLocation: json['geoLocation'] as String?,
     );
 

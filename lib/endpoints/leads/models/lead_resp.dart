@@ -420,7 +420,6 @@ class FieldsList {
       this.errorCode = "",
       this.errorMessage = ""});
 
-
   factory FieldsList.fromJson(Map<String, dynamic> json) =>
       _$FieldsListFromJson(json);
 

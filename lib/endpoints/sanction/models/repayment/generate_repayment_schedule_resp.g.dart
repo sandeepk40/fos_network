@@ -44,7 +44,7 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
 RepaymentScheduleDetail _$RepaymentScheduleDetailFromJson(
         Map<String, dynamic> json) =>
     RepaymentScheduleDetail(
-      installmentNo: json['installmentNo'] as int,
+      installmentNo: (json['installmentNo'] as num).toInt(),
       installmentDate: json['installmentDate'] as String,
       installmentAmount: (json['installmentAmount'] as num).toDouble(),
     );

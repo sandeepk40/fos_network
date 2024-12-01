@@ -71,7 +71,7 @@ void main() {
     });
 
     test("401 Authorization Issue", () async {
-      final response = await dio.get(path);
+      final response = await dio.get("${path}1");
       Response<dynamic> expectedResponse =
           Response(requestOptions: RequestOptions(), data: {
         "status": "interceptor error",
@@ -86,8 +86,11 @@ void main() {
 
   group("Interceptor Test for", () {
     final data = {
-      "code": "E10010",
-      "messages": ["Lead Already Exists in the database with the lead id"]
+      'status': 'interceptor error',
+      'errorResponse': {
+        'code': '0000',
+        'messages': ['No response received from Server']
+      }
     };
     setUp(() {
       dioAdapter.onGet(
@@ -101,7 +104,7 @@ void main() {
     });
 
     test("500 Internal Server Error", () async {
-      final response = await dio.get(path);
+      final response = await dio.get("${path}2");
       Response<dynamic> expectedResponse =
           Response(requestOptions: RequestOptions(), data: data);
       expect(response.data, expectedResponse.data);
@@ -117,7 +120,7 @@ void main() {
     });
 
     test("Null Response", () async {
-      final response = await dio.get(path);
+      final response = await dio.get("${path}3");
       Response<dynamic> expectedResponse =
           Response(requestOptions: RequestOptions(), data: {
         "status": "interceptor error",

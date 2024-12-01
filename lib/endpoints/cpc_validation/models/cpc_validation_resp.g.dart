@@ -58,7 +58,7 @@ PreDOVerification _$PreDOVerificationFromJson(Map<String, dynamic> json) =>
       middleName: json['middleName'] as String?,
       lastName: json['lastName'] as String?,
       customerType: json['customerType'] as String?,
-      count: json['count'] as int?,
+      count: (json['count'] as num?)?.toInt(),
       cpcRemarks: (json['cpcRemarks'] as List<dynamic>?)
           ?.map((e) => e as String?)
           .toList(),
