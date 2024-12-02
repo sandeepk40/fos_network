@@ -8,6 +8,7 @@ import "../leads/models/no_offer_resp.dart";
 import "../leads/models/offer_select_save_resp.dart";
 import "../leads/models/sanction_isdefferal_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
+import "models/itrSubmissionResponse.dart";
 import "models/asset_update_req.dart";
 import "models/asset_update_res.dart";
 import "models/deviations_and_conditions_req.dart";
@@ -218,8 +219,8 @@ abstract class SanctionApi {
   @GET("customer/api/v1/customers/{customerId}/soaAnalysis")
   Future<SoaAnalysisSummaryResponse> fetchSOAAnalysisData(
       {@Path("customerId") required String customerId});
-  @POST("itr/start")
-  Future<dynamic> itrSubmissionRequest({
+  @POST("customer/itr/start")
+  Future<ItrSubmissionResponse> itrSubmissionRequest({
     @Body() required ItrSubmissionReq submissionReq,
   });
 }
