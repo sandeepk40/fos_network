@@ -167,6 +167,7 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['path'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String?,
+      json['customerId'] as String?,
     );
 
 Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
@@ -176,6 +177,7 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'path': instance.path,
       'jsonKey': instance.jsonKey,
       'stage': instance.stage,
+      'customerId': instance.customerId,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(

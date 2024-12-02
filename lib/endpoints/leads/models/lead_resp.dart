@@ -258,7 +258,11 @@ class NudgeHeader {
   @JsonKey(name: "stage")
   final String? stage;
 
-  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage);
+  @JsonKey(name: "customerId")
+  final String? customerId;
+
+  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage,
+      this.customerId);
 
   factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
       _$NudgeHeaderFromJson(json);
