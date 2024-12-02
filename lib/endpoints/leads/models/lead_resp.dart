@@ -111,6 +111,12 @@ class LeadDetails {
   @JsonKey(name: "dealerLocationCode")
   final String? dealerLocationCode;
 
+  @JsonKey(name: "caseOnHoldReasons")
+  final List<String>? caseOnHoldReasons;
+
+  @JsonKey(name: "customerNotEligibleReasons")
+  final List<String>? customerNotEligibleReasons;
+
   LeadDetails(
       {required this.leadId,
       required this.sapCode,
@@ -136,7 +142,9 @@ class LeadDetails {
       this.enableCaseOnHold,
       this.enableCustomerNotEligible,
       this.dealerCode,
-      this.dealerLocationCode});
+      this.dealerLocationCode, this.caseOnHoldReasons = const [],
+    this.customerNotEligibleReasons = const [],
+  });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -366,6 +374,12 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableCustomerNotEligible")
   late bool? enableCustomerNotEligible;
 
+  @JsonKey(name: "caseOnHoldReasons")
+  final List<String>? caseOnHoldReasons;
+
+  @JsonKey(name: "customerNotEligibleReasons")
+  final List<String>? customerNotEligibleReasons;
+
   LeadPrimaryStages({
     required this.title,
     required this.subTitle,
@@ -386,6 +400,8 @@ class LeadPrimaryStages {
     this.enableAddCoApplicant,
     this.enableCaseOnHold,
     this.enableCustomerNotEligible,
+    this.caseOnHoldReasons,
+    this.customerNotEligibleReasons,
   });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
