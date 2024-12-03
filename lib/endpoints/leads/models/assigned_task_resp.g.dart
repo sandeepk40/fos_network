@@ -9,7 +9,10 @@ AssignedCPVResp _$AssignedCPVRespFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String?,
       cpvList: json['data'] == null
           ? null
-          : AssignedCPVDetails.fromJson(json['data'] as List<dynamic>),
+          : (json['data'] as List<dynamic>)
+              .map(
+                  (e) => AssignedCPVDetails.fromJson(e as Map<String, dynamic>))
+              .toList(),
       errorCode: json['errorCode'] as String?,
       errorResponse: json['errorResponse'] == null
           ? null
@@ -35,8 +38,10 @@ AssignedCPVDetails _$AssignedCPVDetailsFromJson(Map<String, dynamic> json) =>
       customerType: json['customerType'] as String?,
       addresses: json['addresses'] == null
           ? null
-          : AssignedAddressesDetails.fromJson(
-              json['addresses'] as List<dynamic>),
+          : (json['addresses'] as List<dynamic>)
+              .map((e) =>
+                  AssignedAddressesDetails.fromJson(e as Map<String, dynamic>))
+              .toList(),
     );
 
 Map<String, dynamic> _$AssignedCPVDetailsToJson(AssignedCPVDetails instance) =>
