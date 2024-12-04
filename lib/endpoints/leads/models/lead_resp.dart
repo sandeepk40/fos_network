@@ -99,11 +99,23 @@ class LeadDetails {
   @JsonKey(name: "isEditApplication")
   late bool isEditApplicationEnable;
 
-  @JsonKey(name: "caseOnHold")
-  final bool? caseOnHold;
+  @JsonKey(name: "enableCaseOnHold")
+  final bool? enableCaseOnHold;
 
-  @JsonKey(name: "isCustomerNotEligible")
-  final bool? isCustomerNotEligible;
+  @JsonKey(name: "enableCustomerNotEligible")
+  final bool? enableCustomerNotEligible;
+
+  @JsonKey(name: "dealerCode")
+  final String? dealerCode;
+
+  @JsonKey(name: "dealerLocationCode")
+  final String? dealerLocationCode;
+
+  @JsonKey(name: "caseOnHoldReasons")
+  final List<String>? caseOnHoldReasons;
+
+  @JsonKey(name: "customerNotEligibleReasons")
+  final List<String>? customerNotEligibleReasons;
 
   LeadDetails(
       {required this.leadId,
@@ -127,8 +139,12 @@ class LeadDetails {
       required this.applicantId,
       this.applicationId = "",
       this.guarantors = const [],
-      this.caseOnHold,
-      this.isCustomerNotEligible});
+      this.enableCaseOnHold,
+      this.enableCustomerNotEligible,
+      this.dealerCode,
+      this.dealerLocationCode, this.caseOnHoldReasons = const [],
+    this.customerNotEligibleReasons = const [],
+  });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -352,6 +368,18 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableAddCoApplicant")
   late bool? enableAddCoApplicant;
 
+  @JsonKey(name: "enableCaseOnHold")
+  late bool? enableCaseOnHold;
+
+  @JsonKey(name: "enableCustomerNotEligible")
+  late bool? enableCustomerNotEligible;
+
+  @JsonKey(name: "caseOnHoldReasons")
+  final List<String>? caseOnHoldReasons;
+
+  @JsonKey(name: "customerNotEligibleReasons")
+  final List<String>? customerNotEligibleReasons;
+
   LeadPrimaryStages({
     required this.title,
     required this.subTitle,
@@ -370,6 +398,10 @@ class LeadPrimaryStages {
     this.assetCategory,
     this.enableAddIncomeDetails,
     this.enableAddCoApplicant,
+    this.enableCaseOnHold,
+    this.enableCustomerNotEligible,
+    this.caseOnHoldReasons,
+    this.customerNotEligibleReasons,
   });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>

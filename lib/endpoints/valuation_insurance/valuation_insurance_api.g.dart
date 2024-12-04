@@ -30,7 +30,9 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     required bool isAllFieldsMandatory,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'isAllFieldsMandatory': isAllFieldsMandatory
+    };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<ValuationInsuranceSDUIResp>(Options(
@@ -40,7 +42,7 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}/isAllFieldsMandatory/${isAllFieldsMandatory}',
+          'fos/api/v1/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}',
           queryParameters: queryParameters,
           data: _data,
         )

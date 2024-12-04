@@ -11,13 +11,13 @@ part "valuation_insurance_api.g.dart";
 abstract class ValuationInsuranceApi {
   factory ValuationInsuranceApi(Dio dio) = _ValuationInsuranceApi;
 
-  @GET("fos/api/v1/sdui/valuation-insurance/{applicationId}/lead/{leadId}/userId/{userId}/dealerType/{dealerType}/isAllFieldsMandatory/{isAllFieldsMandatory}")
+  @GET("fos/api/v1/sdui/valuation-insurance/{applicationId}/lead/{leadId}/userId/{userId}/dealerType/{dealerType}")
   Future<ValuationInsuranceSDUIResp> getValuationInsuranceForm(
       {@Path("applicationId") required String applicationId,
       @Path("leadId") required String leadId,
       @Path("userId") required String userId,
       @Path("dealerType") required String dealerType,
-      @Path("isAllFieldsMandatory") required bool isAllFieldsMandatory});
+      @Query("isAllFieldsMandatory") required bool isAllFieldsMandatory});
 
   @GET("document/api/v2/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
   Future<DocumentCheckListResponse> fetchDocumentCheckList({
