@@ -31,7 +31,9 @@ abstract class LeadsApi {
   factory LeadsApi(Dio dio) = _LeadsApi;
 
   @GET("fos/api/v1/leads")
-  Future<ApplicationsResp> fetchApplicationLists();
+  Future<ApplicationsResp> fetchApplicationLists({
+    @Query("pgNo") int? pageNo,
+  });
 
   @GET("fos/api/v2/sdui/leads/{leadId}/applicants/{applicantId}")
   Future<LeadResp> serverDrivenConsent(
