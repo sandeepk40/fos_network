@@ -17,7 +17,8 @@ class RequestQueueInterceptor extends Interceptor {
         !(requestKey.contains("banking")) &&
         !(requestKey.contains("documents")) &&
         !(requestKey.contains("customers")) &&
-        !(requestKey.contains("offer"))) {
+        !(requestKey.contains("offer")) &&
+        !(requestKey.contains("payout"))) {
       // There's an active request, so silently cancel this new one
       debugPrint("Silently cancelling duplicate request: $requestKey");
       // Instead of rejecting, we simply don't call handler.next()
