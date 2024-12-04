@@ -1013,7 +1013,7 @@ Map<String, dynamic> _$OfferDeviationsDataToJson(
 
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
     DeviationsData(
-      json['referStatus'] as String,
+      json['referStatus'] as String?,
       json['deviationCode'] as String,
       json['deviationDescription'] as String,
       json['deviationAuthority'] as String,
