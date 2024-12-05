@@ -177,7 +177,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
-      json['label'] as String,
+      json['label'] as String?,
       json['date'] as String?,
       json['path'] as String?,
       json['jsonKey'] as String,

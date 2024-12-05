@@ -261,7 +261,7 @@ class CoApplicants {
 @JsonSerializable()
 class NudgeHeader {
   @JsonKey(name: "label")
-  final String label;
+  final String? label;
 
   @JsonKey(name: "date")
   final String? date;
