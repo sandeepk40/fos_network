@@ -1014,9 +1014,9 @@ Map<String, dynamic> _$OfferDeviationsDataToJson(
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
     DeviationsData(
       json['referStatus'] as String?,
-      json['deviationCode'] as String,
-      json['deviationDescription'] as String,
-      json['deviationAuthority'] as String,
+      json['deviationCode'] as String?,
+      json['deviationDescription'] as String?,
+      json['deviationAuthority'] as String?,
       json['remarks'] as String?,
       (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );

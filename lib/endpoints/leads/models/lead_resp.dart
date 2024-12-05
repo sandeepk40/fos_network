@@ -1530,11 +1530,11 @@ class DeviationsData {
   @JsonKey(name: "referStatus")
   late String? referStatus;
   @JsonKey(name: "deviationCode")
-  late String deviationCode;
+  late String? deviationCode;
   @JsonKey(name: "deviationDescription")
-  late String deviationDescription;
+  late String? deviationDescription;
   @JsonKey(name: "deviationAuthority")
-  late String deviationAuthority;
+  late String? deviationAuthority;
   @JsonKey(name: "remarks")
   late String? remarks;
   @JsonKey(name: "docIds")
