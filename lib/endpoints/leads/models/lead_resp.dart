@@ -813,6 +813,9 @@ class OfferData {
   @JsonKey(name: "agreementValue")
   late double? agreementValue;
 
+  @JsonKey(name: "schemeName")
+  late String? schemeName;
+
   @JsonKey(name: "processingFee")
   late double? processingFee;
 
@@ -968,6 +971,7 @@ class OfferData {
     this.customerAir,
     this.processingFee,
     this.agreementValue,
+    this.schemeName,
     this.documentationCharges,
     this.serviceCharge,
     this.cashHandlingCharges,
