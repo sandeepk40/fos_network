@@ -1,0 +1,33 @@
+import "package:json_annotation/json_annotation.dart";
+
+part "upload_bank_statement_req.g.dart";
+
+@JsonSerializable()
+class UploadBankStatementReq {
+  @JsonKey(name: "dmsid")
+  final String docId;
+
+  @JsonKey(name: "password")
+  final String password;
+
+  @JsonKey(name: "bankName")
+  final String bankName;
+
+  @JsonKey(name: "modeOfVerification")
+  final String modeOfVerification;
+
+  UploadBankStatementReq({
+    required this.docId,
+    required this.password,
+    required this.bankName,
+    required this.modeOfVerification,
+  });
+
+  factory UploadBankStatementReq.fromJson(Map<String, dynamic> json) =>
+      _$UploadBankStatementReqFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UploadBankStatementReqToJson(this);
+
+  @override
+  String toString() => toJson().toString();
+}

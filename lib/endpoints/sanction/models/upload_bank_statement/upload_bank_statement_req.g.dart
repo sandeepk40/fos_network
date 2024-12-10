@@ -1,0 +1,25 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'upload_bank_statement_req.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+UploadBankStatementReq _$UploadBankStatementReqFromJson(
+        Map<String, dynamic> json) =>
+    UploadBankStatementReq(
+      docId: json['dmsid'] as String,
+      password: json['password'] as String,
+      bankName: json['bankName'] as String,
+      modeOfVerification: json['modeOfVerification'] as String,
+    );
+
+Map<String, dynamic> _$UploadBankStatementReqToJson(
+        UploadBankStatementReq instance) =>
+    <String, dynamic>{
+      'dmsid': instance.docId,
+      'password': instance.password,
+      'bankName': instance.bankName,
+      'modeOfVerification': instance.modeOfVerification,
+    };
