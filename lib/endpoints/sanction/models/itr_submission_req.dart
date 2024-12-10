@@ -4,11 +4,11 @@ part "itr_submission_req.g.dart";
 @JsonSerializable()
 class ItrSubmissionReq{
   @JsonKey(name: "transactionCompleteUrl")
-  final String transactionCompleteUrl;
+  final String? transactionCompleteUrl;
   @JsonKey(name: "scanned")
   final String scanned;
   @JsonKey(name: "clientTransactionId")
-  final String clientTransactionId;
+  final String? clientTransactionId;
   @JsonKey(name: "pan")
   final String pan;
   @JsonKey(name: "redirectionUrl")
@@ -31,9 +31,9 @@ class ItrSubmissionReq{
     required this.customerId,
     required this.documentId,
     required this.password,
-    required this.transactionCompleteUrl,
+    this.transactionCompleteUrl,
     required this.scanned,
-    required this.clientTransactionId,
+    this.clientTransactionId,
     required this.pan,
     required this.redirectionUrl,
     required this.incomeProofType,

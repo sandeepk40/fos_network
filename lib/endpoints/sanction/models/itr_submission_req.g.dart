@@ -11,9 +11,7 @@ ItrSubmissionReq _$ItrSubmissionReqFromJson(Map<String, dynamic> json) =>
       customerId: json['customerId'] as String,
       documentId: json['documentId'] as String,
       password: json['password'] as String,
-      transactionCompleteUrl: json['transactionCompleteUrl'] as String,
       scanned: json['scanned'] as String,
-      clientTransactionId: json['clientTransactionId'] as String,
       pan: json['pan'] as String,
       redirectionUrl: json['redirectionUrl'] as String,
       incomeProofType: json['incomeProofType'] as String,
@@ -23,9 +21,7 @@ ItrSubmissionReq _$ItrSubmissionReqFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ItrSubmissionReqToJson(ItrSubmissionReq instance) =>
     <String, dynamic>{
-      'transactionCompleteUrl': instance.transactionCompleteUrl,
       'scanned': instance.scanned,
-      'clientTransactionId': instance.clientTransactionId,
       'pan': instance.pan,
       'redirectionUrl': instance.redirectionUrl,
       'customerId': instance.customerId,
