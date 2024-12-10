@@ -113,6 +113,20 @@ class ErrorInterceptor extends RequestQueueInterceptor {
         requestOptions: RequestOptions(),
         data: ErrorInterceptorConstants.kInterceptorError,
       ));
+    } else if (response.data is Map || response.data is String) {
+      var data = {
+        "status": "error",
+        "errorResponse": {
+          "code": "0000",
+          "messages": [response.data]
+        }
+      };
+
+      handler.resolve(Response(
+        requestOptions: RequestOptions(),
+        data: response.data is String ? data : response.data,
+      ),);
+      //handler.resolve(response);
     } else {
       handler.resolve(response);
     }
