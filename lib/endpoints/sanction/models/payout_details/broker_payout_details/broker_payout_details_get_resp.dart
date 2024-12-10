@@ -13,7 +13,7 @@ class BrokerPayoutDetailsGetResp {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  late BrokerPayoutModel data;
+  BrokerPayoutModel? data;
 
 
   BrokerPayoutDetailsGetResp({
