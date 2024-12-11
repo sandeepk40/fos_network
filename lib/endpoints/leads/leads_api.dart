@@ -49,7 +49,7 @@ abstract class LeadsApi {
       @Query("qde1aEnabled") bool? qde1aEnabled,
       @Path("applicantId") required String applicantId});
 
-  @GET("fos/api/v1/assigned-cpv/{applicationId}")
+  @GET("customer/api/assigned-cpv/{applicationId}")
   Future<AssignedCPVResp> getAssignedCpv(
       {@Path("applicationId") required String applicationId});
 

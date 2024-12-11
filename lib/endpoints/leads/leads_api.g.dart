@@ -113,7 +113,7 @@ class _LeadsApi implements LeadsApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/assigned-cpv/${applicationId}',
+          'customer/api/assigned-cpv/${applicationId}',
           data: _data,
         )
         .copyWith(

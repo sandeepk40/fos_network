@@ -98,14 +98,14 @@ class AssignedAddressesDetails {
   @JsonKey(name: "cpvStatus")
   String? cpvStatus;
 
-  @JsonKey(name: "beRemark")
-  String? beRemark;
+  @JsonKey(name: "assignerRemark")
+  String? assignerRemark;
 
-  @JsonKey(name: "beName")
-  String? beName;
+  @JsonKey(name: "assigneeName")
+  String? assigneeName;
 
-  @JsonKey(name: "beMobileNumber")
-  String? beMobileNumber;
+  @JsonKey(name: "assigneeMobileNumber")
+  String? assigneeMobileNumber;
 
   AssignedAddressesDetails({
     this.cpvId,
@@ -117,9 +117,9 @@ class AssignedAddressesDetails {
     this.cityCode,
     this.talukCode,
     this.cpvStatus,
-    this.beRemark,
-    this.beName,
-    this.beMobileNumber,
+    this.assignerRemark,
+    this.assigneeName,
+    this.assigneeMobileNumber,
   });
 
   factory AssignedAddressesDetails.fromJson(Map<String, dynamic> json) =>

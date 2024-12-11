@@ -67,9 +67,9 @@ AssignedAddressesDetails _$AssignedAddressesDetailsFromJson(
       cityCode: json['cityCode'] as String?,
       talukCode: json['talukCode'] as String?,
       cpvStatus: json['cpvStatus'] as String?,
-      beRemark: json['beRemark'] as String?,
-      beName: json['beName'] as String?,
-      beMobileNumber: json['beMobileNumber'] as String?,
+      assignerRemark: json['assignerRemark'] as String?,
+      assigneeName: json['assigneeName'] as String?,
+      assigneeMobileNumber: json['assigneeMobileNumber'] as String?,
     );
 
 Map<String, dynamic> _$AssignedAddressesDetailsToJson(
@@ -84,7 +84,7 @@ Map<String, dynamic> _$AssignedAddressesDetailsToJson(
       'cityCode': instance.cityCode,
       'talukCode': instance.talukCode,
       'cpvStatus': instance.cpvStatus,
-      'beRemark': instance.beRemark,
-      'beName': instance.beName,
-      'beMobileNumber': instance.beMobileNumber,
+      'assignerRemark': instance.assignerRemark,
+      'assigneeName': instance.assigneeName,
+      'assigneeMobileNumber': instance.assigneeMobileNumber,
     };
