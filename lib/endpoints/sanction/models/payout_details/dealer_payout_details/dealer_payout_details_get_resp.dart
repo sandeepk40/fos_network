@@ -9,7 +9,7 @@ class DealerPayoutDetailsGetResp {
   late String status;
 
   @JsonKey(name: "data")
-  late PayoutData? data;
+  PayoutData? data;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
