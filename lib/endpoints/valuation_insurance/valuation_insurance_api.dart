@@ -16,7 +16,8 @@ abstract class ValuationInsuranceApi {
       {@Path("applicationId") required String applicationId,
       @Path("leadId") required String leadId,
       @Path("userId") required String userId,
-      @Path("dealerType") required String dealerType});
+      @Path("dealerType") required String dealerType,
+      @Query("isAllFieldsMandatory") required bool isAllFieldsMandatory});
 
   @GET("document/api/v2/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}")
   Future<DocumentCheckListResponse> fetchDocumentCheckList({
@@ -29,4 +30,8 @@ abstract class ValuationInsuranceApi {
   Future<SubmitValuationInsuranceResp> completeValuationInsurance(
       {@Path("applicationId") required String applicationId,
       @Body() required Map<String, dynamic> valuationInsuranceDetailsMap});
+
+  @POST("fos/api/v1/sanction/submitHardValuation")
+  Future<SubmitValuationInsuranceResp> submitHardValuationInsurance(
+      {@Body() required Map<String, dynamic> hardValuationRequest});
 }

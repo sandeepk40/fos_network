@@ -67,6 +67,9 @@ class AssetInspectionData {
   @JsonKey(name: "tyreCondition")
   final String? tyreCondition;
 
+  @JsonKey(name: "bodyCondition")
+  final String? bodyCondition;
+
   @JsonKey(name: "colour")
   final String? colour;
 
@@ -93,6 +96,7 @@ class AssetInspectionData {
       this.applicantId,
       this.mfgYearMonth,
       this.tyreCondition,
+      this.bodyCondition,
       this.colour});
 
   factory AssetInspectionData.fromJson(Map<String, dynamic> json) =>

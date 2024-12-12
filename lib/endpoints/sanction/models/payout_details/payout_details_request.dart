@@ -39,10 +39,12 @@ class PayoutDetailsRequest {
 class SalesmanPayoutReqModel {
   @JsonKey(name: "code")
   late String? code;
+  @JsonKey(name: "name")
+  late String? name;
   @JsonKey(name: "payoutAmount")
   late int? payoutAmount;
 
-  SalesmanPayoutReqModel({this.code, this.payoutAmount});
+  SalesmanPayoutReqModel({this.code, this.name, this.payoutAmount});
 
   factory SalesmanPayoutReqModel.fromJson(Map<String, dynamic> json) =>
       _$SalesmanPayoutReqModelFromJson(json);

@@ -15,8 +15,6 @@ FileUploadResponse _$FileUploadResponseFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorMessages'] as Map<String, dynamic>),
-      isDeferralsDeviationsPresent:
-          json['isDeferralsDeviationsPresent'] as bool?,
     );
 
 Map<String, dynamic> _$FileUploadResponseToJson(FileUploadResponse instance) =>
@@ -25,5 +23,4 @@ Map<String, dynamic> _$FileUploadResponseToJson(FileUploadResponse instance) =>
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
       'data': instance.data,
-      'isDeferralsDeviationsPresent': instance.isDeferralsDeviationsPresent,
     };

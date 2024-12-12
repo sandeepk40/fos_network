@@ -9,7 +9,7 @@ class DealerPayoutDetailsGetResp {
   late String status;
 
   @JsonKey(name: "data")
-  late PayoutData? data;
+  PayoutData? data;
 
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
@@ -60,7 +60,7 @@ class PrimaryPayoutData {
   @JsonKey(name: "code")
   final String? code;
   @JsonKey(name: "payoutAmount")
-  final int payoutAmount;
+  final int? payoutAmount;
   @JsonKey(name: "ploughBack")
   final int? ploughBack;
   @JsonKey(name: "netPayoutPloughBack")
@@ -70,9 +70,9 @@ class PrimaryPayoutData {
   @JsonKey(name: "dealerPayout")
   final List<DealerPayout>? dealerPayout;
   @JsonKey(name: "totalPayout")
-  final int totalPayout;
+  final int? totalPayout;
   @JsonKey(name: "netPayout")
-  final int netPayout;
+  final int? netPayout;
 
   factory PrimaryPayoutData.fromJson(Map<String, dynamic> json) =>
       _$PrimaryPayoutDataFromJson(json);

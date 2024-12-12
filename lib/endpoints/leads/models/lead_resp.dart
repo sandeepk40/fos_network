@@ -99,36 +99,53 @@ class LeadDetails {
   @JsonKey(name: "isEditApplication")
   late bool isEditApplicationEnable;
 
-  @JsonKey(name: "caseOnHold")
-  final bool? caseOnHold;
+  @JsonKey(name: "enableCaseOnHold")
+  final bool? enableCaseOnHold;
 
-  @JsonKey(name: "isCustomerNotEligible")
-  final bool? isCustomerNotEligible;
+  @JsonKey(name: "enableCustomerNotEligible")
+  final bool? enableCustomerNotEligible;
 
-  LeadDetails(
-      {required this.leadId,
-      required this.sapCode,
-      required this.mobileNumber,
-      required this.branch,
-      this.firstName = "",
-      this.lastName = "",
-      this.middleName = "",
-      required this.createdAt,
-      required this.updatedAt,
-      required this.caseHistoryPath,
-      required this.headerCard,
-      required this.stages,
-      this.currentApplicationStatus = "",
-      this.applicationState = "",
-      this.isEditApplicationEnable = true,
-      this.isCoAppAndGuarEditable = true,
-      this.coApplicants = const [],
-      this.customerUUID = "",
-      required this.applicantId,
-      this.applicationId = "",
-      this.guarantors = const [],
-      this.caseOnHold,
-      this.isCustomerNotEligible});
+  @JsonKey(name: "dealerCode")
+  final String? dealerCode;
+
+  @JsonKey(name: "dealerLocationCode")
+  final String? dealerLocationCode;
+
+  @JsonKey(name: "caseOnHoldReasons")
+  final List<String>? caseOnHoldReasons;
+
+  @JsonKey(name: "customerNotEligibleReasons")
+  final List<String>? customerNotEligibleReasons;
+
+  LeadDetails({
+    required this.leadId,
+    required this.sapCode,
+    required this.mobileNumber,
+    required this.branch,
+    this.firstName = "",
+    this.lastName = "",
+    this.middleName = "",
+    required this.createdAt,
+    required this.updatedAt,
+    required this.caseHistoryPath,
+    required this.headerCard,
+    required this.stages,
+    this.currentApplicationStatus = "",
+    this.applicationState = "",
+    this.isEditApplicationEnable = true,
+    this.isCoAppAndGuarEditable = true,
+    this.coApplicants = const [],
+    this.customerUUID = "",
+    required this.applicantId,
+    this.applicationId = "",
+    this.guarantors = const [],
+    this.enableCaseOnHold,
+    this.enableCustomerNotEligible,
+    this.dealerCode,
+    this.dealerLocationCode,
+    this.caseOnHoldReasons = const [],
+    this.customerNotEligibleReasons = const [],
+  });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -244,7 +261,7 @@ class CoApplicants {
 @JsonSerializable()
 class NudgeHeader {
   @JsonKey(name: "label")
-  final String label;
+  final String? label;
 
   @JsonKey(name: "date")
   final String? date;
@@ -352,6 +369,18 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableAddCoApplicant")
   late bool? enableAddCoApplicant;
 
+  @JsonKey(name: "enableCaseOnHold")
+  late bool? enableCaseOnHold;
+
+  @JsonKey(name: "enableCustomerNotEligible")
+  late bool? enableCustomerNotEligible;
+
+  @JsonKey(name: "caseOnHoldReasons")
+  final List<String>? caseOnHoldReasons;
+
+  @JsonKey(name: "customerNotEligibleReasons")
+  final List<String>? customerNotEligibleReasons;
+
   LeadPrimaryStages({
     required this.title,
     required this.subTitle,
@@ -370,6 +399,10 @@ class LeadPrimaryStages {
     this.assetCategory,
     this.enableAddIncomeDetails,
     this.enableAddCoApplicant,
+    this.enableCaseOnHold,
+    this.enableCustomerNotEligible,
+    this.caseOnHoldReasons,
+    this.customerNotEligibleReasons,
   });
 
   factory LeadPrimaryStages.fromJson(Map<String, dynamic> json) =>
@@ -780,6 +813,9 @@ class OfferData {
   @JsonKey(name: "agreementValue")
   late double? agreementValue;
 
+  @JsonKey(name: "schemeName")
+  late String? schemeName;
+
   @JsonKey(name: "processingFee")
   late double? processingFee;
 
@@ -858,9 +894,6 @@ class OfferData {
   @JsonKey(name: "enableCpvNudge")
   final bool? enableCpvNudge;
 
-  @JsonKey(name: "isSubjectToValuationEnabled")
-  final bool? enableValuationInsuranceNudge;
-
   @JsonKey(name: "canProceedWithCpv")
   final bool? canProceedWithCpv;
 
@@ -921,7 +954,6 @@ class OfferData {
   @JsonKey(name: "tentativeLoanAmount")
   final double? tentativeLoanAmount;
 
-
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -939,6 +971,7 @@ class OfferData {
     this.customerAir,
     this.processingFee,
     this.agreementValue,
+    this.schemeName,
     this.documentationCharges,
     this.serviceCharge,
     this.cashHandlingCharges,
@@ -951,7 +984,6 @@ class OfferData {
     this.cpvWaiver,
     this.uwApprovalStatus,
     this.enableCpvNudge,
-    this.enableValuationInsuranceNudge,
     this.canProceedWithCpv,
     this.repaymentScheduleGeneratedStatus,
     this.isDeviationConditionsSubmitted,
@@ -1500,13 +1532,13 @@ class OfferDeviationsData {
 @JsonSerializable()
 class DeviationsData {
   @JsonKey(name: "referStatus")
-  late String referStatus;
+  late String? referStatus;
   @JsonKey(name: "deviationCode")
-  late String deviationCode;
+  late String? deviationCode;
   @JsonKey(name: "deviationDescription")
-  late String deviationDescription;
+  late String? deviationDescription;
   @JsonKey(name: "deviationAuthority")
-  late String deviationAuthority;
+  late String? deviationAuthority;
   @JsonKey(name: "remarks")
   late String? remarks;
   @JsonKey(name: "docIds")

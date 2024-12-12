@@ -17,15 +17,13 @@ class FileUploadResponse {
 
   @JsonKey(name: "data")
   String? data;
-  ///TODO:SUSHMITA-- need to confirm key
-  @JsonKey(name: "isDeferralsDeviationsPresent")
-  bool? isDeferralsDeviationsPresent;
+
   FileUploadResponse(
       {required this.status,
         required this.data,
         this.errorCode = "",
-        this.errorResponse,
-        this.isDeferralsDeviationsPresent});
+        this.errorResponse
+       });
 
   factory FileUploadResponse.fromJson(Map<String, dynamic> json) =>
       _$FileUploadResponseFromJson(json);

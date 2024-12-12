@@ -7,6 +7,7 @@ import "models/document_download_response.dart";
 import "models/document_rename_and_delete_request.dart";
 import "models/document_rename_and_delete_response.dart";
 import "models/document_upload_proceed_request.dart";
+import "models/document_upload_proceed_response.dart";
 import "models/file_update_request.dart";
 import "models/file_update_response.dart";
 import "models/file_upload_request.dart";
@@ -49,7 +50,7 @@ abstract class DocumentApi {
   Future<FileUploadResponse> deleteDocument(@Path("documentId") documentId);
 
   @POST("fos/api/v2/doc-upload/proceed")
-  Future<FileUploadResponse> docUploadProceed(
+  Future<DocumentUploadProceedResponse> docUploadProceed(
       @Body() DocumentUploadProceedRequest uploadRequest);
 
   @POST("fos/api/v1/documents")
@@ -76,11 +77,12 @@ abstract class DocumentApi {
   });
 
   @GET(
-      "fos/api/v2/mandatory-docs?applicationId={applicationId}&verticalCode={verticalCode}&contractType={contractType}&customerType={customerType}")
+      "fos/api/v2/mandatory-docs?applicationId={applicationId}&verticalCode={verticalCode}&contractType={contractType}&customerType={customerType}&applicantId={applicantId}")
   Future<MandatoryDocumentsResponse> getMandatoryDocumentsCheckList({
     @Path("applicationId") required String applicationId,
     @Path("verticalCode") required String verticalCode,
     @Path("contractType") required String contractType,
     @Path("customerType") required String customerType,
+    @Path("applicantId") required String applicantId,
   });
 }

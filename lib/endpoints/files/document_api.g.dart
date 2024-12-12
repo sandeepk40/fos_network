@@ -230,14 +230,14 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<FileUploadResponse> docUploadProceed(
+  Future<DocumentUploadProceedResponse> docUploadProceed(
       DocumentUploadProceedRequest uploadRequest) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(uploadRequest.toJson());
-    final _options = _setStreamType<FileUploadResponse>(Options(
+    final _options = _setStreamType<DocumentUploadProceedResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -254,9 +254,9 @@ class _DocumentApi implements DocumentApi {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late FileUploadResponse _value;
+    late DocumentUploadProceedResponse _value;
     try {
-      _value = FileUploadResponse.fromJson(_result.data!);
+      _value = DocumentUploadProceedResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -415,6 +415,7 @@ class _DocumentApi implements DocumentApi {
     required String verticalCode,
     required String contractType,
     required String customerType,
+    required String applicantId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -427,7 +428,7 @@ class _DocumentApi implements DocumentApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v2/mandatory-docs?applicationId=${applicationId}&verticalCode=${verticalCode}&contractType=${contractType}&customerType=${customerType}',
+          'fos/api/v2/mandatory-docs?applicationId=${applicationId}&verticalCode=${verticalCode}&contractType=${contractType}&customerType=${customerType}&applicantId=${applicantId}',
           queryParameters: queryParameters,
           data: _data,
         )
