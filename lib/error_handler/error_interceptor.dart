@@ -11,7 +11,7 @@ import "../encryption/payload_decrypter.dart";
 import "../networkmanager/request_queue_interceptor.dart";
 import "interceptor_error_response.dart";
 
-class ErrorInterceptor extends RequestQueueInterceptor {
+class ErrorInterceptor extends Interceptor {
   final FirebaseAnalytics analytics;
   final ApigeeAuth _apigeeAuth;
 
@@ -122,10 +122,12 @@ class ErrorInterceptor extends RequestQueueInterceptor {
         }
       };
 
-      handler.resolve(Response(
-        requestOptions: RequestOptions(),
-        data: response.data is String ? data : response.data,
-      ),);
+      handler.resolve(
+        Response(
+          requestOptions: RequestOptions(),
+          data: response.data is String ? data : response.data,
+        ),
+      );
       //handler.resolve(response);
     } else {
       handler.resolve(response);
