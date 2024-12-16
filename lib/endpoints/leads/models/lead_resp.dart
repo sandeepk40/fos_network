@@ -1222,6 +1222,8 @@ class LeadFields {
 
   @JsonKey(name: "minValue")
   late String? minValue;
+  @JsonKey(name: "epdfStatus")
+  final String? epdfStatus;
 
   LeadFields(
       {required this.fieldTemplate,
@@ -1255,7 +1257,8 @@ class LeadFields {
       this.dealerPayoutAmount,
       this.retryCount,
       this.path,
-      this.minValue});
+      this.minValue,
+      this.epdfStatus});
 
   factory LeadFields.fromJson(Map<String, dynamic> json) =>
       _$LeadFieldsFromJson(json);
@@ -1438,6 +1441,8 @@ class LeadTabFields {
 
   @JsonKey(name: "iconTemplate")
   late String iconTemplate;
+  @JsonKey(name: "epdfStatus")
+  late String? epdfStatus;
 
   LeadTabFields({
     required this.fieldTemplate,
@@ -1462,6 +1467,7 @@ class LeadTabFields {
     this.isVerified = false,
     this.suffixHelperText = "",
     this.iconTemplate = "",
+    this.epdfStatus
   });
 
   factory LeadTabFields.fromJson(Map<String, dynamic> json) =>
