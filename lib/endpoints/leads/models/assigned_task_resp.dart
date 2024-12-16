@@ -86,6 +86,18 @@ class AssignedAddressesDetails {
   @JsonKey(name: "addressLine3")
   String? addressLine3;
 
+  @JsonKey(name: "city")
+  String? city;
+
+  @JsonKey(name: "taluka")
+  String? taluka;
+
+  @JsonKey(name: "district")
+  String? district;
+
+  @JsonKey(name: "state")
+  String? state;
+
   @JsonKey(name: "pincode")
   String? pincode;
 
@@ -113,6 +125,10 @@ class AssignedAddressesDetails {
     this.addressLine1,
     this.addressLine2,
     this.addressLine3,
+    this.city,
+    this.taluka,
+    this.district,
+    this.state,
     this.pincode,
     this.cityCode,
     this.talukCode,
