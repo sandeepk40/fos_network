@@ -1151,6 +1151,9 @@ class LeadFields {
   @JsonKey(name: "subTitle")
   late String subTitle;
 
+  @JsonKey(name: "labelText")
+  late String labelText;
+
   @JsonKey(name: "prefix")
   late String prefix;
 
@@ -1235,6 +1238,7 @@ class LeadFields {
       this.addOns = const [],
       this.subJsonKey = "",
       this.subTitle = "",
+      this.labelText = "",
       this.value = "",
       this.fieldLength = 0,
       this.validation = "",
