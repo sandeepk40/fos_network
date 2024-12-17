@@ -177,7 +177,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
-      json['label'] as String,
+      json['label'] as String?,
       json['date'] as String?,
       json['path'] as String?,
       json['jsonKey'] as String,
@@ -548,6 +548,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       customerAir: json['customerAIR'] as String?,
       processingFee: (json['processingFee'] as num?)?.toDouble(),
       agreementValue: (json['agreementValue'] as num?)?.toDouble(),
+      schemeName: json['schemeName'] as String?,
       documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
       cashHandlingCharges:
@@ -621,6 +622,7 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'ltv': instance.ltv,
       'instalment': instance.instalment,
       'agreementValue': instance.agreementValue,
+      'schemeName': instance.schemeName,
       'processingFee': instance.processingFee,
       'documentationCharges': instance.documentationCharges,
       'serviceCharges': instance.serviceCharge,
@@ -755,6 +757,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
           const [],
       subJsonKey: json['subJsonKey'] as String? ?? "",
       subTitle: json['subTitle'] as String? ?? "",
+      labelText: json['labelText'] as String? ?? "",
       value: json['value'] as String? ?? "",
       fieldLength: (json['fieldLength'] as num?)?.toInt() ?? 0,
       validation: json['validation'] as String? ?? "",
@@ -808,6 +811,7 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'subJsonKey': instance.subJsonKey,
       'type': instance.type,
       'subTitle': instance.subTitle,
+      'labelText': instance.labelText,
       'prefix': instance.prefix,
       'value': instance.value,
       'fieldLength': instance.fieldLength,
@@ -1014,9 +1018,9 @@ Map<String, dynamic> _$OfferDeviationsDataToJson(
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
     DeviationsData(
       json['referStatus'] as String?,
-      json['deviationCode'] as String,
-      json['deviationDescription'] as String,
-      json['deviationAuthority'] as String,
+      json['deviationCode'] as String?,
+      json['deviationDescription'] as String?,
+      json['deviationAuthority'] as String?,
       json['remarks'] as String?,
       (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );

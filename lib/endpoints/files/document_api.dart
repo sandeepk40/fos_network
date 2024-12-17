@@ -7,6 +7,7 @@ import "models/document_download_response.dart";
 import "models/document_rename_and_delete_request.dart";
 import "models/document_rename_and_delete_response.dart";
 import "models/document_upload_proceed_request.dart";
+import "models/document_upload_proceed_response.dart";
 import "models/file_update_request.dart";
 import "models/file_update_response.dart";
 import "models/file_upload_request.dart";
@@ -49,7 +50,7 @@ abstract class DocumentApi {
   Future<FileUploadResponse> deleteDocument(@Path("documentId") documentId);
 
   @POST("fos/api/v2/doc-upload/proceed")
-  Future<FileUploadResponse> docUploadProceed(
+  Future<DocumentUploadProceedResponse> docUploadProceed(
       @Body() DocumentUploadProceedRequest uploadRequest);
 
   @POST("fos/api/v1/documents")

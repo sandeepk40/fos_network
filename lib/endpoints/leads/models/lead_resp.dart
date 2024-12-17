@@ -261,7 +261,7 @@ class CoApplicants {
 @JsonSerializable()
 class NudgeHeader {
   @JsonKey(name: "label")
-  final String label;
+  final String? label;
 
   @JsonKey(name: "date")
   final String? date;
@@ -813,6 +813,9 @@ class OfferData {
   @JsonKey(name: "agreementValue")
   late double? agreementValue;
 
+  @JsonKey(name: "schemeName")
+  late String? schemeName;
+
   @JsonKey(name: "processingFee")
   late double? processingFee;
 
@@ -968,6 +971,7 @@ class OfferData {
     this.customerAir,
     this.processingFee,
     this.agreementValue,
+    this.schemeName,
     this.documentationCharges,
     this.serviceCharge,
     this.cashHandlingCharges,
@@ -1147,6 +1151,9 @@ class LeadFields {
   @JsonKey(name: "subTitle")
   late String subTitle;
 
+  @JsonKey(name: "labelText")
+  late String labelText;
+
   @JsonKey(name: "prefix")
   late String prefix;
 
@@ -1229,6 +1236,7 @@ class LeadFields {
       this.addOns = const [],
       this.subJsonKey = "",
       this.subTitle = "",
+      this.labelText = "",
       this.value = "",
       this.fieldLength = 0,
       this.validation = "",
@@ -1530,11 +1538,11 @@ class DeviationsData {
   @JsonKey(name: "referStatus")
   late String? referStatus;
   @JsonKey(name: "deviationCode")
-  late String deviationCode;
+  late String? deviationCode;
   @JsonKey(name: "deviationDescription")
-  late String deviationDescription;
+  late String? deviationDescription;
   @JsonKey(name: "deviationAuthority")
-  late String deviationAuthority;
+  late String? deviationAuthority;
   @JsonKey(name: "remarks")
   late String? remarks;
   @JsonKey(name: "docIds")
