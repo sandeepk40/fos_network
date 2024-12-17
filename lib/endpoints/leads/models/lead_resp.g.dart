@@ -183,6 +183,7 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['jsonKey'] as String,
       json['stage'] as String?,
       json['customerId'] as String?,
+      isCpvNegative: json['isCpvNegative'] as bool?,
     );
 
 Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
@@ -193,6 +194,7 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'jsonKey': instance.jsonKey,
       'stage': instance.stage,
       'customerId': instance.customerId,
+      'isCpvNegative': instance.isCpvNegative,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(

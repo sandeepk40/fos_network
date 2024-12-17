@@ -278,8 +278,12 @@ class NudgeHeader {
   @JsonKey(name: "customerId")
   final String? customerId;
 
+  @JsonKey(name: "isCpvNegative")
+  final bool? isCpvNegative;
+
   NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage,
-      this.customerId);
+      this.customerId,
+      {this.isCpvNegative});
 
   factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
       _$NudgeHeaderFromJson(json);
