@@ -230,14 +230,14 @@ class _DocumentApi implements DocumentApi {
   }
 
   @override
-  Future<FileUploadResponse> docUploadProceed(
+  Future<DocumentUploadProceedResponse> docUploadProceed(
       DocumentUploadProceedRequest uploadRequest) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(uploadRequest.toJson());
-    final _options = _setStreamType<FileUploadResponse>(Options(
+    final _options = _setStreamType<DocumentUploadProceedResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -254,9 +254,9 @@ class _DocumentApi implements DocumentApi {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late FileUploadResponse _value;
+    late DocumentUploadProceedResponse _value;
     try {
-      _value = FileUploadResponse.fromJson(_result.data!);
+      _value = DocumentUploadProceedResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

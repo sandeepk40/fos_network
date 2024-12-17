@@ -28,7 +28,7 @@ class RepaymentReportData {
   @JsonKey(name: "input")
   final RepaymentInput input;
   @JsonKey(name: "result")
-  final List<EMIDetails> result;
+  final EMIDetails result;
 
   RepaymentReportData({required this.input, required this.result});
 
@@ -39,11 +39,26 @@ class RepaymentReportData {
 @JsonSerializable()
 class RepaymentInput {
 
+  @JsonKey(name: "repaymentId")
+  final String? repaymentId;
+
+  @JsonKey(name: "emiAmount")
+  final double? emiAmount;
+
+  @JsonKey(name: "emiCount")
+  final int? emiCount;
+
+  @JsonKey(name: "brokenPeriodAdjustment")
+  final String? brokenPeriodAdjustment;
+
   @JsonKey(name: "dueDay")
   final int dueDay;
 
   @JsonKey(name: "amountSanctioned")
-  final double amountSanctioned;
+  final double? amountSanctioned;
+
+  @JsonKey(name: "processingFee")
+  final double? processingFee;
 
   @JsonKey(name: "firstInstallmentMonth")
   final String firstInstallmentMonth;
@@ -51,8 +66,17 @@ class RepaymentInput {
   @JsonKey(name: "installmentMode")
   final String installmentMode;
 
+  @JsonKey(name: "interestChargeType")
+  final String? interestChargeType;
+
+  @JsonKey(name: "moratorium")
+  final String? moratorium;
+
   @JsonKey(name: "rate")
   final double rate;
+
+  @JsonKey(name: "customerRate")
+  final double? customerRate;
 
   @JsonKey(name: "repaymentFrequency")
   final String repaymentFrequency;
@@ -63,15 +87,75 @@ class RepaymentInput {
   @JsonKey(name: "installmentType")
   final String installmentType;
 
+  @JsonKey(name: "finnoneApplicationNumber")
+  final String? finnoneApplicationNumber;
+
+  @JsonKey(name: "finnoneCustomerNumber")
+  final String? finnoneCustomerNumber;
+
+  @JsonKey(name: "stampDutyFee")
+  final double? stampDutyFee;
+
+  @JsonKey(name: "createdAt")
+  final String? createdAt;
+
+  @JsonKey(name: "nonEquatedBaseOn")
+  final String? nonEquatedBaseOn;
+
+  @JsonKey(name: "moratoriumHandling")
+  final String? moratoriumHandling;
+
+  @JsonKey(name: "moratoriumType")
+  final String? moratoriumType;
+
+  @JsonKey(name: "stockOnHand")
+  final String? stockOnHand;
+
+  @JsonKey(name: "parentContractNumber")
+  final String? parentContractNumber;
+
+  @JsonKey(name: "previousContractTenure")
+  final String? previousContractTenure;
+
+  @JsonKey(name: "averageEMI")
+  final double? averageEMI;
+
+  @JsonKey(name: "creditDays")
+  final int creditDays;
+
+  @JsonKey(name: "dealerSubvention")
+  final String dealerSubvention;
+
   RepaymentInput({
+    this.repaymentId,
+    this.emiAmount,
+    this.emiCount,
+    this.brokenPeriodAdjustment,
     required this.dueDay,
-    required this.amountSanctioned,
+     this.amountSanctioned,
+    this.processingFee,
     required this.firstInstallmentMonth,
     required this.installmentMode,
+     this.interestChargeType,
+    this.moratorium,
     required this.rate,
+    this.customerRate,
     required this.repaymentFrequency,
     required this.tenure,
     required this.installmentType,
+    this.finnoneApplicationNumber,
+    this.finnoneCustomerNumber,
+    this.stampDutyFee,
+    this.createdAt,
+    this.nonEquatedBaseOn,
+    this.moratoriumHandling,
+    this.moratoriumType,
+    this.stockOnHand,
+    this.parentContractNumber,
+    this.previousContractTenure,
+    this.averageEMI,
+    required this.creditDays,
+    required this.dealerSubvention,
   });
 
   factory RepaymentInput.fromJson(Map<String, dynamic> json) =>
@@ -80,18 +164,65 @@ class RepaymentInput {
 
 @JsonSerializable()
 class EMIDetails {
+  @JsonKey(name: "installmentDetails")
+  List<InstallmentDetail> installmentDetails;
+  @JsonKey(name: "installmentsStructure")
+  List<InstallmentsStructure> installmentsStructure;
+
+  EMIDetails({
+    required this.installmentDetails,
+    required this.installmentsStructure,
+  });
+
+  factory EMIDetails.fromJson(Map<String, dynamic> json) => _$EMIDetailsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$EMIDetailsToJson(this);
+}
+@JsonSerializable()
+class InstallmentDetail {
+  @JsonKey(name: "customerIRR")
+  final double? customerIRR;
+  @JsonKey(name: "bankIRR")
+  final double? bankIRR;
+  @JsonKey(name: "installmentId")
+  String installmentId;
   @JsonKey(name: "installmentNo")
-  final int installmentNo;
+  int installmentNo;
   @JsonKey(name: "installmentDate")
-  final String installmentDate;
+  String installmentDate;
   @JsonKey(name: "installmentAmount")
-  final double installmentAmount;
+  double installmentAmount;
 
-  EMIDetails(
-      {required this.installmentNo,
-      required this.installmentAmount,
-      required this.installmentDate});
+  InstallmentDetail({
+     this.customerIRR,
+     this.bankIRR,
+    required this.installmentId,
+    required this.installmentNo,
+    required this.installmentDate,
+    required this.installmentAmount,
+  });
 
-  factory EMIDetails.fromJson(Map<String, dynamic> json) =>
-      _$EMIDetailsFromJson(json);
+  factory InstallmentDetail.fromJson(Map<String, dynamic> json) => _$InstallmentDetailFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InstallmentDetailToJson(this);
+}
+
+@JsonSerializable()
+class InstallmentsStructure {
+  @JsonKey(name: "installmentAmount")
+  int installmentAmount;
+  @JsonKey(name: "fromInstallmentNo")
+  int fromInstallmentNo;
+  @JsonKey(name: "toInstallmentNo")
+  int toInstallmentNo;
+
+  InstallmentsStructure({
+    required this.installmentAmount,
+    required this.fromInstallmentNo,
+    required this.toInstallmentNo,
+  });
+
+  factory InstallmentsStructure.fromJson(Map<String, dynamic> json) => _$InstallmentsStructureFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InstallmentsStructureToJson(this);
 }

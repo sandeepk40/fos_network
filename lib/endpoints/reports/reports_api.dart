@@ -16,6 +16,7 @@ import "models/mls_report_resp.dart";
 import "models/pennydrop_report_resp.dart";
 import "models/repayment_report_resp.dart";
 import "models/reports_resp.dart";
+import "models/vahan_report_resp.dart";
 
 part "reports_api.g.dart";
 
@@ -79,4 +80,8 @@ abstract class ReportsApi {
   Future<CKYCDocumentsResp> fetchDocument(
       {@Path("path") required String path,
       @Header("userId") required String userId});
+
+  @GET("{path}")
+  Future<VahanReportResponse> fetchVahanReportOneReport(
+      {@Path("path") required String path});
 }

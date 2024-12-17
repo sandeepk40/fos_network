@@ -30,7 +30,7 @@ class BrokerPayoutModel {
     required this.branchCode,
     required this.branchName,
     required this.payoutType,
-    required this.payout,
+    this.payout = 0.0,
   });
 
   factory BrokerPayoutModel.fromJson(Map<String, dynamic> json) =>
