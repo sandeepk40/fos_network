@@ -9,7 +9,9 @@ part of 'broker_payout_details_get_resp.dart';
 BrokerPayoutDetailsGetResp _$BrokerPayoutDetailsGetRespFromJson(
         Map<String, dynamic> json) =>
     BrokerPayoutDetailsGetResp(
-      data: BrokerPayoutModel.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : BrokerPayoutModel.fromJson(json['data'] as Map<String, dynamic>),
     )
       ..status = json['status'] as String
       ..errorResponse = json['errorResponse'] == null

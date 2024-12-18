@@ -37,6 +37,7 @@ SalesmanPayoutReqModel _$SalesmanPayoutReqModelFromJson(
         Map<String, dynamic> json) =>
     SalesmanPayoutReqModel(
       code: json['code'] as String?,
+      name: json['name'] as String?,
       payoutAmount: (json['payoutAmount'] as num?)?.toInt(),
     );
 
@@ -44,5 +45,6 @@ Map<String, dynamic> _$SalesmanPayoutReqModelToJson(
         SalesmanPayoutReqModel instance) =>
     <String, dynamic>{
       'code': instance.code,
+      'name': instance.name,
       'payoutAmount': instance.payoutAmount,
     };
