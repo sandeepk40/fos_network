@@ -16,11 +16,20 @@ class UploadBankStatementReq {
   @JsonKey(name: "modeOfVerification")
   final String modeOfVerification;
 
+  @JsonKey(name: "applicationId")
+  final String applicationId;
+
+  @JsonKey(name: "customerId")
+  final String customerId;
+
+
   UploadBankStatementReq({
     required this.docId,
     required this.password,
     required this.bankName,
     required this.modeOfVerification,
+    required this.applicationId,
+    required this.customerId,
   });
 
   factory UploadBankStatementReq.fromJson(Map<String, dynamic> json) =>

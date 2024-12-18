@@ -1213,13 +1213,13 @@ class _SanctionApi implements SanctionApi {
     final _data = <String, dynamic>{};
     _data.addAll(uploadBankStatementReq.toJson());
     final _options = _setStreamType<UploadBankStatementRes>(Options(
-      method: 'GET',
+      method: 'POST',
       headers: _headers,
       extra: _extra,
     )
         .compose(
           _dio.options,
-          'customer/api/v1/perfios/uploadDocument',
+          'customer/api/v1/perfios/upload',
           queryParameters: queryParameters,
           data: _data,
         )

@@ -226,7 +226,7 @@ abstract class SanctionApi {
     @Body() required ItrSubmissionReq submissionReq,
   });
 
-  @GET("customer/api/v1/perfios/uploadDocument")
+  @POST("customer/api/v1/perfios/upload")
   Future<UploadBankStatementRes> uploadEPdfBankStatement(
       {@Body() required UploadBankStatementReq uploadBankStatementReq,});
 }
