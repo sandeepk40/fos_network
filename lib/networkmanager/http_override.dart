@@ -16,13 +16,13 @@ class MyHttpOverrides extends HttpOverrides {
     Uint8List certBytes = Uint8List.fromList(utf8CodeUnits);
     context?.setTrustedCertificatesBytes(certBytes);
 
-    // TODO: Decide "storage.idfy.com" will be fixed for adhar card to allow url to Fetch.  
+    // TODO: Decide "storage.idfy.com" will be fixed for adhar card to allow url to Fetch.
     return super.createHttpClient(context)
       ..badCertificateCallback =
           (X509Certificate cert, String host, int port) =>
               (host.contains("storage.idfy.com"));
 
- /*   return super.createHttpClient(context)
+    /*   return super.createHttpClient(context)
       ..findProxy = (uri) {
         return "PROXY 172.20.10.4:8088;";
       }
