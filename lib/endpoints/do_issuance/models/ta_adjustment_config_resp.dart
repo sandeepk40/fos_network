@@ -25,12 +25,6 @@ class TaAdjustmentConfigResp {
 
 @JsonSerializable()
 class TaAdjustmentData {
-  @JsonKey(name: "isTaDealer")
-  final bool isTaDealer;
-
-  @JsonKey(name: "isAssetInspected")
-  bool isAssetInspected;
-
   @JsonKey(name: "taAdjustmentConfig")
   final TaAdjustmentConfig? taAdjustmentConfig;
 
@@ -50,9 +44,7 @@ class TaAdjustmentData {
   final DisbursementToData? broker;
 
   TaAdjustmentData(
-      {required this.isTaDealer,
-      required this.isAssetInspected,
-      this.taAdjustmentConfig,
+      {this.taAdjustmentConfig,
       this.dealer,
       this.oem,
       this.broker,
@@ -107,15 +99,28 @@ class TaAdjustmentConfig {
   @JsonKey(name: "seller")
   late bool? seller;
 
-  TaAdjustmentConfig(
-      {this.dealer,
-      this.applicant,
-      this.coApplicant,
-      this.oem,
-      this.broker,
-      this.other,
-      this.seller,
-      this.financer});
+  @JsonKey(name: "assetInspected")
+  bool? assetInspected;
+
+  @JsonKey(name: "category")
+  String? category;
+
+  @JsonKey(name: "persona")
+  String? persona;
+
+  TaAdjustmentConfig({
+    this.dealer,
+    this.applicant,
+    this.coApplicant,
+    this.oem,
+    this.broker,
+    this.other,
+    this.seller,
+    this.financer,
+    this.assetInspected,
+    this.category,
+    this.persona,
+  });
 
   factory TaAdjustmentConfig.fromJson(Map<String, dynamic> json) =>
       _$TaAdjustmentConfigFromJson(json);

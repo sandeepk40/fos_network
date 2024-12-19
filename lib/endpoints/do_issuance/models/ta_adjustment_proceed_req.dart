@@ -10,7 +10,7 @@ class TaAdjustmentProceedReq {
   @JsonKey(name: "disbursementType")
   String? disbursementType;
 
-  @JsonKey(name: "disbursementTo")
+  @JsonKey(name: "disbursementToSelected")
   String? disbursementTo;
 
   @JsonKey(name: "deviationLvl")
@@ -19,20 +19,41 @@ class TaAdjustmentProceedReq {
   @JsonKey(name: "deviationRemark")
   String? deviationRemark;
 
+  @JsonKey(name: "holdRemark")
+  String? holdRemark;
+
+  @JsonKey(name: "beDisbursementRemarks")
+  String? beDisbursementRemarks;
+
+  @JsonKey(name: "comment")
+  String? comment;
+
   @JsonKey(name: "holdDisbursement")
   String? holdDisbursement;
+
+  @JsonKey(name: "holdDisbursementAmount")
+  String? holdDisbursementAmount;
+
+  @JsonKey(name: "holdDisbursementPercentage")
+  String? holdDisbursementPercentage;
 
   @JsonKey(name: "holdType")
   String? holdType;
 
   @JsonKey(name: "holdValue")
-  String? holdValue;
+  int? holdValue;
 
   @JsonKey(name: "docUploadId")
   String? docUploadId;
 
   @JsonKey(name: "assetInspectionStatus")
   String? assetInspectionStatus;
+
+  @JsonKey(name: "pennyDropVerifiedDeclaration")
+  bool? pennyDropVerifiedDeclaration;
+
+  @JsonKey(name: "bankDetailVerification")
+  bool? bankDetailVerification;
 
   @JsonKey(name: "accountDetails")
   AccountDetailsReq? accountDetails;
@@ -54,8 +75,8 @@ class AccountDetailsReq{
   @JsonKey(name: "bankName")
   String? bankName;
 
-  @JsonKey(name: "branchName")
-  String? branchName;
+  @JsonKey(name: "branch")
+  String? branch;
 
   @JsonKey(name: "accountNumber")
   String? accountNumber;

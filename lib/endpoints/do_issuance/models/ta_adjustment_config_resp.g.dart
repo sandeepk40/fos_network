@@ -29,8 +29,6 @@ Map<String, dynamic> _$TaAdjustmentConfigRespToJson(
 
 TaAdjustmentData _$TaAdjustmentDataFromJson(Map<String, dynamic> json) =>
     TaAdjustmentData(
-      isTaDealer: json['isTaDealer'] as bool,
-      isAssetInspected: json['isAssetInspected'] as bool,
       taAdjustmentConfig: json['taAdjustmentConfig'] == null
           ? null
           : TaAdjustmentConfig.fromJson(
@@ -56,8 +54,6 @@ TaAdjustmentData _$TaAdjustmentDataFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$TaAdjustmentDataToJson(TaAdjustmentData instance) =>
     <String, dynamic>{
-      'isTaDealer': instance.isTaDealer,
-      'isAssetInspected': instance.isAssetInspected,
       'taAdjustmentConfig': instance.taAdjustmentConfig,
       'dealer': instance.dealer,
       'oem': instance.oem,
@@ -91,6 +87,9 @@ TaAdjustmentConfig _$TaAdjustmentConfigFromJson(Map<String, dynamic> json) =>
       other: json['other'] as bool?,
       seller: json['seller'] as bool?,
       financer: json['financer'] as bool?,
+      assetInspected: json['assetInspected'] as bool?,
+      category: json['category'] as String?,
+      persona: json['persona'] as String?,
     );
 
 Map<String, dynamic> _$TaAdjustmentConfigToJson(TaAdjustmentConfig instance) =>
@@ -103,6 +102,9 @@ Map<String, dynamic> _$TaAdjustmentConfigToJson(TaAdjustmentConfig instance) =>
       'other': instance.other,
       'financer': instance.financer,
       'seller': instance.seller,
+      'assetInspected': instance.assetInspected,
+      'category': instance.category,
+      'persona': instance.persona,
     };
 
 AccountDetails _$AccountDetailsFromJson(Map<String, dynamic> json) =>

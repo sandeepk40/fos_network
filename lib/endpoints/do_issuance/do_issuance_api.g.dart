@@ -59,10 +59,17 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
   }
 
   @override
-  Future<TaAdjustmentConfigResp> getTaAdjustmentConfiguration(
-      {required String applicationId}) async {
+  Future<TaAdjustmentConfigResp> getTaAdjustmentConfiguration({
+    required String leadId,
+    required String dealerCode,
+    required String brokerCode,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'leadId': leadId,
+      r'dealerCode': dealerCode,
+      r'brokerCode': brokerCode,
+    };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<TaAdjustmentConfigResp>(Options(
@@ -72,7 +79,7 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
     )
         .compose(
           _dio.options,
-          '/master/api/v1/dealer/bankDetails/${applicationId}',
+          'fos/api/v1/disbursement/fetch-disbursement-config',
           queryParameters: queryParameters,
           data: _data,
         )
