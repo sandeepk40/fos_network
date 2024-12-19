@@ -116,7 +116,7 @@ abstract class SanctionApi {
     @Body() required OfferSelectReq selectReq,
   });
 
-  @POST("fos/api/v1/sanction/dedupe/proceed")
+  @POST("fos/api/v2/sanction/dedupe/proceed")
   Future<SelectedMatchesResponse> updateSelectedMatchesForProbableMatches(
       {@Body() required SelectedMatchesRequest selectedMatchesRequest});
 
