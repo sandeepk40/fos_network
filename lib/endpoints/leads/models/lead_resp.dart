@@ -242,6 +242,8 @@ class CoApplicants {
   @JsonKey(name: "age")
   final int? age;
 
+  @JsonKey(name: "isCpvNegative")
+  final bool? isCpvNegative;
   CoApplicants(
       {required this.mobileNumber,
       required this.firstName,
@@ -250,7 +252,8 @@ class CoApplicants {
       this.middleName = "",
       this.customerId = "",
       this.age,
-      this.isRepayer});
+      this.isRepayer,
+      this.isCpvNegative});
 
   factory CoApplicants.fromJson(Map<String, dynamic> json) =>
       _$CoApplicantsFromJson(json);
@@ -275,7 +278,15 @@ class NudgeHeader {
   @JsonKey(name: "stage")
   final String? stage;
 
-  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage);
+  @JsonKey(name: "customerId")
+  final String? customerId;
+
+  @JsonKey(name: "isCpvNegative")
+  final bool? isCpvNegative;
+
+  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage,
+      this.customerId,
+      {this.isCpvNegative});
 
   factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
       _$NudgeHeaderFromJson(json);

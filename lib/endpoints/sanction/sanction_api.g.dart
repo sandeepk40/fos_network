@@ -441,7 +441,7 @@ class _SanctionApi implements SanctionApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/sanction/dedupe/proceed',
+          'fos/api/v2/sanction/dedupe/proceed',
           queryParameters: queryParameters,
           data: _data,
         )
