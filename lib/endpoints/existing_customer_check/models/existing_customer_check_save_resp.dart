@@ -7,7 +7,10 @@ class ExistingCustomerCheckSaveResp {
   @JsonKey(name: "status")
   late String status;
 
-  ExistingCustomerCheckSaveResp({required this.status});
+  @JsonKey(name: "data")
+  late String? data;
+
+  ExistingCustomerCheckSaveResp({required this.status, required this.data});
 
   factory ExistingCustomerCheckSaveResp.fromJson(Map<String, dynamic> json) =>
       _$ExistingCustomerCheckSaveRespFromJson(json);
