@@ -162,6 +162,7 @@ CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
       customerId: json['customerId'] as String? ?? "",
       age: (json['age'] as num?)?.toInt(),
       isRepayer: json['isRepayer'] as bool?,
+      isCpvNegative: json['isCpvNegative'] as bool?,
     );
 
 Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
@@ -174,6 +175,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'customerId': instance.customerId,
       'isRepayer': instance.isRepayer,
       'age': instance.age,
+      'isCpvNegative': instance.isCpvNegative,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
@@ -182,6 +184,8 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['path'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String?,
+      json['customerId'] as String?,
+      isCpvNegative: json['isCpvNegative'] as bool?,
     );
 
 Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
@@ -191,6 +195,8 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'path': instance.path,
       'jsonKey': instance.jsonKey,
       'stage': instance.stage,
+      'customerId': instance.customerId,
+      'isCpvNegative': instance.isCpvNegative,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(
