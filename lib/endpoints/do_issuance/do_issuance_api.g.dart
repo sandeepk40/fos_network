@@ -79,7 +79,7 @@ class _DoIssuanceAPI implements DoIssuanceAPI {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/disbursement/fetch-disbursement-config',
+          'fos/api/v1/disbursementConfigTable/fetch',
           queryParameters: queryParameters,
           data: _data,
         )
