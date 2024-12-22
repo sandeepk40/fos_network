@@ -9,7 +9,8 @@ part of 'upload_bank_statement_req.dart';
 UploadBankStatementReq _$UploadBankStatementReqFromJson(
         Map<String, dynamic> json) =>
     UploadBankStatementReq(
-      docId: json['dmsid'] as String,
+      dmsDocIds:
+          (json['dmsDocIds'] as List<dynamic>).map((e) => e as String).toList(),
       password: json['password'] as String,
       bankName: json['bankName'] as String,
       modeOfVerification: json['modeOfVerification'] as String,
@@ -20,7 +21,7 @@ UploadBankStatementReq _$UploadBankStatementReqFromJson(
 Map<String, dynamic> _$UploadBankStatementReqToJson(
         UploadBankStatementReq instance) =>
     <String, dynamic>{
-      'dmsid': instance.docId,
+      'dmsDocIds': instance.dmsDocIds,
       'password': instance.password,
       'bankName': instance.bankName,
       'modeOfVerification': instance.modeOfVerification,

@@ -4,8 +4,8 @@ part "upload_bank_statement_req.g.dart";
 
 @JsonSerializable()
 class UploadBankStatementReq {
-  @JsonKey(name: "dmsid")
-  final String docId;
+  @JsonKey(name: "dmsDocIds")
+  final List<String> dmsDocIds;
 
   @JsonKey(name: "password")
   final String password;
@@ -24,7 +24,7 @@ class UploadBankStatementReq {
 
 
   UploadBankStatementReq({
-    required this.docId,
+    required this.dmsDocIds,
     required this.password,
     required this.bankName,
     required this.modeOfVerification,
