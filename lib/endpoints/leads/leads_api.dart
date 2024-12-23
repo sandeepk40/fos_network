@@ -3,6 +3,7 @@ import "package:retrofit/retrofit.dart";
 
 import "../common/accordion_save_resp.dart";
 import "../common/document_get_resq.dart";
+import "../files/models/lead_search_response.dart";
 import "../files/models/loan_status_response.dart";
 import "../sanction/models/reset_accordion_check_req_model.dart";
 import "../sanction/models/reset_accordion_check_res_model.dart";
@@ -37,17 +38,23 @@ abstract class LeadsApi {
   factory LeadsApi(Dio dio) = _LeadsApi;
 
   @GET("fos/api/v1/leads")
-  Future<ApplicationsResp> fetchApplicationLists();
+  Future<ApplicationsResp> fetchApplicationLists({
+    @Query("pgNo") int? pageNo,
+  });
+  //TODO:- 19-12-2024 @Query("pgNo") is coming from CoApp
 
   @GET("fos/api/v3/sdui/leads/{leadId}/applicants/{applicantId}")
-  Future<LeadResp> serverDrivenConsent(
-      {@Path("leadId") required String leadId,
-      @Query("applicantType") required String applicantType,
-      @Query("isMahindraStaffDeclarationFeatureEnabled")
-      required bool isMahindraStaffDeclarationFeatureEnabled,
-      @Query("isNewCoAppGuarantor") bool? isNewCoAppGuarantor,
-      @Query("qde1aEnabled") bool? qde1aEnabled,
-      @Path("applicantId") required String applicantId});
+  Future<LeadResp> serverDrivenConsent({
+    @Path("leadId") required String leadId,
+    @Query("applicantType") required String applicantType,
+    @Query("isMahindraStaffDeclarationFeatureEnabled")
+    required bool isMahindraStaffDeclarationFeatureEnabled,
+    @Query("isNewCoAppGuarantor") bool? isNewCoAppGuarantor,
+    @Query("qde1aEnabled") bool? qde1aEnabled,
+    @Path("applicantId") required String applicantId,
+    @Query("reqStage") String? reqStage,
+  });
+  //TODO:- 19-12-2024 @Query("reqStage") is coming from CoApp
 
   @GET("customer/api/assigned-cpv/{applicationId}")
   Future<AssignedCPVResp> getAssignedCpv(
@@ -98,6 +105,11 @@ abstract class LeadsApi {
   @GET("{path}")
   Future<DocumentGetResp> getDocumentFromURL(
       {@Path("path") required String path});
+
+  @GET("fos/api/v1/leads/search")
+  Future<LeadSearchResponse> getSearchData({
+    @Query("searchTerm") required String searchTerm,
+  });
 
   @GET("customer/api/v1/customers/{customerId}")
   Future<CustomerDetailsResp> getCustomerDetails(

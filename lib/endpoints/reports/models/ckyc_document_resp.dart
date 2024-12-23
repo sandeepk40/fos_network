@@ -12,8 +12,7 @@ class CKYCDocumentsResp {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  CKYCDocumentData? data ;
-
+  CKYCDocumentData? data;
 
   CKYCDocumentsResp({required this.status, required this.data});
 
@@ -43,7 +42,6 @@ class CKYCDocumentData {
   @JsonKey(name: "docReferenceId")
   String? docReferenceId;
 
-
   CKYCDocumentData({
     required this.name,
     required this.content,
@@ -51,7 +49,6 @@ class CKYCDocumentData {
     required this.docImageName,
     required this.docReferenceId,
     required this.extension,
-
   });
 
   factory CKYCDocumentData.fromJson(Map<String, dynamic> json) =>
@@ -59,4 +56,3 @@ class CKYCDocumentData {
 
   Map<String, dynamic> toJson() => _$CKYCDocumentDataToJson(this);
 }
-

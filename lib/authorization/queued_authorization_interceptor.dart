@@ -91,6 +91,7 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
 
   bool _isMasterSyncApi(RequestOptions options) {
     List<String> masterSyncPath = [
+      "https://fos-content-cache-uat.s3-ap-south-1.amazonaws.com",
       "master-sync/download-static-data",
       "fos/api/v1/master"
     ];

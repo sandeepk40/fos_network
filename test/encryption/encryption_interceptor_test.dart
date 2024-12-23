@@ -87,7 +87,7 @@ void main() {
       expect(response.data, expectedResponse.data["responseEncryptedData"]);
     });
 
-    test("decrypting error response", () async {
+  test("decrypting error response", () async {
       when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
       when(apigeeAuth.accessTokenExpiry)
           .thenAnswer((value) => Future.value(""));
