@@ -8,6 +8,7 @@ import "package:logger/logger.dart";
 import "../assets/constants.dart";
 import "../authentication/apigee/apigee_auth.dart";
 import "../encryption/payload_decrypter.dart";
+import "../networkmanager/request_queue_interceptor.dart";
 import "interceptor_error_response.dart";
 
 class ErrorInterceptor extends Interceptor {
@@ -27,7 +28,7 @@ class ErrorInterceptor extends Interceptor {
       DioException err, ErrorInterceptorHandler handler) async {
     var errorResponse = {};
     var aesKey = err.requestOptions.extra[AES_KEY];
-
+    // super.onError(err, handler);
     Logger.log(
         level: FOSLogLevel.error,
         module: "Error Interceptor",
@@ -112,6 +113,22 @@ class ErrorInterceptor extends Interceptor {
         requestOptions: RequestOptions(),
         data: ErrorInterceptorConstants.kInterceptorError,
       ));
+    } else if (response.data is Map || response.data is String) {
+      var data = {
+        "status": "error",
+        "errorResponse": {
+          "code": "0000",
+          "messages": [response.data]
+        }
+      };
+
+      handler.resolve(
+        Response(
+          requestOptions: RequestOptions(),
+          data: response.data is String ? data : response.data,
+        ),
+      );
+      //handler.resolve(response);
     } else {
       handler.resolve(response);
     }

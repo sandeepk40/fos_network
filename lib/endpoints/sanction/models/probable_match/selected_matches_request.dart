@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 
 part "selected_matches_request.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class SelectedMatchesRequest {
   @JsonKey(name: "applicationId")
   String applicationId;
