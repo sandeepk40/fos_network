@@ -28,7 +28,10 @@ class MandateProceedReq {
   int get hashCode => pdc.hashCode ^ spdc.hashCode;
 
   MandateProceedReq(
-      {required this.pdc, required this.spdc, this.chequeNumber, this.defferredDocuments});
+      {required this.pdc,
+      required this.spdc,
+      this.chequeNumber,
+      this.defferredDocuments});
 
   factory MandateProceedReq.fromJson(Map<String, dynamic> json) =>
       _$MandateProceedReqFromJson(json);

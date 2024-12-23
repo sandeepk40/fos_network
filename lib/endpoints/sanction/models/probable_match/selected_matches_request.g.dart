@@ -20,7 +20,7 @@ Map<String, dynamic> _$SelectedMatchesRequestToJson(
     <String, dynamic>{
       'applicationId': instance.applicationId,
       'customerId': instance.customerId,
-      'posidexRequest': instance.posidexRequest,
+      'posidexRequest': instance.posidexRequest.toJson(),
     };
 
 PosidexRequest _$PosidexRequestFromJson(Map<String, dynamic> json) =>
