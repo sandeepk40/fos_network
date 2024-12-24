@@ -876,6 +876,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       retryCount: (json['retryCount'] as num?)?.toInt(),
       path: json['path'] as String?,
       minValue: json['minValue'] as String?,
+      epdfStatus: json['epdfStatus'] as String?,
     );
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
@@ -913,6 +914,7 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'retryCount': instance.retryCount,
       'path': instance.path,
       'minValue': instance.minValue,
+      'epdfStatus': instance.epdfStatus,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
@@ -1018,6 +1020,7 @@ LeadTabFields _$LeadTabFieldsFromJson(Map<String, dynamic> json) =>
       isVerified: json['isVerified'] as bool? ?? false,
       suffixHelperText: json['suffixHelperText'] as String? ?? "",
       iconTemplate: json['iconTemplate'] as String? ?? "",
+      epdfStatus: json['epdfStatus'] as String?,
     );
 
 Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
@@ -1044,6 +1047,7 @@ Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
       'isVerified': instance.isVerified,
       'suffixHelperText': instance.suffixHelperText,
       'iconTemplate': instance.iconTemplate,
+      'epdfStatus': instance.epdfStatus,
     };
 
 BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
