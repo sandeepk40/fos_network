@@ -1,5 +1,7 @@
 import "package:dio/dio.dart";
 
+import "../../authorization/authorization_interceptor.dart";
+import "../../authorization/interceptor_without_auth.dart";
 import "../../repository/models/result.dart";
 
 class MasterSyncFileDownloader {
@@ -14,6 +16,25 @@ class MasterSyncFileDownloader {
       {required String path,
       required Function(int count, int total) onProgress}) async {
     _dio.options.headers["Accept"] = "application/stream";
+    final Response response = await _dio
+        .get(path, options: Options(responseType: ResponseType.bytes),
+            onReceiveProgress: (int count, int total) {
+      onProgress(count, total);
+    });
+    if (response.statusCode == 200) {
+      return Result.success(response.data);
+    }
+    return Result.apiFailure(response.statusMessage);
+  }
+
+  Future<Result<List<int>>> downloadS3BucketFile(
+      {required String path,
+      required Function(int count, int total) onProgress}) async {
+    _dio.interceptors
+        .removeWhere((interceptor) => interceptor is AuthorizationInterceptor);
+    _dio.interceptors.add(InterceptorWithoutAuth());
+
+    _dio.options.baseUrl = "";
     final Response response = await _dio
         .get(path, options: Options(responseType: ResponseType.bytes),
             onReceiveProgress: (int count, int total) {

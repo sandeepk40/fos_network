@@ -1,5 +1,8 @@
+import "dart:convert";
+
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
+import "package:flutter/foundation.dart";
 import "package:logger/logger.dart";
 
 import "../assets/constants.dart";
@@ -46,6 +49,11 @@ class EncryptionInterceptor extends Interceptor {
       options.data = {"requestEncryptedData": payload};
     }
 
+    try {
+      debugPrint("Request data: ${json.encode(logData)}");
+    } catch (e) {
+      debugPrint(e.toString());
+    }
     Logger.log(
         level: FOSLogLevel.debug,
         module: "Encryption Interceptor - Request",
@@ -75,6 +83,11 @@ class EncryptionInterceptor extends Interceptor {
             },
             isAsync: isDocDownload);
         response.data = decryptedData;
+        try {
+          debugPrint("Response data: ${json.encode(decryptedData)}");
+        } catch (e) {
+          debugPrint(e.toString());
+        }
         Logger.log(
             level: FOSLogLevel.info,
             module: "Encryption Interceptor - Response",
