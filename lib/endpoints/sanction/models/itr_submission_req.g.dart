@@ -29,5 +29,5 @@ Map<String, dynamic> _$ItrSubmissionReqToJson(ItrSubmissionReq instance) =>
       'password': instance.password,
       'incomeProofType': instance.incomeProofType,
       'modeOfVerification': instance.modeOfVerification,
-      'isPasswordProtected': instance.isPasswordProtected
+      'isPasswordProtected': instance.isPasswordProtected,
     };

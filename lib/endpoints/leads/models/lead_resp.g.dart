@@ -184,7 +184,10 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['path'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String?,
-      CpvNudgeAddress.fromJson(json['cpvNudgeAddress'] as Map<String, dynamic>),
+      json['cpvNudgeAddress'] == null
+          ? null
+          : CpvNudgeAddress.fromJson(
+              json['cpvNudgeAddress'] as Map<String, dynamic>),
       json['customerId'] as String?,
       isCpvNegative: json['isCpvNegative'] as bool?,
     );

@@ -284,7 +284,7 @@ class NudgeHeader {
   @JsonKey(name: "isCpvNegative")
   final bool? isCpvNegative;
 
-  final CpvNudgeAddress cpvNudgeAddress;
+  final CpvNudgeAddress? cpvNudgeAddress;
 
   NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage, this.cpvNudgeAddress,
       this.customerId,

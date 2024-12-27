@@ -1,3 +1,5 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
 part of 'assigned_task_resp.dart';
 
 // **************************************************************************
@@ -7,12 +9,9 @@ part of 'assigned_task_resp.dart';
 AssignedCPVResp _$AssignedCPVRespFromJson(Map<String, dynamic> json) =>
     AssignedCPVResp(
       status: json['status'] as String?,
-      cpvList: json['data'] == null
-          ? null
-          : (json['data'] as List<dynamic>)
-              .map(
-                  (e) => AssignedCPVDetails.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      cpvList: (json['data'] as List<dynamic>?)
+          ?.map((e) => AssignedCPVDetails.fromJson(e as Map<String, dynamic>))
+          .toList(),
       errorCode: json['errorCode'] as String?,
       errorResponse: json['errorResponse'] == null
           ? null
@@ -36,12 +35,10 @@ AssignedCPVDetails _$AssignedCPVDetailsFromJson(Map<String, dynamic> json) =>
       lastName: json['lastName'] as String?,
       mobileNumber: json['mobileNumber'] as String?,
       customerType: json['customerType'] as String?,
-      addresses: json['addresses'] == null
-          ? null
-          : (json['addresses'] as List<dynamic>)
-              .map((e) =>
-                  AssignedAddressesDetails.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      addresses: (json['addresses'] as List<dynamic>?)
+          ?.map((e) =>
+              AssignedAddressesDetails.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$AssignedCPVDetailsToJson(AssignedCPVDetails instance) =>
