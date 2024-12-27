@@ -284,7 +284,9 @@ class NudgeHeader {
   @JsonKey(name: "isCpvNegative")
   final bool? isCpvNegative;
 
-  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage,
+  final CpvNudgeAddress cpvNudgeAddress;
+
+  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage, this.cpvNudgeAddress,
       this.customerId,
       {this.isCpvNegative});
 
@@ -292,6 +294,77 @@ class NudgeHeader {
       _$NudgeHeaderFromJson(json);
 
   Map<String, dynamic> toJson() => _$NudgeHeaderToJson(this);
+}
+
+@JsonSerializable()
+class CpvNudgeAddress {
+  String? addressId;
+  String? addressType;
+  String? isMandatory;
+  String? cpvOutcome;
+  String? assignerName;
+  String? assignerContact;
+  String? assigneeName;
+  String? assigneeContact;
+  String? assignedTo;
+  String? assignerUserId;
+  String? assignerRemarks;
+  String? updatedAt;
+  String? customerType;
+  String? cpvStatus;
+  bool? reAssignEnabled;
+  String? cpvID;
+  CpvAddressResponse?  cpvAddressResponse;
+  CpvNudgeAddress(
+      {this.addressId,
+        this.addressType,
+        this.isMandatory,
+        this.cpvOutcome,
+        this.assignerName,
+        this.assignerContact,
+        this.assigneeName,
+        this.assigneeContact,
+        this.assignedTo,
+        this.assignerUserId,
+        this.assignerRemarks,
+        this.updatedAt,
+        this.customerType,
+        this.cpvStatus,
+        this.reAssignEnabled,
+        this.cpvID,
+        this.cpvAddressResponse});
+
+  factory CpvNudgeAddress.fromJson(Map<String, dynamic> json) =>
+      _$CpvNudgeAddressFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CpvNudgeAddressToJson(this);
+}
+
+@JsonSerializable()
+class CpvAddressResponse {
+  String? addressLine1;
+  String? addressLine2;
+  String? addressLine3;
+  String? pincode;
+  String? city;
+  String? taluk;
+  String? district;
+  String? state;
+
+  CpvAddressResponse(
+      {this.addressLine1,
+        this.addressLine2,
+        this.addressLine3,
+        this.pincode,
+        this.city,
+        this.taluk,
+        this.district,
+        this.state});
+
+  factory CpvAddressResponse.fromJson(Map<String, dynamic> json) =>
+      _$CpvAddressResponseFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CpvAddressResponseToJson(this);
 }
 
 @JsonSerializable()
