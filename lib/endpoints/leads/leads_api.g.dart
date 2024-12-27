@@ -104,12 +104,14 @@ class _LeadsApi implements LeadsApi {
     return _value;
   }
 
+  @override
   Future<AssignedCPVResp> getAssignedCpv(
       {required String applicationId}) async {
     final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<LeadResp>(Options(
+    final _options = _setStreamType<AssignedCPVResp>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -117,6 +119,7 @@ class _LeadsApi implements LeadsApi {
         .compose(
           _dio.options,
           'customer/api/assigned-cpv/${applicationId}',
+          queryParameters: queryParameters,
           data: _data,
         )
         .copyWith(
