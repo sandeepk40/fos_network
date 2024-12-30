@@ -2,6 +2,8 @@ import "package:dio/dio.dart";
 import "package:retrofit/error_logger.dart";
 import "package:retrofit/http.dart";
 
+import "package:network/endpoints/reports/models/ckyc_document_resp.dart";
+import "package:retrofit/retrofit.dart";
 import "../leads/models/dedupe_details_resp.dart";
 import "models/aml_report_resp.dart";
 import "models/bureau_report_resp.dart";

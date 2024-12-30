@@ -184,6 +184,10 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
       json['path'] as String?,
       json['jsonKey'] as String,
       json['stage'] as String?,
+      json['cpvNudgeAddress'] == null
+          ? null
+          : CpvNudgeAddress.fromJson(
+              json['cpvNudgeAddress'] as Map<String, dynamic>),
       json['customerId'] as String?,
       isCpvNegative: json['isCpvNegative'] as bool?,
     );
@@ -197,6 +201,76 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'stage': instance.stage,
       'customerId': instance.customerId,
       'isCpvNegative': instance.isCpvNegative,
+      'cpvNudgeAddress': instance.cpvNudgeAddress,
+    };
+
+CpvNudgeAddress _$CpvNudgeAddressFromJson(Map<String, dynamic> json) =>
+    CpvNudgeAddress(
+      addressId: json['addressId'] as String?,
+      addressType: json['addressType'] as String?,
+      isMandatory: json['isMandatory'] as String?,
+      cpvOutcome: json['cpvOutcome'] as String?,
+      assignerName: json['assignerName'] as String?,
+      assignerContact: json['assignerContact'] as String?,
+      assigneeName: json['assigneeName'] as String?,
+      assigneeContact: json['assigneeContact'] as String?,
+      assignedTo: json['assignedTo'] as String?,
+      assignerUserId: json['assignerUserId'] as String?,
+      assignerRemarks: json['assignerRemarks'] as String?,
+      updatedAt: json['updatedAt'] as String?,
+      customerType: json['customerType'] as String?,
+      cpvStatus: json['cpvStatus'] as String?,
+      reAssignEnabled: json['reAssignEnabled'] as bool?,
+      cpvID: json['cpvID'] as String?,
+      cpvAddressResponse: json['cpvAddressResponse'] == null
+          ? null
+          : CpvAddressResponse.fromJson(
+              json['cpvAddressResponse'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CpvNudgeAddressToJson(CpvNudgeAddress instance) =>
+    <String, dynamic>{
+      'addressId': instance.addressId,
+      'addressType': instance.addressType,
+      'isMandatory': instance.isMandatory,
+      'cpvOutcome': instance.cpvOutcome,
+      'assignerName': instance.assignerName,
+      'assignerContact': instance.assignerContact,
+      'assigneeName': instance.assigneeName,
+      'assigneeContact': instance.assigneeContact,
+      'assignedTo': instance.assignedTo,
+      'assignerUserId': instance.assignerUserId,
+      'assignerRemarks': instance.assignerRemarks,
+      'updatedAt': instance.updatedAt,
+      'customerType': instance.customerType,
+      'cpvStatus': instance.cpvStatus,
+      'reAssignEnabled': instance.reAssignEnabled,
+      'cpvID': instance.cpvID,
+      'cpvAddressResponse': instance.cpvAddressResponse,
+    };
+
+CpvAddressResponse _$CpvAddressResponseFromJson(Map<String, dynamic> json) =>
+    CpvAddressResponse(
+      addressLine1: json['addressLine1'] as String?,
+      addressLine2: json['addressLine2'] as String?,
+      addressLine3: json['addressLine3'] as String?,
+      pincode: json['pincode'] as String?,
+      city: json['city'] as String?,
+      taluk: json['taluk'] as String?,
+      district: json['district'] as String?,
+      state: json['state'] as String?,
+    );
+
+Map<String, dynamic> _$CpvAddressResponseToJson(CpvAddressResponse instance) =>
+    <String, dynamic>{
+      'addressLine1': instance.addressLine1,
+      'addressLine2': instance.addressLine2,
+      'addressLine3': instance.addressLine3,
+      'pincode': instance.pincode,
+      'city': instance.city,
+      'taluk': instance.taluk,
+      'district': instance.district,
+      'state': instance.state,
     };
 
 Guarantors _$GuarantorsFromJson(Map<String, dynamic> json) => Guarantors(
@@ -805,6 +879,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       retryCount: (json['retryCount'] as num?)?.toInt(),
       path: json['path'] as String?,
       minValue: json['minValue'] as String?,
+      epdfStatus: json['epdfStatus'] as String?,
     );
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
@@ -842,6 +917,7 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'retryCount': instance.retryCount,
       'path': instance.path,
       'minValue': instance.minValue,
+      'epdfStatus': instance.epdfStatus,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
@@ -947,6 +1023,7 @@ LeadTabFields _$LeadTabFieldsFromJson(Map<String, dynamic> json) =>
       isVerified: json['isVerified'] as bool? ?? false,
       suffixHelperText: json['suffixHelperText'] as String? ?? "",
       iconTemplate: json['iconTemplate'] as String? ?? "",
+      epdfStatus: json['epdfStatus'] as String?,
     );
 
 Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
@@ -973,6 +1050,7 @@ Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
       'isVerified': instance.isVerified,
       'suffixHelperText': instance.suffixHelperText,
       'iconTemplate': instance.iconTemplate,
+      'epdfStatus': instance.epdfStatus,
     };
 
 BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(

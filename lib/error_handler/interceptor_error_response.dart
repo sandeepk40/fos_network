@@ -11,7 +11,9 @@ class ErrorInterceptorConstants {
     "status": "network error",
     "errorResponse": {
       "code": "",
-      "messages": ["No Network found\n Please connect to mobile data or WIFI to continue using the app"]
+      "messages": [
+        "No Network found\n Please connect to mobile data or WIFI to continue using the app"
+      ]
     }
   };
 }

@@ -22,9 +22,10 @@ class _LeadsApi implements LeadsApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<ApplicationsResp> fetchApplicationLists() async {
+  Future<ApplicationsResp> fetchApplicationLists({int? pageNo}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'pgNo': pageNo};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<ApplicationsResp>(Options(
@@ -62,6 +63,7 @@ class _LeadsApi implements LeadsApi {
     bool? isNewCoAppGuarantor,
     bool? qde1aEnabled,
     required String applicantId,
+    String? reqStage,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -70,6 +72,7 @@ class _LeadsApi implements LeadsApi {
           isMahindraStaffDeclarationFeatureEnabled,
       r'isNewCoAppGuarantor': isNewCoAppGuarantor,
       r'qde1aEnabled': qde1aEnabled,
+      r'reqStage': reqStage,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -94,6 +97,40 @@ class _LeadsApi implements LeadsApi {
     late LeadResp _value;
     try {
       _value = LeadResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<AssignedCPVResp> getAssignedCpv(
+      {required String applicationId}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<AssignedCPVResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'customer/api/assigned-cpv/${applicationId}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late AssignedCPVResp _value;
+    try {
+      _value = AssignedCPVResp.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -417,6 +454,39 @@ class _LeadsApi implements LeadsApi {
     late DocumentGetResp _value;
     try {
       _value = DocumentGetResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<LeadSearchResponse> getSearchData({required String searchTerm}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'searchTerm': searchTerm};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<LeadSearchResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'fos/api/v1/leads/search',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late LeadSearchResponse _value;
+    try {
+      _value = LeadSearchResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
