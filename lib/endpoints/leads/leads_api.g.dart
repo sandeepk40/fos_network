@@ -424,6 +424,39 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
+  Future<LeadSearchResponse> getSearchData({required String searchTerm}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'searchTerm': searchTerm};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<LeadSearchResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'fos/api/v1/leads/search',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late LeadSearchResponse _value;
+    try {
+      _value = LeadSearchResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<CustomerDetailsResp> getCustomerDetails(
       {required String customerId}) async {
     final _extra = <String, dynamic>{};
