@@ -14,10 +14,10 @@ RCLimitStatusResponse _$RCLimitStatusResponseFromJson(
           ? null
           : RCLimitData.fromJson(json['data'] as Map<String, dynamic>),
       errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$RCLimitStatusResponseToJson(
@@ -26,7 +26,7 @@ Map<String, dynamic> _$RCLimitStatusResponseToJson(
       'status': instance.status,
       'data': instance.rcLimitData,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
 
 RCLimitData _$RCLimitDataFromJson(Map<String, dynamic> json) => RCLimitData(

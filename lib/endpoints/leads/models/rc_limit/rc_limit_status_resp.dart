@@ -15,7 +15,7 @@ class RCLimitStatusResponse {
   @JsonKey(name: "errorCode")
   String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   RCLimitStatusResponse(
