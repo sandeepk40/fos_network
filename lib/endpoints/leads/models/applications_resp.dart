@@ -105,7 +105,13 @@ class ApplicationsDetails {
 
   @JsonKey(name: "leadSource")
   String? leadSource;
+  
+  @JsonKey(name: "branch")
+  String? branch;
 
+  @JsonKey(name: "assigned")
+  bool? assigned;
+  
   ApplicationsDetails({
     this.leadId,
     this.firstName,
@@ -132,6 +138,7 @@ class ApplicationsDetails {
     this.fiIndicator,
     this.pan,
     this.leadSource,
+    this.branch
   });
 
   factory ApplicationsDetails.fromJson(Map<String, dynamic> json) =>
