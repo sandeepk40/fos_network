@@ -1,5 +1,6 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
+import "package:dynatrace_flutter_plugin_dio/dynatrace_flutter_plugin_dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 
 import "../authorization/authorization_interceptor.dart";
@@ -34,7 +35,7 @@ class MasterSyncDioClient {
             milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
-
+    _dio.instrument();
     _dynamicMasterDio = Dio(
       BaseOptions(
         baseUrl: dynamicMasterBaseUrl,
