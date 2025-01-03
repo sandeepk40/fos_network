@@ -236,7 +236,7 @@ class CoApplicants {
   @JsonKey(name: "customerId")
   final String? customerId;
 
-  @JsonKey(name: "isRepayer")
+  @JsonKey(name: "repayer")
   final bool? isRepayer;
 
   @JsonKey(name: "age")
