@@ -161,7 +161,7 @@ CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
       middleName: json['middleName'] as String? ?? "",
       customerId: json['customerId'] as String? ?? "",
       age: (json['age'] as num?)?.toInt(),
-      isRepayer: json['isRepayer'] as bool?,
+      isRepayer: json['repayer'] as bool?,
       isCpvNegative: json['isCpvNegative'] as bool?,
     );
 
@@ -173,7 +173,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'middleName': instance.middleName,
       'applicantId': instance.applicantId,
       'customerId': instance.customerId,
-      'isRepayer': instance.isRepayer,
+      'repayer': instance.isRepayer,
       'age': instance.age,
       'isCpvNegative': instance.isCpvNegative,
     };
