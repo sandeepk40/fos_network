@@ -16,6 +16,7 @@ UploadBankStatementReq _$UploadBankStatementReqFromJson(
       modeOfVerification: json['modeOfVerification'] as String,
       applicationId: json['applicationId'] as String,
       customerId: json['customerId'] as String,
+      institutionId: json['institutionId'] as String,
     );
 
 Map<String, dynamic> _$UploadBankStatementReqToJson(
@@ -27,4 +28,5 @@ Map<String, dynamic> _$UploadBankStatementReqToJson(
       'modeOfVerification': instance.modeOfVerification,
       'applicationId': instance.applicationId,
       'customerId': instance.customerId,
+      'institutionId': instance.institutionId,
     };
