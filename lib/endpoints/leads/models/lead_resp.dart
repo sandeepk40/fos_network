@@ -1528,30 +1528,35 @@ class LeadTabFields {
   @JsonKey(name: "epdfStatus")
   late String? epdfStatus;
 
-  LeadTabFields(
-      {required this.fieldTemplate,
-      required this.title,
-      required this.isMandatory,
-      required this.isEditable,
-      required this.jsonKey,
-      this.subJsonKey = "",
-      this.subTitle = "",
-      this.value = "",
-      this.fieldLength = 0,
-      this.validation = "",
-      this.type = "",
-      this.prefix = "",
-      this.fieldRules = const [],
-      this.options = const [],
-      this.defaultOption,
-      this.subOptions = const [],
-      this.masterCode = "",
-      this.defaultSubOption,
-      this.isChecked = false,
-      this.isVerified = false,
-      this.suffixHelperText = "",
-      this.iconTemplate = "",
-      this.epdfStatus});
+  @JsonKey(name: "bankDocumentVerifyStatus")
+  late String bankDocumentVerifyStatus;
+
+  LeadTabFields({
+    required this.fieldTemplate,
+    required this.title,
+    required this.isMandatory,
+    required this.isEditable,
+    required this.jsonKey,
+    this.subJsonKey = "",
+    this.subTitle = "",
+    this.value = "",
+    this.fieldLength = 0,
+    this.validation = "",
+    this.type = "",
+    this.prefix = "",
+    this.fieldRules = const [],
+    this.options = const [],
+    this.defaultOption,
+    this.subOptions = const [],
+    this.masterCode = "",
+    this.defaultSubOption,
+    this.isChecked = false,
+    this.isVerified = false,
+    this.suffixHelperText = "",
+    this.iconTemplate = "",
+    this.epdfStatus,
+    this.bankDocumentVerifyStatus = "",
+  });
 
   factory LeadTabFields.fromJson(Map<String, dynamic> json) =>
       _$LeadTabFieldsFromJson(json);

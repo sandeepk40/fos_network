@@ -23,9 +23,9 @@ import "models/itr_submission_req.dart";
 import "models/loan_update_req.dart";
 import "models/loan_update_res.dart";
 import "models/payout_details/broker_payout_details/broker_payout_details_get_resp.dart";
-import 'models/payout_details/dealer_payout_details/dealer_payout_details_get_resp.dart';
-import 'models/payout_details/save_payout_details_resp.dart';
+import "models/payout_details/dealer_payout_details/dealer_payout_details_get_resp.dart";
 import "models/payout_details/payout_details_request.dart";
+import "models/payout_details/save_payout_details_resp.dart";
 import "models/probable_match/selected_matches_request.dart";
 import "models/probable_match/selected_matches_response.dart";
 import "models/qde23_proceed_req.dart";
@@ -39,15 +39,17 @@ import "models/soa_analysis_request.dart";
 import "models/soa_analysis_response.dart";
 import "models/soa_analysis_summary_response.dart";
 import "models/total_exposure_cad_limit_resp.dart";
+import "models/upload_bank_statement/upload_bank_statement_req.dart";
+import "models/upload_bank_statement/upload_bank_statement_res.dart";
 import "models/user_application_details_res.dart";
 import "models/uw_approval_res.dart";
 import "models/vahan_verify/vahan_verify_req.dart";
 import "models/vahan_verify/vahan_verify_res.dart";
-import "models/vehicle_dedupe/vehicle_dedupe_api_response.dart";
-import 'models/verify_vahan/verify_vahan_req.dart';
-import 'models/verify_vahan/verify_vahan_res.dart';
 import "models/vahan_verify/verify_vahan_req_zoop.dart";
 import "models/vahan_verify/verify_vahan_resp_zoop.dart";
+import "models/vehicle_dedupe/vehicle_dedupe_api_response.dart";
+import "models/verify_vahan/verify_vahan_req.dart";
+import "models/verify_vahan/verify_vahan_res.dart";
 
 part "sanction_api.g.dart";
 
@@ -224,6 +226,10 @@ abstract class SanctionApi {
   Future<ItrSubmissionResponse> itrSubmissionRequest({
     @Body() required ItrSubmissionReq submissionReq,
   });
+
+  @POST("customer/api/v1/perfios/upload")
+  Future<UploadBankStatementRes> uploadEPdfBankStatement(
+      {@Body() required UploadBankStatementReq uploadBankStatementReq,});
   @GET("customer/api/v1/customers/{customerId}/digital-verification-data")
   Future<DigitalVerificationDataRes> fetchItrBankStatementDetails(
       {@Path("customerId") required String customerId});
