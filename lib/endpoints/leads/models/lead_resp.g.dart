@@ -681,7 +681,6 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
           json['isSubjectToValuationVerified'] as bool?,
       financeAmountRequested:
           (json['financeAmountRequested'] as num?)?.toDouble(),
-      tentativeLoanAmount: (json['tentativeLoanAmount'] as num?)?.toDouble(),
       caseOnHold: json['caseOnHold'] as bool?,
       isCustomerNotEligible: json['isCustomerNotEligible'] as bool?,
     )
@@ -749,7 +748,6 @@ Map<String, dynamic> _$OfferDataToJson(OfferData instance) => <String, dynamic>{
       'enableSubValInsNudge': instance.enableSubValInsNudge,
       'isSubjectToValuationVerified': instance.isSubjectToValuationVerified,
       'financeAmountRequested': instance.financeAmountRequested,
-      'tentativeLoanAmount': instance.tentativeLoanAmount,
     };
 
 CPV _$CPVFromJson(Map<String, dynamic> json) => CPV(
