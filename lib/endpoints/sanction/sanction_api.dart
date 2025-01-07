@@ -230,6 +230,7 @@ abstract class SanctionApi {
   @POST("customer/api/v1/perfios/upload")
   Future<UploadBankStatementRes> uploadEPdfBankStatement(
       {@Body() required UploadBankStatementReq uploadBankStatementReq,});
+
   @GET("customer/api/v1/customers/{customerId}/digital-verification-data")
   Future<DigitalVerificationDataRes> fetchItrBankStatementDetails(
       {@Path("customerId") required String customerId});
