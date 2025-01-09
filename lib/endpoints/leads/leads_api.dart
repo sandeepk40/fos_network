@@ -3,6 +3,7 @@ import "package:retrofit/retrofit.dart";
 
 import "../common/accordion_save_resp.dart";
 import "../common/document_get_resq.dart";
+import "../files/models/lead_search_response.dart";
 import "../files/models/loan_status_response.dart";
 import "../sanction/models/save_accordion_api_req.dart";
 import "../sanction/models/save_accordion_api_res.dart";
@@ -37,16 +38,12 @@ abstract class LeadsApi {
 
   @GET("fos/api/v2/sdui/leads/{leadId}/applicants/{applicantId}")
   Future<LeadResp> serverDrivenConsent(
-      {@Path("leadId")
-          required String leadId,
-      @Query("applicantType")
-          required String applicantType,
+      {@Path("leadId") required String leadId,
+      @Query("applicantType") required String applicantType,
       @Query("isMahindraStaffDeclarationFeatureEnabled")
-          required bool isMahindraStaffDeclarationFeatureEnabled,
-      @Query("reqStage")
-          String? reqStage,
-      @Path("applicantId")
-          required String applicantId});
+      required bool isMahindraStaffDeclarationFeatureEnabled,
+      @Query("reqStage") String? reqStage,
+      @Path("applicantId") required String applicantId});
 
   @POST("fos/api/v1/device")
   Future<RegistrationResp> registerDevice(
@@ -93,6 +90,11 @@ abstract class LeadsApi {
   @GET("{path}")
   Future<DocumentGetResp> getDocumentFromURL(
       {@Path("path") required String path});
+
+  @GET("fos/api/v1/leads/search")
+  Future<LeadSearchResponse> getSearchData({
+    @Query("searchTerm") required String searchTerm,
+  });
 
   @GET("customer/api/v1/customers/{customerId}")
   Future<CustomerDetailsResp> getCustomerDetails(
