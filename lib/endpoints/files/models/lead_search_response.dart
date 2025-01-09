@@ -63,6 +63,8 @@ class LeadSearchDetails {
   final bool? fiIndicator;
   @JsonKey(name: "customerId")
   final String? customerId;
+  @JsonKey(name: "leadSource")
+  final String? leadSource;
   @JsonKey(name: "createdAt")
   final int? createdAt;
   @JsonKey(name: "updatedAt")
@@ -70,9 +72,16 @@ class LeadSearchDetails {
   @JsonKey(name: "coApplicants")
   final List<CoApplicants> coApplicants;
   @JsonKey(name: "guarantors")
-  late List<CoApplicants> guarantors;
+  final List<CoApplicants> guarantors;
   @JsonKey(name: "contractType")
-  late String? contractType;
+  final String? contractType;
+  @JsonKey(name: "existingContractNo")
+  final String? existingContractNo;
+  @JsonKey(name: "contractCode")
+  final String? contractCode;
+  @JsonKey(name: "assigned")
+  final bool? assigned;
+  
   LeadSearchDetails(
       {required this.leadId,
       required this.mobileNumber,
@@ -92,13 +101,17 @@ class LeadSearchDetails {
       required this.applicationCreatedOn,
       required this.fiIndicator,
       this.customerId,
+      this.leadSource,  
       required this.createdAt,
       required this.updatedAt,
       this.coApplicants = const [],
       required this.applicantId,
       this.applicationId = "",
       this.contractType="",
-      this.guarantors = const []});
+      this.guarantors = const [], 
+      this.existingContractNo,  
+      this.contractCode,
+      this.assigned});
   factory LeadSearchDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadSearchDetailsFromJson(json);
   Map<String, dynamic> toJson() => _$LeadSearchDetailsToJson(this);

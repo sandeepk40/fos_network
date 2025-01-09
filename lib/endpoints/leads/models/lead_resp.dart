@@ -236,7 +236,7 @@ class CoApplicants {
   @JsonKey(name: "customerId")
   final String? customerId;
 
-  @JsonKey(name: "isRepayer")
+  @JsonKey(name: "repayer")
   final bool? isRepayer;
 
   @JsonKey(name: "age")
@@ -286,8 +286,8 @@ class NudgeHeader {
 
   final CpvNudgeAddress? cpvNudgeAddress;
 
-  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage, this.cpvNudgeAddress,
-      this.customerId,
+  NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage,
+      this.cpvNudgeAddress, this.customerId,
       {this.isCpvNegative});
 
   factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
@@ -314,25 +314,25 @@ class CpvNudgeAddress {
   String? cpvStatus;
   bool? reAssignEnabled;
   String? cpvID;
-  CpvAddressResponse?  cpvAddressResponse;
+  CpvAddressResponse? cpvAddressResponse;
   CpvNudgeAddress(
       {this.addressId,
-        this.addressType,
-        this.isMandatory,
-        this.cpvOutcome,
-        this.assignerName,
-        this.assignerContact,
-        this.assigneeName,
-        this.assigneeContact,
-        this.assignedTo,
-        this.assignerUserId,
-        this.assignerRemarks,
-        this.updatedAt,
-        this.customerType,
-        this.cpvStatus,
-        this.reAssignEnabled,
-        this.cpvID,
-        this.cpvAddressResponse});
+      this.addressType,
+      this.isMandatory,
+      this.cpvOutcome,
+      this.assignerName,
+      this.assignerContact,
+      this.assigneeName,
+      this.assigneeContact,
+      this.assignedTo,
+      this.assignerUserId,
+      this.assignerRemarks,
+      this.updatedAt,
+      this.customerType,
+      this.cpvStatus,
+      this.reAssignEnabled,
+      this.cpvID,
+      this.cpvAddressResponse});
 
   factory CpvNudgeAddress.fromJson(Map<String, dynamic> json) =>
       _$CpvNudgeAddressFromJson(json);
@@ -353,13 +353,13 @@ class CpvAddressResponse {
 
   CpvAddressResponse(
       {this.addressLine1,
-        this.addressLine2,
-        this.addressLine3,
-        this.pincode,
-        this.city,
-        this.taluk,
-        this.district,
-        this.state});
+      this.addressLine2,
+      this.addressLine3,
+      this.pincode,
+      this.city,
+      this.taluk,
+      this.district,
+      this.state});
 
   factory CpvAddressResponse.fromJson(Map<String, dynamic> json) =>
       _$CpvAddressResponseFromJson(json);
@@ -1035,9 +1035,6 @@ class OfferData {
   @JsonKey(name: "financeAmountRequested")
   final double? financeAmountRequested;
 
-  @JsonKey(name: "tentativeLoanAmount")
-  final double? tentativeLoanAmount;
-
   OfferData({
     required this.amountSanctioned,
     required this.availUpto,
@@ -1091,7 +1088,6 @@ class OfferData {
     this.enableSubValInsNudge,
     this.isSubjectToValuationVerified,
     this.financeAmountRequested,
-    this.tentativeLoanAmount,
     this.caseOnHold,
     this.isCustomerNotEligible,
   });
@@ -1532,6 +1528,9 @@ class LeadTabFields {
   @JsonKey(name: "epdfStatus")
   late String? epdfStatus;
 
+  @JsonKey(name: "bankDocumentVerifyStatus")
+  late String bankDocumentVerifyStatus;
+
   LeadTabFields({
     required this.fieldTemplate,
     required this.title,
@@ -1555,7 +1554,8 @@ class LeadTabFields {
     this.isVerified = false,
     this.suffixHelperText = "",
     this.iconTemplate = "",
-    this.epdfStatus
+    this.epdfStatus,
+    this.bankDocumentVerifyStatus = "",
   });
 
   factory LeadTabFields.fromJson(Map<String, dynamic> json) =>
