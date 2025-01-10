@@ -1,5 +1,6 @@
 import "package:config/config.dart";
 import "package:dio/dio.dart";
+import "package:dynatrace_flutter_plugin_dio/dynatrace_flutter_plugin_dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 
 import "../authorization/authorization_interceptor.dart";
@@ -44,6 +45,7 @@ class DioClient {
             milliseconds: cfg.getIntConfig(key: ConfigKeys.receiveTimeOut)),
       ),
     );
+    _dio.instrument();
     _dio.interceptors.add(NetworkInterceptor());
     if (isNewAuthInterceptorEnabled) {
       _dio.interceptors.add(QueuedAuthorizationInterceptor());
@@ -60,7 +62,6 @@ class DioClient {
     _dio.interceptors.add(FirebasePerformanceInterceptor());
     // _dio.interceptors.add(RequestQueueInterceptor());
     _dio.interceptors.add(RetryInterceptor(dio: _dio));
-
   }
 
   Dio get dio => _dio;

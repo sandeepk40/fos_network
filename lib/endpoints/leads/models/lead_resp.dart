@@ -96,27 +96,32 @@ class LeadDetails {
   @JsonKey(name: "isEditApplication")
   late bool isEditApplicationEnable;
 
-  LeadDetails(
-      {required this.leadId,
-      required this.sapCode,
-      required this.mobileNumber,
-      required this.branch,
-      this.firstName = "",
-      this.lastName = "",
-      this.middleName = "",
-      required this.createdAt,
-      required this.updatedAt,
-      required this.caseHistoryPath,
-      required this.headerCard,
-      required this.stages,
-      this.currentApplicationStatus = "",
-      this.isEditApplicationEnable = true,
-      this.isCoAppAndGuarEditable = true,
-      this.coApplicants = const [],
-      this.customerUUID = "",
-      required this.applicantId,
-      this.applicationId = "",
-      this.guarantors = const []});
+  @JsonKey(name: "achallowed")
+  late bool achallowed;
+
+  LeadDetails({
+    required this.leadId,
+    required this.sapCode,
+    required this.mobileNumber,
+    required this.branch,
+    this.firstName = "",
+    this.lastName = "",
+    this.middleName = "",
+    required this.createdAt,
+    required this.updatedAt,
+    required this.caseHistoryPath,
+    required this.headerCard,
+    required this.stages,
+    this.currentApplicationStatus = "",
+    this.isEditApplicationEnable = true,
+    this.isCoAppAndGuarEditable = true,
+    this.coApplicants = const [],
+    this.customerUUID = "",
+    required this.applicantId,
+    this.applicationId = "",
+    this.guarantors = const [],
+    this.achallowed = false,
+  });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -1346,13 +1351,12 @@ class DeviationsData {
   late List<String>? docId;
 
   DeviationsData(
-    this.referStatus,
-    this.deviationCode,
-    this.deviationDescription,
-    this.deviationAuthority,
-    this.remarks,
-    this.docId
-  );
+      this.referStatus,
+      this.deviationCode,
+      this.deviationDescription,
+      this.deviationAuthority,
+      this.remarks,
+      this.docId);
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>
       _$DeviationsDataFromJson(json);
