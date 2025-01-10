@@ -90,6 +90,7 @@ TaAdjustmentConfig _$TaAdjustmentConfigFromJson(Map<String, dynamic> json) =>
       assetInspected: json['assetInspected'] as bool?,
       category: json['category'] as String?,
       persona: json['persona'] as String?,
+      isTaDealer: json['isTaDealer'] as bool?,
     );
 
 Map<String, dynamic> _$TaAdjustmentConfigToJson(TaAdjustmentConfig instance) =>
@@ -105,6 +106,7 @@ Map<String, dynamic> _$TaAdjustmentConfigToJson(TaAdjustmentConfig instance) =>
       'assetInspected': instance.assetInspected,
       'category': instance.category,
       'persona': instance.persona,
+      'isTaDealer': instance.isTaDealer,
     };
 
 AccountDetails _$AccountDetailsFromJson(Map<String, dynamic> json) =>

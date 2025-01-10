@@ -108,6 +108,9 @@ class TaAdjustmentConfig {
   @JsonKey(name: "persona")
   String? persona;
 
+  @JsonKey(name: "isTaDealer")
+  bool? isTaDealer;
+
   TaAdjustmentConfig({
     this.dealer,
     this.applicant,
@@ -120,6 +123,7 @@ class TaAdjustmentConfig {
     this.assetInspected,
     this.category,
     this.persona,
+    this.isTaDealer,
   });
 
   factory TaAdjustmentConfig.fromJson(Map<String, dynamic> json) =>
