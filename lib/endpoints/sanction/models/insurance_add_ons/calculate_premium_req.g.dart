@@ -26,6 +26,7 @@ CalculatePremiumReq _$CalculatePremiumReqFromJson(Map<String, dynamic> json) =>
               json['mlsNominee'] as Map<String, dynamic>),
       tenure: (json['tenure'] as num).toInt(),
       financeAmount: (json['financeAmount'] as num).toDouble(),
+      applicantType: json['applicantType'] as String?,
     );
 
 Map<String, dynamic> _$CalculatePremiumReqToJson(
@@ -37,6 +38,7 @@ Map<String, dynamic> _$CalculatePremiumReqToJson(
       'insured': instance.insured,
       'masNominee': instance.masNominee,
       'mlsNominee': instance.mlsNominee,
+      'applicantType': instance.applicantType,
     };
 
 CalculatePremiumNominee _$CalculatePremiumNomineeFromJson(

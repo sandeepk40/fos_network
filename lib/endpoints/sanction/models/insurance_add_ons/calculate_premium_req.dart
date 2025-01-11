@@ -23,13 +23,18 @@ class CalculatePremiumReq {
   @JsonKey(name: "mlsNominee")
   late CalculatePremiumNominee? mlsNominee;
 
-  CalculatePremiumReq(
-      {required this.policy,
-      required this.insured,
-      required this.masNominee,
-      required this.mlsNominee,
-      required this.tenure,
-      required this.financeAmount});
+  @JsonKey(name: "applicantType")
+  late String? applicantType;
+
+  CalculatePremiumReq({
+    required this.policy,
+    required this.insured,
+    required this.masNominee,
+    required this.mlsNominee,
+    required this.tenure,
+    required this.financeAmount,
+    required this.applicantType,
+  });
 
   @override
   bool operator ==(Object other) {
@@ -40,7 +45,8 @@ class CalculatePremiumReq {
             other.tenure == tenure &&
             other.financeAmount == financeAmount &&
             listEquals(other.insured, insured) &&
-            other.policy == policy;
+            other.policy == policy &&
+            other.applicantType == applicantType;
   }
 
   @override
@@ -61,7 +67,8 @@ class CalculatePremiumReq {
       tenure.hashCode ^
       financeAmount.hashCode ^
       insured.hashCode ^
-      policy.hashCode;
+      policy.hashCode ^
+      applicantType.hashCode;
 }
 
 @JsonSerializable()
