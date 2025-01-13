@@ -1128,6 +1128,7 @@ DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
       json['deviationCode'] as String?,
       json['deviationDescription'] as String?,
       json['deviationAuthority'] as String?,
+      json['docName'] as String?,
     );
 
 Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>
@@ -1136,6 +1137,7 @@ Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>
       'deviationCode': instance.deviationCode,
       'deviationDescription': instance.deviationDescription,
       'deviationAuthority': instance.deviationAuthority,
+      'docName': instance.docName,
     };
 
 ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>
