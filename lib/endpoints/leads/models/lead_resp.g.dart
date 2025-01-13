@@ -1024,6 +1024,7 @@ LeadTabFields _$LeadTabFieldsFromJson(Map<String, dynamic> json) =>
       epdfStatus: json['epdfStatus'] as String?,
       bankDocumentVerifyStatus:
           json['bankDocumentVerifyStatus'] as String? ?? "",
+      pirimidVerifyStatus: json['pirimidVerifyStatus'] as String? ?? "",
     );
 
 Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
@@ -1052,6 +1053,7 @@ Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
       'iconTemplate': instance.iconTemplate,
       'epdfStatus': instance.epdfStatus,
       'bankDocumentVerifyStatus': instance.bankDocumentVerifyStatus,
+      'pirimidVerifyStatus': instance.pirimidVerifyStatus,
     };
 
 BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(
