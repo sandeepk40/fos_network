@@ -1531,6 +1531,9 @@ class LeadTabFields {
   @JsonKey(name: "bankDocumentVerifyStatus")
   late String bankDocumentVerifyStatus;
 
+  @JsonKey(name: "pirimidVerifyStatus")
+  late String pirimidVerifyStatus;
+
   LeadTabFields({
     required this.fieldTemplate,
     required this.title,
@@ -1556,6 +1559,7 @@ class LeadTabFields {
     this.iconTemplate = "",
     this.epdfStatus,
     this.bankDocumentVerifyStatus = "",
+    this.pirimidVerifyStatus = "",
   });
 
   factory LeadTabFields.fromJson(Map<String, dynamic> json) =>

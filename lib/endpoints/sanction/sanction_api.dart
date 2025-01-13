@@ -8,6 +8,8 @@ import "../leads/models/no_offer_resp.dart";
 import "../leads/models/offer_select_save_resp.dart";
 import "../leads/models/sanction_isdefferal_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
+import "models/account_aggregator_req.dart";
+import "models/account_aggregator_response.dart";
 import "models/digital_verification_data_res.dart";
 import "models/itrSubmissionResponse.dart";
 import "models/asset_update_req.dart";
@@ -234,4 +236,14 @@ abstract class SanctionApi {
   @GET("customer/api/v1/customers/{customerId}/digital-verification-data")
   Future<DigitalVerificationDataRes> fetchItrBankStatementDetails(
       {@Path("customerId") required String customerId});
+
+  @POST("customer/api/v1/pirimid/sendlink")
+  Future<AccountAggregatorResponse> sendSMSRequestAccountAggregator({
+    @Body() required AccountAggregatorReq request,
+  });
+
+  @POST("customer/api/v1/pirimid/resendlink")
+  Future<AccountAggregatorResponse> reSendSMSRequestAccountAggregator({
+    @Body() required AccountAggregatorReq request,
+  });
 }

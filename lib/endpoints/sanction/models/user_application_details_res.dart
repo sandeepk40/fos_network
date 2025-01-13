@@ -36,6 +36,7 @@ class Data {
     required this.payoutInfo,
     required this.scorecardResponse,
     required this.personalDiscussionResponse,
+    required this.loanApplication,
   });
 
   @JsonKey(name: "applicationId")
@@ -60,6 +61,8 @@ class Data {
   final dynamic scorecardResponse;
   @JsonKey(name: "personalDiscussionResponse")
   final dynamic personalDiscussionResponse;
+  @JsonKey(name: "loanApplication")
+  final LoanApplication? loanApplication;
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 
@@ -305,4 +308,19 @@ class SalesmanPayout {
       _$SalesmanPayoutFromJson(json);
 
   Map<String, dynamic> toJson() => _$SalesmanPayoutToJson(this);
+}
+
+@JsonSerializable()
+class LoanApplication {
+  LoanApplication({
+    required this.id,
+  });
+
+  @JsonKey(name: "id")
+  final String? id;
+
+  factory LoanApplication.fromJson(Map<String, dynamic> json) =>
+      _$loanApplicationFromJson(json);
+
+  Map<String, dynamic> toJson() => _$loanApplicationToJson(this);
 }
