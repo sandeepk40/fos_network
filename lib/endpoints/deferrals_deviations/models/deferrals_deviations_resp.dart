@@ -73,11 +73,14 @@ class DeviationsDeferredDocumentsDetails {
   @JsonKey(name: "deviationCode")
   final String? deviationCode;
 
+  @JsonKey(name: "docName")
+  final String? docName;
   DeviationsDeferredDocumentsDetails({
     this.deferralTillDate,
     this.description,
     this.approval,
     this.deviationCode,
+    this.docName
   });
 
   factory DeviationsDeferredDocumentsDetails.fromJson(

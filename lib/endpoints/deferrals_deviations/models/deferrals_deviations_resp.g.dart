@@ -69,6 +69,7 @@ DeviationsDeferredDocumentsDetails _$DeviationsDeferredDocumentsDetailsFromJson(
       description: json['description'] as String?,
       approval: json['approval'] as String?,
       deviationCode: json['deviationCode'] as String?,
+      docName: json['docName'] as String?,
     );
 
 Map<String, dynamic> _$DeviationsDeferredDocumentsDetailsToJson(
@@ -78,4 +79,5 @@ Map<String, dynamic> _$DeviationsDeferredDocumentsDetailsToJson(
       'description': instance.description,
       'approval': instance.approval,
       'deviationCode': instance.deviationCode,
+      'docName': instance.docName,
     };
