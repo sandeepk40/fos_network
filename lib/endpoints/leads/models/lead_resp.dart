@@ -244,6 +244,9 @@ class CoApplicants {
 
   @JsonKey(name: "isCpvNegative")
   final bool? isCpvNegative;
+
+  @JsonKey(name: "kycMode")
+  final String? kycMode;
   CoApplicants(
       {required this.mobileNumber,
       required this.firstName,
@@ -253,7 +256,8 @@ class CoApplicants {
       this.customerId = "",
       this.age,
       this.isRepayer,
-      this.isCpvNegative});
+      this.isCpvNegative,
+      this.kycMode = ""});
 
   factory CoApplicants.fromJson(Map<String, dynamic> json) =>
       _$CoApplicantsFromJson(json);

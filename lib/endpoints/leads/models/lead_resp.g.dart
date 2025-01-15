@@ -163,6 +163,7 @@ CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
       age: (json['age'] as num?)?.toInt(),
       isRepayer: json['repayer'] as bool?,
       isCpvNegative: json['isCpvNegative'] as bool?,
+      kycMode: json['kycMode'] as String? ?? "",
     );
 
 Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
@@ -176,6 +177,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'repayer': instance.isRepayer,
       'age': instance.age,
       'isCpvNegative': instance.isCpvNegative,
+      'kycMode': instance.kycMode
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
