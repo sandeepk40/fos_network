@@ -14,7 +14,8 @@ class NetworkInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    if (await _networkConnectivityInfo.isInternetAvailable()) {
+    bool isNetworkAvailable = await _networkConnectivityInfo.isInternetAvailable();
+    if (isNetworkAvailable) {
       handler.next(options);
     } else {
       handler.resolve(Response(
