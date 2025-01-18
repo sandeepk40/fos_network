@@ -177,7 +177,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'repayer': instance.isRepayer,
       'age': instance.age,
       'isCpvNegative': instance.isCpvNegative,
-      'kycMode': instance.kycMode
+      'kycMode': instance.kycMode,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
@@ -1112,6 +1112,7 @@ DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
       json['deviationAuthority'] as String?,
       json['remarks'] as String?,
       (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      json['docName'] as String?,
     );
 
 Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
@@ -1122,6 +1123,7 @@ Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
       'deviationAuthority': instance.deviationAuthority,
       'remarks': instance.remarks,
       'docIds': instance.docId,
+      'docName': instance.docName,
     };
 
 DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
@@ -1131,6 +1133,7 @@ DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
       json['deviationDescription'] as String?,
       json['deviationAuthority'] as String?,
       json['docName'] as String?,
+      json['deferralTillDate'] as String?,
     );
 
 Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>
@@ -1140,6 +1143,7 @@ Map<String, dynamic> _$DeferralsDataToJson(DeferralsData instance) =>
       'deviationDescription': instance.deviationDescription,
       'deviationAuthority': instance.deviationAuthority,
       'docName': instance.docName,
+      'deferralTillDate': instance.deferralTillDate,
     };
 
 ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>

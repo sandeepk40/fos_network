@@ -1645,14 +1645,16 @@ class DeviationsData {
   late String? remarks;
   @JsonKey(name: "docIds")
   late List<String>? docId;
-
+  @JsonKey(name: "docName")
+  late String? docName;
   DeviationsData(
       this.referStatus,
       this.deviationCode,
       this.deviationDescription,
       this.deviationAuthority,
       this.remarks,
-      this.docId);
+      this.docId,
+      this.docName);
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>
       _$DeviationsDataFromJson(json);
@@ -1672,13 +1674,15 @@ class DeferralsData {
   late String? deviationAuthority;
   @JsonKey(name: "docName")
   late String? docName;
-
+  @JsonKey(name: "deferralTillDate")
+  late String? deferralTillDate;
   DeferralsData(
     this.referStatus,
     this.deviationCode,
     this.deviationDescription,
     this.deviationAuthority,
-    this.docName
+    this.docName,
+    this.deferralTillDate
   );
 
   factory DeferralsData.fromJson(Map<String, dynamic> json) =>
