@@ -12,7 +12,7 @@ class DigitalVerificationDataRes {
   @JsonKey(name: "status")
   final String status;
   @JsonKey(name: "data")
-  final Data? data;
+  final ItrBankStatementData? data;
   @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
@@ -23,8 +23,8 @@ class DigitalVerificationDataRes {
 }
 
 @JsonSerializable()
-class Data {
-  Data({
+class ItrBankStatementData {
+  ItrBankStatementData({
     required this.itrIncomeData,
     required this.bankStatementIncomeData,
   });
@@ -34,10 +34,10 @@ class Data {
   @JsonKey(name: "bankStatementIncomeData")
   final BankStatementIncomeData? bankStatementIncomeData;
 
+  factory ItrBankStatementData.fromJson(Map<String, dynamic> json) =>
+      _$ItrBankStatementDataFromJson(json);
 
-  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
-
-  Map<String, dynamic> toJson() => _$DataToJson(this);
+  Map<String, dynamic> toJson() => _$ItrBankStatementDataToJson(this);
 }
 
 @JsonSerializable()
@@ -49,7 +49,8 @@ class ItrIncomeData {
   @JsonKey(name: "incomeVerificationData")
   final List<IncomeVerificationData>? incomeVerificationData;
 
-  factory  ItrIncomeData.fromJson(Map<String, dynamic> json) => _$ItrIncomeDataFromJson(json);
+  factory ItrIncomeData.fromJson(Map<String, dynamic> json) =>
+      _$ItrIncomeDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ItrIncomeDataToJson(this);
 }
@@ -63,7 +64,8 @@ class BankStatementIncomeData {
   @JsonKey(name: "incomeVerificationData")
   final List<BankStatementVerificationData>? bankStatementVerificationData;
 
-  factory  BankStatementIncomeData.fromJson(Map<String, dynamic> json) => _$BankStatementIncomeDataFromJson(json);
+  factory BankStatementIncomeData.fromJson(Map<String, dynamic> json) =>
+      _$BankStatementIncomeDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$BankStatementIncomeDataToJson(this);
 }
@@ -92,8 +94,8 @@ class IncomeVerificationData {
   @JsonKey(name: "incomeVerificationDocument")
   final List<IncomeVerificationDocument>? incomeVerificationDocument;
 
-
-  factory  IncomeVerificationData.fromJson(Map<String, dynamic> json) => _$IncomeVerificationDataFromJson(json);
+  factory IncomeVerificationData.fromJson(Map<String, dynamic> json) =>
+      _$IncomeVerificationDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$IncomeVerificationDataToJson(this);
 }
@@ -109,7 +111,8 @@ class IncomeVerificationDocument {
   @JsonKey(name: "documentName")
   final String? documentName;
 
-  factory  IncomeVerificationDocument.fromJson(Map<String, dynamic> json) => _$IncomeVerificationDocumentFromJson(json);
+  factory IncomeVerificationDocument.fromJson(Map<String, dynamic> json) =>
+      _$IncomeVerificationDocumentFromJson(json);
 
   Map<String, dynamic> toJson() => _$IncomeVerificationDocumentToJson(this);
 }
@@ -183,8 +186,8 @@ class BankStatementVerificationData {
   @JsonKey(name: "bankStatementVerificationdocs")
   final List<IncomeVerificationDocument>? bankStatementVerificationdocs;
 
-
-  factory  BankStatementVerificationData.fromJson(Map<String, dynamic> json) => _$BankStatementVerificationDataFromJson(json);
+  factory BankStatementVerificationData.fromJson(Map<String, dynamic> json) =>
+      _$BankStatementVerificationDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$BankStatementVerificationDataToJson(this);
 }

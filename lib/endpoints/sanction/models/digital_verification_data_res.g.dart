@@ -12,7 +12,7 @@ DigitalVerificationDataRes _$DigitalVerificationDataResFromJson(
       status: json['status'] as String,
       data: json['data'] == null
           ? null
-          : Data.fromJson(json['data'] as Map<String, dynamic>),
+          : ItrBankStatementData.fromJson(json['data'] as Map<String, dynamic>),
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -27,7 +27,9 @@ Map<String, dynamic> _$DigitalVerificationDataResToJson(
       'errorResponse': instance.errorResponse,
     };
 
-Data _$DataFromJson(Map<String, dynamic> json) => Data(
+ItrBankStatementData _$ItrBankStatementDataFromJson(
+        Map<String, dynamic> json) =>
+    ItrBankStatementData(
       itrIncomeData: json['itrIncomeData'] == null
           ? null
           : ItrIncomeData.fromJson(
@@ -38,7 +40,9 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
               json['bankStatementIncomeData'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
+Map<String, dynamic> _$ItrBankStatementDataToJson(
+        ItrBankStatementData instance) =>
+    <String, dynamic>{
       'itrIncomeData': instance.itrIncomeData,
       'bankStatementIncomeData': instance.bankStatementIncomeData,
     };
