@@ -15,9 +15,10 @@ class BrokerPayoutDetailsGetResp {
   @JsonKey(name: "data")
   BrokerPayoutModel? data;
 
-
   BrokerPayoutDetailsGetResp({
+    required this.status,
     required this.data,
+    this.errorResponse,
   });
 
   factory BrokerPayoutDetailsGetResp.fromJson(Map<String, dynamic> json) =>
