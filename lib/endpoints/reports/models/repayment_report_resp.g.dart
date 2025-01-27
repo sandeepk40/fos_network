@@ -107,6 +107,12 @@ Map<String, dynamic> _$RepaymentInputToJson(RepaymentInput instance) =>
     };
 
 EMIDetails _$EMIDetailsFromJson(Map<String, dynamic> json) => EMIDetails(
+      customerIRR: json['customerIRR'] as String?,
+      bankIRR: json['bankIRR'] as String?,
+      amountSanctioned: (json['amountSanctioned'] as num?)?.toDouble(),
+      tenure: (json['tenure'] as num?)?.toInt(),
+      rate: (json['rate'] as num?)?.toDouble(),
+      installmentType: json['installmentType'] as String?,
       installmentDetails: (json['installmentDetails'] as List<dynamic>)
           .map((e) => InstallmentDetail.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -117,14 +123,18 @@ EMIDetails _$EMIDetailsFromJson(Map<String, dynamic> json) => EMIDetails(
 
 Map<String, dynamic> _$EMIDetailsToJson(EMIDetails instance) =>
     <String, dynamic>{
+      'customerIRR': instance.customerIRR,
+      'bankIRR': instance.bankIRR,
+      'installmentType': instance.installmentType,
+      'amountSanctioned': instance.amountSanctioned,
+      'tenure': instance.tenure,
+      'rate': instance.rate,
       'installmentDetails': instance.installmentDetails,
       'installmentsStructure': instance.installmentsStructure,
     };
 
 InstallmentDetail _$InstallmentDetailFromJson(Map<String, dynamic> json) =>
     InstallmentDetail(
-      customerIRR: (json['customerIRR'] as num?)?.toDouble(),
-      bankIRR: (json['bankIRR'] as num?)?.toDouble(),
       installmentId: json['installmentId'] as String,
       installmentNo: (json['installmentNo'] as num).toInt(),
       installmentDate: json['installmentDate'] as String,
@@ -133,8 +143,6 @@ InstallmentDetail _$InstallmentDetailFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$InstallmentDetailToJson(InstallmentDetail instance) =>
     <String, dynamic>{
-      'customerIRR': instance.customerIRR,
-      'bankIRR': instance.bankIRR,
       'installmentId': instance.installmentId,
       'installmentNo': instance.installmentNo,
       'installmentDate': instance.installmentDate,

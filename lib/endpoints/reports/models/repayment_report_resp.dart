@@ -164,12 +164,37 @@ class RepaymentInput {
 
 @JsonSerializable()
 class EMIDetails {
+  @JsonKey(name: "customerIRR")
+  final String? customerIRR;
+
+  @JsonKey(name: "bankIRR")
+  final String? bankIRR;
+
+  @JsonKey(name:"installmentType")
+  final String? installmentType;
+
+  @JsonKey(name: "amountSanctioned")
+  final double? amountSanctioned;
+
+  @JsonKey(name: "tenure")
+  final int? tenure;
+
+  @JsonKey(name: "rate")
+  final double? rate;
+
   @JsonKey(name: "installmentDetails")
   List<InstallmentDetail> installmentDetails;
+
   @JsonKey(name: "installmentsStructure")
   List<InstallmentsStructure> installmentsStructure;
 
   EMIDetails({
+    this.customerIRR,
+    this.bankIRR,
+    this.amountSanctioned,
+    this.tenure,
+    this.rate,
+    this.installmentType,
     required this.installmentDetails,
     required this.installmentsStructure,
   });
@@ -180,10 +205,6 @@ class EMIDetails {
 }
 @JsonSerializable()
 class InstallmentDetail {
-  @JsonKey(name: "customerIRR")
-  final double? customerIRR;
-  @JsonKey(name: "bankIRR")
-  final double? bankIRR;
   @JsonKey(name: "installmentId")
   String installmentId;
   @JsonKey(name: "installmentNo")
@@ -194,8 +215,6 @@ class InstallmentDetail {
   double installmentAmount;
 
   InstallmentDetail({
-     this.customerIRR,
-     this.bankIRR,
     required this.installmentId,
     required this.installmentNo,
     required this.installmentDate,
