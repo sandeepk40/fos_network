@@ -61,7 +61,7 @@ class BankStatementIncomeData {
     required this.bankStatementVerificationData,
   });
 
-  @JsonKey(name: "incomeVerificationData")
+  @JsonKey(name: "bankStatementVerificationData")
   final List<BankStatementVerificationData>? bankStatementVerificationData;
 
   factory BankStatementIncomeData.fromJson(Map<String, dynamic> json) =>

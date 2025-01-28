@@ -63,7 +63,7 @@ Map<String, dynamic> _$ItrIncomeDataToJson(ItrIncomeData instance) =>
 BankStatementIncomeData _$BankStatementIncomeDataFromJson(
         Map<String, dynamic> json) =>
     BankStatementIncomeData(
-      bankStatementVerificationData: (json['incomeVerificationData']
+      bankStatementVerificationData: (json['bankStatementVerificationData']
               as List<dynamic>?)
           ?.map((e) =>
               BankStatementVerificationData.fromJson(e as Map<String, dynamic>))
@@ -73,7 +73,7 @@ BankStatementIncomeData _$BankStatementIncomeDataFromJson(
 Map<String, dynamic> _$BankStatementIncomeDataToJson(
         BankStatementIncomeData instance) =>
     <String, dynamic>{
-      'incomeVerificationData': instance.bankStatementVerificationData,
+      'bankStatementVerificationData': instance.bankStatementVerificationData,
     };
 
 IncomeVerificationData _$IncomeVerificationDataFromJson(
