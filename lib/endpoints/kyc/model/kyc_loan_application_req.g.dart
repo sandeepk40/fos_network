@@ -40,16 +40,25 @@ ProofOfIdentity _$ProofOfIdentityFromJson(Map<String, dynamic> json) =>
       dob: json['dob'] as String?,
     );
 
-Map<String, dynamic> _$ProofOfIdentityToJson(ProofOfIdentity instance) =>
-    <String, dynamic>{
-      'type': instance.type,
-      'poiNumber': instance.poiNumber,
-      'customerInfo': instance.customerInfo,
-      if (instance.poiDocument case final value?) 'poiDocument': value,
-      if (instance.poiValidity case final value?) 'poiValidity': value,
-      if (instance.dob case final value?) 'dob': value,
-      if (instance.isOsv case final value?) 'isOsv': value,
-    };
+Map<String, dynamic> _$ProofOfIdentityToJson(ProofOfIdentity instance) {
+  final val = <String, dynamic>{
+    'type': instance.type,
+    'poiNumber': instance.poiNumber,
+    'customerInfo': instance.customerInfo,
+  };
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('poiDocument', instance.poiDocument);
+  writeNotNull('poiValidity', instance.poiValidity);
+  writeNotNull('dob', instance.dob);
+  writeNotNull('isOsv', instance.isOsv);
+  return val;
+}
 
 ProofOfAddress _$ProofOfAddressFromJson(Map<String, dynamic> json) =>
     ProofOfAddress(
@@ -65,26 +74,43 @@ ProofOfAddress _$ProofOfAddressFromJson(Map<String, dynamic> json) =>
       poaFileNumber: json['poaFileNumber'] as String?,
     );
 
-Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) =>
-    <String, dynamic>{
-      'type': instance.type,
-      if (instance.customerInfo case final value?) 'customerInfo': value,
-      'poaNumber': instance.poaNumber,
-      if (instance.poaDocument case final value?) 'poaDocument': value,
-      if (instance.poaValidity case final value?) 'poaValidity': value,
-      if (instance.poaDob case final value?) 'poaDob': value,
-      if (instance.poaFileNumber case final value?) 'poaFileNumber': value,
-      if (instance.isOsv case final value?) 'isOsv': value,
-    };
+Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) {
+  final val = <String, dynamic>{
+    'type': instance.type,
+  };
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('customerInfo', instance.customerInfo);
+  val['poaNumber'] = instance.poaNumber;
+  writeNotNull('poaDocument', instance.poaDocument);
+  writeNotNull('poaValidity', instance.poaValidity);
+  writeNotNull('poaDob', instance.poaDob);
+  writeNotNull('poaFileNumber', instance.poaFileNumber);
+  writeNotNull('isOsv', instance.isOsv);
+  return val;
+}
 
 PanDetails _$PanDetailsFromJson(Map<String, dynamic> json) => PanDetails(
       panNumber: json['panNumber'] as String?,
     );
 
-Map<String, dynamic> _$PanDetailsToJson(PanDetails instance) =>
-    <String, dynamic>{
-      if (instance.panNumber case final value?) 'panNumber': value,
-    };
+Map<String, dynamic> _$PanDetailsToJson(PanDetails instance) {
+  final val = <String, dynamic>{};
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('panNumber', instance.panNumber);
+  return val;
+}
 
 CustomerInfo _$CustomerInfoFromJson(Map<String, dynamic> json) => CustomerInfo(
       token: json['token'] as String,

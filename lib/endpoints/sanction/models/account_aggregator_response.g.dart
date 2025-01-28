@@ -7,7 +7,7 @@ part of 'account_aggregator_response.dart';
 // **************************************************************************
 
 AccountAggregatorResponse _$AccountAggregatorResponseFromJson(
-    Map<String, dynamic> json) =>
+        Map<String, dynamic> json) =>
     AccountAggregatorResponse(
       success: json['success'] as bool?,
       transactionId: json['transactionId'] as String?,
@@ -16,11 +16,11 @@ AccountAggregatorResponse _$AccountAggregatorResponseFromJson(
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-          json['errorResponse'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AccountAggregatorResponseToJson(
-    AccountAggregatorResponse instance) =>
+        AccountAggregatorResponse instance) =>
     <String, dynamic>{
       'success': instance.success,
       'status': instance.status,
