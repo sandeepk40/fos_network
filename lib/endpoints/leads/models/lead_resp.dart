@@ -288,10 +288,13 @@ class NudgeHeader {
   @JsonKey(name: "isCpvNegative")
   final bool? isCpvNegative;
 
+  @JsonKey(name: "customerType")
+  final String? customerType;
+
   final CpvNudgeAddress? cpvNudgeAddress;
 
   NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage,
-      this.cpvNudgeAddress, this.customerId,
+      this.cpvNudgeAddress, this.customerId, this.customerType,
       {this.isCpvNegative});
 
   factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
@@ -1676,14 +1679,8 @@ class DeferralsData {
   late String? docName;
   @JsonKey(name: "deferralTillDate")
   late String? deferralTillDate;
-  DeferralsData(
-    this.referStatus,
-    this.deviationCode,
-    this.deviationDescription,
-    this.deviationAuthority,
-    this.docName,
-    this.deferralTillDate
-  );
+  DeferralsData(this.referStatus, this.deviationCode, this.deviationDescription,
+      this.deviationAuthority, this.docName, this.deferralTillDate);
 
   factory DeferralsData.fromJson(Map<String, dynamic> json) =>
       _$DeferralsDataFromJson(json);
