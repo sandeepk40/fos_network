@@ -177,7 +177,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'repayer': instance.isRepayer,
       'age': instance.age,
       'isCpvNegative': instance.isCpvNegative,
-      'form60Checked': instance.form60Checked
+      'form60Checked': instance.form60Checked,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
@@ -191,6 +191,7 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
           : CpvNudgeAddress.fromJson(
               json['cpvNudgeAddress'] as Map<String, dynamic>),
       json['customerId'] as String?,
+      json['customerType'] as String?,
       isCpvNegative: json['isCpvNegative'] as bool?,
     );
 
@@ -203,6 +204,7 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'stage': instance.stage,
       'customerId': instance.customerId,
       'isCpvNegative': instance.isCpvNegative,
+      'customerType': instance.customerType,
       'cpvNudgeAddress': instance.cpvNudgeAddress,
     };
 
