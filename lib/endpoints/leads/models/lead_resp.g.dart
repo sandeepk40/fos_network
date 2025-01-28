@@ -177,7 +177,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'repayer': instance.isRepayer,
       'age': instance.age,
       'isCpvNegative': instance.isCpvNegative,
-      'form60Checked': instance.form60Checked
+      'form60Checked': instance.form60Checked,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(

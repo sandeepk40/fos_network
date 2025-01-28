@@ -219,12 +219,12 @@ Map<String, dynamic> _$SalesmanPayoutToJson(SalesmanPayout instance) =>
       'payoutAmount': instance.payoutAmount,
     };
 
-LoanApplication _$loanApplicationFromJson(Map<String, dynamic> json) =>
+LoanApplication _$LoanApplicationFromJson(Map<String, dynamic> json) =>
     LoanApplication(
       id: json['id'] as String?,
     );
 
-Map<String, dynamic> _$loanApplicationToJson(LoanApplication instance) =>
+Map<String, dynamic> _$LoanApplicationToJson(LoanApplication instance) =>
     <String, dynamic>{
       'id': instance.id,
     };
