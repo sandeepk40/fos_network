@@ -165,6 +165,9 @@ class Addresses {
   @JsonKey(name: "addressSameAsApplicant")
   final bool? isAddressSameAsPrimary;
 
+  @JsonKey(name: "isReassignEnabled")
+  final bool? isReassignEnabled;
+
   Addresses(
       {required this.addressType,
       required this.addressLine1,
@@ -182,7 +185,8 @@ class Addresses {
       this.cpvStatus,
       this.addressProofReferenceId,
       this.noOfYearsInCurrentResidence,
-      this.geoLocation});
+      this.geoLocation,
+      this.isReassignEnabled});
 
   factory Addresses.fromJson(Map<String, dynamic> json) =>
       _$AddressesFromJson(json);
