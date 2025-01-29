@@ -117,6 +117,9 @@ class LeadDetails {
   @JsonKey(name: "customerNotEligibleReasons")
   final List<String>? customerNotEligibleReasons;
 
+  @JsonKey(name: "achallowed")
+  late bool achallowed;
+
   LeadDetails({
     required this.leadId,
     required this.sapCode,
@@ -145,6 +148,7 @@ class LeadDetails {
     this.dealerLocationCode,
     this.caseOnHoldReasons = const [],
     this.customerNotEligibleReasons = const [],
+    this.achallowed = false,
   });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>

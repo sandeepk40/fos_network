@@ -68,6 +68,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
                   ?.map((e) => e as String)
                   .toList() ??
               const [],
+      achallowed: json['achallowed'] as bool? ?? false,
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -102,6 +103,7 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'dealerLocationCode': instance.dealerLocationCode,
       'caseOnHoldReasons': instance.caseOnHoldReasons,
       'customerNotEligibleReasons': instance.customerNotEligibleReasons,
+      'achallowed': instance.achallowed,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -633,7 +635,8 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       processingFee: (json['processingFee'] as num?)?.toDouble() ?? -1.0,
       agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       schemeName: json['schemeName'] as String?,
-      documentationCharges: (json['documentationCharges'] as num?)?.toDouble() ?? -1.0,
+      documentationCharges:
+          (json['documentationCharges'] as num?)?.toDouble() ?? -1.0,
       serviceCharge: (json['serviceCharges'] as num?)?.toDouble() ?? -1.0,
       cashHandlingCharges:
           (json['cashHandlingCharges'] as num?)?.toDouble() ?? -1.0,
