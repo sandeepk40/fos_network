@@ -22,6 +22,7 @@ CpvReqModel _$CpvReqModelFromJson(Map<String, dynamic> json) => CpvReqModel(
       assignerContact: json['assignerContact'] as String?,
       assigneeName: json['assigneeName'] as String?,
       assigneeContact: json['assigneeContact'] as String?,
+      isReassigned: json['isReassigned'] as bool?,
     );
 
 Map<String, dynamic> _$CpvReqModelToJson(CpvReqModel instance) =>
@@ -40,6 +41,7 @@ Map<String, dynamic> _$CpvReqModelToJson(CpvReqModel instance) =>
       'assignerContact': instance.assignerContact,
       'assigneeName': instance.assigneeName,
       'assigneeContact': instance.assigneeContact,
+      'isReassigned': instance.isReassigned,
     };
 
 VerificationAddressReq _$VerificationAddressReqFromJson(
