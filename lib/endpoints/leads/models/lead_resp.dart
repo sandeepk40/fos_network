@@ -907,13 +907,13 @@ class OfferData {
   @JsonKey(name: "schemeName")
   late String? schemeName;
 
-  @JsonKey(name: "processingFee")
+  @JsonKey(name: "processingFee", defaultValue: -1.0)
   late double? processingFee;
 
-  @JsonKey(name: "documentationCharges")
+  @JsonKey(name: "documentationCharges", defaultValue: -1.0)
   late double? documentationCharges;
 
-  @JsonKey(name: "serviceCharges")
+  @JsonKey(name: "serviceCharges", defaultValue: -1.0)
   late double? serviceCharge;
 
   @JsonKey(name: "dealerSubvention", defaultValue: "")
@@ -928,13 +928,13 @@ class OfferData {
   @JsonKey(name: "repaymentFrequency", defaultValue: "")
   late String? repaymentFrequency;
 
-  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
+  @JsonKey(name: "cashHandlingCharges", defaultValue: -1.0)
   late double? cashHandlingCharges;
 
-  @JsonKey(name: "rcDepositCharges", defaultValue: 0.0)
+  @JsonKey(name: "rcDepositCharges", defaultValue: -1.0)
   late double? rcDepositCharges;
 
-  @JsonKey(name: "stampDuty")
+  @JsonKey(name: "stampDuty", defaultValue: -1.0)
   late double? stampDutyFee;
 
   @JsonKey(name: "emiAmount")
@@ -1021,7 +1021,7 @@ class OfferData {
   @JsonKey(name: "validUpto")
   late String? validUpto;
 
-  @JsonKey(name: "valuationCharges")
+  @JsonKey(name: "valuationCharges", defaultValue: -1.0)
   late double? valuationCharges;
 
   @JsonKey(name: "payoutDetails")
