@@ -177,7 +177,7 @@ Map<String, dynamic> _$CoApplicantsToJson(CoApplicants instance) =>
       'repayer': instance.isRepayer,
       'age': instance.age,
       'isCpvNegative': instance.isCpvNegative,
-      'form60Checked': instance.form60Checked
+      'form60Checked': instance.form60Checked,
     };
 
 NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
@@ -191,6 +191,7 @@ NudgeHeader _$NudgeHeaderFromJson(Map<String, dynamic> json) => NudgeHeader(
           : CpvNudgeAddress.fromJson(
               json['cpvNudgeAddress'] as Map<String, dynamic>),
       json['customerId'] as String?,
+      json['customerType'] as String?,
       isCpvNegative: json['isCpvNegative'] as bool?,
     );
 
@@ -203,6 +204,7 @@ Map<String, dynamic> _$NudgeHeaderToJson(NudgeHeader instance) =>
       'stage': instance.stage,
       'customerId': instance.customerId,
       'isCpvNegative': instance.isCpvNegative,
+      'customerType': instance.customerType,
       'cpvNudgeAddress': instance.cpvNudgeAddress,
     };
 
@@ -628,15 +630,15 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
       dealerSubvention: json['dealerSubvention'] as String? ?? '',
       creditDays: json['creditDays'] as String? ?? '',
       customerAir: json['customerAIR'] as String?,
-      processingFee: (json['processingFee'] as num?)?.toDouble(),
+      processingFee: (json['processingFee'] as num?)?.toDouble() ?? -1.0,
       agreementValue: (json['agreementValue'] as num?)?.toDouble(),
       schemeName: json['schemeName'] as String?,
-      documentationCharges: (json['documentationCharges'] as num?)?.toDouble(),
-      serviceCharge: (json['serviceCharges'] as num?)?.toDouble(),
+      documentationCharges: (json['documentationCharges'] as num?)?.toDouble() ?? -1.0,
+      serviceCharge: (json['serviceCharges'] as num?)?.toDouble() ?? -1.0,
       cashHandlingCharges:
-          (json['cashHandlingCharges'] as num?)?.toDouble() ?? 0.0,
-      rcDepositCharges: (json['rcDepositCharges'] as num?)?.toDouble() ?? 0.0,
-      stampDutyFee: (json['stampDuty'] as num?)?.toDouble(),
+          (json['cashHandlingCharges'] as num?)?.toDouble() ?? -1.0,
+      rcDepositCharges: (json['rcDepositCharges'] as num?)?.toDouble() ?? -1.0,
+      stampDutyFee: (json['stampDuty'] as num?)?.toDouble() ?? -1.0,
       emiAmount: (json['emiAmount'] as num?)?.toDouble(),
       assetCode: json['assetCode'] as String?,
       offerId: json['offerId'] as String?,
@@ -673,7 +675,7 @@ OfferData _$OfferDataFromJson(Map<String, dynamic> json) => OfferData(
           const [],
       verify: json['verify'] as bool?,
       validUpto: json['validUpto'] as String?,
-      valuationCharges: (json['valuationCharges'] as num?)?.toDouble(),
+      valuationCharges: (json['valuationCharges'] as num?)?.toDouble() ?? -1.0,
       payoutDetails: (json['payoutDetails'] as num?)?.toDouble(),
       schemeType: json['schemeType'] as String?,
       isRepaymentModeCash: json['isRepaymentModeCash'] as bool?,

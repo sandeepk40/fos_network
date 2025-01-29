@@ -79,6 +79,12 @@ class AssetInspectionData {
   @JsonKey(name: "applicantId")
   final String? applicantId;
 
+  @JsonKey(name: "docUploadId")
+  final String? docUploadId;
+
+  @JsonKey(name: "inspectionDocuments")
+  List<InspectionDocuments>?  inspectionDocuments;
+
   AssetInspectionData(
       {this.applicationId,
       this.odometerReading,
@@ -97,10 +103,28 @@ class AssetInspectionData {
       this.mfgYearMonth,
       this.tyreCondition,
       this.bodyCondition,
-      this.colour});
+      this.colour,
+      this.docUploadId,
+      this.inspectionDocuments});
 
   factory AssetInspectionData.fromJson(Map<String, dynamic> json) =>
       _$AssetInspectionDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$AssetInspectionDataToJson(this);
+}
+
+@JsonSerializable()
+class InspectionDocuments {
+  @JsonKey(name: "documentRefId")
+  final String? docRefId;
+
+  @JsonKey(name: "documentId")
+  final String? docId;
+
+  InspectionDocuments(this.docRefId, this.docId);
+
+  factory InspectionDocuments.fromJson(Map<String, dynamic> json) =>
+      _$InspectionDocumentsFromJson(json);
+
+  Map<String, dynamic> toJson() => _$InspectionDocumentsToJson(this);
 }
