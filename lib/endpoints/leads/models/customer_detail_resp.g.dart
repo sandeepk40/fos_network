@@ -92,6 +92,7 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
       noOfYearsInCurrentResidence:
           (json['noOfYearsInCurrentResidence'] as num?)?.toInt(),
       geoLocation: json['geoLocation'] as String?,
+      isReassignEnabled: json['isReassignEnabled'] as bool?,
     );
 
 Map<String, dynamic> _$AddressesToJson(Addresses instance) => <String, dynamic>{
@@ -112,4 +113,5 @@ Map<String, dynamic> _$AddressesToJson(Addresses instance) => <String, dynamic>{
       'geoLocation': instance.geoLocation,
       'cpvStatus': instance.cpvStatus,
       'addressSameAsApplicant': instance.isAddressSameAsPrimary,
+      'isReassignEnabled': instance.isReassignEnabled,
     };
