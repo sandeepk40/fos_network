@@ -10,7 +10,7 @@ class RequestQueueInterceptor extends Interceptor {
 
     ///By passing the check due to cancelling API's issues
     if (_activeRequests.containsKey(requestKey) &&
-        !(requestKey.contains("upload")) &&
+        !(requestKey.contains("/upload")) &&
         !(requestKey.contains("sdui")) &&
         !(requestKey.contains("dde")) &&
         !(requestKey.contains("sanction")) &&
