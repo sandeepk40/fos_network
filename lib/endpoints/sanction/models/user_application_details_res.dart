@@ -320,7 +320,7 @@ class LoanApplication {
   final String? id;
 
   factory LoanApplication.fromJson(Map<String, dynamic> json) =>
-      _$loanApplicationFromJson(json);
+      _$LoanApplicationFromJson(json);
 
-  Map<String, dynamic> toJson() => _$loanApplicationToJson(this);
+  Map<String, dynamic> toJson() => _$LoanApplicationToJson(this);
 }

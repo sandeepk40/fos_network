@@ -32,6 +32,8 @@ class CpvReqModel {
   final String? assigneeName;
   @JsonKey(name: "assigneeContact")
   final String? assigneeContact;
+  @JsonKey(name: "isReassigned")
+  final bool? isReassigned;
 
   CpvReqModel({
     required this.entityType,
@@ -48,6 +50,7 @@ class CpvReqModel {
     this.assignerContact,
     this.assigneeName,
     this.assigneeContact,
+    this.isReassigned,
   });
 
   factory CpvReqModel.fromJson(Map<String, dynamic> json) =>

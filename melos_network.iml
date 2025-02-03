@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <module version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="Gradle: com.android.tools.build:gradle:7.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.android.tools.build:builder:7.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.android.tools.build:builder-model:7.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.android.tools.build:gradle-api:7.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.android.tools.build:manifest-merger:30.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.android:zipflinger:7.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.android.tools.build:apksig:7.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.android.tools.build:apkzlib:7.3.0" level="project" />
+    <orderEntry type="library" name="Gradle: com.squareup:javawriter:2.5.0" level="project" />
+    <orderEntry type="library" name="Gradle: org.ow2.asm:asm:9.1" level="project" />
+  </component>
   <component name="SonarLintModuleSettings">
-    <option name="uniqueId" value="b0078fd5-b1e2-4492-952a-f78abe3b47c9" />
+    <option name="uniqueId" value="93896504-a03a-490c-aff5-831b0d3f808b" />
   </component>
 </module>
