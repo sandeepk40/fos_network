@@ -71,7 +71,9 @@ AssignedAddressesDetails _$AssignedAddressesDetailsFromJson(
       assignerRemark: json['assignerRemark'] as String?,
       assigneeName: json['assigneeName'] as String?,
       assigneeMobileNumber: json['assigneeMobileNumber'] as String?,
-    );
+    )
+      ..assignerName = json['assignerName'] as String?
+      ..assignerMobileNumber = json['assignerMobileNumber'] as String?;
 
 Map<String, dynamic> _$AssignedAddressesDetailsToJson(
         AssignedAddressesDetails instance) =>
@@ -90,6 +92,8 @@ Map<String, dynamic> _$AssignedAddressesDetailsToJson(
       'talukCode': instance.talukCode,
       'cpvStatus': instance.cpvStatus,
       'assignerRemark': instance.assignerRemark,
+      'assignerName': instance.assignerName,
+      'assignerMobileNumber': instance.assignerMobileNumber,
       'assigneeName': instance.assigneeName,
       'assigneeMobileNumber': instance.assigneeMobileNumber,
     };
