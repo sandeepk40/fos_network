@@ -17,14 +17,15 @@ class FileUploadResponse {
         this.errorCode = "",
         this.errorResponse});
   factory FileUploadResponse.fromJson(Map<String, dynamic> json) {
-    if (json.containsKey("errorMessages")) {
-      return _$FileUploadResponseFromJson(json);
-    } else if (json.containsKey("errorResponse")) {
-      final errorResponseJson = json["errorResponse"];
-      json["errorMessages"] = errorResponseJson;
-      return _$FileUploadResponseFromJson(json);
+    var mutableJson = Map<String, dynamic>.from(json);
+    if (mutableJson.containsKey("errorMessages")) {
+      return _$FileUploadResponseFromJson(mutableJson);
+    } else if (mutableJson.containsKey("errorResponse")) {
+      final errorResponseJson = mutableJson["errorResponse"];
+      mutableJson["errorMessages"] = errorResponseJson;
+      return _$FileUploadResponseFromJson(mutableJson);
     }
-    return _$FileUploadResponseFromJson(json);
+    return _$FileUploadResponseFromJson(mutableJson);
   }
   Map<String, dynamic> toJson() => _$FileUploadResponseToJson(this);
 }
