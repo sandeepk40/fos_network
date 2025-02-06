@@ -1118,6 +1118,7 @@ DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
       json['remarks'] as String?,
       (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
       json['docName'] as String?,
+      json['deviationCreditAuthority'] as String?,
     );
 
 Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
@@ -1129,6 +1130,7 @@ Map<String, dynamic> _$DeviationsDataToJson(DeviationsData instance) =>
       'remarks': instance.remarks,
       'docIds': instance.docId,
       'docName': instance.docName,
+      'deviationCreditAuthority': instance.deviationCreditAuthority,
     };
 
 DeferralsData _$DeferralsDataFromJson(Map<String, dynamic> json) =>
