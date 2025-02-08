@@ -32,20 +32,23 @@ class AssetInspectionReq {
   @JsonKey(name: "colour")
   late String? colour;
 
+  @JsonKey(name: "installationCompleted")
+  late String? installationCompleted;
+
   AssetInspectionReq(
       {this.registrationNumber,
-        this.engineNo,
-        this.chassisNo,
-        this.serialNumber,
-        this.bodyCondition,
-        this.tyreCondition,
-        this.colour,
-        this.documentUploadId,
-        this.odometerReading});
+      this.engineNo,
+      this.chassisNo,
+      this.serialNumber,
+      this.bodyCondition,
+      this.tyreCondition,
+      this.colour,
+      this.documentUploadId,
+      this.odometerReading,
+      this.installationCompleted});
 
   factory AssetInspectionReq.fromJson(Map<String, dynamic> json) =>
       _$AssetInspectionReqFromJson(json);
 
   Map<String, dynamic> toJson() => _$AssetInspectionReqToJson(this);
-
 }

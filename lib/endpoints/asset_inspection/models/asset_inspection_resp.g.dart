@@ -46,6 +46,7 @@ AssetInspectionData _$AssetInspectionDataFromJson(Map<String, dynamic> json) =>
       tyreCondition: json['tyreCondition'] as String?,
       bodyCondition: json['bodyCondition'] as String?,
       colour: json['colour'] as String?,
+      installationCompleted: json['installationCompleted'] as String?,
       docUploadId: json['docUploadId'] as String?,
       inspectionDocuments: (json['inspectionDocuments'] as List<dynamic>?)
           ?.map((e) => InspectionDocuments.fromJson(e as Map<String, dynamic>))
@@ -71,6 +72,7 @@ Map<String, dynamic> _$AssetInspectionDataToJson(
       'tyreCondition': instance.tyreCondition,
       'bodyCondition': instance.bodyCondition,
       'colour': instance.colour,
+      'installationCompleted': instance.installationCompleted,
       'odometerReading': instance.odometerReading,
       'applicantId': instance.applicantId,
       'docUploadId': instance.docUploadId,

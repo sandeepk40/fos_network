@@ -17,6 +17,7 @@ AssetInspectionReq _$AssetInspectionReqFromJson(Map<String, dynamic> json) =>
       colour: json['colour'] as String?,
       documentUploadId: json['documentUploadId'] as String?,
       odometerReading: json['odometerReading'] as String?,
+      installationCompleted: json['installationCompleted'] as String?,
     );
 
 Map<String, dynamic> _$AssetInspectionReqToJson(AssetInspectionReq instance) =>
@@ -30,4 +31,5 @@ Map<String, dynamic> _$AssetInspectionReqToJson(AssetInspectionReq instance) =>
       'odometerReading': instance.odometerReading,
       'tyreCondition': instance.tyreCondition,
       'colour': instance.colour,
+      'installationCompleted': instance.installationCompleted,
     };

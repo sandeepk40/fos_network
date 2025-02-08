@@ -73,6 +73,9 @@ class AssetInspectionData {
   @JsonKey(name: "colour")
   final String? colour;
 
+  @JsonKey(name: "installationCompleted")
+  final String? installationCompleted;
+
   @JsonKey(name: "odometerReading")
   final int? odometerReading;
 
@@ -104,6 +107,7 @@ class AssetInspectionData {
       this.tyreCondition,
       this.bodyCondition,
       this.colour,
+      this.installationCompleted,
       this.docUploadId,
       this.inspectionDocuments});
 
