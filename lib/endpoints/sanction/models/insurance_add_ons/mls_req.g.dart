@@ -13,9 +13,13 @@ MlsReq _$MlsReqFromJson(Map<String, dynamic> json) => MlsReq(
       mas: json['mas'] == null
           ? null
           : Mas.fromJson(json['mas'] as Map<String, dynamic>),
+      isMasSelected: json['isMasSelected'] as bool?,
+      isMlsSelected: json['isMlsSelected'] as bool?,
     );
 
 Map<String, dynamic> _$MlsReqToJson(MlsReq instance) => <String, dynamic>{
+      'isMlsSelected': instance.isMlsSelected,
+      'isMasSelected': instance.isMasSelected,
       'mls': instance.mls,
       'mas': instance.mas,
     };
