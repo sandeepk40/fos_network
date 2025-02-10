@@ -16,13 +16,13 @@ class CpvWavierResponse {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  ResponseData data;
+  ResponseData? data;
 
   CpvWavierResponse(
       {required this.status,
       this.errorCode = "",
       this.errorResponse,
-      required this.data});
+      this.data});
 
   factory CpvWavierResponse.fromJson(Map<String, dynamic> json) =>
       _$CpvWavierResponseFromJson(json);
