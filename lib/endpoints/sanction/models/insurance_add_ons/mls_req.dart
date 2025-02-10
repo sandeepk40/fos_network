@@ -5,11 +5,11 @@ part "mls_req.g.dart";
 
 @JsonSerializable()
 class MlsReq {
-  @JsonKey(name: "isMlsSelected")
-  late bool? isMlsSelected;
+  @JsonKey(name: "mlsSelected")
+  late bool? mlsSelected;
 
-  @JsonKey(name: "isMasSelected")
-  late bool? isMasSelected;
+  @JsonKey(name: "masSelected")
+  late bool? masSelected;
 
   @JsonKey(name: "mls")
   late Mls? mls;
@@ -20,8 +20,8 @@ class MlsReq {
   MlsReq(
       {required this.mls,
       required this.mas,
-      required this.isMasSelected,
-      required this.isMlsSelected});
+      required this.masSelected,
+      required this.mlsSelected});
 
   factory MlsReq.fromJson(Map<String, dynamic> json) => _$MlsReqFromJson(json);
 
