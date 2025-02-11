@@ -1,5 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
-import "../../../common/error_response.dart";
+import "../../common/error_response.dart";
+
 part "delete_epdf_documents_res.g.dart";
 
 @JsonSerializable()

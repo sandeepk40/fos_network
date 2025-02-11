@@ -10,7 +10,6 @@ import "../leads/models/sanction_isdefferal_resp.dart";
 import "../sanction/models/sanction_check_api_req.dart";
 import "models/account_aggregator_req.dart";
 import "models/account_aggregator_response.dart";
-import "models/delete_epdf_documents/delete_epdf_documents_res.dart";
 import "models/digital_verification_data_res.dart";
 import "models/itrSubmissionResponse.dart";
 import "models/asset_update_req.dart";
@@ -247,10 +246,4 @@ abstract class SanctionApi {
   Future<AccountAggregatorResponse> reSendSMSRequestAccountAggregator({
     @Body() required AccountAggregatorReq request,
   });
-
-  @POST("customer/api/v1/perfios/epdf/delete?customerId={customerId}&epdfType={epdfType}")
-  Future<DeleteEpdfDocumentsRes> deletePerfiosEpdfDocuments(
-      {@Path("customerId") required String customerId,
-      @Path("epdfType") required String epdfType,
-      });
 }
