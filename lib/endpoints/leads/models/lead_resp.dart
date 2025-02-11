@@ -107,6 +107,9 @@ class LeadDetails {
 
   @JsonKey(name: "dealerCode")
   final String? dealerCode;
+  
+  @JsonKey(name: "brokerCode")
+  final String? brokerCode;
 
   @JsonKey(name: "dealerLocationCode")
   final String? dealerLocationCode;
@@ -145,6 +148,7 @@ class LeadDetails {
     this.enableCaseOnHold,
     this.enableCustomerNotEligible,
     this.dealerCode,
+    this.brokerCode,
     this.dealerLocationCode,
     this.caseOnHoldReasons = const [],
     this.customerNotEligibleReasons = const [],
