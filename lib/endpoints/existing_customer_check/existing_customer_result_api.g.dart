@@ -33,6 +33,7 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
     String? chassisNO,
     String? mobileNo,
     String? contractNo,
+    String? leadId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -46,6 +47,7 @@ class _ExistingCustomerResultApi implements ExistingCustomerResultApi {
       r'chassisNO': chassisNO,
       r'mobileNo': mobileNo,
       r'contractNo': contractNo,
+      r'leadId': leadId,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
