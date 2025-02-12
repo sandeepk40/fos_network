@@ -146,6 +146,7 @@ BankStatementVerificationData _$BankStatementVerificationDataFromJson(
           ?.map((e) =>
               IncomeVerificationDocument.fromJson(e as Map<String, dynamic>))
           .toList(),
+      consentReceivedTime: json['consentReceivedTime'] as String?,
     );
 
 Map<String, dynamic> _$BankStatementVerificationDataToJson(
@@ -172,4 +173,5 @@ Map<String, dynamic> _$BankStatementVerificationDataToJson(
       'minBalanceCharges': instance.minBalanceCharges,
       'salaryCredits': instance.salaryCredits,
       'bankStatementVerificationdocs': instance.bankStatementVerificationdocs,
+      'consentReceivedTime': instance.consentReceivedTime,
     };

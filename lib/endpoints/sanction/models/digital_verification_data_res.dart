@@ -141,6 +141,7 @@ class BankStatementVerificationData {
     required this.status,
     required this.salaryCredits,
     required this.bankStatementVerificationdocs,
+    required this.consentReceivedTime,
   });
 
   @JsonKey(name: "incomeModeOfVerification")
@@ -185,6 +186,8 @@ class BankStatementVerificationData {
   final int? salaryCredits;
   @JsonKey(name: "bankStatementVerificationdocs")
   final List<IncomeVerificationDocument>? bankStatementVerificationdocs;
+  @JsonKey(name: "consentReceivedTime")
+  final String? consentReceivedTime;
 
   factory BankStatementVerificationData.fromJson(Map<String, dynamic> json) =>
       _$BankStatementVerificationDataFromJson(json);
