@@ -14,6 +14,8 @@ import "models/file_update_response.dart";
 import "models/file_upload_request.dart";
 import "models/file_upload_response.dart";
 import "models/loan_status_response.dart";
+import "models/mandatory_docs_upload_status_req.dart";
+import "models/mandatory_docs_upload_status_res.dart";
 import "models/mandatory_documents_response.dart";
 
 part "document_api.g.dart";
@@ -87,9 +89,13 @@ abstract class DocumentApi {
     @Path("applicantId") required String applicantId,
   });
 
-  @POST("customer/api/v1/perfios/epdf/delete?customerId={customerId}&epdfType={epdfType}")
-  Future<DeleteEpdfDocumentsRes> deletePerfiosEpdfDocuments(
-      {@Path("customerId") required String customerId,
-        @Path("epdfType") required String epdfType,
-      });
+  @POST(
+      "customer/api/v1/perfios/epdf/delete?customerId={customerId}&epdfType={epdfType}")
+  Future<DeleteEpdfDocumentsRes> deletePerfiosEpdfDocuments({
+    @Path("customerId") required String customerId,
+    @Path("epdfType") required String epdfType,
+  });
+
+  @POST("fos/api/v1/doc-upload/status")
+  Future<MandatoryDocsUploadStatusRes> mandatoryDocsUploadStatus(@Body() MandatoryDocsUploadStatusReq mandatoryDocsUploadStatusReq);
 }

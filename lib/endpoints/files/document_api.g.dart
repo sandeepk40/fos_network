@@ -484,6 +484,41 @@ class _DocumentApi implements DocumentApi {
     return _value;
   }
 
+  @override
+  Future<MandatoryDocsUploadStatusRes> mandatoryDocsUploadStatus(
+      MandatoryDocsUploadStatusReq mandatoryDocsUploadStatusReq) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(mandatoryDocsUploadStatusReq.toJson());
+    final _options = _setStreamType<MandatoryDocsUploadStatusRes>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'fos/api/v1/doc-upload/status',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late MandatoryDocsUploadStatusRes _value;
+    try {
+      _value = MandatoryDocsUploadStatusRes.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||
