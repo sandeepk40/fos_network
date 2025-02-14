@@ -96,8 +96,8 @@ class LeadDetails {
   @JsonKey(name: "isEditApplication")
   late bool isEditApplicationEnable;
 
-  @JsonKey(name: "achallowed")
-  late bool achallowed;
+  @JsonKey(name: "achandForm60Allowed")
+  late bool achandForm60Allowed;
 
   LeadDetails({
     required this.leadId,
@@ -120,7 +120,7 @@ class LeadDetails {
     required this.applicantId,
     this.applicationId = "",
     this.guarantors = const [],
-    this.achallowed = false,
+    this.achandForm60Allowed = false,
   });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
