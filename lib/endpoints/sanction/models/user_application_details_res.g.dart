@@ -55,6 +55,10 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
           ? null
           : LoanApplication.fromJson(
               json['loanApplication'] as Map<String, dynamic>),
+      valuationInsuranceDetails: json['valuationInsuranceDetails'] == null
+          ? null
+          : ValuationInsuranceDetail.fromJson(
+              json['valuationInsuranceDetails'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
@@ -71,6 +75,7 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
       'scorecardResponse': instance.scorecardResponse,
       'personalDiscussionResponse': instance.personalDiscussionResponse,
       'loanApplication': instance.loanApplication,
+      'valuationInsuranceDetails': instance.valuationInsuranceDetails,
     };
 
 AssetInfo _$AssetInfoFromJson(Map<String, dynamic> json) => AssetInfo(
@@ -227,4 +232,16 @@ LoanApplication _$LoanApplicationFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$LoanApplicationToJson(LoanApplication instance) =>
     <String, dynamic>{
       'id': instance.id,
+    };
+
+ValuationInsuranceDetail _$ValuationInsuranceDetailFromJson(
+        Map<String, dynamic> json) =>
+    ValuationInsuranceDetail(
+      assetCost: (json['assetCost'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$ValuationInsuranceDetailToJson(
+        ValuationInsuranceDetail instance) =>
+    <String, dynamic>{
+      'assetCost': instance.assetCost,
     };

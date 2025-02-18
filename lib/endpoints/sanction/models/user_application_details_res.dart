@@ -24,20 +24,20 @@ class UserApplicationDetailsResp {
 
 @JsonSerializable()
 class Data {
-  Data({
-    required this.applicationId,
-    required this.userId,
-    required this.applicationStatus,
-    required this.applicationDate,
-    required this.applicationModifiedDate,
-    required this.customerDetails,
-    required this.assetInfo,
-    required this.loanInfo,
-    required this.payoutInfo,
-    required this.scorecardResponse,
-    required this.personalDiscussionResponse,
-    required this.loanApplication,
-  });
+  Data(
+      {required this.applicationId,
+      required this.userId,
+      required this.applicationStatus,
+      required this.applicationDate,
+      required this.applicationModifiedDate,
+      required this.customerDetails,
+      required this.assetInfo,
+      required this.loanInfo,
+      required this.payoutInfo,
+      required this.scorecardResponse,
+      required this.personalDiscussionResponse,
+      required this.loanApplication,
+      this.valuationInsuranceDetails});
 
   @JsonKey(name: "applicationId")
   final String? applicationId;
@@ -63,6 +63,8 @@ class Data {
   final dynamic personalDiscussionResponse;
   @JsonKey(name: "loanApplication")
   final LoanApplication? loanApplication;
+  @JsonKey(name: "valuationInsuranceDetails")
+  final ValuationInsuranceDetail? valuationInsuranceDetails;
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 
@@ -323,4 +325,19 @@ class LoanApplication {
       _$LoanApplicationFromJson(json);
 
   Map<String, dynamic> toJson() => _$LoanApplicationToJson(this);
+}
+
+@JsonSerializable()
+class ValuationInsuranceDetail {
+  ValuationInsuranceDetail({
+    required this.assetCost,
+  });
+
+  @JsonKey(name: "assetCost")
+  final int? assetCost;
+
+  factory ValuationInsuranceDetail.fromJson(Map<String, dynamic> json) =>
+      _$ValuationInsuranceDetailFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ValuationInsuranceDetailToJson(this);
 }
