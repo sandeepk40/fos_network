@@ -10,10 +10,11 @@ class UploadMandateDocumentReq {
   @JsonKey(name: "content")
   late String content;
 
-  UploadMandateDocumentReq({
-    required this.applicationId,
-    required this.content,
-  });
+  @JsonKey(name: "documentName")
+  late String? documentName;
+
+  UploadMandateDocumentReq(
+      {required this.applicationId, required this.content, this.documentName});
 
   @override
   bool operator ==(Object other) =>
@@ -21,10 +22,12 @@ class UploadMandateDocumentReq {
       other is UploadMandateDocumentReq &&
           runtimeType == other.runtimeType &&
           applicationId == other.applicationId &&
-          content == other.content;
+          content == other.content &&
+          documentName == other.documentName;
 
   @override
-  int get hashCode => applicationId.hashCode ^ content.hashCode;
+  int get hashCode =>
+      applicationId.hashCode ^ content.hashCode ^ documentName.hashCode;
 
   factory UploadMandateDocumentReq.fromJson(Map<String, dynamic> json) =>
       _$UploadMandateDocumentReqFromJson(json);

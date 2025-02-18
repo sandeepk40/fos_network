@@ -338,11 +338,12 @@ class _PostSanctionAPI implements PostSanctionAPI {
 
   @override
   Future<DisbursementBasicResp> uploadManualDocuments({
-    required String documentId,
+    String? documentId,
     required UploadMandateDocumentReq uploadMandateDocumentReq,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'documentId': documentId};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(uploadMandateDocumentReq.toJson());
@@ -353,7 +354,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     )
         .compose(
           _dio.options,
-          'backoffice/api/v1/documents/${documentId}/manual-sign',
+          'backoffice/api/v2/documents/manual-sign',
           queryParameters: queryParameters,
           data: _data,
         )
