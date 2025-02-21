@@ -12,7 +12,7 @@ class DocumentUploadProceedResponse {
   @JsonKey(name: "errorCode")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
@@ -20,9 +20,9 @@ class DocumentUploadProceedResponse {
 
   DocumentUploadProceedResponse(
       {required this.status,
-        required this.data,
-        this.errorCode = "",
-        this.errorResponse});
+      required this.data,
+      this.errorCode = "",
+      this.errorResponse});
 
   factory DocumentUploadProceedResponse.fromJson(Map<String, dynamic> json) =>
       _$DocumentUploadProceedResponseFromJson(json);
