@@ -107,6 +107,9 @@ class LeadDetails {
 
   @JsonKey(name: "dealerCode")
   final String? dealerCode;
+  
+  @JsonKey(name: "brokerCode")
+  final String? brokerCode;
 
   @JsonKey(name: "dealerLocationCode")
   final String? dealerLocationCode;
@@ -116,6 +119,9 @@ class LeadDetails {
 
   @JsonKey(name: "customerNotEligibleReasons")
   final List<String>? customerNotEligibleReasons;
+
+  @JsonKey(name: "achallowed")
+  late bool achallowed;
 
   LeadDetails({
     required this.leadId,
@@ -142,9 +148,11 @@ class LeadDetails {
     this.enableCaseOnHold,
     this.enableCustomerNotEligible,
     this.dealerCode,
+    this.brokerCode,
     this.dealerLocationCode,
     this.caseOnHoldReasons = const [],
     this.customerNotEligibleReasons = const [],
+    this.achallowed = false,
   });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
@@ -288,10 +296,13 @@ class NudgeHeader {
   @JsonKey(name: "isCpvNegative")
   final bool? isCpvNegative;
 
+  @JsonKey(name: "customerType")
+  final String? customerType;
+
   final CpvNudgeAddress? cpvNudgeAddress;
 
   NudgeHeader(this.label, this.date, this.path, this.jsonKey, this.stage,
-      this.cpvNudgeAddress, this.customerId,
+      this.cpvNudgeAddress, this.customerId, this.customerType,
       {this.isCpvNegative});
 
   factory NudgeHeader.fromJson(Map<String, dynamic> json) =>
@@ -904,13 +915,13 @@ class OfferData {
   @JsonKey(name: "schemeName")
   late String? schemeName;
 
-  @JsonKey(name: "processingFee")
+  @JsonKey(name: "processingFee", defaultValue: -1.0)
   late double? processingFee;
 
-  @JsonKey(name: "documentationCharges")
+  @JsonKey(name: "documentationCharges", defaultValue: -1.0)
   late double? documentationCharges;
 
-  @JsonKey(name: "serviceCharges")
+  @JsonKey(name: "serviceCharges", defaultValue: -1.0)
   late double? serviceCharge;
 
   @JsonKey(name: "dealerSubvention", defaultValue: "")
@@ -925,13 +936,13 @@ class OfferData {
   @JsonKey(name: "repaymentFrequency", defaultValue: "")
   late String? repaymentFrequency;
 
-  @JsonKey(name: "cashHandlingCharges", defaultValue: 0.0)
+  @JsonKey(name: "cashHandlingCharges", defaultValue: -1.0)
   late double? cashHandlingCharges;
 
-  @JsonKey(name: "rcDepositCharges", defaultValue: 0.0)
+  @JsonKey(name: "rcDepositCharges", defaultValue: -1.0)
   late double? rcDepositCharges;
 
-  @JsonKey(name: "stampDuty")
+  @JsonKey(name: "stampDuty", defaultValue: -1.0)
   late double? stampDutyFee;
 
   @JsonKey(name: "emiAmount")
@@ -1018,7 +1029,7 @@ class OfferData {
   @JsonKey(name: "validUpto")
   late String? validUpto;
 
-  @JsonKey(name: "valuationCharges")
+  @JsonKey(name: "valuationCharges", defaultValue: -1.0)
   late double? valuationCharges;
 
   @JsonKey(name: "payoutDetails")
@@ -1538,6 +1549,9 @@ class LeadTabFields {
   @JsonKey(name: "pirimidVerifyStatus")
   late String pirimidVerifyStatus;
 
+  @JsonKey(name: "consentReceivedTime")
+  late String consentReceivedTime;
+
   LeadTabFields({
     required this.fieldTemplate,
     required this.title,
@@ -1564,6 +1578,7 @@ class LeadTabFields {
     this.epdfStatus,
     this.bankDocumentVerifyStatus = "",
     this.pirimidVerifyStatus = "",
+    this.consentReceivedTime = "",
   });
 
   factory LeadTabFields.fromJson(Map<String, dynamic> json) =>
@@ -1647,6 +1662,8 @@ class DeviationsData {
   late List<String>? docId;
   @JsonKey(name: "docName")
   late String? docName;
+  @JsonKey(name: "deviationCreditAuthority")
+  late String? deviationCreditAuthority;
   DeviationsData(
       this.referStatus,
       this.deviationCode,
@@ -1654,7 +1671,8 @@ class DeviationsData {
       this.deviationAuthority,
       this.remarks,
       this.docId,
-      this.docName);
+      this.docName,
+      this.deviationCreditAuthority);
 
   factory DeviationsData.fromJson(Map<String, dynamic> json) =>
       _$DeviationsDataFromJson(json);
@@ -1676,14 +1694,8 @@ class DeferralsData {
   late String? docName;
   @JsonKey(name: "deferralTillDate")
   late String? deferralTillDate;
-  DeferralsData(
-    this.referStatus,
-    this.deviationCode,
-    this.deviationDescription,
-    this.deviationAuthority,
-    this.docName,
-    this.deferralTillDate
-  );
+  DeferralsData(this.referStatus, this.deviationCode, this.deviationDescription,
+      this.deviationAuthority, this.docName, this.deferralTillDate);
 
   factory DeferralsData.fromJson(Map<String, dynamic> json) =>
       _$DeferralsDataFromJson(json);

@@ -112,6 +112,12 @@ class AssignedAddressesDetails {
 
   @JsonKey(name: "assignerRemark")
   String? assignerRemark;
+  
+  @JsonKey(name: "assignerName")
+  String? assignerName;
+  
+  @JsonKey(name: "assignerMobileNumber")
+  String? assignerMobileNumber;
 
   @JsonKey(name: "assigneeName")
   String? assigneeName;

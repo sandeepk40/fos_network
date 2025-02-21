@@ -1,6 +1,7 @@
 import "package:dio/dio.dart";
 import "package:retrofit/retrofit.dart";
 
+import "models/delete_epdf_documents_res.dart";
 import "models/document_checklist_response.dart";
 import "models/document_defer_response.dart";
 import "models/document_download_response.dart";
@@ -85,4 +86,10 @@ abstract class DocumentApi {
     @Path("customerType") required String customerType,
     @Path("applicantId") required String applicantId,
   });
+
+  @POST("customer/api/v1/perfios/epdf/delete?customerId={customerId}&epdfType={epdfType}")
+  Future<DeleteEpdfDocumentsRes> deletePerfiosEpdfDocuments(
+      {@Path("customerId") required String customerId,
+        @Path("epdfType") required String epdfType,
+      });
 }

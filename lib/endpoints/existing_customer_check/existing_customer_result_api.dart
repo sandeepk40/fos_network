@@ -24,6 +24,7 @@ abstract class ExistingCustomerResultApi {
     @Query("chassisNO") String? chassisNO,
     @Query("mobileNo") String? mobileNo,
     @Query("contractNo") String? contractNo,
+    @Query("leadId") String? leadId,
   });
 
   @POST("customer/api/v1/ecc/customer-card")

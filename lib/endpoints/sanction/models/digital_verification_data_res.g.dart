@@ -89,6 +89,14 @@ IncomeVerificationData _$IncomeVerificationDataFromJson(
           ?.map((e) =>
               IncomeVerificationDocument.fromJson(e as Map<String, dynamic>))
           .toList(),
+      previousYearsItrOption: json['previousYearsItrOption'] as String?,
+      previousYearItrDocument: (json['previousYearItrDocument']
+              as List<dynamic>?)
+          ?.map((e) =>
+              IncomeVerificationDocument.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      documentPassword: json['documentPassword'] as String?,
+      isPasswordProtected: json['isPasswordProtected'] as String?,
     );
 
 Map<String, dynamic> _$IncomeVerificationDataToJson(
@@ -100,6 +108,10 @@ Map<String, dynamic> _$IncomeVerificationDataToJson(
       'grossTotalIncome': instance.grossTotalIncome,
       'totalTaxesPaid': instance.totalTaxesPaid,
       'incomeVerificationDocument': instance.incomeVerificationDocument,
+      'previousYearsItrOption': instance.previousYearsItrOption,
+      'previousYearItrDocument': instance.previousYearItrDocument,
+      'documentPassword': instance.documentPassword,
+      'isPasswordProtected': instance.isPasswordProtected,
     };
 
 IncomeVerificationDocument _$IncomeVerificationDocumentFromJson(
@@ -146,6 +158,7 @@ BankStatementVerificationData _$BankStatementVerificationDataFromJson(
           ?.map((e) =>
               IncomeVerificationDocument.fromJson(e as Map<String, dynamic>))
           .toList(),
+      consentReceivedTime: json['consentReceivedTime'] as String?,
     );
 
 Map<String, dynamic> _$BankStatementVerificationDataToJson(
@@ -172,4 +185,5 @@ Map<String, dynamic> _$BankStatementVerificationDataToJson(
       'minBalanceCharges': instance.minBalanceCharges,
       'salaryCredits': instance.salaryCredits,
       'bankStatementVerificationdocs': instance.bankStatementVerificationdocs,
+      'consentReceivedTime': instance.consentReceivedTime,
     };
