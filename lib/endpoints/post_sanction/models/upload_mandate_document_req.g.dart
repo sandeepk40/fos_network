@@ -11,6 +11,7 @@ UploadMandateDocumentReq _$UploadMandateDocumentReqFromJson(
     UploadMandateDocumentReq(
       applicationId: json['applicationId'] as String,
       content: json['content'] as String,
+      documentName: json['documentName'] as String?,
     );
 
 Map<String, dynamic> _$UploadMandateDocumentReqToJson(
@@ -18,4 +19,5 @@ Map<String, dynamic> _$UploadMandateDocumentReqToJson(
     <String, dynamic>{
       'applicationId': instance.applicationId,
       'content': instance.content,
+      'documentName': instance.documentName,
     };

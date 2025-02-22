@@ -79,6 +79,10 @@ class IncomeVerificationData {
     required this.grossTotalIncome,
     required this.totalTaxesPaid,
     required this.incomeVerificationDocument,
+    required this.previousYearsItrOption,
+    required this.previousYearItrDocument,
+    required this.documentPassword,
+    required this.isPasswordProtected,
   });
 
   @JsonKey(name: "modeOfVerification")
@@ -93,6 +97,14 @@ class IncomeVerificationData {
   final int? totalTaxesPaid;
   @JsonKey(name: "incomeVerificationDocument")
   final List<IncomeVerificationDocument>? incomeVerificationDocument;
+  @JsonKey(name: "previousYearsItrOption")
+  final String? previousYearsItrOption;
+  @JsonKey(name: "previousYearItrDocument")
+  final List<IncomeVerificationDocument>? previousYearItrDocument;
+  @JsonKey(name: "documentPassword")
+  final String? documentPassword;
+  @JsonKey(name: "isPasswordProtected")
+  final String? isPasswordProtected;
 
   factory IncomeVerificationData.fromJson(Map<String, dynamic> json) =>
       _$IncomeVerificationDataFromJson(json);
@@ -141,6 +153,7 @@ class BankStatementVerificationData {
     required this.status,
     required this.salaryCredits,
     required this.bankStatementVerificationdocs,
+    required this.consentReceivedTime,
   });
 
   @JsonKey(name: "incomeModeOfVerification")
@@ -185,6 +198,8 @@ class BankStatementVerificationData {
   final int? salaryCredits;
   @JsonKey(name: "bankStatementVerificationdocs")
   final List<IncomeVerificationDocument>? bankStatementVerificationdocs;
+  @JsonKey(name: "consentReceivedTime")
+  final String? consentReceivedTime;
 
   factory BankStatementVerificationData.fromJson(Map<String, dynamic> json) =>
       _$BankStatementVerificationDataFromJson(json);

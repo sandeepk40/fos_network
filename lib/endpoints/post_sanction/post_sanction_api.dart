@@ -60,9 +60,9 @@ abstract class PostSanctionAPI {
       {@Path("documentType") required String documentType,
       @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
 
-  @POST("backoffice/api/v1/documents/{documentId}/manual-sign")
+  @POST("backoffice/api/v2/documents/manual-sign")
   Future<DisbursementBasicResp> uploadManualDocuments(
-      {@Path("documentId") required String documentId,
+      {@Query("documentId") String? documentId,
       @Body() required UploadMandateDocumentReq uploadMandateDocumentReq});
 
   @POST("fos/api/v1/post-sanction/dde/proceed")
