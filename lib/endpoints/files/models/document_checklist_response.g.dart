@@ -39,6 +39,7 @@ GetUploadedDocumentsData _$GetUploadedDocumentsDataFromJson(
       extension: json['extension'] as String?,
       isCPCSendBack: json['isCPCSendBack'] as bool?,
       isManualSign: json['isManualSign'] as bool?,
+      isDigitallyVerified: json['isDigitallyVerified'] as bool?,
     )..content = json['content'] as String?;
 
 Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
@@ -51,4 +52,5 @@ Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
       'docId': instance.docId,
       'isCPCSendBack': instance.isCPCSendBack,
       'isManualSign': instance.isManualSign,
+      'isDigitallyVerified': instance.isDigitallyVerified,
     };

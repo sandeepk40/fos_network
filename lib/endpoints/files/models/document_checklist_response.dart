@@ -53,13 +53,17 @@ class GetUploadedDocumentsData {
   @JsonKey(name: "isManualSign")
   final bool? isManualSign;
 
+  @JsonKey(name: "isDigitallyVerified")
+  final bool? isDigitallyVerified;
+
   GetUploadedDocumentsData(
       {required this.docReferenceId,
       required this.docId,
       this.docImageName,
       this.extension,
       this.isCPCSendBack,
-      this.isManualSign});
+      this.isManualSign,
+      this.isDigitallyVerified});
 
   factory GetUploadedDocumentsData.fromJson(Map<String, dynamic> json) =>
       _$GetUploadedDocumentsDataFromJson(json);
