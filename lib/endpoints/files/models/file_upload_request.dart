@@ -25,6 +25,9 @@ class FileUploadRequest {
   @JsonKey(name: "applicantId")
   late String? applicantId;
 
+  @JsonKey(name: "isDigital")
+  late bool? isDigital;
+
   FileUploadRequest({
     required this.content,
     required this.documentName,
@@ -33,6 +36,7 @@ class FileUploadRequest {
     required this.applicationId,
     required this.leadId,
     this.applicantId,
+    this.isDigital,
   });
 
   factory FileUploadRequest.fromJson(Map<String, dynamic> json) =>
