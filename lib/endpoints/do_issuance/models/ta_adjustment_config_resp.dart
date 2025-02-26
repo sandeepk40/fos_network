@@ -93,8 +93,8 @@ class TaAdjustmentConfig {
   @JsonKey(name: "other")
   late bool? other;
 
-  @JsonKey(name: "financer")
-  late bool? financer;
+  @JsonKey(name: "financier")
+  late bool? financier;
 
   @JsonKey(name: "seller")
   late bool? seller;
@@ -119,7 +119,7 @@ class TaAdjustmentConfig {
     this.broker,
     this.other,
     this.seller,
-    this.financer,
+    this.financier,
     this.assetInspected,
     this.category,
     this.persona,
