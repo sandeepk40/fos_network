@@ -18,7 +18,7 @@ class BrokerPayoutModel {
   @JsonKey(name: "branchName")
   late String branchName;
 
-  @JsonKey(name: "payoutType")
+  @JsonKey(name: "payoutType", defaultValue: "")
   late String payoutType;
 
   @JsonKey(name: "payout")

@@ -12,7 +12,7 @@ BrokerPayoutModel _$BrokerPayoutModelFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       branchCode: json['branchCode'] as String,
       branchName: json['branchName'] as String,
-      payoutType: json['payoutType'] as String,
+      payoutType: json['payoutType'] as String? ?? '',
       payout: (json['payout'] as num?)?.toDouble() ?? 0.0,
     );
 
