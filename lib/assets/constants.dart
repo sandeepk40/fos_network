@@ -25,6 +25,7 @@ const String USER_VERTICAL_CODE = "USER_VERTICAL_CODE";
 const String MPIN_EXPIRY_KEY = "MPIN_EXPIRY_KEY";
 const String MPIN_ATTEMPT_KEY = "MPIN_ATTEMPT_KEY";
 const String userID = "USER_ID";
+const String userLoggedIn = "USER_LOGGED_IN";
 const String pushTokenKey = "PUSH_TOKEN";
 const String apigeeDevHostPath = "oauth/cc/v1/token-dynamic-user?sapid=";
 const String codeVerifierKey = "codeVerifier";
