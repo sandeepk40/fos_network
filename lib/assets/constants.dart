@@ -1,6 +1,6 @@
 const String APIGEE_HOST_NAME = "APIGEE_HOST_NAME";
-// const String CLIENT_ID = "CLIENT_ID";
-// const String CLIENT_SECRET = "CLIENT_SECRET";
+const String CLIENT_ID = "CLIENT_ID";
+const String CLIENT_SECRET = "CLIENT_SECRET";
 const String LOGIN_REDIRECT_URI = "LOGIN_REDIRECT_URI";
 const String LOGIN_STATE = "LOGIN_STATE";
 const String APIGEE_UAT_HOST_NAME = "APIGEE_UAT_HOST_NAME";
@@ -29,7 +29,7 @@ const String vehicleDedupeCompleted = "DEDUPE_COMPLETED";
 const String vehicleDedupeNotCompleted = "DEDUPE_NOT_COMPLETED";
 
 const String userID = "USER_ID";
-const String userLoggedIn = "USER_LOGGED_IN"; //
+const String userLoggedIn = "USER_LOGGED_IN";
 const String pushTokenKey = "PUSH_TOKEN";
 const String apigeeDevHostPath = "oauth/cc/v1/token-dynamic-user?sapid=";
 const String codeVerifierKey = "codeVerifier";
