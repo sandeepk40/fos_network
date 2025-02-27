@@ -28,6 +28,8 @@ class GenerateRepaymentScheduleReq {
   String? nonEquatedBaseOn;
   @JsonKey(name: "dealerSubvention")
   String? dealerSubvention;
+  @JsonKey(name: "creditDays")
+  String? creditDays;
   @JsonKey(name: "gradeSlabParam")
   List<GradeSlabParamReq>? gradeSlabParamReq;
 
@@ -43,6 +45,7 @@ class GenerateRepaymentScheduleReq {
     required this.tenure,
     required this.nonEquatedBaseOn,
     required this.dealerSubvention,
+    required this.creditDays,
     required this.gradeSlabParamReq,
     required this.customerRate,
   });
