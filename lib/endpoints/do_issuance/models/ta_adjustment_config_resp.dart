@@ -43,13 +43,17 @@ class TaAdjustmentData {
   @JsonKey(name: "broker")
   final DisbursementToData? broker;
 
+  @JsonKey(name: "selectedTAAdjustment")
+  final SelectedTAAdjustment? selectedTAAdjustment;
+
   TaAdjustmentData(
       {this.taAdjustmentConfig,
       this.dealer,
       this.oem,
       this.broker,
       this.coApplicant,
-      this.applicant});
+      this.applicant,
+      this.selectedTAAdjustment});
 
   factory TaAdjustmentData.fromJson(Map<String, dynamic> json) =>
       _$TaAdjustmentDataFromJson(json);
@@ -131,6 +135,70 @@ class TaAdjustmentConfig {
 
   Map<String, dynamic> toJson() => _$TaAdjustmentConfigToJson(this);
 }
+
+@JsonSerializable()
+class SelectedTAAdjustment {
+  @JsonKey(name: "applicationId")
+  String? applicationId;
+
+  @JsonKey(name: "disbursementType")
+  String? disbursementType;
+
+  @JsonKey(name: "disbursementTo")
+  String? disbursementTo;
+
+  @JsonKey(name: "disbursementToSelected")
+  String? disbursementToSelected;
+
+  @JsonKey(name: "deviationLvl")
+  String? deviationLvl;
+
+  @JsonKey(name: "holdDisbursement")
+  String? holdDisbursement;
+
+  @JsonKey(name: "holdValue")
+  int? holdValue;
+
+  @JsonKey(name: "holdType")
+  String? holdType;
+
+  @JsonKey(name: "holdRemark")
+  String? holdRemark;
+
+  @JsonKey(name: "assetInspectionStatus")
+  String? assetInspectionStatus;
+
+  @JsonKey(name: "comment")
+  String? comment;
+
+  @JsonKey(name: "docUploadId")
+  String? docUploadId;
+
+  @JsonKey(name: "accountDetails")
+  final AccountDetails? accountDetails;
+
+  SelectedTAAdjustment({
+    this.applicationId,
+    this.disbursementType,
+    this.disbursementTo,
+    this.disbursementToSelected,
+    this.deviationLvl,
+    this.holdDisbursement,
+    this.holdValue,
+    this.holdType,
+    this.holdRemark,
+    this.assetInspectionStatus,
+    this.comment,
+    this.docUploadId,
+    this.accountDetails,
+  });
+
+  factory SelectedTAAdjustment.fromJson(Map<String, dynamic> json) =>
+      _$SelectedTAAdjustmentFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SelectedTAAdjustmentToJson(this);
+}
+
 
 @JsonSerializable()
 class AccountDetails {
