@@ -133,6 +133,23 @@ SelectedTAAdjustment _$SelectedTAAdjustmentFromJson(
           ? null
           : AccountDetails.fromJson(
               json['accountDetails'] as Map<String, dynamic>),
+      dealer: json['dealer'] == null
+          ? null
+          : DisbursementToData.fromJson(json['dealer'] as Map<String, dynamic>),
+      oem: json['oem'] == null
+          ? null
+          : DisbursementToData.fromJson(json['oem'] as Map<String, dynamic>),
+      applicant: json['applicant'] == null
+          ? null
+          : DisbursementToData.fromJson(
+              json['applicant'] as Map<String, dynamic>),
+      coApplicant: json['coApplicant'] == null
+          ? null
+          : DisbursementToData.fromJson(
+              json['coApplicant'] as Map<String, dynamic>),
+      broker: json['broker'] == null
+          ? null
+          : DisbursementToData.fromJson(json['broker'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$SelectedTAAdjustmentToJson(
@@ -151,6 +168,11 @@ Map<String, dynamic> _$SelectedTAAdjustmentToJson(
       'comment': instance.comment,
       'docUploadId': instance.docUploadId,
       'accountDetails': instance.accountDetails,
+      'dealer': instance.dealer,
+      'oem': instance.oem,
+      'applicant': instance.applicant,
+      'coApplicant': instance.coApplicant,
+      'broker': instance.broker,
     };
 
 AccountDetails _$AccountDetailsFromJson(Map<String, dynamic> json) =>

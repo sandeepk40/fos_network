@@ -177,7 +177,22 @@ class SelectedTAAdjustment {
   @JsonKey(name: "accountDetails")
   final AccountDetails? accountDetails;
 
-  SelectedTAAdjustment({
+  @JsonKey(name: "dealer")
+  final DisbursementToData? dealer;
+
+  @JsonKey(name: "oem")
+  final DisbursementToData? oem;
+
+  @JsonKey(name: "applicant")
+  final DisbursementToData? applicant;
+
+  @JsonKey(name: "coApplicant")
+  final DisbursementToData? coApplicant;
+
+  @JsonKey(name: "broker")
+  final DisbursementToData? broker;
+
+  SelectedTAAdjustment( {
     this.applicationId,
     this.disbursementType,
     this.disbursementTo,
@@ -191,6 +206,11 @@ class SelectedTAAdjustment {
     this.comment,
     this.docUploadId,
     this.accountDetails,
+    this.dealer,
+    this.oem,
+    this.applicant,
+    this.coApplicant,
+    this.broker,
   });
 
   factory SelectedTAAdjustment.fromJson(Map<String, dynamic> json) =>
