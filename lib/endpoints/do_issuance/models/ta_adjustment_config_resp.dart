@@ -165,6 +165,9 @@ class SelectedTAAdjustment {
   @JsonKey(name: "holdRemark")
   String? holdRemark;
 
+  @JsonKey(name: "deviationRemark")
+  String? deviationRemark;
+
   @JsonKey(name: "assetInspectionStatus")
   String? assetInspectionStatus;
 
@@ -202,6 +205,7 @@ class SelectedTAAdjustment {
     this.holdValue,
     this.holdType,
     this.holdRemark,
+    this.deviationRemark,
     this.assetInspectionStatus,
     this.comment,
     this.docUploadId,
