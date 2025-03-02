@@ -72,14 +72,6 @@ class MockStorage extends _i1.Mock implements _i3.Storage {
       ) as _i4.Future<dynamic>);
 
   @override
-  dynamic getLocalItem({required String? key}) =>
-      super.noSuchMethod(Invocation.method(
-        #getLocalItem,
-        [],
-        {#key: key},
-      ));
-
-  @override
   _i4.Future<Map<String, dynamic>?> getAllItem() => (super.noSuchMethod(
         Invocation.method(
           #getAllItem,
