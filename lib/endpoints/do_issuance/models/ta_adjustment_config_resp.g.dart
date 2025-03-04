@@ -50,6 +50,10 @@ TaAdjustmentData _$TaAdjustmentDataFromJson(Map<String, dynamic> json) =>
           ? null
           : DisbursementToData.fromJson(
               json['applicant'] as Map<String, dynamic>),
+      selectedTAAdjustment: json['selectedTAAdjustment'] == null
+          ? null
+          : SelectedTAAdjustment.fromJson(
+              json['selectedTAAdjustment'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$TaAdjustmentDataToJson(TaAdjustmentData instance) =>
@@ -60,6 +64,7 @@ Map<String, dynamic> _$TaAdjustmentDataToJson(TaAdjustmentData instance) =>
       'applicant': instance.applicant,
       'coApplicant': instance.coApplicant,
       'broker': instance.broker,
+      'selectedTAAdjustment': instance.selectedTAAdjustment,
     };
 
 DisbursementToData _$DisbursementToDataFromJson(Map<String, dynamic> json) =>
@@ -107,6 +112,69 @@ Map<String, dynamic> _$TaAdjustmentConfigToJson(TaAdjustmentConfig instance) =>
       'category': instance.category,
       'persona': instance.persona,
       'isTaDealer': instance.isTaDealer,
+    };
+
+SelectedTAAdjustment _$SelectedTAAdjustmentFromJson(
+        Map<String, dynamic> json) =>
+    SelectedTAAdjustment(
+      applicationId: json['applicationId'] as String?,
+      disbursementType: json['disbursementType'] as String?,
+      disbursementTo: json['disbursementTo'] as String?,
+      disbursementToSelected: json['disbursementToSelected'] as String?,
+      deviationLvl: json['deviationLvl'] as String?,
+      holdDisbursement: json['holdDisbursement'] as String?,
+      holdValue: (json['holdValue'] as num?)?.toInt(),
+      holdType: json['holdType'] as String?,
+      holdRemark: json['holdRemark'] as String?,
+          deviationRemark: json['deviationRemark'] as String?,
+      assetInspectionStatus: json['assetInspectionStatus'] as String?,
+      comment: json['comment'] as String?,
+      docUploadId: json['docUploadId'] as String?,
+      accountDetails: json['accountDetails'] == null
+          ? null
+          : AccountDetails.fromJson(
+              json['accountDetails'] as Map<String, dynamic>),
+      dealer: json['dealer'] == null
+          ? null
+          : DisbursementToData.fromJson(json['dealer'] as Map<String, dynamic>),
+      oem: json['oem'] == null
+          ? null
+          : DisbursementToData.fromJson(json['oem'] as Map<String, dynamic>),
+      applicant: json['applicant'] == null
+          ? null
+          : DisbursementToData.fromJson(
+              json['applicant'] as Map<String, dynamic>),
+      coApplicant: json['coApplicant'] == null
+          ? null
+          : DisbursementToData.fromJson(
+              json['coApplicant'] as Map<String, dynamic>),
+      broker: json['broker'] == null
+          ? null
+          : DisbursementToData.fromJson(json['broker'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$SelectedTAAdjustmentToJson(
+        SelectedTAAdjustment instance) =>
+    <String, dynamic>{
+      'applicationId': instance.applicationId,
+      'disbursementType': instance.disbursementType,
+      'disbursementTo': instance.disbursementTo,
+      'disbursementToSelected': instance.disbursementToSelected,
+      'deviationLvl': instance.deviationLvl,
+      'holdDisbursement': instance.holdDisbursement,
+      'holdValue': instance.holdValue,
+      'holdType': instance.holdType,
+      'holdRemark': instance.holdRemark,
+          'deviationRemark': instance.deviationRemark,
+      'assetInspectionStatus': instance.assetInspectionStatus,
+      'comment': instance.comment,
+      'docUploadId': instance.docUploadId,
+      'accountDetails': instance.accountDetails,
+      'dealer': instance.dealer,
+      'oem': instance.oem,
+      'applicant': instance.applicant,
+      'coApplicant': instance.coApplicant,
+      'broker': instance.broker,
     };
 
 AccountDetails _$AccountDetailsFromJson(Map<String, dynamic> json) =>
