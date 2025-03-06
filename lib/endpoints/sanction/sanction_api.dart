@@ -34,6 +34,7 @@ import "models/qde23_proceed_req.dart";
 import "models/qde23_proceed_res.dart";
 import "models/repayment/generate_repayment_schedule_req.dart";
 import "models/repayment/generate_repayment_schedule_resp.dart";
+import "models/repayment/repayment_form_data_resp.dart";
 import "models/reset_sanction_status_req.dart";
 import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
@@ -245,5 +246,10 @@ abstract class SanctionApi {
   @POST("customer/api/v1/pirimid/resendlink")
   Future<AccountAggregatorResponse> reSendSMSRequestAccountAggregator({
     @Body() required AccountAggregatorReq request,
+  });
+
+  @GET("offer/api/v1/offers/{offerId}/repayment-schedule")
+  Future<RepaymentFormDataResp> fetchRepaymentFormData({
+    @Path("offerId") String? offerId,
   });
 }
