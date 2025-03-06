@@ -62,6 +62,23 @@ class MockStorage extends _i1.Mock implements _i3.Storage {
       ) as _i4.Future<void>);
 
   @override
+  void setItemForGetStoagre({
+    required String? key,
+    required dynamic value,
+  }) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #setItemForGetStoagre,
+          [],
+          {
+            #key: key,
+            #value: value,
+          },
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
   _i4.Future<dynamic> getItem({required String? key}) => (super.noSuchMethod(
         Invocation.method(
           #getItem,
@@ -70,6 +87,22 @@ class MockStorage extends _i1.Mock implements _i3.Storage {
         ),
         returnValue: _i4.Future<dynamic>.value(),
       ) as _i4.Future<dynamic>);
+
+  @override
+  String? getItemFormGetStorage({required String? key}) =>
+      (super.noSuchMethod(Invocation.method(
+        #getItemFormGetStorage,
+        [],
+        {#key: key},
+      )) as String?);
+
+  @override
+  dynamic getLocalItem({required String? key}) =>
+      super.noSuchMethod(Invocation.method(
+        #getLocalItem,
+        [],
+        {#key: key},
+      ));
 
   @override
   _i4.Future<Map<String, dynamic>?> getAllItem() => (super.noSuchMethod(

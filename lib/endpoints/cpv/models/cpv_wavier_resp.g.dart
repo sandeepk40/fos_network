@@ -14,7 +14,9 @@ CpvWavierResponse _$CpvWavierResponseFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorResponse'] as Map<String, dynamic>),
-      data: ResponseData.fromJson(json['data'] as Map<String, dynamic>),
+      data: json['data'] == null
+          ? null
+          : ResponseData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$CpvWavierResponseToJson(CpvWavierResponse instance) =>
