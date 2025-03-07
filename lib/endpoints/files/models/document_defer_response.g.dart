@@ -30,9 +30,6 @@ Map<String, dynamic> _$DocumentDeferResponseToJson(
     };
 
 Data _$DataFromJson(Map<String, dynamic> json) => Data(
-      applicationId: json['applicationId'] as String,
-      leadId: json['leadId'] as String,
-      customerUUID: json['customerUUID'] as String,
       deferredDocuments: (json['deferredDocuments'] as List<dynamic>)
           .map((e) =>
               DeferredDocumentsResponse.fromJson(e as Map<String, dynamic>))
@@ -44,9 +41,6 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
     );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
-      'applicationId': instance.applicationId,
-      'leadId': instance.leadId,
-      'customerUUID': instance.customerUUID,
       'deferredDocuments': instance.deferredDocuments,
       'deviationDocuments': instance.deviationDocuments,
     };
