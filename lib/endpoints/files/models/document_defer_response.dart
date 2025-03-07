@@ -32,15 +32,6 @@ class DocumentDeferResponse {
 
 @JsonSerializable()
 class Data {
-  @JsonKey(name: "applicationId")
-  late String applicationId;
-
-  @JsonKey(name: "leadId")
-  late String leadId;
-
-  @JsonKey(name: "customerUUID")
-  String customerUUID;
-
   @JsonKey(name: "deferredDocuments")
   final List<DeferredDocumentsResponse> deferredDocuments;
 
@@ -48,9 +39,6 @@ class Data {
   final List<DeviationDocumentsResponse> deviationDocuments;
 
   Data({
-    required this.applicationId,
-    required this.leadId,
-    required this.customerUUID,
     required this.deferredDocuments,
     required this.deviationDocuments,
   });
