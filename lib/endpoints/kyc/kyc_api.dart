@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/kyc/model/get_pan_number_resp.dart";
 import "package:retrofit/error_logger.dart";
 import "package:retrofit/http.dart";
 
@@ -63,6 +64,9 @@ abstract class KycApi {
       {@Path("applicationId") required String applicationId,
       @Path("customerId") required String customerId});
 
+  @GET("kyc/api/v1/{customerId}/pan")
+  Future<GetPanNumberResp> getPanNumber(
+      {@Path("customerId") required String customerId});
   //TODO : pegasus - revisit CKYC
 // @POST("api/v1/l2d/kyc/{leadId}")
 // Future<KYCDetailsResp> sendKYCDetails(
