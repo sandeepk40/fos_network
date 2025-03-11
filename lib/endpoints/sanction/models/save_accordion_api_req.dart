@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 
 part "save_accordion_api_req.g.dart";
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class SaveAccordionCheckReq {
 
   @JsonKey(name: "customer")
@@ -16,7 +16,7 @@ class SaveAccordionCheckReq {
   Map<String, dynamic> toJson() => _$SaveAccordionCheckReqToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class Customer {
   @JsonKey(name: "customerId")
   late String customerId;
