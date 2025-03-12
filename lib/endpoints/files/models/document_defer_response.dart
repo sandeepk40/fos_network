@@ -60,7 +60,7 @@ class DeferredDocumentsResponse {
   late String? reason;
 
   @JsonKey(name: "comments")
-  late String comments;
+  late String? comments;
 
   @JsonKey(name: "approval")
   late String? approval;
