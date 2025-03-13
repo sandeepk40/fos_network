@@ -26,9 +26,13 @@ class VehicleDedupeApiResponse {
 
 @JsonSerializable()
 class DedupeData {
-  @JsonKey(name: "data")
+  @JsonKey(name: "data", defaultValue: [])
   final List<VehicleDedupeMatch> dedupeMatchList;
+
+  @JsonKey(name: "mismatchDetails", defaultValue: [])
   final List<MismatchDetails>? mismatchDetails;
+
+  @JsonKey(name: "armsData")
   final ArmsData? armsData;
 
   DedupeData(
@@ -163,7 +167,6 @@ class ArmsData {
 
 @JsonSerializable()
 class ResultData {
-
   @JsonKey(name: "DisposalType")
   String? disposalType;
   @JsonKey(name: "DisposalValue")
