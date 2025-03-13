@@ -129,6 +129,12 @@ class LeadDetails {
   @JsonKey(name: "achallowed")
   late bool achallowed;
 
+  @JsonKey(name: "currentApplicationState")
+  final String? currentApplicationState;
+
+  @JsonKey(name: "currentApplicationAction")
+  final String? currentApplicationAction;
+
   LeadDetails({
     required this.leadId,
     required this.sapCode,
@@ -161,6 +167,8 @@ class LeadDetails {
     this.customerNotEligibleReasons = const [],
     this.achandForm60Allowed = false,
     this.achallowed = false,
+    this.currentApplicationState,
+    this.currentApplicationAction
   });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
