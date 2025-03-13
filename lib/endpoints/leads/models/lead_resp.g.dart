@@ -55,6 +55,8 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
               .toList() ??
           const [],
       achandForm60Allowed: json['achandForm60Allowed'] as bool? ?? false,
+      currentApplicationState: json['currentApplicationState'] as String?,
+      currentApplicationAction: json['currentApplicationAction'] as String?,
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -83,6 +85,8 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'isCoappAndGuarEditable': instance.isCoAppAndGuarEditable,
       'isEditApplication': instance.isEditApplicationEnable,
       'achandForm60Allowed': instance.achandForm60Allowed,
+      'currentApplicationState': instance.currentApplicationState,
+      'currentApplicationAction': instance.currentApplicationAction,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
