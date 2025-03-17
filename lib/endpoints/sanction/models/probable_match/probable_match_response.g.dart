@@ -63,6 +63,7 @@ DedupeMatch _$DedupeMatchFromJson(Map<String, dynamic> json) => DedupeMatch(
           .toList(),
       json['selected'] as bool?,
       json['dedupeType'] as String?,
+      json['riskAlert'] as String?,
     );
 
 Map<String, dynamic> _$DedupeMatchToJson(DedupeMatch instance) =>
@@ -84,6 +85,7 @@ Map<String, dynamic> _$DedupeMatchToJson(DedupeMatch instance) =>
       'dedupeType': instance.dedupeType,
       'selected': instance.selected,
       'exposure': instance.exposure,
+      'riskAlert': instance.riskAlert,
     };
 
 Exposure _$ExposureFromJson(Map<String, dynamic> json) => Exposure(

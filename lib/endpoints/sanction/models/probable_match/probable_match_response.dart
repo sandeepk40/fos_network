@@ -130,6 +130,8 @@ class DedupeMatch {
   final bool? selected;
   @JsonKey(name: "exposure")
   final List<Exposure>? exposure;
+  @JsonKey(name: "riskAlert")
+  final String? riskAlert;
 
   DedupeMatch(
       this.id,
@@ -148,7 +150,8 @@ class DedupeMatch {
       this.delinquencyFlag,
       this.exposure,
       this.selected,
-      this.dedupeType);
+      this.dedupeType,
+      this.riskAlert);
 
   @override
   bool operator ==(Object other) =>
