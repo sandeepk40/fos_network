@@ -214,9 +214,10 @@ class _LeadsApi implements LeadsApi {
   Future<AccordionSaveResp> saveAccordion({
     required String path,
     required Map<String, dynamic> accordionDetailsMap,
+    required bool isProceed,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'proceed': isProceed};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(accordionDetailsMap);
