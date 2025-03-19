@@ -72,7 +72,7 @@ abstract class LeadsApi {
   Future<AccordionSaveResp> saveAccordion({
     @Path("path") required String path,
     @Body() required Map<String, dynamic> accordionDetailsMap,
-    @Query("proceed") required bool isProceed,
+    @Query("proceed") bool? isProceed,
   });
 
   // @POST("path")
