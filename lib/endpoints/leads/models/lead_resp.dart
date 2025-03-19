@@ -123,6 +123,9 @@ class LeadDetails {
   @JsonKey(name: "achandForm60Allowed")
   late bool achandForm60Allowed;
 
+  @JsonKey(name: "assetCode")
+  final String? assetCode;
+
   LeadDetails({
     required this.leadId,
     required this.sapCode,
@@ -149,6 +152,7 @@ class LeadDetails {
     this.enableCustomerNotEligible,
     this.dealerCode,
     this.brokerCode,
+    this.assetCode,
     this.dealerLocationCode,
     this.caseOnHoldReasons = const [],
     this.customerNotEligibleReasons = const [],

@@ -59,6 +59,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       enableCustomerNotEligible: json['enableCustomerNotEligible'] as bool?,
       dealerCode: json['dealerCode'] as String?,
       brokerCode: json['brokerCode'] as String?,
+      assetCode: json['assetCode'] as String?,
       dealerLocationCode: json['dealerLocationCode'] as String?,
       caseOnHoldReasons: (json['caseOnHoldReasons'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -102,6 +103,7 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'enableCustomerNotEligible': instance.enableCustomerNotEligible,
       'dealerCode': instance.dealerCode,
       'brokerCode': instance.brokerCode,
+      'assetCode': instance.assetCode,
       'dealerLocationCode': instance.dealerLocationCode,
       'caseOnHoldReasons': instance.caseOnHoldReasons,
       'customerNotEligibleReasons': instance.customerNotEligibleReasons,
