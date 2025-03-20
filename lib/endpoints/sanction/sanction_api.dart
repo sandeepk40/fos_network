@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/sanction/models/reset_bank_details/reset_bank_details_res.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../leads/models/change_request_resp.dart";
@@ -252,4 +253,8 @@ abstract class SanctionApi {
   Future<RepaymentFormDataResp> fetchRepaymentFormData({
     @Path("offerId") String? offerId,
   });
+
+  @POST("customer/api/v1/customers/{customerId}/reset-digital-bankdata")
+  Future<ResetBankDetailsRes> resetBankDetails(
+      {@Path("customerId") required String customerId});
 }
