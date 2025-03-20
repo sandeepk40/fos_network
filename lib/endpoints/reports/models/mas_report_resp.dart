@@ -94,8 +94,8 @@ class MASInput {
   @JsonKey(name: "applicationNo", defaultValue: "")
   final String? applicationNo;
 
-  @JsonKey(name: "addInsuranceToLoan", defaultValue: false)
-  final bool? addInsuranceToLoan;
+  @JsonKey(name: "addInsuranceToLoan", defaultValue: "")
+  final String? addInsuranceToLoan;
 
   MASInput({
     required this.masApplicable,

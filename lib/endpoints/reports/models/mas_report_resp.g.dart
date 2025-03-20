@@ -59,7 +59,7 @@ MASInput _$MASInputFromJson(Map<String, dynamic> json) => MASInput(
           .map((e) => Insured.fromJson(e as Map<String, dynamic>))
           .toList(),
       applicationNo: json['applicationNo'] as String? ?? '',
-      addInsuranceToLoan: json['addInsuranceToLoan'] as bool? ?? false,
+      addInsuranceToLoan: json['addInsuranceToLoan'] as String? ?? '',
     );
 
 Map<String, dynamic> _$MASInputToJson(MASInput instance) => <String, dynamic>{
