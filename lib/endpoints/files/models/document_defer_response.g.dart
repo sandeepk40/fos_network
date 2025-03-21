@@ -51,7 +51,7 @@ DeferredDocumentsResponse _$DeferredDocumentsResponseFromJson(
       deferralTillDate: json['deferralTillDate'] as String?,
       docReferenceId: json['docReferenceId'] as String,
       reason: json['reason'] as String?,
-      comments: json['comments'] as String,
+      comments: json['comments'] as String?,
       approval: json['approval'] as String?,
     );
 
