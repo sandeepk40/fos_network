@@ -28,12 +28,15 @@ Map<String, dynamic> _$VehicleDedupeApiResponseToJson(
     };
 
 DedupeData _$DedupeDataFromJson(Map<String, dynamic> json) => DedupeData(
-      dedupeMatchList: (json['data'] as List<dynamic>)
-          .map((e) => VehicleDedupeMatch.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      dedupeMatchList: (json['data'] as List<dynamic>?)
+              ?.map(
+                  (e) => VehicleDedupeMatch.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       mismatchDetails: (json['mismatchDetails'] as List<dynamic>?)
-          ?.map((e) => MismatchDetails.fromJson(e as Map<String, dynamic>))
-          .toList(),
+              ?.map((e) => MismatchDetails.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
       armsData: json['armsData'] == null
           ? null
           : ArmsData.fromJson(json['armsData'] as Map<String, dynamic>),

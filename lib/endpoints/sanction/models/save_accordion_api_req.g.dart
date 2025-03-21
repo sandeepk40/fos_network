@@ -17,7 +17,7 @@ SaveAccordionCheckReq _$SaveAccordionCheckReqFromJson(
 Map<String, dynamic> _$SaveAccordionCheckReqToJson(
         SaveAccordionCheckReq instance) =>
     <String, dynamic>{
-      'customer': instance.customer,
+      'customer': instance.customer.map((e) => e.toJson()).toList(),
     };
 
 Customer _$CustomerFromJson(Map<String, dynamic> json) => Customer(
@@ -31,7 +31,7 @@ Customer _$CustomerFromJson(Map<String, dynamic> json) => Customer(
 Map<String, dynamic> _$CustomerToJson(Customer instance) => <String, dynamic>{
       'customerId': instance.customerId,
       'customerType': instance.customerType,
-      'accordions': instance.accordions,
+      'accordions': instance.accordions.map((e) => e.toJson()).toList(),
     };
 
 Accordion _$AccordionFromJson(Map<String, dynamic> json) => Accordion(

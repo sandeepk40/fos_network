@@ -43,13 +43,17 @@ class TaAdjustmentData {
   @JsonKey(name: "broker")
   final DisbursementToData? broker;
 
+  @JsonKey(name: "selectedTAAdjustment")
+  final SelectedTAAdjustment? selectedTAAdjustment;
+
   TaAdjustmentData(
       {this.taAdjustmentConfig,
       this.dealer,
       this.oem,
       this.broker,
       this.coApplicant,
-      this.applicant});
+      this.applicant,
+      this.selectedTAAdjustment});
 
   factory TaAdjustmentData.fromJson(Map<String, dynamic> json) =>
       _$TaAdjustmentDataFromJson(json);
@@ -93,8 +97,8 @@ class TaAdjustmentConfig {
   @JsonKey(name: "other")
   late bool? other;
 
-  @JsonKey(name: "financer")
-  late bool? financer;
+  @JsonKey(name: "financier")
+  late bool? financier;
 
   @JsonKey(name: "seller")
   late bool? seller;
@@ -119,7 +123,7 @@ class TaAdjustmentConfig {
     this.broker,
     this.other,
     this.seller,
-    this.financer,
+    this.financier,
     this.assetInspected,
     this.category,
     this.persona,
@@ -131,6 +135,94 @@ class TaAdjustmentConfig {
 
   Map<String, dynamic> toJson() => _$TaAdjustmentConfigToJson(this);
 }
+
+@JsonSerializable()
+class SelectedTAAdjustment {
+  @JsonKey(name: "applicationId")
+  String? applicationId;
+
+  @JsonKey(name: "disbursementType")
+  String? disbursementType;
+
+  @JsonKey(name: "disbursementTo")
+  String? disbursementTo;
+
+  @JsonKey(name: "disbursementToSelected")
+  String? disbursementToSelected;
+
+  @JsonKey(name: "deviationLvl")
+  String? deviationLvl;
+
+  @JsonKey(name: "holdDisbursement")
+  String? holdDisbursement;
+
+  @JsonKey(name: "holdValue")
+  int? holdValue;
+
+  @JsonKey(name: "holdType")
+  String? holdType;
+
+  @JsonKey(name: "holdRemark")
+  String? holdRemark;
+
+  @JsonKey(name: "deviationRemark")
+  String? deviationRemark;
+
+  @JsonKey(name: "assetInspectionStatus")
+  String? assetInspectionStatus;
+
+  @JsonKey(name: "comment")
+  String? comment;
+
+  @JsonKey(name: "docUploadId")
+  String? docUploadId;
+
+  @JsonKey(name: "accountDetails")
+  final AccountDetails? accountDetails;
+
+  @JsonKey(name: "dealer")
+  final DisbursementToData? dealer;
+
+  @JsonKey(name: "oem")
+  final DisbursementToData? oem;
+
+  @JsonKey(name: "applicant")
+  final DisbursementToData? applicant;
+
+  @JsonKey(name: "coApplicant")
+  final DisbursementToData? coApplicant;
+
+  @JsonKey(name: "broker")
+  final DisbursementToData? broker;
+
+  SelectedTAAdjustment( {
+    this.applicationId,
+    this.disbursementType,
+    this.disbursementTo,
+    this.disbursementToSelected,
+    this.deviationLvl,
+    this.holdDisbursement,
+    this.holdValue,
+    this.holdType,
+    this.holdRemark,
+    this.deviationRemark,
+    this.assetInspectionStatus,
+    this.comment,
+    this.docUploadId,
+    this.accountDetails,
+    this.dealer,
+    this.oem,
+    this.applicant,
+    this.coApplicant,
+    this.broker,
+  });
+
+  factory SelectedTAAdjustment.fromJson(Map<String, dynamic> json) =>
+      _$SelectedTAAdjustmentFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SelectedTAAdjustmentToJson(this);
+}
+
 
 @JsonSerializable()
 class AccountDetails {

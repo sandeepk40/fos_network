@@ -59,6 +59,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       enableCustomerNotEligible: json['enableCustomerNotEligible'] as bool?,
       dealerCode: json['dealerCode'] as String?,
       brokerCode: json['brokerCode'] as String?,
+      assetCode: json['assetCode'] as String?,
       dealerLocationCode: json['dealerLocationCode'] as String?,
       caseOnHoldReasons: (json['caseOnHoldReasons'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -69,7 +70,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
                   ?.map((e) => e as String)
                   .toList() ??
               const [],
-      achallowed: json['achallowed'] as bool? ?? false,
+      achandForm60Allowed: json['achandForm60Allowed'] as bool? ?? false,
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -102,10 +103,11 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'enableCustomerNotEligible': instance.enableCustomerNotEligible,
       'dealerCode': instance.dealerCode,
       'brokerCode': instance.brokerCode,
+      'assetCode': instance.assetCode,
       'dealerLocationCode': instance.dealerLocationCode,
       'caseOnHoldReasons': instance.caseOnHoldReasons,
       'customerNotEligibleReasons': instance.customerNotEligibleReasons,
-      'achallowed': instance.achallowed,
+      'achandForm60Allowed': instance.achandForm60Allowed,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -1034,7 +1036,7 @@ LeadTabFields _$LeadTabFieldsFromJson(Map<String, dynamic> json) =>
       bankDocumentVerifyStatus:
           json['bankDocumentVerifyStatus'] as String? ?? "",
       pirimidVerifyStatus: json['pirimidVerifyStatus'] as String? ?? "",
-          consentReceivedTime: json['consentReceivedTime'] as String? ?? "",
+      consentReceivedTime: json['consentReceivedTime'] as String? ?? "",
     );
 
 Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
@@ -1064,7 +1066,7 @@ Map<String, dynamic> _$LeadTabFieldsToJson(LeadTabFields instance) =>
       'epdfStatus': instance.epdfStatus,
       'bankDocumentVerifyStatus': instance.bankDocumentVerifyStatus,
       'pirimidVerifyStatus': instance.pirimidVerifyStatus,
-          'consentReceivedTime': instance.consentReceivedTime,
+      'consentReceivedTime': instance.consentReceivedTime,
     };
 
 BreStatus _$BreStatusFromJson(Map<String, dynamic> json) => BreStatus(

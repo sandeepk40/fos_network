@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/sanction/models/reset_bank_details/reset_bank_details_res.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../leads/models/change_request_resp.dart";
@@ -34,6 +35,7 @@ import "models/qde23_proceed_req.dart";
 import "models/qde23_proceed_res.dart";
 import "models/repayment/generate_repayment_schedule_req.dart";
 import "models/repayment/generate_repayment_schedule_resp.dart";
+import "models/repayment/repayment_form_data_resp.dart";
 import "models/reset_sanction_status_req.dart";
 import "models/reset_sanction_status_res.dart";
 import "models/sanction_offer_proceed_api_req.dart";
@@ -246,4 +248,13 @@ abstract class SanctionApi {
   Future<AccountAggregatorResponse> reSendSMSRequestAccountAggregator({
     @Body() required AccountAggregatorReq request,
   });
+
+  @GET("offer/api/v1/offers/{offerId}/repayment-schedule")
+  Future<RepaymentFormDataResp> fetchRepaymentFormData({
+    @Path("offerId") String? offerId,
+  });
+
+  @POST("customer/api/v1/customers/{customerId}/reset-digital-bankdata")
+  Future<ResetBankDetailsRes> resetBankDetails(
+      {@Path("customerId") required String customerId});
 }
