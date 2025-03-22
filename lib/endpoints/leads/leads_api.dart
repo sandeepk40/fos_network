@@ -69,9 +69,11 @@ abstract class LeadsApi {
       @Path("leadId") String leadId, @Body() WithdrawReq withdrawReq);
 
   @POST("{path}")
-  Future<AccordionSaveResp> saveAccordion(
-      {@Path("path") required String path,
-      @Body() required Map<String, dynamic> accordionDetailsMap});
+  Future<AccordionSaveResp> saveAccordion({
+    @Path("path") required String path,
+    @Body() required Map<String, dynamic> accordionDetailsMap,
+    @Query("proceed") bool? isProceed,
+  });
 
   // @POST("path")
   // Future<LocationResp> postUserLocation(
