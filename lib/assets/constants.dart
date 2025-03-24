@@ -29,6 +29,7 @@ const String vehicleDedupeCompleted = "DEDUPE_COMPLETED";
 const String vehicleDedupeNotCompleted = "DEDUPE_NOT_COMPLETED";
 
 const String userID = "USER_ID";
+const String userLoggedIn = "USER_LOGGED_IN"; //
 const String pushTokenKey = "PUSH_TOKEN";
 const String apigeeDevHostPath = "oauth/cc/v1/token-dynamic-user?sapid=";
 const String codeVerifierKey = "codeVerifier";
