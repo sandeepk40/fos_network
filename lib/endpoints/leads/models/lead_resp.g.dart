@@ -103,11 +103,11 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'enableCustomerNotEligible': instance.enableCustomerNotEligible,
       'dealerCode': instance.dealerCode,
       'brokerCode': instance.brokerCode,
-      'assetCode': instance.assetCode,
       'dealerLocationCode': instance.dealerLocationCode,
       'caseOnHoldReasons': instance.caseOnHoldReasons,
       'customerNotEligibleReasons': instance.customerNotEligibleReasons,
       'achandForm60Allowed': instance.achandForm60Allowed,
+      'assetCode': instance.assetCode,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -780,6 +780,7 @@ CpvPersona _$CpvPersonaFromJson(Map<String, dynamic> json) => CpvPersona(
       customerId: json['customerId'] as String,
       verified: json['verified'] as bool,
       verifiedAtleastOneAddress: json['verifiedOneAddress'] as bool?,
+      isCpvRequired: json['isCpvRequired'] as bool?,
     );
 
 Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
@@ -788,6 +789,7 @@ Map<String, dynamic> _$CpvPersonaToJson(CpvPersona instance) =>
       'customerId': instance.customerId,
       'verified': instance.verified,
       'verifiedOneAddress': instance.verifiedAtleastOneAddress,
+      'isCpvRequired': instance.isCpvRequired,
     };
 
 CpvStatusOutcome _$CpvStatusOutcomeFromJson(Map<String, dynamic> json) =>

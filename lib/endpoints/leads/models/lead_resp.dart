@@ -1151,11 +1151,16 @@ class CpvPersona {
   //TODO: Merge Fix - Previously It is not optional.
   @JsonKey(name: "verifiedOneAddress")
   final bool? verifiedAtleastOneAddress;
+
+  @JsonKey(name: "isCpvRequired")
+  final bool? isCpvRequired;
+
   CpvPersona(
       {required this.name,
       required this.customerId,
       required this.verified,
-      required this.verifiedAtleastOneAddress});
+      required this.verifiedAtleastOneAddress,
+      required this.isCpvRequired});
 
   factory CpvPersona.fromJson(Map<String, dynamic> json) =>
       _$CpvPersonaFromJson(json);
