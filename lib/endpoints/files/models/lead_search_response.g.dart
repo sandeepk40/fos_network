@@ -47,6 +47,7 @@ LeadSearchDetails _$LeadSearchDetailsFromJson(Map<String, dynamic> json) =>
       applicationCreatedOn: (json['applicationCreatedOn'] as num?)?.toInt(),
       fiIndicator: json['fiIndicator'] as bool?,
       customerId: json['customerId'] as String?,
+      leadSource: json['leadSource'] as String?,
       createdAt: (json['createdAt'] as num?)?.toInt(),
       updatedAt: (json['updatedAt'] as num?)?.toInt(),
       coApplicants: (json['coApplicants'] as List<dynamic>?)
@@ -60,6 +61,9 @@ LeadSearchDetails _$LeadSearchDetailsFromJson(Map<String, dynamic> json) =>
               ?.map((e) => CoApplicants.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      existingContractNo: json['existingContractNo'] as String?,
+      contractCode: json['contractCode'] as String?,
+      assigned: json['assigned'] as bool?,
     );
 
 Map<String, dynamic> _$LeadSearchDetailsToJson(LeadSearchDetails instance) =>
@@ -84,11 +88,15 @@ Map<String, dynamic> _$LeadSearchDetailsToJson(LeadSearchDetails instance) =>
       'applicationCreatedOn': instance.applicationCreatedOn,
       'fiIndicator': instance.fiIndicator,
       'customerId': instance.customerId,
+      'leadSource': instance.leadSource,
       'createdAt': instance.createdAt,
       'updatedAt': instance.updatedAt,
       'coApplicants': instance.coApplicants,
       'guarantors': instance.guarantors,
       'contractType': instance.contractType,
+      'existingContractNo': instance.existingContractNo,
+      'contractCode': instance.contractCode,
+      'assigned': instance.assigned,
     };
 
 CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
