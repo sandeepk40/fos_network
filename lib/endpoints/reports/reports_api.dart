@@ -89,3 +89,4 @@ abstract class ReportsApi {
   Future<VahanReportResponse> fetchVahanReportOneReport(
       {@Path("path") required String path});
 }
+
