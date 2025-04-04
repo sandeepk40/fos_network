@@ -34,7 +34,7 @@ class _LogoutApi implements LogoutApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/logout',
+          'user/api/v1/logout',
           queryParameters: queryParameters,
           data: _data,
         )

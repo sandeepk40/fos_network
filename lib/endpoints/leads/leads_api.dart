@@ -45,7 +45,7 @@ abstract class LeadsApi {
       @Query("reqStage") String? reqStage,
       @Path("applicantId") required String applicantId});
 
-  @POST("fos/api/v1/device")
+  @POST("user/api/v1/device")
   Future<RegistrationResp> registerDevice(
       @Body() RegistrationReq registrationReq);
 

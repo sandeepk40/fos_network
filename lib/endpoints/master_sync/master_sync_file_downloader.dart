@@ -1,8 +1,10 @@
 import "package:dio/dio.dart";
+import "package:flutter/widgets.dart";
 
 import "../../authorization/authorization_interceptor.dart";
 import "../../authorization/interceptor_without_auth.dart";
 import "../../repository/models/result.dart";
+import "models/master_sync_request_params.dart";
 
 class MasterSyncFileDownloader {
   final Dio _dio;
@@ -48,10 +50,15 @@ class MasterSyncFileDownloader {
 
   Future<Result<List<int>>> downloadDynamicMasterFile(
       {required String path,
+      required MasterSyncRequestParams params,
       required Function(int count, int total) onProgress}) async {
     _dynamicMasterDio.options.headers["Accept"] = "application/stream";
+    Map<String, dynamic> queryParams = params.toJson();
+    queryParams.removeWhere((key, value) => value == null);
+
     final Response response = await _dynamicMasterDio.get(path,
-        options: Options(responseType: ResponseType.bytes));
+    queryParameters: queryParams,
+    options: Options(responseType: ResponseType.bytes));
 
     if (response.statusCode == 200) {
       return Result.success(response.data);
