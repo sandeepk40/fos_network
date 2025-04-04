@@ -34,6 +34,10 @@ class ProbableMatch {
   String? mergedUcicId;
   @JsonKey(name: "dedupeMatches")
   final List<DedupeMatch> dedupeMatches;
+  @JsonKey(name: "phoneDistinctUcicCount")
+  String? phoneDistinctUcicCount;
+  @JsonKey(name: "phoneDistinctUcics")
+  String? phoneDistinctUcics;
 
   ProbableMatch(
       this.matchCount,
@@ -221,7 +225,7 @@ class Exposure {
   final String? tenure;
   @JsonKey(name: "contractNumber")
   final String? contractNumber;
-  @JsonKey(name:"regionName")
+  @JsonKey(name: "regionName")
   final String? regionName;
 
   Exposure(
@@ -251,7 +255,7 @@ class Exposure {
           maxAge == other.maxAge &&
           tenure == other.tenure &&
           ageing == other.ageing &&
-          regionName==other.regionName;
+          regionName == other.regionName;
 
   @override
   int get hashCode =>
