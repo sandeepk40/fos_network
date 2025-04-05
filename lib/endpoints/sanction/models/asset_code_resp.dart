@@ -8,7 +8,7 @@ class AssetCodeResponse{
   bool? success;
   @JsonKey(name: "status")
   String? status;
-  @JsonKey(name: "assetCodes")
+  @JsonKey(name: "data")
   List<String>? assetCodes;
 
   @JsonKey(name: "errorResponse")

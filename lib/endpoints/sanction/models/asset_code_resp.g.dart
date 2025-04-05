@@ -9,9 +9,8 @@ part of 'asset_code_resp.dart';
 AssetCodeResponse _$AssetCodeResponseFromJson(Map<String, dynamic> json) =>
     AssetCodeResponse(
       success: json['success'] as bool?,
-      assetCodes: (json['assetCodes'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList(),
+      assetCodes:
+          (json['data'] as List<dynamic>?)?.map((e) => e as String).toList(),
       status: json['status'] as String?,
       errorResponse: json['errorResponse'] == null
           ? null
@@ -23,6 +22,6 @@ Map<String, dynamic> _$AssetCodeResponseToJson(AssetCodeResponse instance) =>
     <String, dynamic>{
       'success': instance.success,
       'status': instance.status,
-      'assetCodes': instance.assetCodes,
+      'data': instance.assetCodes,
       'errorResponse': instance.errorResponse,
     };
