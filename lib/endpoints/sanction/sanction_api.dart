@@ -262,7 +262,7 @@ abstract class SanctionApi {
       {@Path("customerId") required String customerId});
 
   @GET("master/dealerAsset")
-  Future<AssetCodeResponse> getAssetCodes(
+  Future<List<String>> getAssetCodes(
       {@Query("verticalCode") required String verticalCode,
       @Query("dealerCode") required String dealerCode});
 }
