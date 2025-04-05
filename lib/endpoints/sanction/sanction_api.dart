@@ -1,5 +1,7 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/sanction/models/asset_code_resp.dart";
 import "package:network/endpoints/sanction/models/reset_bank_details/reset_bank_details_res.dart";
+import "package:network/repository/models/result.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../leads/models/change_request_resp.dart";
@@ -232,8 +234,9 @@ abstract class SanctionApi {
   });
 
   @POST("customer/api/v1/perfios/upload")
-  Future<UploadBankStatementRes> uploadEPdfBankStatement(
-      {@Body() required UploadBankStatementReq uploadBankStatementReq,});
+  Future<UploadBankStatementRes> uploadEPdfBankStatement({
+    @Body() required UploadBankStatementReq uploadBankStatementReq,
+  });
 
   @GET("customer/api/v1/customers/{customerId}/digital-verification-data")
   Future<DigitalVerificationDataRes> fetchItrBankStatementDetails(
@@ -257,4 +260,9 @@ abstract class SanctionApi {
   @POST("customer/api/v1/customers/{customerId}/reset-digital-bankdata")
   Future<ResetBankDetailsRes> resetBankDetails(
       {@Path("customerId") required String customerId});
+
+  @GET("master/dealerAsset")
+  Future<AssetCodeResponse> getAssetCodes(
+      {@Query("verticalCode") required String verticalCode,
+      @Query("dealerCode") required String dealerCode});
 }
