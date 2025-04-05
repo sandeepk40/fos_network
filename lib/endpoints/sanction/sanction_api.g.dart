@@ -1413,7 +1413,7 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
-  Future<AssetCodeResponse> getAssetCodes({
+  Future<List<String>> getAssetCodes({
     required String verticalCode,
     required String dealerCode,
   }) async {
@@ -1424,7 +1424,7 @@ class _SanctionApi implements SanctionApi {
     };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<AssetCodeResponse>(Options(
+    final _options = _setStreamType<List<String>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -1440,10 +1440,10 @@ class _SanctionApi implements SanctionApi {
           _dio.options.baseUrl,
           baseUrl,
         )));
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late AssetCodeResponse _value;
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<String> _value;
     try {
-      _value = AssetCodeResponse.fromJson(_result.data!);
+      _value = _result.data!.cast<String>();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
