@@ -9,6 +9,6 @@ part "logout_api.g.dart";
 abstract class LogoutApi {
   factory LogoutApi(Dio dio) = _LogoutApi;
 
-  @POST("fos/api/v1/logout")
+  @POST("user/api/v1/logout")
   Future<LogoutResp> logout();
 }
