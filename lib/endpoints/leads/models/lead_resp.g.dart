@@ -384,6 +384,7 @@ Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
               ?.map((e) => DocumentCard.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      errorMessage: json['errorMessage'] as String? ?? "",
     );
 
 Map<String, dynamic> _$DisbursementToJson(Disbursement instance) =>
@@ -392,6 +393,7 @@ Map<String, dynamic> _$DisbursementToJson(Disbursement instance) =>
       'estampStatus': instance.estampStatus,
       'disbursementStatus': instance.disbursementStatus,
       'documents': instance.documents,
+      'errorMessage': instance.errorMessage,
     };
 
 DoIssuance _$DoIssuanceFromJson(Map<String, dynamic> json) => DoIssuance(

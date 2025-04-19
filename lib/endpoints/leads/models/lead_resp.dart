@@ -540,11 +540,14 @@ class Disbursement {
   @JsonKey(name: "documents")
   late List<DocumentCard> documents;
 
+  @JsonKey(name: "errorMessage")
+  late String errorMessage;
+
   Disbursement(
       {this.disbursementStatus = "",
       this.generationStatus = "",
       this.estampStatus = "",
-      this.documents = const []});
+      this.documents = const [],this.errorMessage = ""});
 
   factory Disbursement.fromJson(Map<String, dynamic> json) =>
       _$DisbursementFromJson(json);
