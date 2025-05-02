@@ -1,4 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
+
 import "../../common/error_response.dart";
 
 part "applications_resp.g.dart";
@@ -76,6 +77,9 @@ class ApplicationsDetails {
   @JsonKey(name: "applicationStatus")
   String? applicationStatus;
 
+  @JsonKey(name: "applicationState")
+  String? applicationState;
+
   @JsonKey(name: "applicationCreatedOn")
   int? applicationCreatedOn;
 
@@ -128,6 +132,7 @@ class ApplicationsDetails {
     this.requestedLoanAmount,
     this.applicationId,
     this.applicationStatus,
+    this.applicationState,
     this.applicationCreatedOn,
     required this.createdAt,
     required this.updatedAt,
