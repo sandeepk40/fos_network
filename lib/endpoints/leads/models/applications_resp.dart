@@ -6,15 +6,15 @@ part "applications_resp.g.dart";
 @JsonSerializable()
 class ApplicationsResp {
   @JsonKey(name: "status")
-  late String status;
+  late String? status;
 
   @JsonKey(name: "data")
-  final List<ApplicationsDetails> lead;
+  final List<ApplicationsDetails>? lead;
 
   @JsonKey(name: "errorCode")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   ApplicationsResp(
