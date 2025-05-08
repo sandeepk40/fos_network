@@ -127,7 +127,7 @@ SelectedTAAdjustment _$SelectedTAAdjustmentFromJson(
       holdType: json['holdType'] as String?,
       holdRemark: json['holdRemark'] as String?,
       deviationRemark: json['deviationRemark'] as String?,
-      assetInspectionStatus: json['assetInspectionStatus'] as String?,
+      assetInspectionStatus: json['assetInspectionStatus'] as bool?,
       comment: json['comment'] as String?,
       docUploadId: json['docUploadId'] as String?,
       accountDetails: json['accountDetails'] == null

@@ -169,7 +169,7 @@ class SelectedTAAdjustment {
   String? deviationRemark;
 
   @JsonKey(name: "assetInspectionStatus")
-  String? assetInspectionStatus;
+  bool? assetInspectionStatus;
 
   @JsonKey(name: "comment")
   String? comment;
