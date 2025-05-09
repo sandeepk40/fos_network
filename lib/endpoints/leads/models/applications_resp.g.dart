@@ -8,15 +8,15 @@ part of 'applications_resp.dart';
 
 ApplicationsResp _$ApplicationsRespFromJson(Map<String, dynamic> json) =>
     ApplicationsResp(
-      status: json['status'] as String,
-      lead: (json['data'] as List<dynamic>)
-          .map((e) => ApplicationsDetails.fromJson(e as Map<String, dynamic>))
+      status: json['status'] as String?,
+      lead: (json['data'] as List<dynamic>?)
+          ?.map((e) => ApplicationsDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
       errorCode: json['errorCode'] as String? ?? "",
-      errorResponse: json['errorMessages'] == null
+      errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
-              json['errorMessages'] as Map<String, dynamic>),
+              json['errorResponse'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ApplicationsRespToJson(ApplicationsResp instance) =>
@@ -24,7 +24,7 @@ Map<String, dynamic> _$ApplicationsRespToJson(ApplicationsResp instance) =>
       'status': instance.status,
       'data': instance.lead,
       'errorCode': instance.errorCode,
-      'errorMessages': instance.errorResponse,
+      'errorResponse': instance.errorResponse,
     };
 
 ApplicationsDetails _$ApplicationsDetailsFromJson(Map<String, dynamic> json) =>
@@ -44,6 +44,7 @@ ApplicationsDetails _$ApplicationsDetailsFromJson(Map<String, dynamic> json) =>
       requestedLoanAmount: (json['requestedLoanAmount'] as num?)?.toInt(),
       applicationId: json['applicationId'] as String?,
       applicationStatus: json['applicationStatus'] as String?,
+      applicationState: json['applicationState'] as String?,
       applicationCreatedOn: (json['applicationCreatedOn'] as num?)?.toInt(),
       createdAt: (json['createdAt'] as num?)?.toInt(),
       updatedAt: (json['updatedAt'] as num?)?.toInt(),
@@ -75,6 +76,7 @@ Map<String, dynamic> _$ApplicationsDetailsToJson(
       'requestedLoanAmount': instance.requestedLoanAmount,
       'applicationId': instance.applicationId,
       'applicationStatus': instance.applicationStatus,
+      'applicationState': instance.applicationState,
       'applicationCreatedOn': instance.applicationCreatedOn,
       'createdAt': instance.createdAt,
       'updatedAt': instance.updatedAt,

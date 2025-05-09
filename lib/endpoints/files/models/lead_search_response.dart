@@ -81,7 +81,7 @@ class LeadSearchDetails {
   final String? contractCode;
   @JsonKey(name: "assigned")
   final bool? assigned;
-  
+
   LeadSearchDetails(
       {required this.leadId,
       required this.mobileNumber,
@@ -101,15 +101,15 @@ class LeadSearchDetails {
       required this.applicationCreatedOn,
       required this.fiIndicator,
       this.customerId,
-      this.leadSource,  
+      this.leadSource,
       required this.createdAt,
       required this.updatedAt,
       this.coApplicants = const [],
       required this.applicantId,
       this.applicationId = "",
       this.contractType="",
-      this.guarantors = const [], 
-      this.existingContractNo,  
+      this.guarantors = const [],
+      this.existingContractNo,
       this.contractCode,
       this.assigned});
   factory LeadSearchDetails.fromJson(Map<String, dynamic> json) =>

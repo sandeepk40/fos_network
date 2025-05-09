@@ -91,7 +91,7 @@ class InterceptorWithoutAuth extends Interceptor {
     List<String> masterSyncPath = [
       "https://fos-content-cache-uat.s3-ap-south-1.amazonaws.com",
       "master-sync/download-static-data",
-      "fos/api/v1/master"
+      "master/api/v1/masters"
     ];
     return masterSyncPath.any((element) => options.path.contains(element));
   }

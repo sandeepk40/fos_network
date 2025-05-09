@@ -1,4 +1,5 @@
 import "package:json_annotation/json_annotation.dart";
+
 import "../../common/error_response.dart";
 
 part "applications_resp.g.dart";
@@ -6,15 +7,15 @@ part "applications_resp.g.dart";
 @JsonSerializable()
 class ApplicationsResp {
   @JsonKey(name: "status")
-  late String status;
+  late String? status;
 
   @JsonKey(name: "data")
-  final List<ApplicationsDetails> lead;
+  final List<ApplicationsDetails>? lead;
 
   @JsonKey(name: "errorCode")
   late String? errorCode;
 
-  @JsonKey(name: "errorMessages")
+  @JsonKey(name: "errorResponse")
   ErrorResponse? errorResponse;
 
   ApplicationsResp(
@@ -76,6 +77,9 @@ class ApplicationsDetails {
   @JsonKey(name: "applicationStatus")
   String? applicationStatus;
 
+  @JsonKey(name: "applicationState")
+  String? applicationState;
+
   @JsonKey(name: "applicationCreatedOn")
   int? applicationCreatedOn;
 
@@ -128,6 +132,7 @@ class ApplicationsDetails {
     this.requestedLoanAmount,
     this.applicationId,
     this.applicationStatus,
+    this.applicationState,
     this.applicationCreatedOn,
     required this.createdAt,
     required this.updatedAt,

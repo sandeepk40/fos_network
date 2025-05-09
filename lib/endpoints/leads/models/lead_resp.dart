@@ -126,6 +126,15 @@ class LeadDetails {
   @JsonKey(name: "assetCode")
   final String? assetCode;
 
+  @JsonKey(name: "achallowed")
+  late bool achallowed;
+
+  @JsonKey(name: "currentApplicationState")
+  final String? currentApplicationState;
+
+  @JsonKey(name: "currentApplicationAction")
+  final String? currentApplicationAction;
+
   LeadDetails({
     required this.leadId,
     required this.sapCode,
@@ -157,6 +166,9 @@ class LeadDetails {
     this.caseOnHoldReasons = const [],
     this.customerNotEligibleReasons = const [],
     this.achandForm60Allowed = false,
+    this.achallowed = false,
+    this.currentApplicationState,
+    this.currentApplicationAction
   });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
@@ -528,11 +540,14 @@ class Disbursement {
   @JsonKey(name: "documents")
   late List<DocumentCard> documents;
 
+  @JsonKey(name: "errorMessage")
+  late String errorMessage;
+
   Disbursement(
       {this.disbursementStatus = "",
       this.generationStatus = "",
       this.estampStatus = "",
-      this.documents = const []});
+      this.documents = const [],this.errorMessage = ""});
 
   factory Disbursement.fromJson(Map<String, dynamic> json) =>
       _$DisbursementFromJson(json);

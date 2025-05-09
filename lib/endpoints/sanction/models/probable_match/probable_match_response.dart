@@ -34,6 +34,10 @@ class ProbableMatch {
   String? mergedUcicId;
   @JsonKey(name: "dedupeMatches")
   final List<DedupeMatch> dedupeMatches;
+  @JsonKey(name: "phoneDistinctUcicCount")
+  String? phoneDistinctUcicCount;
+  @JsonKey(name: "phoneDistinctUcics")
+  String? phoneDistinctUcics;
 
   ProbableMatch(
       this.matchCount,
@@ -130,6 +134,8 @@ class DedupeMatch {
   final bool? selected;
   @JsonKey(name: "exposure")
   final List<Exposure>? exposure;
+  @JsonKey(name: "riskAlert")
+  final String? riskAlert;
 
   DedupeMatch(
       this.id,
@@ -148,7 +154,8 @@ class DedupeMatch {
       this.delinquencyFlag,
       this.exposure,
       this.selected,
-      this.dedupeType);
+      this.dedupeType,
+      this.riskAlert);
 
   @override
   bool operator ==(Object other) =>
@@ -218,7 +225,7 @@ class Exposure {
   final String? tenure;
   @JsonKey(name: "contractNumber")
   final String? contractNumber;
-  @JsonKey(name:"regionName")
+  @JsonKey(name: "regionName")
   final String? regionName;
 
   Exposure(
@@ -248,7 +255,7 @@ class Exposure {
           maxAge == other.maxAge &&
           tenure == other.tenure &&
           ageing == other.ageing &&
-          regionName==other.regionName;
+          regionName == other.regionName;
 
   @override
   int get hashCode =>

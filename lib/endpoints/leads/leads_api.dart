@@ -60,7 +60,7 @@ abstract class LeadsApi {
   Future<AssignedCPVResp> getAssignedCpv(
       {@Path("applicationId") required String applicationId});
 
-  @POST("fos/api/v1/device")
+  @POST("user/api/v1/device")
   Future<RegistrationResp> registerDevice(
       @Body() RegistrationReq registrationReq);
 
