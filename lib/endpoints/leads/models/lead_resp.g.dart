@@ -71,6 +71,9 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
                   .toList() ??
               const [],
       achandForm60Allowed: json['achandForm60Allowed'] as bool? ?? false,
+      achallowed: json['achallowed'] as bool? ?? false,
+      currentApplicationState: json['currentApplicationState'] as String?,
+      currentApplicationAction: json['currentApplicationAction'] as String?,
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -108,6 +111,9 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'customerNotEligibleReasons': instance.customerNotEligibleReasons,
       'achandForm60Allowed': instance.achandForm60Allowed,
       'assetCode': instance.assetCode,
+      'achallowed': instance.achallowed,
+      'currentApplicationState': instance.currentApplicationState,
+      'currentApplicationAction': instance.currentApplicationAction,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -378,6 +384,7 @@ Disbursement _$DisbursementFromJson(Map<String, dynamic> json) => Disbursement(
               ?.map((e) => DocumentCard.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      errorMessage: json['errorMessage'] as String? ?? "",
     );
 
 Map<String, dynamic> _$DisbursementToJson(Disbursement instance) =>
@@ -386,6 +393,7 @@ Map<String, dynamic> _$DisbursementToJson(Disbursement instance) =>
       'estampStatus': instance.estampStatus,
       'disbursementStatus': instance.disbursementStatus,
       'documents': instance.documents,
+      'errorMessage': instance.errorMessage,
     };
 
 DoIssuance _$DoIssuanceFromJson(Map<String, dynamic> json) => DoIssuance(

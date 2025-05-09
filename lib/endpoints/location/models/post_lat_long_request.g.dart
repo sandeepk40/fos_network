@@ -14,6 +14,8 @@ PostLatLongRequest _$PostLatLongRequestFromJson(Map<String, dynamic> json) =>
       eventTime: json['eventTime'] as String,
       offlinePeriod: (json['offlinePeriod'] as num).toInt(),
       offlineUsageLockDays: (json['offlineUsageLockDays'] as num).toInt(),
+      appVersion: json['appVersion'] as String?,
+      buildNumber: json['buildNumber'] as String?,
       isOffline: json['isOffline'] as bool?,
     );
 
@@ -26,4 +28,6 @@ Map<String, dynamic> _$PostLatLongRequestToJson(PostLatLongRequest instance) =>
       'offlinePeriod': instance.offlinePeriod,
       'offlineUsageLockDays': instance.offlineUsageLockDays,
       'isOffline': instance.isOffline,
+      'appVersion': instance.appVersion,
+      'buildNumber': instance.buildNumber,
     };

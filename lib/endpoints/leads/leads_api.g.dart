@@ -153,7 +153,7 @@ class _LeadsApi implements LeadsApi {
     )
         .compose(
           _dio.options,
-          'fos/api/v1/device',
+          'user/api/v1/device',
           queryParameters: queryParameters,
           data: _data,
         )
