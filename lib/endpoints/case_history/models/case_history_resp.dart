@@ -75,10 +75,15 @@ class Comments {
   @JsonKey(name: "caseHistoryComments")
   late List<String>? caseHistoryComments;
 
+  @JsonKey(name: "disbursementRemark")
+  late DisbursementRemark? disbursementRemark;
+
+
   Comments({
     required this.tvrRemarksComments,
     required this.preDoVerifications,
     required this.caseHistoryComments,
+    required this.disbursementRemark,
   });
 
   @override
@@ -135,4 +140,17 @@ class PreDOVerifications {
       _$PreDOVerificationsFromJson(json);
 
   Map<String, dynamic> toJson() => _$PreDOVerificationsToJson(this);
+}
+
+@JsonSerializable()
+class DisbursementRemark {
+  @JsonKey(name: "cpcRemarks")
+  late List<String?> cpcRemarks;
+
+  DisbursementRemark({required this.cpcRemarks});
+
+  factory DisbursementRemark.fromJson(Map<String, dynamic> json) =>
+      _$DisbursementRemarkFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DisbursementRemarkToJson(this);
 }

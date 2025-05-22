@@ -59,12 +59,17 @@ Comments _$CommentsFromJson(Map<String, dynamic> json) => Comments(
       caseHistoryComments: (json['caseHistoryComments'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      disbursementRemark: json['disbursementRemark'] == null
+          ? null
+          : DisbursementRemark.fromJson(
+              json['disbursementRemark'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$CommentsToJson(Comments instance) => <String, dynamic>{
       'tvrRemarks': instance.tvrRemarksComments,
       'preDoVerifications': instance.preDoVerifications,
       'caseHistoryComments': instance.caseHistoryComments,
+      'disbursementRemark': instance.disbursementRemark,
     };
 
 TVRRemarksComments _$TVRRemarksCommentsFromJson(Map<String, dynamic> json) =>
@@ -90,6 +95,18 @@ PreDOVerifications _$PreDOVerificationsFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$PreDOVerificationsToJson(PreDOVerifications instance) =>
+    <String, dynamic>{
+      'cpcRemarks': instance.cpcRemarks,
+    };
+
+DisbursementRemark _$DisbursementRemarkFromJson(Map<String, dynamic> json) =>
+    DisbursementRemark(
+      cpcRemarks: (json['cpcRemarks'] as List<dynamic>)
+          .map((e) => e as String?)
+          .toList(),
+    );
+
+Map<String, dynamic> _$DisbursementRemarkToJson(DisbursementRemark instance) =>
     <String, dynamic>{
       'cpcRemarks': instance.cpcRemarks,
     };
