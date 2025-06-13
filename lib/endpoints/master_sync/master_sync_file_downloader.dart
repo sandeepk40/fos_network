@@ -45,7 +45,7 @@ class MasterSyncFileDownloader {
     if (response.statusCode == 200) {
       return Result.success(response.data);
     }
-    return Result.apiFailure(response.statusMessage);
+    return Result.apiFailure(response);
   }
 
   Future<Result<List<int>>> downloadDynamicMasterFile(
