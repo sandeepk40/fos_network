@@ -51,6 +51,15 @@ class ErrorInterceptor extends Interceptor {
         data: ErrorInterceptorConstants.kInterceptorError,
       ));
       return;
+    } else if (err.response?.statusCode != null &&
+        err.response!.statusCode! > 500) {
+      var response = ErrorInterceptorConstants.kApigeeError;
+      response["errorResponse"]["code"] = err.response?.statusCode.toString();
+      handler.resolve(Response(
+        requestOptions: RequestOptions(),
+        data: response,
+      ));
+      return;
     }
 
     if (aesKey != null) {
