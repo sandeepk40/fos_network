@@ -8,7 +8,7 @@ class AccountVerificationRequest {
   final String customerId;
 
   @JsonKey(name: "ifscCodeUuid")
-  final String ifscCodeUuid;
+  String ifscCodeUuid;
 
   @JsonKey(name: "ifscCode")
   final String ifscCode;

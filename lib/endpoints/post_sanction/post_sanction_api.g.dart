@@ -410,6 +410,40 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
+  Future<BankDetailResponseModel> getBankDetail(
+      {required String ifscCode}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<BankDetailResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'master/api/v2/bank/${ifscCode}/getBankDetails',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BankDetailResponseModel _value;
+    try {
+      _value = BankDetailResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<AccountVerificationResponse> accountVerification({
     required String path,
     required AccountVerificationRequest accountVerificationRequest,

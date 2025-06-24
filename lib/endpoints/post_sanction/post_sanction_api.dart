@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/bank/bank_detail_response_model.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../common/document_get_resq.dart";
@@ -68,6 +69,10 @@ abstract class PostSanctionAPI {
   @POST("fos/api/v1/post-sanction/dde/proceed")
   Future<SaveDDEResponse> checkDDEStageDetails(
       {@Body() required Map<String, dynamic> data});
+
+  @GET("master/api/v2/bank/{ifscCode}/getBankDetails")
+  Future<BankDetailResponseModel> getBankDetail(
+      {@Path("ifscCode") required String ifscCode});
 
   @POST("{path}")
   Future<AccountVerificationResponse> accountVerification({
