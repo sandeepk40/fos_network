@@ -66,4 +66,18 @@ class FileUploadRequest {
       applicantId.hashCode;
 
   Map<String, dynamic> toJson() => _$FileUploadRequestToJson(this);
+
+  String? isValidRequest() {
+    try {
+      String? error;
+      if (this.documentReference == null || this.documentReference!.isEmpty) {
+        error = "Please do master sync through kebab menu & try again.";
+      } else if (this.content == null || this.content!.isEmpty) {
+        error = "Document content is empty.\nPlease upload again.";
+      }
+      return error;
+    } catch (e) {
+      return null;
+    }
+  }
 }
