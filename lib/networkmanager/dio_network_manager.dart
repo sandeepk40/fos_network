@@ -15,6 +15,7 @@ import "request_queue_interceptor.dart";
 /// this is used for sapId comparison during SSO login
 String USER_ID = "";
 bool REFRESH_TOKEN_CALL_IN_PROGRESS = false;
+String? APPLICATION_ID;
 
 class DioClient {
   static DioClient? _dioClient;

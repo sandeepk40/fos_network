@@ -7,6 +7,7 @@ import "package:uuid/uuid.dart";
 
 import "../assets/constants.dart";
 import "../authentication/apigee/apigee_auth.dart";
+import "../networkmanager/dio_network_manager.dart";
 
 class QueuedAuthorizationInterceptor extends QueuedInterceptor {
   final FirebaseAnalytics analytics;
@@ -58,6 +59,10 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
               requestOptions: options,
               reason: "Access Token call didn't succeed"));
         }
+      }
+
+      if (APPLICATION_ID != null) {
+        options.headers["x-session-id"] = APPLICATION_ID;
       }
 
       if (options.method == "POST" &&

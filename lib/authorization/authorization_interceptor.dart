@@ -78,6 +78,10 @@ class AuthorizationInterceptor extends Interceptor {
                 requestOptions: options, data: "Access Token is Null")));
       }
 
+      if (APPLICATION_ID != null) {
+        options.headers["x-session-id"] = APPLICATION_ID;
+      }
+
       if (options.method == "POST" &&
           options.data != null &&
           (options.data as Map<dynamic, dynamic>).isNotEmpty) {
