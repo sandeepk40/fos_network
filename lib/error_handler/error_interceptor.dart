@@ -56,8 +56,11 @@ class ErrorInterceptor extends Interceptor {
         err.response!.statusCode! > 500) {
       var response = ErrorInterceptorConstants.kApigeeError;
       response["errorResponse"]["code"] = err.response?.statusCode.toString();
+      var apigeeMessage =
+          response["errorResponse"]["messages"].first.split("\n");
+      response["errorResponse"]["messages"].clear();
       response["errorResponse"]["messages"] = [
-        "${Helper.getServiceName(err)}\n${response["errorResponse"]["messages"].first}"
+        "${Helper.getServiceName(err)}\n${apigeeMessage.last}"
       ];
       handler.resolve(Response(
         requestOptions: RequestOptions(),
