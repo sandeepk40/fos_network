@@ -9,6 +9,7 @@ import "../assets/constants.dart";
 import "../authentication/apigee/apigee_auth.dart";
 import "../encryption/payload_decrypter.dart";
 import "../networkmanager/request_queue_interceptor.dart";
+import "../utils/helper.dart";
 import "interceptor_error_response.dart";
 
 class ErrorInterceptor extends Interceptor {
@@ -55,6 +56,9 @@ class ErrorInterceptor extends Interceptor {
         err.response!.statusCode! > 500) {
       var response = ErrorInterceptorConstants.kApigeeError;
       response["errorResponse"]["code"] = err.response?.statusCode.toString();
+      response["errorResponse"]["messages"] = [
+        "${Helper.getServiceName(err)}\n${response["errorResponse"]["messages"].first}"
+      ];
       handler.resolve(Response(
         requestOptions: RequestOptions(),
         data: response,
