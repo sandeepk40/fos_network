@@ -841,6 +841,7 @@ Map<String, dynamic> _$LeadSubStagesToJson(LeadSubStages instance) =>
     };
 
 LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
+      uniqueId: json['uniqueId'] as String?,
       fieldTemplate: json['fieldTemplate'] as String,
       title: json['title'] as String,
       isMandatory: json['isMandatory'] as bool,
@@ -903,6 +904,7 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
     <String, dynamic>{
+      'uniqueId': instance.uniqueId,
       'fieldTemplate': instance.fieldTemplate,
       'title': instance.title,
       'isMandatory': instance.isMandatory,

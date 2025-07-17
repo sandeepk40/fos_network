@@ -1246,6 +1246,9 @@ class LeadSubStages {
 
 @JsonSerializable()
 class LeadFields {
+  @JsonKey(name: "uniqueId")
+  final String? uniqueId;
+  
   @JsonKey(name: "fieldTemplate")
   final String fieldTemplate;
 
@@ -1348,7 +1351,8 @@ class LeadFields {
   final String? epdfStatus;
 
   LeadFields(
-      {required this.fieldTemplate,
+      {this.uniqueId,
+      required this.fieldTemplate,
       required this.title,
       required this.isMandatory,
       required this.isEditable,
