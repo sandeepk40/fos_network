@@ -74,6 +74,13 @@ Map<String, dynamic> _$CustomerDetailToJson(CustomerDetail instance) =>
     };
 
 Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
+      json['addressId'] as String,
+      (json['noOfMonthsInCurrentResidence'] as num?)?.toInt(),
+      json['addressSameAsApplicant'] as bool?,
+      json['cityCode'] as String?,
+      json['talukCode'] as String?,
+      json['districtCode'] as String?,
+      json['stateCode'] as String?,
       addressType: json['addressType'] as String,
       addressLine1: json['addressLine1'] as String,
       addressLine2: json['addressLine2'] as String,
@@ -83,7 +90,7 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
       taluka: json['taluka'] as String,
       district: json['district'] as String,
       state: json['state'] as String,
-      isAddressSameAsPrimary: json['addressSameAsApplicant'] as bool?,
+      isAddressSameAsPrimary: json['isAddressSameAsPrimary'] as bool?,
       residenceOwnership: json['residenceOwnership'] as String?,
       addressProofType: json['addressProofType'] as String?,
       addressProofNumber: json['addressProofNumber'] as String?,
@@ -96,6 +103,7 @@ Addresses _$AddressesFromJson(Map<String, dynamic> json) => Addresses(
     );
 
 Map<String, dynamic> _$AddressesToJson(Addresses instance) => <String, dynamic>{
+      'addressId': instance.addressId,
       'addressType': instance.addressType,
       'addressLine1': instance.addressLine1,
       'addressLine2': instance.addressLine2,
@@ -112,6 +120,12 @@ Map<String, dynamic> _$AddressesToJson(Addresses instance) => <String, dynamic>{
       'noOfYearsInCurrentResidence': instance.noOfYearsInCurrentResidence,
       'geoLocation': instance.geoLocation,
       'cpvStatus': instance.cpvStatus,
-      'addressSameAsApplicant': instance.isAddressSameAsPrimary,
+      'isAddressSameAsPrimary': instance.isAddressSameAsPrimary,
       'isReassignEnabled': instance.isReassignEnabled,
+      'noOfMonthsInCurrentResidence': instance.noOfMonthsInCurrentResidence,
+      'addressSameAsApplicant': instance.addressSameAsApplicant,
+      'cityCode': instance.cityCode,
+      'talukCode': instance.talukCode,
+      'districtCode': instance.districtCode,
+      'stateCode': instance.stateCode,
     };
