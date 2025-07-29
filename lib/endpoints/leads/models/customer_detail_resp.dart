@@ -114,6 +114,9 @@ class CustomerDetail {
 
 @JsonSerializable()
 class Addresses {
+  @JsonKey(name: "addressId")
+  final String addressId;
+
   @JsonKey(name: "addressType")
   final String addressType;
 
@@ -162,13 +165,38 @@ class Addresses {
   @JsonKey(name: "cpvStatus")
   final String? cpvStatus;
 
-  @JsonKey(name: "addressSameAsApplicant")
+  @JsonKey(name: "isAddressSameAsPrimary")
   final bool? isAddressSameAsPrimary;
 
   @JsonKey(name: "isReassignEnabled")
   final bool? isReassignEnabled;
 
+  @JsonKey(name: "noOfMonthsInCurrentResidence")
+  final int? noOfMonthsInCurrentResidence;
+
+  @JsonKey(name: "addressSameAsApplicant")
+  final bool? addressSameAsApplicant;
+
+  @JsonKey(name: "cityCode")
+  final String? cityCode;
+
+  @JsonKey(name: "talukCode")
+  final String? talukCode;
+
+  @JsonKey(name: "districtCode")
+  final String? districtCode;
+
+  @JsonKey(name: "stateCode")
+  final String? stateCode;
+
   Addresses(
+      this.addressId,
+      this.noOfMonthsInCurrentResidence,
+      this.addressSameAsApplicant,
+      this.cityCode,
+      this.talukCode,
+      this.districtCode,
+      this.stateCode, 
       {required this.addressType,
       required this.addressLine1,
       required this.addressLine2,

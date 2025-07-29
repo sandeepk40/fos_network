@@ -14,7 +14,7 @@ class AccountVerificationRequest {
   final String ifscCode;
 
   @JsonKey(name: "bankName")
-  final String bankName;
+  String bankName;
 
   @JsonKey(name: "accountNumber")
   final String accountNumber;
@@ -26,7 +26,7 @@ class AccountVerificationRequest {
   final String accountType;
 
   @JsonKey(name: "bankBranchName")
-  final String bankBranchName;
+  String bankBranchName;
 
   AccountVerificationRequest(
       this.customerId,
