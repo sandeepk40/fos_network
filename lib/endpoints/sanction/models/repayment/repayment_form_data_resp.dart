@@ -103,7 +103,13 @@ class GradeSlabData {
         required this.rateRecoveryInstallmentAmount});
 
   factory GradeSlabData.fromJson(Map<String, dynamic> json) =>
-      _$GradeSlabDataFromJson(json);
+      GradeSlabData(
+        fromInstallmentNO: json['fromInstallmentNO'] as String,
+        toInstallmentNO: json['toInstallmentNO'] as String,
+        rateRecoveryInstallmentAmount:
+        double.parse((json['rateRecoveryInstallmentAmount'] as num).toDouble().toStringAsFixed(2)),
+      );
+
 
   Map<String, dynamic> toJson() => _$GradeSlabDataToJson(this);
 }
