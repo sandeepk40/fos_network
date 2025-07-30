@@ -815,11 +815,13 @@ class SubOptions {
   final String? status;
   @JsonKey(name: "isResendLink")
   final bool? isResendLink;
-
+  @JsonKey(name: "errorMessage")
+  final String? errorMessage;
   SubOptions(
       {required this.title,
       required this.isEnabled,
       this.status,
+      this.errorMessage,
       this.isResendLink});
 
   factory SubOptions.fromJson(Map<String, dynamic> json) =>

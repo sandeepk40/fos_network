@@ -570,6 +570,7 @@ SubOptions _$SubOptionsFromJson(Map<String, dynamic> json) => SubOptions(
       title: json['title'] as String,
       isEnabled: json['isEnabled'] as bool,
       status: json['status'] as String?,
+      errorMessage: json['errorMessage'] as String?,
       isResendLink: json['isResendLink'] as bool?,
     );
 
@@ -579,6 +580,7 @@ Map<String, dynamic> _$SubOptionsToJson(SubOptions instance) =>
       'isEnabled': instance.isEnabled,
       'status': instance.status,
       'isResendLink': instance.isResendLink,
+      'errorMessage': instance.errorMessage,
     };
 
 BankAccountDetails _$BankAccountDetailsFromJson(Map<String, dynamic> json) =>
