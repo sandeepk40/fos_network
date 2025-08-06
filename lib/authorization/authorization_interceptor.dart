@@ -1,3 +1,4 @@
+import "package:config/config.dart";
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/cupertino.dart";
@@ -78,7 +79,10 @@ class AuthorizationInterceptor extends Interceptor {
                 requestOptions: options, data: "Access Token is Null")));
       }
 
-      if (APPLICATION_ID != null) {
+      if (APPLICATION_ID != null &&
+          options.baseUrl !=
+              Config.manager
+                  .getStringConfig(key: ConfigKeys.collectionBaseUrl)) {
         options.headers["x-session-id"] = APPLICATION_ID;
       }
 
