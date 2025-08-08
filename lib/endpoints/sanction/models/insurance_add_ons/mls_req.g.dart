@@ -31,6 +31,13 @@ Mls _$MlsFromJson(Map<String, dynamic> json) => Mls(
       financeAmount: (json['financeAmount'] as num?)?.toDouble(),
       tenure: (json['tenure'] as num?)?.toInt(),
       applicantType: json['applicantType'] as String?,
+      customerAge: (json['customerAge'] as num?)?.toInt() ?? 0,
+      glCode: json['glCode'] as String? ?? '',
+      ihmCode: json['ihmCode'] as String? ?? '',
+      insuranceCompany: json['insuranceCompany'] as String? ?? '',
+      miblProduct: json['miblProduct'] as String? ?? '',
+      nonIhmCode: json['nonIhmCode'] as String? ?? '',
+      product: json['product'] as String? ?? '',
     );
 
 Map<String, dynamic> _$MlsToJson(Mls instance) => <String, dynamic>{
@@ -40,6 +47,13 @@ Map<String, dynamic> _$MlsToJson(Mls instance) => <String, dynamic>{
       'tenure': instance.tenure,
       'financeAmount': instance.financeAmount,
       'applicantType': instance.applicantType,
+      'insuranceCompany': instance.insuranceCompany,
+      'miblProduct': instance.miblProduct,
+      'product': instance.product,
+      'customerAge': instance.customerAge,
+      'ihmCode': instance.ihmCode,
+      'glCode': instance.glCode,
+      'nonIhmCode': instance.nonIhmCode,
     };
 
 Mas _$MasFromJson(Map<String, dynamic> json) => Mas(
@@ -52,6 +66,13 @@ Mas _$MasFromJson(Map<String, dynamic> json) => Mas(
       premium: (json['premium'] as num?)?.toDouble(),
       tenure: (json['tenure'] as num?)?.toInt(),
       financeAmount: (json['financeAmount'] as num?)?.toDouble(),
+      customerAge: (json['customerAge'] as num?)?.toInt() ?? 0,
+      glCode: json['glCode'] as String? ?? '',
+      ihmCode: json['ihmCode'] as String? ?? '',
+      insuranceCompany: json['insuranceCompany'] as String? ?? '',
+      miblProduct: json['miblProduct'] as String? ?? '',
+      nonIhmCode: json['nonIhmCode'] as String? ?? '',
+      product: json['product'] as String? ?? '',
     );
 
 Map<String, dynamic> _$MasToJson(Mas instance) => <String, dynamic>{
@@ -62,6 +83,13 @@ Map<String, dynamic> _$MasToJson(Mas instance) => <String, dynamic>{
       'premium': instance.premium,
       'tenure': instance.tenure,
       'financeAmount': instance.financeAmount,
+      'insuranceCompany': instance.insuranceCompany,
+      'miblProduct': instance.miblProduct,
+      'product': instance.product,
+      'customerAge': instance.customerAge,
+      'ihmCode': instance.ihmCode,
+      'glCode': instance.glCode,
+      'nonIhmCode': instance.nonIhmCode,
     };
 
 Nominee _$NomineeFromJson(Map<String, dynamic> json) => Nominee(
