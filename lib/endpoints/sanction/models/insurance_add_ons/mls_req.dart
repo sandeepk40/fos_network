@@ -63,6 +63,27 @@ class Mls {
   @JsonKey(name: "applicantType")
   late String? applicantType;
 
+  @JsonKey(name: "insuranceCompany", defaultValue: "")
+  late String? insuranceCompany;
+
+  @JsonKey(name: "miblProduct", defaultValue: "")
+  late String? miblProduct;
+
+  @JsonKey(name: "product", defaultValue: "")
+  late String? product;
+
+  @JsonKey(name: "customerAge", defaultValue: 0)
+  late int? customerAge;
+
+  @JsonKey(name: "ihmCode", defaultValue: "")
+  late String? ihmCode;
+
+  @JsonKey(name: "glCode", defaultValue: "")
+  late String? glCode;
+
+  @JsonKey(name: "nonIhmCode", defaultValue: "")
+  late String? nonIhmCode;
+
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -72,16 +93,31 @@ class Mls {
             other.premium == premium &&
             other.tenure == tenure &&
             other.financeAmount == financeAmount &&
+            other.product == product &&
+            other.customerAge == customerAge &&
+            other.insuranceCompany == insuranceCompany &&
+            other.nonIhmCode == nonIhmCode &&
+            other.miblProduct == miblProduct &&
+            other.ihmCode == ihmCode &&
+            other.glCode == glCode &&
             other.applicantType == applicantType;
   }
 
-  Mls(
-      {required this.nominee,
-      required this.addInsuranceToLoan,
-      this.premium,
-      this.financeAmount,
-      this.tenure,
-      this.applicantType});
+  Mls({
+    required this.nominee,
+    required this.addInsuranceToLoan,
+    this.premium,
+    this.financeAmount,
+    this.tenure,
+    this.applicantType,
+    this.customerAge,
+    this.glCode,
+    this.ihmCode,
+    this.insuranceCompany,
+    this.miblProduct,
+    this.nonIhmCode,
+    this.product,
+  });
 
   factory Mls.fromJson(Map<String, dynamic> json) => _$MlsFromJson(json);
 
@@ -89,7 +125,7 @@ class Mls {
 
   @override
   String toString() {
-    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, tenure: $tenure, financeAmount: $financeAmount, applicantType: $applicantType}";
+    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, tenure: $tenure, financeAmount: $financeAmount, applicantType: $applicantType, glCode: $glCode, ihmCode: $ihmCode, miblProduct: $miblProduct, nonIhmCode: $nonIhmCode, insuranceCompany: $insuranceCompany, customerAge: $customerAge, product: $product}";
   }
 
   @override
@@ -121,6 +157,27 @@ class Mas {
   @JsonKey(name: "financeAmount")
   late double? financeAmount;
 
+  @JsonKey(name: "insuranceCompany", defaultValue: "")
+  late String? insuranceCompany;
+
+  @JsonKey(name: "miblProduct", defaultValue: "")
+  late String? miblProduct;
+
+  @JsonKey(name: "product", defaultValue: "")
+  late String? product;
+
+  @JsonKey(name: "customerAge", defaultValue: 0)
+  late int? customerAge;
+
+  @JsonKey(name: "ihmCode", defaultValue: "")
+  late String? ihmCode;
+
+  @JsonKey(name: "glCode", defaultValue: "")
+  late String? glCode;
+
+  @JsonKey(name: "nonIhmCode", defaultValue: "")
+  late String? nonIhmCode;
+
   Mas({
     required this.policy,
     required this.insured,
@@ -129,6 +186,13 @@ class Mas {
     this.premium,
     this.tenure,
     this.financeAmount,
+    this.customerAge,
+    this.glCode,
+    this.ihmCode,
+    this.insuranceCompany,
+    this.miblProduct,
+    this.nonIhmCode,
+    this.product,
   });
 
   @override
@@ -140,13 +204,19 @@ class Mas {
             other.premium == premium &&
             listEquals(other.insured, insured) &&
             other.policy == policy &&
-            other.tenure == tenure &&
+            other.product == product &&
+            other.customerAge == customerAge &&
+            other.insuranceCompany == insuranceCompany &&
+            other.nonIhmCode == nonIhmCode &&
+            other.miblProduct == miblProduct &&
+            other.ihmCode == ihmCode &&
+            other.glCode == glCode &&
             other.financeAmount == financeAmount;
   }
 
   @override
   String toString() {
-    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, insured: $insured, policy: $policy, tenure: $tenure, financeAmount: $financeAmount}";
+    return "{Nominee: {$nominee}, premium: $premium, addInsuranceToLoan: $addInsuranceToLoan, insured: $insured, policy: $policy, tenure: $tenure, financeAmount: $financeAmount, glCode: $glCode, ihmCode: $ihmCode, miblProduct: $miblProduct, nonIhmCode: $nonIhmCode, insuranceCompany: $insuranceCompany, customerAge: $customerAge, product: $product}";
   }
 
   factory Mas.fromJson(Map<String, dynamic> json) => _$MasFromJson(json);
