@@ -35,11 +35,15 @@ class LoanStatusResponseData {
   @JsonKey(name: "applicationStatus")
   final String applicationStatus;
 
+  @JsonKey(name: "applicationStage")
+  final String? applicationStage;
+
   @JsonKey(name: "customerStatusResponse")
   final List<CustomerStatus> customerStatus;
 
   LoanStatusResponseData({
     required this.applicationStatus,
+    this.applicationStage,
     required this.customerStatus,
   });
 
