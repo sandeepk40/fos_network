@@ -7,11 +7,8 @@ class Qde23ProceedReq {
   @JsonKey(name: "applicationNumber")
   final String applicationNumber;
 
-  @JsonKey(name: "isOverrideState")
-  final bool isOverrideState;
-
   Qde23ProceedReq({
-    required this.applicationNumber, required this.isOverrideState
+    required this.applicationNumber,
   });
 
   factory Qde23ProceedReq.fromJson(Map<String, dynamic> json) =>
