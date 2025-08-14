@@ -9,9 +9,11 @@ part of 'qde23_proceed_req.dart';
 Qde23ProceedReq _$Qde23ProceedReqFromJson(Map<String, dynamic> json) =>
     Qde23ProceedReq(
       applicationNumber: json['applicationNumber'] as String,
+      isOverrideState: json['isOverrideState'] as bool,
     );
 
 Map<String, dynamic> _$Qde23ProceedReqToJson(Qde23ProceedReq instance) =>
     <String, dynamic>{
       'applicationNumber': instance.applicationNumber,
+      'isOverrideState': instance.isOverrideState,
     };
