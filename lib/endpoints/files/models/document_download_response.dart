@@ -10,13 +10,16 @@ class DocumentDownloadResponse {
   late String status;
 
   @JsonKey(name: "errorCode")
-  late String errorCode;
+  late String? errorCode;
+
+  @JsonKey(name: "errorResponse")
+  ErrorResponse? errorDocResponse;
 
   @JsonKey(name: "errorMessages")
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  GetUploadedDocumentData data;
+  GetUploadedDocumentData? data;
 
   DocumentDownloadResponse(
       {required this.status,

@@ -15,15 +15,20 @@ DocumentDownloadResponse _$DocumentDownloadResponseFromJson(
           ? null
           : ErrorResponse.fromJson(
               json['errorMessages'] as Map<String, dynamic>),
-      data: GetUploadedDocumentData.fromJson(
-          json['data'] as Map<String, dynamic>),
-    );
+      data: json['data'] == null
+          ? null
+          : GetUploadedDocumentData.fromJson(
+              json['data'] as Map<String, dynamic>),
+    )..errorDocResponse = json['errorResponse'] == null
+        ? null
+        : ErrorResponse.fromJson(json['errorResponse'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$DocumentDownloadResponseToJson(
         DocumentDownloadResponse instance) =>
     <String, dynamic>{
       'status': instance.status,
       'errorCode': instance.errorCode,
+      'errorResponse': instance.errorDocResponse,
       'errorMessages': instance.errorResponse,
       'data': instance.data,
     };

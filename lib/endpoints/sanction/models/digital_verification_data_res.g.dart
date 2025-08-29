@@ -119,6 +119,7 @@ IncomeVerificationDocument _$IncomeVerificationDocumentFromJson(
     IncomeVerificationDocument(
       dmsId: json['dmsId'] as String?,
       documentName: json['documentName'] as String?,
+      incomeProofDocRefId: json['incomeProofDocRefId'] as String?,
     );
 
 Map<String, dynamic> _$IncomeVerificationDocumentToJson(
@@ -126,6 +127,7 @@ Map<String, dynamic> _$IncomeVerificationDocumentToJson(
     <String, dynamic>{
       'dmsId': instance.dmsId,
       'documentName': instance.documentName,
+      'incomeProofDocRefId': instance.incomeProofDocRefId,
     };
 
 BankStatementVerificationData _$BankStatementVerificationDataFromJson(

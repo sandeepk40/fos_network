@@ -117,11 +117,14 @@ class IncomeVerificationDocument {
   IncomeVerificationDocument({
     required this.dmsId,
     required this.documentName,
+    required this.incomeProofDocRefId,
   });
   @JsonKey(name: "dmsId")
   final String? dmsId;
   @JsonKey(name: "documentName")
   final String? documentName;
+  @JsonKey(name: "incomeProofDocRefId")
+  final String? incomeProofDocRefId;
 
   factory IncomeVerificationDocument.fromJson(Map<String, dynamic> json) =>
       _$IncomeVerificationDocumentFromJson(json);
