@@ -6,6 +6,7 @@ import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
 
 import "../assets/constants.dart";
+import "../auth_events.dart";
 import "../authentication/apigee/apigee_auth.dart";
 import "../networkmanager/dio_network_manager.dart";
 
@@ -55,9 +56,14 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
               module: "Queued Auth Interceptor",
               message:
                   "\n\nAPI Request rejected because the access token was null\n\n");
+
+          Future.delayed(Duration(seconds: 3)).whenComplete(() {
+            triggerAuthEvents("Do_login");
+          });
           return handler.reject(DioException.connectionError(
               requestOptions: options,
-              reason: "Access Token call didn't succeed"));
+              reason:
+                  "Access Token call didn't succeed; Automaticaly redirecting to login in 3 seconds"));
         }
       }
 
