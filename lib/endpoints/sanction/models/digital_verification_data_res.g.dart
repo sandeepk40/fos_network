@@ -161,6 +161,7 @@ BankStatementVerificationData _$BankStatementVerificationDataFromJson(
               IncomeVerificationDocument.fromJson(e as Map<String, dynamic>))
           .toList(),
       consentReceivedTime: json['consentReceivedTime'] as String?,
+      perfioErrorCodeAndMesssage: json['perfioErrorCodeAndMesssage'] as String?,
     );
 
 Map<String, dynamic> _$BankStatementVerificationDataToJson(
@@ -188,4 +189,5 @@ Map<String, dynamic> _$BankStatementVerificationDataToJson(
       'salaryCredits': instance.salaryCredits,
       'bankStatementVerificationdocs': instance.bankStatementVerificationdocs,
       'consentReceivedTime': instance.consentReceivedTime,
+      'perfioErrorCodeAndMesssage': instance.perfioErrorCodeAndMesssage,
     };
