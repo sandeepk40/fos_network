@@ -157,6 +157,7 @@ class BankStatementVerificationData {
     required this.salaryCredits,
     required this.bankStatementVerificationdocs,
     required this.consentReceivedTime,
+    required this.perfioErrorCodeAndMesssage,
   });
 
   @JsonKey(name: "incomeModeOfVerification")
@@ -203,6 +204,8 @@ class BankStatementVerificationData {
   final List<IncomeVerificationDocument>? bankStatementVerificationdocs;
   @JsonKey(name: "consentReceivedTime")
   final String? consentReceivedTime;
+  @JsonKey(name: "perfioErrorCodeAndMesssage")
+  final String? perfioErrorCodeAndMesssage;
 
   factory BankStatementVerificationData.fromJson(Map<String, dynamic> json) =>
       _$BankStatementVerificationDataFromJson(json);
