@@ -48,6 +48,7 @@ VerifyVahanResultsData _$VerifyVahanResultsDataFromJson(
       financer: json['financer'] as String? ?? '',
       rcEngineNumber: json['rc_engine_number'] as String? ?? '',
       rcChassisNumber: json['rc_chassis_number'] as String? ?? '',
+      ownerName: json['user_name'] as String? ?? '',
       state: json['state'] as String? ?? '',
       rcRegistrationLocation: json['rc_registration_location'] as String? ?? '',
       vehicleMakerDescription:
@@ -71,6 +72,7 @@ Map<String, dynamic> _$VerifyVahanResultsDataToJson(
     <String, dynamic>{
       'rc_engine_number': instance.rcEngineNumber,
       'rc_chassis_number': instance.rcChassisNumber,
+      'user_name': instance.ownerName,
       'insurance': instance.insurance,
       'state': instance.state,
       'vehicle_maker_description': instance.vehicleMakerDescription,
