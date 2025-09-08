@@ -64,6 +64,7 @@ class _LeadsApi implements LeadsApi {
     bool? qde1aEnabled,
     required String applicantId,
     String? reqStage,
+    String? appVersion,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -73,6 +74,7 @@ class _LeadsApi implements LeadsApi {
       r'isNewCoAppGuarantor': isNewCoAppGuarantor,
       r'qde1aEnabled': qde1aEnabled,
       r'reqStage': reqStage,
+      r'appVersion': appVersion,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
