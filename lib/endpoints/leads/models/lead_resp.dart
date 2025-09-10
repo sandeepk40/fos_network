@@ -128,7 +128,7 @@ class LeadDetails {
 
   @JsonKey(name: "assetSegment")
   final String? assetSegment;
-  
+
   @JsonKey(name: "achallowed")
   late bool achallowed;
 
