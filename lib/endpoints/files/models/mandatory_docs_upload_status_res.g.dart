@@ -36,6 +36,7 @@ DocumentsUploadedStatus _$DocumentsUploadedStatusFromJson(
       missingMandatoryDocs: (json['missingMandatoryDocs'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      isFTUEarnPayDCO: json['isFTUEarnPayDCO'] as bool?,
     );
 
 Map<String, dynamic> _$DocumentsUploadedStatusToJson(
@@ -44,4 +45,5 @@ Map<String, dynamic> _$DocumentsUploadedStatusToJson(
       'customerId': instance.customerId,
       'isAllMandatoryUploaded': instance.isAllMandatoryUploaded,
       'missingMandatoryDocs': instance.missingMandatoryDocs,
+      'isFTUEarnPayDCO': instance.isFTUEarnPayDCO,
     };

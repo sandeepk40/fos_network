@@ -35,11 +35,15 @@ class DocumentsUploadedStatus {
 
   @JsonKey(name: "missingMandatoryDocs")
   late List<String>? missingMandatoryDocs;
+  
+  @JsonKey(name: "isFTUEarnPayDCO")
+  late bool? isFTUEarnPayDCO;
 
   DocumentsUploadedStatus({
     this.customerId,
     this.isAllMandatoryUploaded,
     this.missingMandatoryDocs,
+    this.isFTUEarnPayDCO,
   });
 
     factory DocumentsUploadedStatus.fromJson(Map<String, dynamic> json) =>

@@ -15,6 +15,7 @@ MandatoryDocsUploadStatusReq _$MandatoryDocsUploadStatusReqFromJson(
       customerData: (json['customerData'] as List<dynamic>?)
           ?.map((e) => CustomerDetailsReq.fromJson(e as Map<String, dynamic>))
           .toList(),
+      assetSegment: json['assetSegment'] as String?,
     );
 
 Map<String, dynamic> _$MandatoryDocsUploadStatusReqToJson(
@@ -23,6 +24,7 @@ Map<String, dynamic> _$MandatoryDocsUploadStatusReqToJson(
       'applicationId': instance.applicationId,
       'verticalCode': instance.verticalCode,
       'contractType': instance.contractType,
+      'assetSegment': instance.assetSegment,
       'customerData': instance.customerData,
     };
 
