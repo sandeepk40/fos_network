@@ -13,14 +13,19 @@ class MandatoryDocsUploadStatusReq {
   @JsonKey(name: "contractType")
   final String? contractType;
 
+  @JsonKey(name: "assetSegment")
+  final String? assetSegment;
+  
   @JsonKey(name: "customerData")
   final List<CustomerDetailsReq>? customerData;
 
-  MandatoryDocsUploadStatusReq(
-      {required this.applicationId,
-      required this.verticalCode,
-      required this.contractType,
-      required this.customerData});
+  MandatoryDocsUploadStatusReq({
+    required this.applicationId,
+    required this.verticalCode,
+    required this.contractType,
+    required this.customerData,
+    required this.assetSegment,
+  });
 
   factory MandatoryDocsUploadStatusReq.fromJson(Map<String, dynamic> json) =>
       _$MandatoryDocsUploadStatusReqFromJson(json);
