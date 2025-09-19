@@ -65,6 +65,7 @@ CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
       addressDetails: (json['addressDetails'] as List<dynamic>?)
           ?.map((e) => AddressDetails.fromJson(e as Map<String, dynamic>))
           .toList(),
+      contractType: json['contractType'] as String? ?? '',
     );
 
 Map<String, dynamic> _$CustomerDetailsToJson(CustomerDetails instance) =>
@@ -92,6 +93,7 @@ Map<String, dynamic> _$CustomerDetailsToJson(CustomerDetails instance) =>
       'bankAccount': instance.bankAccount,
       'eccSelectedAs': instance.eccSelectedAs,
       'addressDetails': instance.addressDetails,
+      'contractType': instance.contractType,
     };
 
 AddressDetails _$AddressDetailsFromJson(Map<String, dynamic> json) =>
