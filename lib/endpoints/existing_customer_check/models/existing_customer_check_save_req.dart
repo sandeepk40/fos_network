@@ -93,6 +93,8 @@ class EccCustomerDetails {
   late bool? isFinancialIncomeIncluded;
   @JsonKey(name: "middleName")
   late String? middleName;
+  @JsonKey(name: "contractStatus")
+  late String? contractStatus;
 
   EccCustomerDetails(
       {this.customerType,
@@ -121,7 +123,8 @@ class EccCustomerDetails {
       this.firstName,
       this.lastName,
       this.isFinancialIncomeIncluded,
-      this.middleName});
+      this.middleName,
+      this.contractStatus});
   factory EccCustomerDetails.fromJson(Map<String, dynamic> json) =>
       _$EccCustomerDetailsFromJson(json);
   Map<String, dynamic> toJson() => _$EccCustomerDetailsToJson(this);
