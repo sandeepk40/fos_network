@@ -56,11 +56,14 @@ class RepaymentScheduleDetail {
   String installmentDate;
   @JsonKey(name: "installmentAmount")
   double installmentAmount;
+  @JsonKey(name: "minimumInstalment")
+  double? minimumInstalment;
 
   RepaymentScheduleDetail({
     required this.installmentNo,
     required this.installmentDate,
     required this.installmentAmount,
+    this.minimumInstalment,
   });
 
   factory RepaymentScheduleDetail.fromJson(Map<String, dynamic> json) =>

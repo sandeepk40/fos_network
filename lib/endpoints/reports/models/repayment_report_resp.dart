@@ -211,6 +211,8 @@ class InstallmentDetail {
   int installmentNo;
   @JsonKey(name: "installmentDate")
   String installmentDate;
+  @JsonKey(name: "minimumInstalment")
+  double? minimumInstalment;
   @JsonKey(name: "installmentAmount")
   double installmentAmount;
 
@@ -219,6 +221,7 @@ class InstallmentDetail {
     required this.installmentNo,
     required this.installmentDate,
     required this.installmentAmount,
+    this.minimumInstalment,
   });
 
   factory InstallmentDetail.fromJson(Map<String, dynamic> json) => _$InstallmentDetailFromJson(json);
