@@ -138,6 +138,12 @@ class LeadDetails {
   @JsonKey(name: "currentApplicationAction")
   final String? currentApplicationAction;
 
+  @JsonKey(name: "parentContractStatus")
+  final String? parentContractStatus;
+
+  @JsonKey(name: "parentContractNumber")
+  final String? parentContractNumber;
+
   LeadDetails({
     required this.leadId,
     required this.sapCode,
@@ -172,7 +178,9 @@ class LeadDetails {
     this.achandForm60Allowed = false,
     this.achallowed = false,
     this.currentApplicationState,
-    this.currentApplicationAction
+    this.currentApplicationAction,
+    this.parentContractNumber,
+    this.parentContractStatus
   });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
