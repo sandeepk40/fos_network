@@ -51,7 +51,9 @@ RepaymentScheduleDetail _$RepaymentScheduleDetailFromJson(
       installmentNo: (json['installmentNo'] as num).toInt(),
       installmentDate: json['installmentDate'] as String,
       installmentAmount: (json['installmentAmount'] as num).toDouble(),
-      minimumInstalment: (json['minimumInstalment'] as num?)?.toDouble(),
+      minimumInstallmentAmount:
+          (json['minimumInstallmentAmount'] as num?)?.toDouble(),
+      valid: json['valid'] as bool?,
     );
 
 Map<String, dynamic> _$RepaymentScheduleDetailToJson(
@@ -60,5 +62,6 @@ Map<String, dynamic> _$RepaymentScheduleDetailToJson(
       'installmentNo': instance.installmentNo,
       'installmentDate': instance.installmentDate,
       'installmentAmount': instance.installmentAmount,
-      'minimumInstalment': instance.minimumInstalment,
+      'minimumInstallmentAmount': instance.minimumInstallmentAmount,
+      'valid': instance.valid,
     };
