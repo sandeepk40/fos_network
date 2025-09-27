@@ -53,6 +53,7 @@ abstract class LeadsApi {
     @Query("qde1aEnabled") bool? qde1aEnabled,
     @Path("applicantId") required String applicantId,
     @Query("reqStage") String? reqStage,
+    @Query("appVersion") String? appVersion,
   });
   //TODO:- 19-12-2024 @Query("reqStage") is coming from CoApp
 

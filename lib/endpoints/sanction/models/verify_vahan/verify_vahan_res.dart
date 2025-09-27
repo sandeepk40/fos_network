@@ -42,6 +42,9 @@ class VerifyVahanResultsData {
   @JsonKey(name: "rc_chassis_number", defaultValue: "")
   final String? rcChassisNumber;
 
+  @JsonKey(name: "user_name", defaultValue: "")
+  final String? ownerName;
+
   @JsonKey(name: "insurance")
   final VerifyVahanInsuranceData? insurance;
 
@@ -95,6 +98,7 @@ class VerifyVahanResultsData {
       this.financer,
       this.rcEngineNumber,
       this.rcChassisNumber,
+      this.ownerName,
       this.state,
       this.rcRegistrationLocation,
       this.vehicleMakerDescription,
