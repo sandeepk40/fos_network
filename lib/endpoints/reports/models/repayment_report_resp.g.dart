@@ -141,7 +141,6 @@ InstallmentDetail _$InstallmentDetailFromJson(Map<String, dynamic> json) =>
       installmentAmount: (json['installmentAmount'] as num).toDouble(),
       minimumInstallmentAmount:
           (json['minimumInstallmentAmount'] as num?)?.toDouble(),
-      valid: json['valid'] as bool?,
     );
 
 Map<String, dynamic> _$InstallmentDetailToJson(InstallmentDetail instance) =>
@@ -150,7 +149,6 @@ Map<String, dynamic> _$InstallmentDetailToJson(InstallmentDetail instance) =>
       'installmentNo': instance.installmentNo,
       'installmentDate': instance.installmentDate,
       'minimumInstallmentAmount': instance.minimumInstallmentAmount,
-      'valid': instance.valid,
       'installmentAmount': instance.installmentAmount,
     };
 
