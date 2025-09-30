@@ -51,6 +51,9 @@ class LeadDetails {
   @JsonKey(name: "middleName")
   final String middleName;
 
+  @JsonKey(name: "isEccDataChanged")
+  final bool isEccDataChanged;
+
   @JsonKey(name: "createdAt")
   final int createdAt;
 
@@ -148,6 +151,7 @@ class LeadDetails {
     required this.leadId,
     required this.sapCode,
     required this.mobileNumber,
+    this.isEccDataChanged = false,
     required this.branch,
     this.firstName = "",
     this.lastName = "",
