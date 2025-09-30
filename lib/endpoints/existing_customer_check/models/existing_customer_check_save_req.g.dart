@@ -63,6 +63,7 @@ EccCustomerDetails _$EccCustomerDetailsFromJson(Map<String, dynamic> json) =>
       lastName: json['lastName'] as String?,
       isFinancialIncomeIncluded: json['isFinancialIncomeIncluded'] as bool?,
       middleName: json['middleName'] as String?,
+      contractStatus: json['contractStatus'] as String?,
     );
 
 Map<String, dynamic> _$EccCustomerDetailsToJson(EccCustomerDetails instance) =>
@@ -94,6 +95,7 @@ Map<String, dynamic> _$EccCustomerDetailsToJson(EccCustomerDetails instance) =>
       'lastName': instance.lastName,
       'isFinancialIncomeIncluded': instance.isFinancialIncomeIncluded,
       'middleName': instance.middleName,
+      'contractStatus': instance.contractStatus,
     };
 
 EccAddressDetails _$EccAddressDetailsFromJson(Map<String, dynamic> json) =>
