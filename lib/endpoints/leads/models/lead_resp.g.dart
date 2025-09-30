@@ -27,6 +27,7 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       leadId: json['leadId'] as String,
       sapCode: json['sapCode'] as String,
       mobileNumber: json['mobileNumber'] as String,
+      isEccDataChanged: json['isEccDataChanged'] as bool? ?? false,
       branch: json['branch'] as String?,
       firstName: json['firstName'] as String? ?? "",
       lastName: json['lastName'] as String? ?? "",
@@ -75,6 +76,8 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       achallowed: json['achallowed'] as bool? ?? false,
       currentApplicationState: json['currentApplicationState'] as String?,
       currentApplicationAction: json['currentApplicationAction'] as String?,
+      parentContractNumber: json['parentContractNumber'] as String?,
+      parentContractStatus: json['parentContractStatus'] as String?,
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -87,6 +90,7 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'firstName': instance.firstName,
       'lastName': instance.lastName,
       'middleName': instance.middleName,
+      'isEccDataChanged': instance.isEccDataChanged,
       'createdAt': instance.createdAt,
       'updatedAt': instance.updatedAt,
       'header': instance.headerCard,
@@ -116,6 +120,8 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'achallowed': instance.achallowed,
       'currentApplicationState': instance.currentApplicationState,
       'currentApplicationAction': instance.currentApplicationAction,
+      'parentContractStatus': instance.parentContractStatus,
+      'parentContractNumber': instance.parentContractNumber,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>

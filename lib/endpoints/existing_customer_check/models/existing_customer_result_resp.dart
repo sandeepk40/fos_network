@@ -91,6 +91,10 @@ class CustomerDetails {
   final String? eccSelectedAs;
   @JsonKey(name: "addressDetails")
   final List<AddressDetails>? addressDetails;
+  @JsonKey(name: "contractType", defaultValue: "")
+  final String? contractType;
+  @JsonKey(name: "contractStatus", defaultValue: "")
+  final String? contractStatus;
 
   CustomerDetails(
       {this.customerId,
@@ -115,7 +119,9 @@ class CustomerDetails {
       this.beneficiaryName,
       this.bankAccount,
       this.eccSelectedAs,
-      this.addressDetails});
+      this.addressDetails,
+      this.contractType,
+      this.contractStatus});
 
   factory CustomerDetails.fromJson(Map<String, dynamic> json) {
     return _$CustomerDetailsFromJson(json);
