@@ -19,6 +19,8 @@ import "models/customer_detail_resp.dart";
 import "models/dedupe_details_resp.dart";
 import "models/execute_bre_resp.dart";
 import "models/lead_resp.dart";
+import "models/pcl_req.dart";
+import "models/pcl_resp.dart";
 import "models/rc_limit/rc_limit_status_req.dart";
 import "models/rc_limit/rc_limit_status_resp.dart";
 import "models/registration_req.dart";
@@ -99,6 +101,9 @@ abstract class LeadsApi {
   Future<AssetDetailsResp> saveAssetDetails(
       @Path("applicationId") String applicationId,
       @Body() AssetDetailsReq assetDetailsReq);
+
+  @POST("/loan/api/v1/pcl/capture")
+  Future<PCLResp> recheckPCL(@Body() PCLRequest requestData);
 
   @POST("api/v1/l2d/sanction/{leadId}")
   Future<SanctionDetailsResp> sendSanctionDetails(
