@@ -396,6 +396,40 @@ class _LeadsApi implements LeadsApi {
   }
 
   @override
+  Future<PCLResp> recheckPCL(PCLRequest requestData) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(requestData.toJson());
+    final _options = _setStreamType<PCLResp>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/loan/api/v1/pcl/capture',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PCLResp _value;
+    try {
+      _value = PCLResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<SanctionDetailsResp> sendSanctionDetails({
     required String leadId,
     required Map<String, dynamic> sanctionDetailsMap,
