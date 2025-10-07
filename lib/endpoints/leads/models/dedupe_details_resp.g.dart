@@ -6,12 +6,22 @@ part of 'dedupe_details_resp.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+EligibilityMessage _$EligibilityMessageFromJson(Map<String, dynamic> json) =>
+    EligibilityMessage(
+      apiName: json['apiName'] as String,
+      message: json['data'] as String,
+    );
+
+Map<String, dynamic> _$EligibilityMessageToJson(EligibilityMessage instance) =>
+    <String, dynamic>{
+      'apiName': instance.apiName,
+      'data': instance.message,
+    };
+
 DedupeDetailsRespV2 _$DedupeDetailsRespV2FromJson(Map<String, dynamic> json) =>
     DedupeDetailsRespV2(
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => ProbableMatch.fromJson(e as Map<String, dynamic>))
-          .toList(),
       status: json['status'] as String,
+      data: const DedupeDataConverter().fromJson(json['data']),
       errorResponse: json['errorResponse'] == null
           ? null
           : ErrorResponse.fromJson(
@@ -22,7 +32,7 @@ Map<String, dynamic> _$DedupeDetailsRespV2ToJson(
         DedupeDetailsRespV2 instance) =>
     <String, dynamic>{
       'status': instance.status,
-      'data': instance.data,
+      'data': const DedupeDataConverter().toJson(instance.data),
       'errorResponse': instance.errorResponse,
     };
 
