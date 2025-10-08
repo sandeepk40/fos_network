@@ -147,6 +147,9 @@ class LeadDetails {
   @JsonKey(name: "parentContractNumber")
   final String? parentContractNumber;
 
+  @JsonKey(name: "ibtContractDetails")
+  final IbtContractDetails? ibtContractDetails;
+
   LeadDetails({
     required this.leadId,
     required this.sapCode,
@@ -184,7 +187,8 @@ class LeadDetails {
     this.currentApplicationState,
     this.currentApplicationAction,
     this.parentContractNumber,
-    this.parentContractStatus
+    this.parentContractStatus,
+    this.ibtContractDetails,
   });
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
@@ -1825,4 +1829,21 @@ class ChargesData {
       _$ChargesDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChargesDataToJson(this);
+}
+
+@JsonSerializable()
+class IbtContractDetails{
+  @JsonKey(name: "parentContractDetails")
+  final Map<String, String?>? parentContractDetails;
+
+  @JsonKey(name: "childContractDetails")
+  final Map<String, String?>? childContractDetails;
+
+  IbtContractDetails({
+    this.parentContractDetails,
+    this.childContractDetails,
+  });
+
+  factory IbtContractDetails.fromJson(Map<String, dynamic> json) =>
+      _$IbtContractDetailsFromJson(json);
 }

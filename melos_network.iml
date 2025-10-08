@@ -13,6 +13,8 @@
     <orderEntry type="library" name="Gradle: com.android.tools.build:apkzlib:7.3.0" level="project" />
     <orderEntry type="library" name="Gradle: com.squareup:javawriter:2.5.0" level="project" />
     <orderEntry type="library" name="Gradle: org.ow2.asm:asm:9.1" level="project" />
+    <orderEntry type="library" name="Dart SDK" level="project" />
+    <orderEntry type="library" name="Dart Packages" level="project" />
   </component>
   <component name="SonarLintModuleSettings">
     <option name="uniqueId" value="93896504-a03a-490c-aff5-831b0d3f808b" />
