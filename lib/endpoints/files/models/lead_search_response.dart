@@ -81,7 +81,11 @@ class LeadSearchDetails {
   final String? contractCode;
   @JsonKey(name: "assigned")
   final bool? assigned;
-
+  @JsonKey(name: "applicationState")
+  String? applicationState;
+  @JsonKey(name: "pan")
+  String? pan;
+  
   LeadSearchDetails(
       {required this.leadId,
       required this.mobileNumber,
@@ -111,7 +115,9 @@ class LeadSearchDetails {
       this.guarantors = const [],
       this.existingContractNo,
       this.contractCode,
-      this.assigned});
+      this.assigned,
+      this.applicationState,
+      this.pan});
   factory LeadSearchDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadSearchDetailsFromJson(json);
   Map<String, dynamic> toJson() => _$LeadSearchDetailsToJson(this);

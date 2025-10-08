@@ -64,6 +64,8 @@ LeadSearchDetails _$LeadSearchDetailsFromJson(Map<String, dynamic> json) =>
       existingContractNo: json['existingContractNo'] as String?,
       contractCode: json['contractCode'] as String?,
       assigned: json['assigned'] as bool?,
+      applicationState: json['applicationState'] as String?,
+      pan: json['pan'] as String?,
     );
 
 Map<String, dynamic> _$LeadSearchDetailsToJson(LeadSearchDetails instance) =>
@@ -97,6 +99,8 @@ Map<String, dynamic> _$LeadSearchDetailsToJson(LeadSearchDetails instance) =>
       'existingContractNo': instance.existingContractNo,
       'contractCode': instance.contractCode,
       'assigned': instance.assigned,
+      'applicationState': instance.applicationState,
+      'pan': instance.pan,
     };
 
 CoApplicants _$CoApplicantsFromJson(Map<String, dynamic> json) => CoApplicants(
