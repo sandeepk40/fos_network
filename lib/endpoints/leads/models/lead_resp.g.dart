@@ -78,10 +78,6 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
       currentApplicationAction: json['currentApplicationAction'] as String?,
       parentContractNumber: json['parentContractNumber'] as String?,
       parentContractStatus: json['parentContractStatus'] as String?,
-      ibtContractDetails: json['ibtContractDetails'] == null
-          ? null
-          : IbtContractDetails.fromJson(
-              json['ibtContractDetails'] as Map<String, dynamic>),
     )..nudgeHeader = (json['nudgeHeader'] as List<dynamic>?)
         ?.map((e) => NudgeHeader.fromJson(e as Map<String, dynamic>))
         .toList();
@@ -126,7 +122,6 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'currentApplicationAction': instance.currentApplicationAction,
       'parentContractStatus': instance.parentContractStatus,
       'parentContractNumber': instance.parentContractNumber,
-      'ibtContractDetails': instance.ibtContractDetails,
     };
 
 LeadHeaderCard _$LeadHeaderCardFromJson(Map<String, dynamic> json) =>
@@ -1247,22 +1242,4 @@ Map<String, dynamic> _$ChargesDataToJson(ChargesData instance) =>
     <String, dynamic>{
       'chargeDescription': instance.chargeDescription,
       'chargeAmount': instance.chargeAmount,
-    };
-
-IbtContractDetails _$IbtContractDetailsFromJson(Map<String, dynamic> json) =>
-    IbtContractDetails(
-      parentContractDetails:
-          (json['parentContractDetails'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, e as String?),
-      ),
-      childContractDetails:
-          (json['childContractDetails'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, e as String?),
-      ),
-    );
-
-Map<String, dynamic> _$IbtContractDetailsToJson(IbtContractDetails instance) =>
-    <String, dynamic>{
-      'parentContractDetails': instance.parentContractDetails,
-      'childContractDetails': instance.childContractDetails,
     };
