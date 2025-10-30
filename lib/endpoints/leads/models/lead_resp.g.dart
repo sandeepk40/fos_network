@@ -58,6 +58,8 @@ LeadDetails _$LeadDetailsFromJson(Map<String, dynamic> json) => LeadDetails(
           const [],
       enableCaseOnHold: json['enableCaseOnHold'] as bool?,
       enableCustomerNotEligible: json['enableCustomerNotEligible'] as bool?,
+      enableCustomerNotEligibleForBRE1:
+          json['enableCustomerNotEligibleForBRE1'] as bool?,
       dealerCode: json['dealerCode'] as String?,
       brokerCode: json['brokerCode'] as String?,
       assetCode: json['assetCode'] as String?,
@@ -109,6 +111,8 @@ Map<String, dynamic> _$LeadDetailsToJson(LeadDetails instance) =>
       'isEditApplication': instance.isEditApplicationEnable,
       'enableCaseOnHold': instance.enableCaseOnHold,
       'enableCustomerNotEligible': instance.enableCustomerNotEligible,
+      'enableCustomerNotEligibleForBRE1':
+          instance.enableCustomerNotEligibleForBRE1,
       'dealerCode': instance.dealerCode,
       'brokerCode': instance.brokerCode,
       'dealerLocationCode': instance.dealerLocationCode,
@@ -347,6 +351,8 @@ LeadPrimaryStages _$LeadPrimaryStagesFromJson(Map<String, dynamic> json) =>
       enableAddCoApplicant: json['enableAddCoApplicant'] as bool?,
       enableCaseOnHold: json['enableCaseOnHold'] as bool?,
       enableCustomerNotEligible: json['enableCustomerNotEligible'] as bool?,
+      enableCustomerNotEligibleForBRE1:
+          json['enableCustomerNotEligibleForBRE1'] as bool?,
       caseOnHoldReasons: (json['caseOnHoldReasons'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
@@ -380,6 +386,8 @@ Map<String, dynamic> _$LeadPrimaryStagesToJson(LeadPrimaryStages instance) =>
       'enableAddCoApplicant': instance.enableAddCoApplicant,
       'enableCaseOnHold': instance.enableCaseOnHold,
       'enableCustomerNotEligible': instance.enableCustomerNotEligible,
+      'enableCustomerNotEligibleForBRE1':
+          instance.enableCustomerNotEligibleForBRE1,
       'caseOnHoldReasons': instance.caseOnHoldReasons,
       'customerNotEligibleReasons': instance.customerNotEligibleReasons,
     };

@@ -108,6 +108,9 @@ class LeadDetails {
   @JsonKey(name: "enableCustomerNotEligible")
   final bool? enableCustomerNotEligible;
 
+  @JsonKey(name: "enableCustomerNotEligibleForBRE1")
+  final bool? enableCustomerNotEligibleForBRE1;
+
   @JsonKey(name: "dealerCode")
   final String? dealerCode;
 
@@ -172,6 +175,7 @@ class LeadDetails {
     this.guarantors = const [],
     this.enableCaseOnHold,
     this.enableCustomerNotEligible,
+      this.enableCustomerNotEligibleForBRE1,
     this.dealerCode,
     this.brokerCode,
     this.assetCode,
@@ -506,6 +510,9 @@ class LeadPrimaryStages {
   @JsonKey(name: "enableCustomerNotEligible")
   late bool? enableCustomerNotEligible;
 
+  @JsonKey(name: "enableCustomerNotEligibleForBRE1")
+  late bool? enableCustomerNotEligibleForBRE1;
+
   @JsonKey(name: "caseOnHoldReasons")
   final List<String>? caseOnHoldReasons;
 
@@ -532,6 +539,7 @@ class LeadPrimaryStages {
     this.enableAddCoApplicant,
     this.enableCaseOnHold,
     this.enableCustomerNotEligible,
+    this.enableCustomerNotEligibleForBRE1,
     this.caseOnHoldReasons,
     this.customerNotEligibleReasons,
   });

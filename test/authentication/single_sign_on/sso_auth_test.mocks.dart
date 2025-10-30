@@ -65,4 +65,25 @@ class MockConfig extends _i1.Mock implements _i2.Config {
         ),
         returnValue: false,
       ) as bool);
+
+  @override
+  void setRemoteConfigValues(
+          {required Map<String, dynamic>? remoteConfigValues}) =>
+      super.noSuchMethod(
+        Invocation.method(
+          #setRemoteConfigValues,
+          [],
+          {#remoteConfigValues: remoteConfigValues},
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
+  Map<String, dynamic> getRemoteConfigValues() => (super.noSuchMethod(
+        Invocation.method(
+          #getRemoteConfigValues,
+          [],
+        ),
+        returnValue: <String, dynamic>{},
+      ) as Map<String, dynamic>);
 }
