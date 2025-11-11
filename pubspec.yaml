@@ -27,6 +27,7 @@ dependencies:
   basic_utils: ^5.7.0
   uuid: ^4.4.0
   jwt_decoder: ^2.0.1
+  package_info_plus: ^8.0.0
 
   connectivity_plus: ^6.0.5
   dynatrace_flutter_plugin_dio: ^3.295.1

@@ -1,7 +1,10 @@
+import "dart:io";
+
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/cupertino.dart";
 import "package:logger/logger.dart";
+import "package:package_info_plus/package_info_plus.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
 
@@ -9,6 +12,7 @@ import "../assets/constants.dart";
 import "../auth_events.dart";
 import "../authentication/apigee/apigee_auth.dart";
 import "../networkmanager/dio_network_manager.dart";
+import "../utils/helper.dart";
 
 class QueuedAuthorizationInterceptor extends QueuedInterceptor {
   final FirebaseAnalytics analytics;
@@ -82,6 +86,12 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
       } else {
         options.headers["Accept"] = "application/json";
       }
+
+      PackageInfo info = await Helper().getAppVersion();
+
+      options.headers["Version"] = info.version;
+      options.headers["OS"] = Platform.operatingSystem;
+
       Logger.log(
           level: FOSLogLevel.info,
           module: "Queued Auth Interceptor",
