@@ -1,3 +1,5 @@
+import "dart:io";
+
 import "package:dio/dio.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
@@ -79,7 +81,7 @@ void main() {
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
         "Version": "1.0",
-        "OS": "macos"
+        "OS": Platform.operatingSystem
       };
       Response<dynamic> expectedResponse =
           Response(requestOptions: RequestOptions(), data: data);
@@ -112,7 +114,7 @@ void main() {
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
         "Version": "1.0",
-        "OS": "macos"
+        "OS": Platform.operatingSystem
       };
       final response = await dio.get(path, options: Options(extra: {}));
       Response<dynamic> expectedResponse =
