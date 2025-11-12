@@ -7,6 +7,7 @@ import "package:mockito/annotations.dart";
 import "package:mockito/mockito.dart";
 import "package:network/authentication/apigee/apigee_auth.dart";
 import "package:network/authorization/authorization_interceptor.dart";
+import "package:package_info_plus/package_info_plus.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
 
@@ -62,6 +63,10 @@ void main() {
     });
 
     test("auth enabled", () async {
+      PackageInfo.setMockInitialValues(appName: "",
+          packageName: "fos.package.name",
+          version: "1.0",
+          buildNumber: "1", buildSignature: "");
       when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
       when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
       when(uuid.v4())
@@ -73,6 +78,8 @@ void main() {
         "Authorization": "Bearer ",
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
+        "Version": "1.0",
+        "OS": "macos"
       };
       Response<dynamic> expectedResponse =
           Response(requestOptions: RequestOptions(), data: data);
@@ -91,6 +98,10 @@ void main() {
     });
 
     test("auth not given", () async {
+      PackageInfo.setMockInitialValues(appName: "",
+          packageName: "fos.package.name",
+          version: "1.0",
+          buildNumber: "1", buildSignature: "");
       when(storage.getItem(key: "USER_ID")).thenAnswer((value) async => "123");
       when(apigeeAuth.accessToken).thenAnswer((value) => Future.value(""));
       when(uuid.v4())
@@ -100,6 +111,8 @@ void main() {
         "Authorization": "Bearer ",
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
+        "Version": "1.0",
+        "OS": "macos"
       };
       final response = await dio.get(path, options: Options(extra: {}));
       Response<dynamic> expectedResponse =
