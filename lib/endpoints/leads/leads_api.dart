@@ -42,6 +42,8 @@ abstract class LeadsApi {
   @GET("fos/api/v1/leads")
   Future<ApplicationsResp> fetchApplicationLists({
     @Query("pgNo") int? pageNo,
+    @Query("sectors") String? sectors,
+    @Query("status") String? status,
   });
   //TODO:- 19-12-2024 @Query("pgNo") is coming from CoApp
 
