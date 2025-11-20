@@ -101,6 +101,9 @@ class ApplicationsDetails {
   @JsonKey(name: "vertical")
   String? vertical;
 
+  @JsonKey(name: "parentVertical")
+  String? parentVertical;
+
   @JsonKey(name: "fiIndicator")
   bool? fiIndicator;
 
@@ -109,42 +112,45 @@ class ApplicationsDetails {
 
   @JsonKey(name: "leadSource")
   String? leadSource;
-  
+
+  @JsonKey(name: "leadSubSourceCode")
+  String? leadSubSourceCode;
+
   @JsonKey(name: "branch")
   String? branch;
 
   @JsonKey(name: "assigned")
   bool? assigned;
-  
-  ApplicationsDetails({
-    this.leadId,
-    this.firstName,
-    this.middleName,
-    this.lastName,
-    this.mobileNumber,
-    this.constitution,
-    this.email,
-    this.userid,
-    this.applicantId,
-    this.leadStatus,
-    this.dealerCode,
-    this.assetCode,
-    this.requestedLoanAmount,
-    this.applicationId,
-    this.applicationStatus,
-    this.applicationState,
-    this.applicationCreatedOn,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.contractType,
-    required this.existingContractNo,
-    required this.contractCode,
-    required this.vertical,
-    this.fiIndicator,
-    this.pan,
-    this.leadSource,
-    this.branch
-  });
+
+  ApplicationsDetails(
+      {this.leadId,
+      this.firstName,
+      this.middleName,
+      this.lastName,
+      this.mobileNumber,
+      this.constitution,
+      this.email,
+      this.userid,
+      this.applicantId,
+      this.leadStatus,
+      this.dealerCode,
+      this.assetCode,
+      this.requestedLoanAmount,
+      this.applicationId,
+      this.applicationStatus,
+      this.applicationState,
+      this.applicationCreatedOn,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.contractType,
+      required this.existingContractNo,
+      required this.contractCode,
+      required this.vertical,
+      this.fiIndicator,
+      this.pan,
+      this.leadSource,
+      this.leadSubSourceCode,
+      this.branch});
 
   factory ApplicationsDetails.fromJson(Map<String, dynamic> json) =>
       _$ApplicationsDetailsFromJson(json);

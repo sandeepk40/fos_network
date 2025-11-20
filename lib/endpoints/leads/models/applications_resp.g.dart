@@ -55,8 +55,11 @@ ApplicationsDetails _$ApplicationsDetailsFromJson(Map<String, dynamic> json) =>
       fiIndicator: json['fiIndicator'] as bool?,
       pan: json['pan'] as String?,
       leadSource: json['leadSource'] as String?,
+      leadSubSourceCode: json['leadSubSourceCode'] as String?,
       branch: json['branch'] as String?,
-    )..assigned = json['assigned'] as bool?;
+    )
+      ..parentVertical = json['parentVertical'] as String?
+      ..assigned = json['assigned'] as bool?;
 
 Map<String, dynamic> _$ApplicationsDetailsToJson(
         ApplicationsDetails instance) =>
@@ -84,9 +87,11 @@ Map<String, dynamic> _$ApplicationsDetailsToJson(
       'existingContractNo': instance.existingContractNo,
       'contractCode': instance.contractCode,
       'vertical': instance.vertical,
+      'parentVertical': instance.parentVertical,
       'fiIndicator': instance.fiIndicator,
       'pan': instance.pan,
       'leadSource': instance.leadSource,
+      'leadSubSourceCode': instance.leadSubSourceCode,
       'branch': instance.branch,
       'assigned': instance.assigned,
     };
