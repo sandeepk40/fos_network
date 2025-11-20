@@ -22,9 +22,17 @@ class _LeadsApi implements LeadsApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<ApplicationsResp> fetchApplicationLists({int? pageNo}) async {
+  Future<ApplicationsResp> fetchApplicationLists({
+    int? pageNo,
+    String? sectors,
+    String? status,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'pgNo': pageNo};
+    final queryParameters = <String, dynamic>{
+      r'pgNo': pageNo,
+      r'sectors': sectors,
+      r'status': status,
+    };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
