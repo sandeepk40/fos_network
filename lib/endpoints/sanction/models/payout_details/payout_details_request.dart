@@ -19,6 +19,9 @@ class PayoutDetailsRequest {
   @JsonKey(name: "salesmanPayout")
   List<SalesmanPayoutReqModel>? salesmanPayout;
 
+  @JsonKey(name: "secondaryPayout")
+  PayoutDetailsRequest? secondaryPayoutDetails;
+
   PayoutDetailsRequest({
     required this.payoutType,
     required this.payoutSource,
@@ -27,6 +30,7 @@ class PayoutDetailsRequest {
     required this.payoutAmount,
     required this.ploughBack,
     required this.salesmanPayout,
+    this.secondaryPayoutDetails,
   });
 
   factory PayoutDetailsRequest.fromJson(Map<String, dynamic> json) =>
