@@ -26,11 +26,15 @@ class DealerPayoutDetailsGetResp {
 @JsonSerializable()
 class PayoutData {
   PayoutData({
-    required this.primaryPayoutData,
+    required this.primaryPayout,
+    required this.secondaryPayout,
   });
 
   @JsonKey(name: "primaryPayout")
-  final PrimaryPayoutData? primaryPayoutData;
+  final PayoutDetailsData? primaryPayout;
+
+  @JsonKey(name: "secondaryPayout")
+  final PayoutDetailsData? secondaryPayout;
 
   factory PayoutData.fromJson(Map<String, dynamic> json) =>
       _$PayoutDataFromJson(json);
@@ -39,8 +43,8 @@ class PayoutData {
 }
 
 @JsonSerializable()
-class PrimaryPayoutData {
-  PrimaryPayoutData({
+class PayoutDetailsData {
+  PayoutDetailsData({
     required this.type,
     required this.name,
     required this.code,
@@ -74,10 +78,10 @@ class PrimaryPayoutData {
   @JsonKey(name: "netPayout")
   final int? netPayout;
 
-  factory PrimaryPayoutData.fromJson(Map<String, dynamic> json) =>
-      _$PrimaryPayoutDataFromJson(json);
+  factory PayoutDetailsData.fromJson(Map<String, dynamic> json) =>
+      _$PayoutDetailsDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$PrimaryPayoutDataToJson(this);
+  Map<String, dynamic> toJson() => _$PayoutDetailsDataToJson(this);
 }
 
 @JsonSerializable()
