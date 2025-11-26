@@ -29,9 +29,12 @@ class EccResultData {
   final List<CustomerDetails>? customerDetails;
   @JsonKey(name: "customerType")
   final List<String>? customerType;
+  @JsonKey(name: "nocStatus")
+  final String? nocStatus;
   EccResultData({
     this.customerDetails,
     this.customerType,
+    this.nocStatus,
   });
 
   factory EccResultData.fromJson(Map<String, dynamic> json) {
