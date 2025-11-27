@@ -30,12 +30,14 @@ EccResultData _$EccResultDataFromJson(Map<String, dynamic> json) =>
       customerType: (json['customerType'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      nocStatus: json['nocStatus'] as String?,
     );
 
 Map<String, dynamic> _$EccResultDataToJson(EccResultData instance) =>
     <String, dynamic>{
       'customerDetails': instance.customerDetails,
       'customerType': instance.customerType,
+      'nocStatus': instance.nocStatus,
     };
 
 CustomerDetails _$CustomerDetailsFromJson(Map<String, dynamic> json) =>
