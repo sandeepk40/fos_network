@@ -22,7 +22,7 @@ class BrokerPayoutModel {
   late String payoutType;
 
   @JsonKey(name: "payout")
-  late double payout;
+  late double? payout;
 
   BrokerPayoutModel({
     required this.entityCode,
@@ -30,7 +30,7 @@ class BrokerPayoutModel {
     required this.branchCode,
     required this.branchName,
     required this.payoutType,
-    this.payout = 0.0,
+    this.payout,
   });
 
   factory BrokerPayoutModel.fromJson(Map<String, dynamic> json) =>
