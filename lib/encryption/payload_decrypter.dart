@@ -6,7 +6,7 @@ import "package:convert/convert.dart";
 import "package:crypto/crypto.dart" as crypto;
 import "package:encrypt/encrypt.dart";
 import "package:flutter/cupertino.dart" as cupertino;
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 
 import "../utils/convert_to_string.dart";
 

@@ -3,7 +3,7 @@ import "dart:developer" as developer;
 
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 
 import "../assets/constants.dart";
 import "payload_decrypter.dart";

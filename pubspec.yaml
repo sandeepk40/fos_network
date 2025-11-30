@@ -5,32 +5,32 @@ homepage: www.mmfsl.com
 publish_to: none
 
 environment:
-  sdk: ">=3.4.3 <4.0.0"
-  flutter: ">=3.22.2"
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.35.5"
 
 dependencies:
   flutter:
     sdk: flutter
-  retrofit: ^4.1.0
-  dio: 5.2.1+1
-  http: ^1.2.1
-  get: ^4.6.6
-  firebase_core: ^3.1.1
-  firebase_performance: ^0.10.0+2
-  firebase_analytics: ^11.1.0
+  retrofit: 4.7.3
+  dio: ^5.9.0
+  http: ^1.5.0
+  get: ^4.7.2
+  firebase_core: ^4.1.1
+  firebase_performance: ^0.11.1
+  firebase_analytics: ^12.0.2
   json_annotation: ^4.9.0
-  http_mock_adapter: ^0.4.4
+  http_mock_adapter: ^0.6.1
   encrypt: ^5.0.3
-  crypto: ^3.0.3
-  convert: 3.1.1
-  pointycastle: ^3.9.1
+  crypto: ^3.0.6
+  convert: ^3.1.2
+  pointycastle: ^3.6.2
   basic_utils: ^5.7.0
-  uuid: ^4.4.0
+  uuid: ^4.5.1
   jwt_decoder: ^2.0.1
   package_info_plus: ^8.0.0
 
-  connectivity_plus: ^6.0.5
-  dynatrace_flutter_plugin_dio: ^3.295.1
+  connectivity_plus: ^7.0.0
+  dynatrace_flutter_plugin_dio: ^3.323.2
 
   storage:
     git:
@@ -40,7 +40,7 @@ dependencies:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-config.git
       version: 1.0.2
-  logger:
+  fos_logger:
     git:
       url: git@bitbucket.org:mmfss/fos-mobile-logger.git
       version: 1.0.0
@@ -65,15 +65,15 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  mockito: ^5.4.4
-  flutter_lints: ^4.0.0
+  mockito: ^5.5.1
+  flutter_lints: ^6.0.0
   json_serializable: ">4.4.0"
-  build_runner: ^2.4.11
-  retrofit_generator: ^8.1.0
-  build_runner_core: ^7.3.1
+  build_runner: ^2.8.0
+  retrofit_generator: 10.0.5
+  build: ^4.0.0
 
 dependency_overrides:
-  path: ^1.9.0
+  path: ^1.9.1
 
   # For information on the generic Dart part of this file, see the
   # following page: https://dart.dev/tools/pub/pubspec

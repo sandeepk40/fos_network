@@ -3,7 +3,7 @@ import "dart:typed_data";
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:fnc/notification_center.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 
 import "../assets/constants.dart";
 import "../authentication/apigee/apigee_auth.dart";

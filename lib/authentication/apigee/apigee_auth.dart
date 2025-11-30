@@ -4,7 +4,7 @@ import "package:config/config.dart";
 import "package:dio/dio.dart";
 import "package:flutter/material.dart";
 import "package:jwt_decoder/jwt_decoder.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:storage/storage.dart";
 
 import "../../assets/constants.dart";

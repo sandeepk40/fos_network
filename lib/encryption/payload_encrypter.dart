@@ -8,7 +8,7 @@ import "package:crypto/crypto.dart" as crypto;
 import "package:encrypt/encrypt.dart" as encrypt;
 import "package:encrypt/encrypt.dart";
 import "package:flutter/material.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:pointycastle/asymmetric/pkcs1.dart";
 import "package:pointycastle/asymmetric/rsa.dart";
 
