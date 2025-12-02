@@ -2,7 +2,7 @@ import "dart:convert";
 import "dart:typed_data";
 
 import "package:basic_utils/basic_utils.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 
 abstract class JWTVerifier {
   String base64Padded(String value);

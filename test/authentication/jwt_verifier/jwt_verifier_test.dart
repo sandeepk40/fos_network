@@ -2,7 +2,7 @@ import "dart:typed_data";
 
 import "package:basic_utils/basic_utils.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:network/authentication/jwt_verifier/jwt_verifier.dart";
 
 void main() {

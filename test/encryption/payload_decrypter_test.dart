@@ -1,7 +1,7 @@
 import "dart:async";
 
 import "package:flutter_test/flutter_test.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:network/encryption/payload_decrypter.dart";
 import "package:network/encryption/payload_encrypter.dart";
 

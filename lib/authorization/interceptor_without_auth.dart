@@ -1,7 +1,7 @@
 import "package:dio/dio.dart";
 import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/cupertino.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:storage/storage_manager.dart";
 import "package:uuid/uuid.dart";
 

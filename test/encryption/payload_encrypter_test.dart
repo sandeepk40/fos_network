@@ -5,7 +5,7 @@ import "package:basic_utils/basic_utils.dart";
 import "package:crypto/crypto.dart" as crypto;
 import "package:encrypt/encrypt.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:network/encryption/payload_encrypter.dart";
 import "package:network/utils/convert_to_string.dart";
 

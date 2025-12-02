@@ -6,7 +6,7 @@ import "package:firebase_analytics/firebase_analytics.dart";
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:http_mock_adapter/http_mock_adapter.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:mockito/annotations.dart";
 import "package:mockito/mockito.dart";
 import "package:network/encryption/encryption_interceptor.dart";
