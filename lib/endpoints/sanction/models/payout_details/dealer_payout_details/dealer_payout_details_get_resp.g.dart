@@ -28,19 +28,24 @@ Map<String, dynamic> _$DealerPayoutDetailsGetRespToJson(
     };
 
 PayoutData _$PayoutDataFromJson(Map<String, dynamic> json) => PayoutData(
-      primaryPayoutData: json['primaryPayout'] == null
+      primaryPayout: json['primaryPayout'] == null
           ? null
-          : PrimaryPayoutData.fromJson(
+          : PayoutDetailsData.fromJson(
               json['primaryPayout'] as Map<String, dynamic>),
+      secondaryPayout: json['secondaryPayout'] == null
+          ? null
+          : PayoutDetailsData.fromJson(
+              json['secondaryPayout'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$PayoutDataToJson(PayoutData instance) =>
     <String, dynamic>{
-      'primaryPayout': instance.primaryPayoutData,
+      'primaryPayout': instance.primaryPayout,
+      'secondaryPayout': instance.secondaryPayout,
     };
 
-PrimaryPayoutData _$PrimaryPayoutDataFromJson(Map<String, dynamic> json) =>
-    PrimaryPayoutData(
+PayoutDetailsData _$PayoutDetailsDataFromJson(Map<String, dynamic> json) =>
+    PayoutDetailsData(
       type: json['type'] as String?,
       name: json['name'] as String?,
       code: json['code'] as String?,
@@ -57,7 +62,7 @@ PrimaryPayoutData _$PrimaryPayoutDataFromJson(Map<String, dynamic> json) =>
       netPayout: (json['netPayout'] as num?)?.toInt(),
     );
 
-Map<String, dynamic> _$PrimaryPayoutDataToJson(PrimaryPayoutData instance) =>
+Map<String, dynamic> _$PayoutDetailsDataToJson(PayoutDetailsData instance) =>
     <String, dynamic>{
       'type': instance.type,
       'name': instance.name,

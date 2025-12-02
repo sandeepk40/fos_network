@@ -954,6 +954,40 @@ class _SanctionApi implements SanctionApi {
   }
 
   @override
+  Future<BrokerPayoutDataResp> fetchBrokerList(
+      {required String branchCode}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<BrokerPayoutDataResp>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'master/api/v1/broker/${branchCode}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BrokerPayoutDataResp _value;
+    try {
+      _value = BrokerPayoutDataResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<BrokerPayoutDetailsGetResp> fetchBrokerPayoutDetailsData({
     required String brokerCode,
     required String verticalCode,
