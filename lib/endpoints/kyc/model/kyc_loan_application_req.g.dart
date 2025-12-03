@@ -30,36 +30,27 @@ KycLoanApplicationReq _$KycLoanApplicationReqFromJson(
       ..entityType = json['entityType'] as String;
 
 Map<String, dynamic> _$KycLoanApplicationReqToJson(
-    KycLoanApplicationReq instance) {
-  final val = <String, dynamic>{
-    'leadId': instance.leadId,
-    'applicantId': instance.applicantId,
-    'mobileNumber': instance.mobileNumber,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('latitude', instance.latitude);
-  writeNotNull('longitude', instance.longitude);
-  val['customerId'] = instance.customerId;
-  val['applicationId'] = instance.applicationId;
-  val['pan'] = instance.pan;
-  val['poa'] = instance.poa;
-  val['poi'] = instance.poi;
-  val['isForm60'] = instance.isForm60;
-  writeNotNull('errorCode', instance.errorCode);
-  writeNotNull('errorDescription', instance.errorDescription);
-  writeNotNull('reqStatus', _$ReqStutusEnumMap[instance.reqStatus]);
-  writeNotNull('kycStatus', _$KycStatusEnumMap[instance.kycStatus]);
-  writeNotNull('kycMode', _$KycModeEnumMap[instance.kycMode]);
-  writeNotNull('kycRemark', instance.kycRemark);
-  val['entityType'] = instance.entityType;
-  return val;
-}
+        KycLoanApplicationReq instance) =>
+    <String, dynamic>{
+      'leadId': instance.leadId,
+      'applicantId': instance.applicantId,
+      'mobileNumber': instance.mobileNumber,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
+      'customerId': instance.customerId,
+      'applicationId': instance.applicationId,
+      'pan': instance.pan,
+      'poa': instance.poa,
+      'poi': instance.poi,
+      'isForm60': instance.isForm60,
+      'errorCode': instance.errorCode,
+      'errorDescription': instance.errorDescription,
+      'reqStatus': _$ReqStutusEnumMap[instance.reqStatus],
+      'kycStatus': _$KycStatusEnumMap[instance.kycStatus],
+      'kycMode': _$KycModeEnumMap[instance.kycMode],
+      'kycRemark': instance.kycRemark,
+      'entityType': instance.entityType,
+    };
 
 const _$KycModeEnumMap = {
   KycMode.manual: 'manual',
@@ -90,25 +81,16 @@ ProofOfIdentity _$ProofOfIdentityFromJson(Map<String, dynamic> json) =>
       dob: json['dob'] as String?,
     );
 
-Map<String, dynamic> _$ProofOfIdentityToJson(ProofOfIdentity instance) {
-  final val = <String, dynamic>{
-    'type': instance.type,
-    'poiNumber': instance.poiNumber,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('customerInfo', instance.customerInfo);
-  writeNotNull('poiDocument', instance.poiDocument);
-  writeNotNull('poiValidity', instance.poiValidity);
-  writeNotNull('dob', instance.dob);
-  writeNotNull('isOsv', instance.isOsv);
-  return val;
-}
+Map<String, dynamic> _$ProofOfIdentityToJson(ProofOfIdentity instance) =>
+    <String, dynamic>{
+      'type': instance.type,
+      'poiNumber': instance.poiNumber,
+      'customerInfo': instance.customerInfo,
+      'poiDocument': instance.poiDocument,
+      'poiValidity': instance.poiValidity,
+      'dob': instance.dob,
+      'isOsv': instance.isOsv,
+    };
 
 ProofOfAddress _$ProofOfAddressFromJson(Map<String, dynamic> json) =>
     ProofOfAddress(
@@ -124,43 +106,26 @@ ProofOfAddress _$ProofOfAddressFromJson(Map<String, dynamic> json) =>
       poaFileNumber: json['poaFileNumber'] as String?,
     );
 
-Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) {
-  final val = <String, dynamic>{
-    'type': instance.type,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('customerInfo', instance.customerInfo);
-  val['poaNumber'] = instance.poaNumber;
-  writeNotNull('poaDocument', instance.poaDocument);
-  writeNotNull('poaValidity', instance.poaValidity);
-  writeNotNull('poaDob', instance.poaDob);
-  writeNotNull('poaFileNumber', instance.poaFileNumber);
-  writeNotNull('isOsv', instance.isOsv);
-  return val;
-}
+Map<String, dynamic> _$ProofOfAddressToJson(ProofOfAddress instance) =>
+    <String, dynamic>{
+      'type': instance.type,
+      'customerInfo': instance.customerInfo,
+      'poaNumber': instance.poaNumber,
+      'poaDocument': instance.poaDocument,
+      'poaValidity': instance.poaValidity,
+      'poaDob': instance.poaDob,
+      'poaFileNumber': instance.poaFileNumber,
+      'isOsv': instance.isOsv,
+    };
 
 PanDetails _$PanDetailsFromJson(Map<String, dynamic> json) => PanDetails(
       panNumber: json['panNumber'] as String?,
     );
 
-Map<String, dynamic> _$PanDetailsToJson(PanDetails instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('panNumber', instance.panNumber);
-  return val;
-}
+Map<String, dynamic> _$PanDetailsToJson(PanDetails instance) =>
+    <String, dynamic>{
+      'panNumber': instance.panNumber,
+    };
 
 CustomerInfo _$CustomerInfoFromJson(Map<String, dynamic> json) => CustomerInfo(
       token: json['token'] as String,

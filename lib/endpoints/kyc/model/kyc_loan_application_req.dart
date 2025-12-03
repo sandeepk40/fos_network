@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 
 part "kyc_loan_application_req.g.dart";
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable()
 class KycLoanApplicationReq {
   final String leadId;
   final String applicantId;
@@ -44,7 +44,7 @@ class KycLoanApplicationReq {
   Map<String, dynamic> toJson() => _$KycLoanApplicationReqToJson(this);
 }
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable()
 class ProofOfIdentity {
   final String type;
   final String poiNumber;
@@ -69,7 +69,7 @@ class ProofOfIdentity {
   Map<String, dynamic> toJson() => _$ProofOfIdentityToJson(this);
 }
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable()
 class ProofOfAddress {
   final String type;
   final CustomerInfo? customerInfo;
@@ -97,7 +97,7 @@ class ProofOfAddress {
   Map<String, dynamic> toJson() => _$ProofOfAddressToJson(this);
 }
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable()
 class PanDetails {
   final String? panNumber;
 

@@ -27,35 +27,26 @@ EkycSubmissionReq _$EkycSubmissionReqFromJson(Map<String, dynamic> json) =>
       nameMatchPercentage: (json['nameMatchPercentage'] as num?)?.toInt(),
     );
 
-Map<String, dynamic> _$EkycSubmissionReqToJson(EkycSubmissionReq instance) {
-  final val = <String, dynamic>{
-    'leadId': instance.leadId,
-    'customerId': instance.customerId,
-    'applicationId': instance.applicationId,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('applicantId', instance.applicantId);
-  val['mobileNumber'] = instance.mobileNumber;
-  val['entityType'] = instance.entityType;
-  writeNotNull('latitude', instance.latitude);
-  writeNotNull('longitude', instance.longitude);
-  val['poi'] = instance.poi;
-  writeNotNull('isPoaSameAsPoi', instance.isPoaSameAsPoi);
-  val['reqStatus'] = instance.reqStatus;
-  val['kycMode'] = instance.kycMode;
-  val['kycStatus'] = instance.kycStatus;
-  writeNotNull('kycRemark', instance.kycRemark);
-  writeNotNull('errorCode', instance.errorCode);
-  writeNotNull('errorDescription', instance.errorDescription);
-  writeNotNull('nameMatchPercentage', instance.nameMatchPercentage);
-  return val;
-}
+Map<String, dynamic> _$EkycSubmissionReqToJson(EkycSubmissionReq instance) =>
+    <String, dynamic>{
+      'leadId': instance.leadId,
+      'customerId': instance.customerId,
+      'applicationId': instance.applicationId,
+      'applicantId': instance.applicantId,
+      'mobileNumber': instance.mobileNumber,
+      'entityType': instance.entityType,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
+      'poi': instance.poi,
+      'isPoaSameAsPoi': instance.isPoaSameAsPoi,
+      'reqStatus': instance.reqStatus,
+      'kycMode': instance.kycMode,
+      'kycStatus': instance.kycStatus,
+      'kycRemark': instance.kycRemark,
+      'errorCode': instance.errorCode,
+      'errorDescription': instance.errorDescription,
+      'nameMatchPercentage': instance.nameMatchPercentage,
+    };
 
 EkycPoiData _$EkycPoiDataFromJson(Map<String, dynamic> json) => EkycPoiData(
       customerInfo: EkycCustomerInfo.fromJson(
@@ -99,37 +90,28 @@ EkycCustomerInfo _$EkycCustomerInfoFromJson(Map<String, dynamic> json) =>
       postOffice: json['postOffice'] as String?,
     );
 
-Map<String, dynamic> _$EkycCustomerInfoToJson(EkycCustomerInfo instance) {
-  final val = <String, dynamic>{
-    'token': instance.token,
-    'name': instance.name,
-    'gender': instance.gender,
-    'dob': instance.dob,
-    'pinCode': instance.pinCode,
-    'address': instance.address,
-    'code': instance.code,
-    'ret': instance.ret,
-    'ts': instance.ts,
-    'txn': instance.txn,
-    'ttl': instance.ttl,
-    'uid': instance.uid,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('photo', instance.photo);
-  writeNotNull('street', instance.street);
-  writeNotNull('village', instance.village);
-  writeNotNull('landmark', instance.landmark);
-  writeNotNull('subDistrict', instance.subDistrict);
-  writeNotNull('postOffice', instance.postOffice);
-  writeNotNull('house', instance.house);
-  writeNotNull('district', instance.district);
-  writeNotNull('country', instance.country);
-  writeNotNull('careOf', instance.careOf);
-  return val;
-}
+Map<String, dynamic> _$EkycCustomerInfoToJson(EkycCustomerInfo instance) =>
+    <String, dynamic>{
+      'token': instance.token,
+      'name': instance.name,
+      'gender': instance.gender,
+      'dob': instance.dob,
+      'pinCode': instance.pinCode,
+      'address': instance.address,
+      'code': instance.code,
+      'ret': instance.ret,
+      'ts': instance.ts,
+      'txn': instance.txn,
+      'ttl': instance.ttl,
+      'uid': instance.uid,
+      'photo': instance.photo,
+      'street': instance.street,
+      'village': instance.village,
+      'landmark': instance.landmark,
+      'subDistrict': instance.subDistrict,
+      'postOffice': instance.postOffice,
+      'house': instance.house,
+      'district': instance.district,
+      'country': instance.country,
+      'careOf': instance.careOf,
+    };

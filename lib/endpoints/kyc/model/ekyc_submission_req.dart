@@ -2,7 +2,7 @@ import "package:json_annotation/json_annotation.dart";
 
 part "ekyc_submission_req.g.dart";
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable()
 class EkycSubmissionReq {
   final String leadId;
   final String customerId;
@@ -48,7 +48,7 @@ class EkycSubmissionReq {
   Map<String, dynamic> toJson() => _$EkycSubmissionReqToJson(this);
 }
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable()
 class EkycPoiData {
   final EkycCustomerInfo customerInfo;
   final String type;
@@ -68,7 +68,7 @@ class EkycPoiData {
   Map<String, dynamic> toJson() => _$EkycPoiDataToJson(this);
 }
 
-@JsonSerializable(includeIfNull: false)
+@JsonSerializable()
 class EkycCustomerInfo {
   final String token;
   final String name;
