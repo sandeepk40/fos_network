@@ -84,7 +84,7 @@ class EncryptionInterceptor extends Interceptor {
             isAsync: isDocDownload);
         response.data = decryptedData;
         try {
-          developer.log("Response data: ${json.encode(decryptedData)}");
+          developer.log("Response data--: ${json.encode(decryptedData)}");
         } catch (e) {
           developer.log(e.toString());
         }
