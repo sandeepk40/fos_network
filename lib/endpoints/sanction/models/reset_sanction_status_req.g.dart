@@ -15,18 +15,9 @@ ResetSanctionStatusReq _$ResetSanctionStatusReqFromJson(
     );
 
 Map<String, dynamic> _$ResetSanctionStatusReqToJson(
-    ResetSanctionStatusReq instance) {
-  final val = <String, dynamic>{
-    'applicationId': instance.applicationId,
-    'customerId': instance.customerId,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('customerType', instance.customerType);
-  return val;
-}
+        ResetSanctionStatusReq instance) =>
+    <String, dynamic>{
+      'applicationId': instance.applicationId,
+      'customerId': instance.customerId,
+      'customerType': instance.customerType,
+    };

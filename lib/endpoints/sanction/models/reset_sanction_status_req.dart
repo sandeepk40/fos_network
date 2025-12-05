@@ -16,7 +16,7 @@ class ResetSanctionStatusReq {
   @JsonKey(name: "customerId")
   final String customerId;
 
-  @JsonKey(name: "customerType",includeIfNull: false)
+  @JsonKey(name: "customerType")
   final String? customerType;  ///Option Parameter for NTM User
 
   factory ResetSanctionStatusReq.fromJson(Map<String, dynamic> json) =>

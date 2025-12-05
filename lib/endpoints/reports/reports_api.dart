@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/kyc/model/biometric_report_response.dart";
 import "package:network/endpoints/reports/models/ckyc_document_resp.dart";
 import "package:retrofit/retrofit.dart";
 
@@ -45,6 +46,9 @@ abstract class ReportsApi {
 
   @GET("{path}")
   Future<CKYCReportsResp> fetchCKYCReport({@Path("path") required String path});
+
+  @GET("{path}")
+  Future<BiometricResponse> fetchBiometricReport({@Path("path") required String path});
 
   @GET("{path}")
   Future<CurrentAddressProofReportResp> fetchCurrentAddressProofReport({

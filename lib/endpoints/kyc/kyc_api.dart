@@ -15,7 +15,11 @@ import "model/nsdl_resp.dart";
 import "model/ocr_req.dart";
 import "model/ocr_resp.dart";
 import "model/pan_resp.dart";
-
+import "model/kyc_update_status_resp.dart";
+import "model/name_match_req.dart";
+import "model/name_match_resp.dart";
+import "model/ekyc_submission_req.dart";
+import "model/ekyc_submission_resp.dart";
 part "kyc_api.g.dart";
 
 @RestApi()
@@ -51,6 +55,12 @@ abstract class KycApi {
   Future<KycAcceptResp> sendEKycData(
       @Body() KycLoanApplicationReq eKycDetailsMap);
 
+  @POST("kyc/api/v1/ekyc/update-status")
+  Future<KycUpdateStatusResp> sendEKycUpdateStatus({
+    @Query("applicationId") required String applicationId,
+    @Query("customerId") required String customerId,
+  });
+
   @GET("{path}")
   Future<GetUploadedDocumentResp> getKYCDocument(
       {@Path("path") required String path});
@@ -61,12 +71,24 @@ abstract class KycApi {
 
   @POST("kyc/api/v1/{applicationId}/kycVerificationStatusUpdate/{customerId}")
   Future<KycVerificationResponse> updateKYCVerificationStatus(
-      {@Path("applicationId") required String applicationId,
+      {@Query("selectedMode") String? selectedMode,
+      @Path("applicationId") required String applicationId,
       @Path("customerId") required String customerId});
 
   @GET("kyc/api/v1/{customerId}/pan")
   Future<GetPanNumberResp> getPanNumber(
       {@Path("customerId") required String customerId});
+
+  @POST("kyc/api/v1/match/name")
+  Future<NameMatchResp> matchNames(
+      {@Body() required NameMatchReq nameMatchReq});
+
+  @POST("fos/api/v1/ekyc")
+  Future<EkycSubmissionResp> submitEkyc({
+    @Header("userId") required String userId,
+    @Body() required EkycSubmissionReq ekycSubmissionReq,
+  });
+
   //TODO : pegasus - revisit CKYC
 // @POST("api/v1/l2d/kyc/{leadId}")
 // Future<KYCDetailsResp> sendKYCDetails(
