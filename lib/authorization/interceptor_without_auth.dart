@@ -24,7 +24,6 @@ class InterceptorWithoutAuth extends Interceptor {
   @override
   Future<void> onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
-    final correlationId = uuid.v4();
     if (options.extra[IS_AUTH_ENABLED] != false) {
       if (REFRESH_TOKEN_CALL_IN_PROGRESS) {
         handler.reject(DioException.connectionError(
@@ -33,12 +32,12 @@ class InterceptorWithoutAuth extends Interceptor {
 
         return;
       }
-      options.headers["Referrer-Policy"] = "no-referrer";
 
+      options.headers["Referrer-Policy"] = "no-referrer";
       String? userId = await _storage.getItem(key: userID);
       options.extra["USER_ID"] = userId;
 
-      if (options.method == "POST" &&
+      if (!options.headers.containsKey("Content-Type") && options.method == "POST" &&
           options.data != null &&
           (options.data as Map<dynamic, dynamic>).isNotEmpty) {
         options.headers["Content-Type"] = "application/json";
@@ -47,7 +46,7 @@ class InterceptorWithoutAuth extends Interceptor {
       // changes for master sync
       if (_isMasterSyncApi(options)) {
         options.headers["Accept"] = "application/stream";
-      } else {
+      } else if(!options.headers.containsKey("Accept")) {
         options.headers["Accept"] = "application/json";
       }
       Logger.log(

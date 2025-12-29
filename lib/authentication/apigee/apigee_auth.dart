@@ -33,10 +33,10 @@ abstract class ApigeeAuth {
 
   Future<void> revokeRefreshToken({required String refreshToken});
 
-  Future<UserInfoModel?> generateAccessToken({
-    required String authCode,
-    required String sapId,
-  });
+  Future<UserInfoModel?> generateAccessToken(
+      {required String? authCode,
+      required String? sapId,
+      bool isOtpValidation = false});
 
   Future<ApigeeAccessTokenResp?> generateAccessTokenFromApigeeDev({
     required String sapId,
@@ -279,7 +279,9 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
   @override
   Future<UserInfoModel?> generateAccessToken(
-      {required String authCode, required String sapId}) async {
+      {required String? authCode,
+      required String? sapId,
+      bool isOtpValidation = false}) async {
     CodeChallengeProvider codeChallengeProvider =
         await CodeChallengeProvider.getInstance(_securedStorage);
     final headers = {
@@ -293,7 +295,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
       "code": authCode,
       "redirect_uri": "mffos://login-callback",
       "code_verifier": await codeChallengeProvider.randomGeneratedString,
-      "client_id": _clientId
+      "client_id": _clientId,
+      "isOtpValidation": isOtpValidation
     };
 
     _dio.options.headers = headers;
@@ -317,7 +320,7 @@ class ApigeeAuthImpl implements ApigeeAuth {
 
       bool isJWTVerified = jwtVerifier.verifyTokenSignature(
           token: apiResponse.idToken, jwtPublicKey: jwtPublicKey);
-      if (!isJWTVerified) {
+      if (!isJWTVerified && !isOtpValidation) {
         Logger.log(
             level: FOSLogLevel.error,
             module: "AUTH",
@@ -325,8 +328,8 @@ class ApigeeAuthImpl implements ApigeeAuth {
         return JWTFailureModel();
       }
 
-      final UserInfoModel? result = _validateSAPId(apiResponse, sapId);
-      if (result != null) {
+      final UserInfoModel? result = _validateSAPId(apiResponse, sapId ?? "");
+      if (result != null || isOtpValidation) {
         await _apigeeAuthStorage.saveTokens(
             apigeeAuthModel:
                 ApigeeAuthModel.fromAPIResponse(apiResponse: apiResponse));

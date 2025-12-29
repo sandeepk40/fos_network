@@ -2,18 +2,16 @@
 
 part of 'valuation_insurance_api.dart';
 
+// dart format off
+
 // **************************************************************************
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter
 
 class _ValuationInsuranceApi implements ValuationInsuranceApi {
-  _ValuationInsuranceApi(
-    this._dio, {
-    this.baseUrl,
-    this.errorLogger,
-  });
+  _ValuationInsuranceApi(this._dio, {this.baseUrl, this.errorLogger});
 
   final Dio _dio;
 
@@ -31,26 +29,20 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'isAllFieldsMandatory': isAllFieldsMandatory
+      r'isAllFieldsMandatory': isAllFieldsMandatory,
     };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ValuationInsuranceSDUIResp>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'fos/api/v1/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<ValuationInsuranceSDUIResp>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'fos/api/v1/sdui/valuation-insurance/${applicationId}/lead/${leadId}/userId/${userId}/dealerType/${dealerType}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late ValuationInsuranceSDUIResp _value;
     try {
@@ -72,22 +64,16 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DocumentCheckListResponse>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'document/api/v2/documents?leadId=${leadId}&applicationNo=${applicationId}&customerId=${customerId}',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DocumentCheckListResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'document/api/v2/documents?leadId=${leadId}&applicationNo=${applicationId}&customerId=${customerId}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DocumentCheckListResponse _value;
     try {
@@ -109,22 +95,16 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(valuationInsuranceDetailsMap);
-    final _options = _setStreamType<SubmitValuationInsuranceResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'fos/api/v1/valuation-insurance/${applicationId}',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<SubmitValuationInsuranceResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'fos/api/v1/valuation-insurance/${applicationId}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late SubmitValuationInsuranceResp _value;
     try {
@@ -137,29 +117,24 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
   }
 
   @override
-  Future<SubmitValuationInsuranceResp> submitHardValuationInsurance(
-      {required Map<String, dynamic> hardValuationRequest}) async {
+  Future<SubmitValuationInsuranceResp> submitHardValuationInsurance({
+    required Map<String, dynamic> hardValuationRequest,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(hardValuationRequest);
-    final _options = _setStreamType<SubmitValuationInsuranceResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'fos/api/v1/sanction/submitHardValuation',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<SubmitValuationInsuranceResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'fos/api/v1/sanction/submitHardValuation',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late SubmitValuationInsuranceResp _value;
     try {
@@ -184,10 +159,7 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     return requestOptions;
   }
 
-  String _combineBaseUrls(
-    String dioBaseUrl,
-    String? baseUrl,
-  ) {
+  String _combineBaseUrls(String dioBaseUrl, String? baseUrl) {
     if (baseUrl == null || baseUrl.trim().isEmpty) {
       return dioBaseUrl;
     }
@@ -201,3 +173,5 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
 }
+
+// dart format on

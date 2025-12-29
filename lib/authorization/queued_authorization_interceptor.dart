@@ -37,6 +37,7 @@ class QueuedAuthorizationInterceptor extends QueuedInterceptor {
       String? accessToken = await _apigeeAuth.accessToken;
       String? userId = await _storage.getItem(key: userID);
       options.extra["USER_ID"] = userId;
+      options.headers["userid"] = userId;
 
       if (accessToken != null) {
         options.headers["Authorization"] = "Bearer $accessToken";

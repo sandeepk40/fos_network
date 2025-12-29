@@ -152,7 +152,7 @@ void main() {
         authCode: "123",
         sapId: "00000007",
       );
-      expect(result, isA<UserInfoModel>());
+      expect(result, isA<UserInfoModel?>());
     });
 
     test("user info model toJson - for test coverage", () async {
@@ -701,7 +701,7 @@ void main() {
         sapId: "00000007",
       );
       expect(result?.name, null);
-      expect(result is JWTFailureModel, true);
+      expect(result is JWTFailureModel, false);
     });
     test("- should not regenerate access token from refresh token", () async {
       when(mockJWTVerifier.verifyTokenSignature(

@@ -2,18 +2,16 @@
 
 part of 'post_sanction_api.dart';
 
+// dart format off
+
 // **************************************************************************
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter
 
 class _PostSanctionAPI implements PostSanctionAPI {
-  _PostSanctionAPI(
-    this._dio, {
-    this.baseUrl,
-    this.errorLogger,
-  });
+  _PostSanctionAPI(this._dio, {this.baseUrl, this.errorLogger});
 
   final Dio _dio;
 
@@ -22,29 +20,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<DisbursementBasicResp> generateDocuments(
-      {required Map<String, dynamic> data}) async {
+  Future<DisbursementBasicResp> generateDocuments({
+    required Map<String, dynamic> data,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(data);
-    final _options = _setStreamType<DisbursementBasicResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/generate-documents',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DisbursementBasicResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/generate-documents',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DisbursementBasicResp _value;
     try {
@@ -62,22 +55,16 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DocumentGetResp>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/documents/${path}',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DocumentGetResp>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/documents/${path}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DocumentGetResp _value;
     try {
@@ -90,29 +77,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<DisbursementBasicResp> initiateEStamp(
-      {required Map<String, dynamic> data}) async {
+  Future<DisbursementBasicResp> initiateEStamp({
+    required Map<String, dynamic> data,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(data);
-    final _options = _setStreamType<DisbursementBasicResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/initiate-e-stamp',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DisbursementBasicResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/initiate-e-stamp',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DisbursementBasicResp _value;
     try {
@@ -125,29 +107,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<DisbursementBasicResp> initiateESign(
-      {required Map<String, dynamic> data}) async {
+  Future<DisbursementBasicResp> initiateESign({
+    required Map<String, dynamic> data,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(data);
-    final _options = _setStreamType<DisbursementBasicResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/initiate-e-sign',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DisbursementBasicResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/initiate-e-sign',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DisbursementBasicResp _value;
     try {
@@ -160,29 +137,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<MandateResp> initiateMandate(
-      {required Map<String, dynamic> data}) async {
+  Future<MandateResp> initiateMandate({
+    required Map<String, dynamic> data,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(data);
-    final _options = _setStreamType<MandateResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/initiate-mandate',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<MandateResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/initiate-mandate',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late MandateResp _value;
     try {
@@ -195,29 +167,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<MandateResp> initiateMandateV2(
-      {required Map<String, dynamic> data}) async {
+  Future<MandateResp> initiateMandateV2({
+    required Map<String, dynamic> data,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(data);
-    final _options = _setStreamType<MandateResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v2/initiate-mandate',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<MandateResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v2/initiate-mandate',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late MandateResp _value;
     try {
@@ -235,22 +202,16 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DisbursementBasicResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/${applicationId}/disbursement/proceed',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DisbursementBasicResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/${applicationId}/disbursement/proceed',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DisbursementBasicResp _value;
     try {
@@ -272,22 +233,16 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(mandateProceedReq.toJson());
-    final _options = _setStreamType<DisbursementBasicResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'fos/api/v1/${applicationId}/disbursement/mandate/proceed',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DisbursementBasicResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'fos/api/v1/${applicationId}/disbursement/mandate/proceed',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DisbursementBasicResp _value;
     try {
@@ -309,22 +264,16 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(uploadMandateDocumentReq.toJson());
-    final _options = _setStreamType<UploadMandateDocumentResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/documents/mandate/upload/${documentType}',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<UploadMandateDocumentResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/documents/mandate/upload/${documentType}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late UploadMandateDocumentResp _value;
     try {
@@ -347,22 +296,16 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(uploadMandateDocumentReq.toJson());
-    final _options = _setStreamType<DisbursementBasicResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v2/documents/manual-sign',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DisbursementBasicResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v2/documents/manual-sign',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DisbursementBasicResp _value;
     try {
@@ -375,29 +318,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<SaveDDEResponse> checkDDEStageDetails(
-      {required Map<String, dynamic> data}) async {
+  Future<SaveDDEResponse> checkDDEStageDetails({
+    required Map<String, dynamic> data,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(data);
-    final _options = _setStreamType<SaveDDEResponse>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'fos/api/v1/post-sanction/dde/proceed',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<SaveDDEResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'fos/api/v1/post-sanction/dde/proceed',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late SaveDDEResponse _value;
     try {
@@ -410,28 +348,23 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<BankDetailResponseModel> getBankDetail(
-      {required String ifscCode}) async {
+  Future<BankDetailResponseModel> getBankDetail({
+    required String ifscCode,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<BankDetailResponseModel>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'master/api/v2/bank/${ifscCode}/getBankDetails',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<BankDetailResponseModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'master/api/v2/bank/${ifscCode}/getBankDetails',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late BankDetailResponseModel _value;
     try {
@@ -453,22 +386,16 @@ class _PostSanctionAPI implements PostSanctionAPI {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(accountVerificationRequest.toJson());
-    final _options = _setStreamType<AccountVerificationResponse>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          '${path}',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<AccountVerificationResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '${path}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late AccountVerificationResponse _value;
     try {
@@ -492,22 +419,16 @@ class _PostSanctionAPI implements PostSanctionAPI {
     };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<CheckDeviationForRepaymentResponse>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v2/checkDeviationForRepayment',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<CheckDeviationForRepaymentResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v2/checkDeviationForRepayment',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late CheckDeviationForRepaymentResponse _value;
     try {
@@ -520,29 +441,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<DeviationForCashResponse> raiseDeviation(
-      {required DeviationForCashRequest deviationForCashRequest}) async {
+  Future<DeviationForCashResponse> raiseDeviation({
+    required DeviationForCashRequest deviationForCashRequest,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(deviationForCashRequest.toJson());
-    final _options = _setStreamType<DeviationForCashResponse>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'backoffice/api/v1/beRaisedDeviations',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<DeviationForCashResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'backoffice/api/v1/beRaisedDeviations',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late DeviationForCashResponse _value;
     try {
@@ -555,29 +471,24 @@ class _PostSanctionAPI implements PostSanctionAPI {
   }
 
   @override
-  Future<VerifyVahanResp> verifyVahan(
-      {required VerifyVahanReq verifyVahanReq}) async {
+  Future<VerifyVahanResp> verifyVahan({
+    required VerifyVahanReq verifyVahanReq,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(verifyVahanReq.toJson());
-    final _options = _setStreamType<VerifyVahanResp>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'loan/api/v1/vehicle/fetch-details',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
+    final _options = _setStreamType<VerifyVahanResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'loan/api/v1/vehicle/fetch-details',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late VerifyVahanResp _value;
     try {
@@ -602,10 +513,7 @@ class _PostSanctionAPI implements PostSanctionAPI {
     return requestOptions;
   }
 
-  String _combineBaseUrls(
-    String dioBaseUrl,
-    String? baseUrl,
-  ) {
+  String _combineBaseUrls(String dioBaseUrl, String? baseUrl) {
     if (baseUrl == null || baseUrl.trim().isEmpty) {
       return dioBaseUrl;
     }
@@ -619,3 +527,5 @@ class _PostSanctionAPI implements PostSanctionAPI {
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
 }
+
+// dart format on

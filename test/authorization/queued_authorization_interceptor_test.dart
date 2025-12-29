@@ -77,6 +77,7 @@ void main() {
           options: Options(extra: {"IS_AUTH_ENABLED": true}));
       final headers = {
         "Referrer-Policy": "no-referrer",
+        "userid": "123",
         "Authorization": "Bearer ",
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
@@ -106,6 +107,7 @@ void main() {
           .thenAnswer((value) => "a9daae63-b29b-42c5-9b96-ef038e4c03e3");
       final headers = {
         "Referrer-Policy": "no-referrer",
+        "userid": "123",
         "Authorization": "Bearer ",
         "Accept": "application/json",
         "x-correlation-id": "a9daae63-b29b-42c5-9b96-ef038e4c03e3",
