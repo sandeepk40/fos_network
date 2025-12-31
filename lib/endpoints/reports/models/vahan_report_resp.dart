@@ -1,6 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 
 import "../../common/error_response.dart";
+import "vahan_report_data.dart";
 
 part "vahan_report_resp.g.dart";
 
@@ -13,7 +14,7 @@ class VahanReportResponse {
   ErrorResponse? errorResponse;
 
   @JsonKey(name: "data")
-  String? data;
+  VahanReportData? data;
 
   VahanReportResponse({required this.status, this.data, this.errorResponse});
 
@@ -22,4 +23,5 @@ class VahanReportResponse {
 
   Map<String, dynamic> toJson() => _$VahanReportResponseToJson(this);
 }
+
 

@@ -214,10 +214,18 @@ class CPVDocs {
   @JsonKey(name: "docId")
   final String? docId;
 
+  @JsonKey(name: "gcpId")
+  final String? gcpId;
+
+  @JsonKey(name: "dmsId")
+  final String? dmsId;
+
   CPVDocs({
     this.documentName,
     this.documentTitle,
     this.docId,
+    this.gcpId,
+    this.dmsId,
   });
 
   factory CPVDocs.fromJson(Map<String, dynamic> json) =>

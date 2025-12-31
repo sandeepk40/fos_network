@@ -1,5 +1,6 @@
 import "package:json_annotation/json_annotation.dart";
 
+import "document_delete_request.dart";
 import "document_upload_proceed_request.dart";
 
 part "document_rename_and_delete_request.g.dart";
@@ -10,7 +11,7 @@ class DocumentRenameAndDeleteRequest {
   List<RenameDocumentsRequest>? renamedDocuments;
 
   @JsonKey(name: "deletedDocuments")
-  List<String>? deletedDocuments;
+  List<DocumentDeleteRequest>? deletedDocuments;
 
   DocumentRenameAndDeleteRequest(
       {this.renamedDocuments, this.deletedDocuments});

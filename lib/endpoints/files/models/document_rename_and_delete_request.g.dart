@@ -14,7 +14,8 @@ DocumentRenameAndDeleteRequest _$DocumentRenameAndDeleteRequestFromJson(
               (e) => RenameDocumentsRequest.fromJson(e as Map<String, dynamic>))
           .toList(),
       deletedDocuments: (json['deletedDocuments'] as List<dynamic>?)
-          ?.map((e) => e as String)
+          ?.map(
+              (e) => DocumentDeleteRequest.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 

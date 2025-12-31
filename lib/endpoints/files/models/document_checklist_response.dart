@@ -45,8 +45,14 @@ class GetUploadedDocumentsData {
   final String? extension;
 
   @JsonKey(name: "docId")
-  final String? docId;
+  final String? documentId;
 
+  @JsonKey(name: "dmsId")
+  final String? dmsId;
+
+  @JsonKey(name: "gcpId")
+  final String? gcpId;
+  
   @JsonKey(name: "isCPCSendBack")
   final bool? isCPCSendBack;
 
@@ -58,12 +64,15 @@ class GetUploadedDocumentsData {
 
   GetUploadedDocumentsData(
       {required this.docReferenceId,
-      required this.docId,
+    required this.documentId,
+    this.dmsId,
+    this.gcpId,
       this.docImageName,
       this.extension,
       this.isCPCSendBack,
       this.isManualSign,
-      this.isDigitallyVerified});
+    this.isDigitallyVerified,
+  });
 
   factory GetUploadedDocumentsData.fromJson(Map<String, dynamic> json) =>
       _$GetUploadedDocumentsDataFromJson(json);

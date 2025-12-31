@@ -9,9 +9,13 @@ class VerifyVahanReq {
   @JsonKey(name: "leadId")
   final String leadId;
 
+  @JsonKey(name: "isGcpUpload")
+  final bool? isGcpUpload;
+
   VerifyVahanReq({
     required this.vehicleRegistrationNumber,
     required this.leadId,
+    this.isGcpUpload,
   });
 
   factory VerifyVahanReq.fromJson(Map<String, dynamic> json) =>

@@ -7,7 +7,9 @@ class ResetSanctionStatusReq {
   ResetSanctionStatusReq({
     required this.applicationId,
     required this.customerId,
-    this.customerType, ///Option Parameter for NTM User
+    this.customerType,
+
+    ///Option Parameter for NTM User
   });
 
   @JsonKey(name: "applicationId")
@@ -17,11 +19,12 @@ class ResetSanctionStatusReq {
   final String customerId;
 
   @JsonKey(name: "customerType")
-  final String? customerType;  ///Option Parameter for NTM User
+  final String? customerType;
+
+  ///Option Parameter for NTM User
 
   factory ResetSanctionStatusReq.fromJson(Map<String, dynamic> json) =>
       _$ResetSanctionStatusReqFromJson(json);
 
   Map<String, dynamic> toJson() => _$ResetSanctionStatusReqToJson(this);
-
 }

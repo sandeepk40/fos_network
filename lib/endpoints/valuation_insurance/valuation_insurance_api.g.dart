@@ -26,11 +26,14 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     required String userId,
     required String dealerType,
     required bool isAllFieldsMandatory,
+    String? appVersion,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'isAllFieldsMandatory': isAllFieldsMandatory,
+      r'appVersion': appVersion,
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<ValuationInsuranceSDUIResp>(
@@ -139,6 +142,66 @@ class _ValuationInsuranceApi implements ValuationInsuranceApi {
     late SubmitValuationInsuranceResp _value;
     try {
       _value = SubmitValuationInsuranceResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<InitiateValuationResponse> initiateValuattionInsurance({
+    required Map<String, dynamic> externalValuationReq,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(externalValuationReq);
+    final _options = _setStreamType<InitiateValuationResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'loan/api/v1/valuation/initiate',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late InitiateValuationResponse _value;
+    try {
+      _value = InitiateValuationResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<GetValuationReportResp> getValuattionInsuranceReport({
+    required Map<String, dynamic> externalValuationReq,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(externalValuationReq);
+    final _options = _setStreamType<GetValuationReportResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'loan/api/v1/valuation/report',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GetValuationReportResp _value;
+    try {
+      _value = GetValuationReportResp.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

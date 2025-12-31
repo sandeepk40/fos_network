@@ -20,35 +20,6 @@ class _DocumentApi implements DocumentApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<DocumentDownloadResponse> downloadFile({
-    required String documentId,
-  }) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DocumentDownloadResponse>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'customer/api/v1/documents/${documentId}',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DocumentDownloadResponse _value;
-    try {
-      _value = DocumentDownloadResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
   Future<DocumentDownloadResponse> genericDownloadFile({
     required String documentId,
   }) async {
@@ -70,6 +41,38 @@ class _DocumentApi implements DocumentApi {
     late DocumentDownloadResponse _value;
     try {
       _value = DocumentDownloadResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<DmsDocumentResponse?> getDocumentFileFromDMS({
+    required DmsDocumentRequest fetchDocumentRequest,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(fetchDocumentRequest.toJson());
+    final _options = _setStreamType<DmsDocumentResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'getDocumentJSON',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>?>(_options);
+    late DmsDocumentResponse? _value;
+    try {
+      _value = _result.data == null
+          ? null
+          : DmsDocumentResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

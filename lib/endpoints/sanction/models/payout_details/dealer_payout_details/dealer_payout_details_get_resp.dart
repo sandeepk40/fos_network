@@ -50,6 +50,9 @@ class PayoutDetailsData {
     required this.code,
     required this.payoutAmount,
     this.ploughBack,
+    this.docId,
+    this.dmsId,
+    this.gcpId,
     this.netPayoutPloughBack,
     required this.salesmanPayout,
     required this.dealerPayout,
@@ -67,6 +70,13 @@ class PayoutDetailsData {
   final int? payoutAmount;
   @JsonKey(name: "ploughBack")
   final int? ploughBack;
+
+  @JsonKey(name: "docId")
+  final String? docId;
+  @JsonKey(name: "dmsId")
+  final String? dmsId;
+  @JsonKey(name: "gcpId")
+  final String? gcpId;
   @JsonKey(name: "netPayoutPloughBack")
   final int? netPayoutPloughBack;
   @JsonKey(name: "salesmanPayout")

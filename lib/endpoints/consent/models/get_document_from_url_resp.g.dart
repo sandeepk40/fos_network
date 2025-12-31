@@ -27,19 +27,3 @@ Map<String, dynamic> _$GetUploadedDocumentRespToJson(
       'errorMessages': instance.errorResponse,
       'data': instance.data,
     };
-
-GetUploadedDocumentData _$GetUploadedDocumentDataFromJson(
-        Map<String, dynamic> json) =>
-    GetUploadedDocumentData(
-      name: json['name'] as String,
-      extension: json['extension'] as String,
-      content: json['content'] as String,
-    );
-
-Map<String, dynamic> _$GetUploadedDocumentDataToJson(
-        GetUploadedDocumentData instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'extension': instance.extension,
-      'content': instance.content,
-    };

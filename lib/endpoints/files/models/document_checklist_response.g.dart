@@ -34,7 +34,9 @@ GetUploadedDocumentsData _$GetUploadedDocumentsDataFromJson(
         Map<String, dynamic> json) =>
     GetUploadedDocumentsData(
       docReferenceId: json['docReferenceId'] as String,
-      docId: json['docId'] as String?,
+      documentId: json['docId'] as String?,
+      dmsId: json['dmsId'] as String?,
+      gcpId: json['gcpId'] as String?,
       docImageName: json['docImageName'] as String?,
       extension: json['extension'] as String?,
       isCPCSendBack: json['isCPCSendBack'] as bool?,
@@ -49,7 +51,9 @@ Map<String, dynamic> _$GetUploadedDocumentsDataToJson(
       'docReferenceId': instance.docReferenceId,
       'docImageName': instance.docImageName,
       'extension': instance.extension,
-      'docId': instance.docId,
+      'docId': instance.documentId,
+      'dmsId': instance.dmsId,
+      'gcpId': instance.gcpId,
       'isCPCSendBack': instance.isCPCSendBack,
       'isManualSign': instance.isManualSign,
       'isDigitallyVerified': instance.isDigitallyVerified,

@@ -22,6 +22,9 @@ class PayoutDetailsRequest {
   @JsonKey(name: "secondaryPayout")
   PayoutDetailsRequest? secondaryPayoutDetails;
 
+  @JsonKey(name:"docId")
+  String? docId;
+
   PayoutDetailsRequest({
     required this.payoutType,
     required this.payoutSource,
@@ -31,6 +34,7 @@ class PayoutDetailsRequest {
     required this.ploughBack,
     required this.salesmanPayout,
     this.secondaryPayoutDetails,
+    this.docId
   });
 
   factory PayoutDetailsRequest.fromJson(Map<String, dynamic> json) =>

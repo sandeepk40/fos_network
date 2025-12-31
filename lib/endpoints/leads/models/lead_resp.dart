@@ -150,46 +150,45 @@ class LeadDetails {
   @JsonKey(name: "parentContractNumber")
   final String? parentContractNumber;
 
-  LeadDetails({
-    required this.leadId,
-    required this.sapCode,
-    required this.mobileNumber,
-    this.isEccDataChanged = false,
-    required this.branch,
-    this.firstName = "",
-    this.lastName = "",
-    this.middleName = "",
-    required this.createdAt,
-    required this.updatedAt,
-    required this.caseHistoryPath,
-    required this.headerCard,
-    required this.stages,
-    this.currentApplicationStatus = "",
-    this.applicationState = "",
-    this.isEditApplicationEnable = true,
-    this.isCoAppAndGuarEditable = true,
-    this.coApplicants = const [],
-    this.customerUUID = "",
-    required this.applicantId,
-    this.applicationId = "",
-    this.guarantors = const [],
-    this.enableCaseOnHold,
-    this.enableCustomerNotEligible,
+  LeadDetails(
+      {required this.leadId,
+      required this.sapCode,
+      required this.mobileNumber,
+      this.isEccDataChanged = false,
+      required this.branch,
+      this.firstName = "",
+      this.lastName = "",
+      this.middleName = "",
+      required this.createdAt,
+      required this.updatedAt,
+      required this.caseHistoryPath,
+      required this.headerCard,
+      required this.stages,
+      this.currentApplicationStatus = "",
+      this.applicationState = "",
+      this.isEditApplicationEnable = true,
+      this.isCoAppAndGuarEditable = true,
+      this.coApplicants = const [],
+      this.customerUUID = "",
+      required this.applicantId,
+      this.applicationId = "",
+      this.guarantors = const [],
+      this.enableCaseOnHold,
+      this.enableCustomerNotEligible,
       this.enableCustomerNotEligibleForBRE1,
-    this.dealerCode,
-    this.brokerCode,
-    this.assetCode,
-    this.assetSegment,
-    this.dealerLocationCode,
-    this.caseOnHoldReasons = const [],
-    this.customerNotEligibleReasons = const [],
-    this.achandForm60Allowed = false,
-    this.achallowed = false,
-    this.currentApplicationState,
-    this.currentApplicationAction,
-    this.parentContractNumber,
-    this.parentContractStatus
-  });
+      this.dealerCode,
+      this.brokerCode,
+      this.assetCode,
+      this.assetSegment,
+      this.dealerLocationCode,
+      this.caseOnHoldReasons = const [],
+      this.customerNotEligibleReasons = const [],
+      this.achandForm60Allowed = false,
+      this.achallowed = false,
+      this.currentApplicationState,
+      this.currentApplicationAction,
+      this.parentContractNumber,
+      this.parentContractStatus});
 
   factory LeadDetails.fromJson(Map<String, dynamic> json) =>
       _$LeadDetailsFromJson(json);
@@ -571,7 +570,8 @@ class Disbursement {
       {this.disbursementStatus = "",
       this.generationStatus = "",
       this.estampStatus = "",
-      this.documents = const [],this.errorMessage = ""});
+      this.documents = const [],
+      this.errorMessage = ""});
 
   factory Disbursement.fromJson(Map<String, dynamic> json) =>
       _$DisbursementFromJson(json);
@@ -1274,7 +1274,7 @@ class LeadSubStages {
 class LeadFields {
   @JsonKey(name: "uniqueId")
   final String? uniqueId;
-  
+
   @JsonKey(name: "fieldTemplate")
   final String fieldTemplate;
 
@@ -1376,6 +1376,11 @@ class LeadFields {
   @JsonKey(name: "epdfStatus")
   final String? epdfStatus;
 
+@JsonKey(name: "dmsId")
+  final String? dmsId;
+  @JsonKey(name: "gcpId")
+  final String? gcpId;
+
   LeadFields(
       {this.uniqueId,
       required this.fieldTemplate,
@@ -1411,7 +1416,10 @@ class LeadFields {
       this.retryCount,
       this.path,
       this.minValue,
-      this.epdfStatus});
+    this.epdfStatus,
+    this.dmsId,
+    this.gcpId,
+  });
 
   factory LeadFields.fromJson(Map<String, dynamic> json) =>
       _$LeadFieldsFromJson(json);
@@ -1682,8 +1690,8 @@ class OfferDeviationsData {
   late String customerId;
   @JsonKey(name: "remarks")
   late String? remarks;
-  @JsonKey(name: "docIds")
-  late List<String>? docId;
+  @JsonKey(name: "docIdsMapping")
+  late List<DeviationConditionsDocumentModel?>? docIdsMapping;
   @JsonKey(name: "deviationPersona")
   late String deviationPersona;
   @JsonKey(name: "deviations")
@@ -1692,12 +1700,40 @@ class OfferDeviationsData {
   late List<DeferralsData>? deferrals;
 
   OfferDeviationsData(this.personaType, this.personaName, this.customerId,
-      this.deviationPersona, this.deviations);
+    this.deviationPersona,
+    this.deviations,
+    this.docIdsMapping,
+  );
 
   factory OfferDeviationsData.fromJson(Map<String, dynamic> json) =>
       _$OfferDeviationsDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$OfferDeviationsDataToJson(this);
+}
+
+@JsonSerializable()
+class DeviationConditionsDocumentModel {
+  DeviationConditionsDocumentModel({
+    required this.docId,
+    this.gcpId,
+    this.dmsId,
+  });
+
+  @JsonKey(name: "docId")
+  final String? docId;
+
+  @JsonKey(name: "gcpId")
+  String? gcpId;
+
+  @JsonKey(name: "dmsId")
+  String? dmsId;
+
+  factory DeviationConditionsDocumentModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$DeviationConditionsDocumentModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$DeviationConditionsDocumentModelToJson(this);
 }
 
 @JsonSerializable()
@@ -1765,11 +1801,11 @@ class ConditionsData {
   late String conditionValue;
   @JsonKey(name: "remarks")
   late String? remarks;
-  @JsonKey(name: "docIds")
-  late List<String>? docId;
+  @JsonKey(name: "docIdsMapping")
+  late List<DeviationConditionsDocumentModel?>? docIdsMapping;
 
   ConditionsData(
-      this.conditionKey, this.conditionValue, this.remarks, this.docId);
+      this.conditionKey, this.conditionValue, this.remarks, this.docIdsMapping);
 
   factory ConditionsData.fromJson(Map<String, dynamic> json) =>
       _$ConditionsDataFromJson(json);

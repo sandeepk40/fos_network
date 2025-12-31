@@ -15,7 +15,7 @@ FileUploadResponse _$FileUploadResponseFromJson(Map<String, dynamic> json) =>
           ? null
           : ErrorResponse.fromJson(
               json['errorMessages'] as Map<String, dynamic>),
-    );
+    )..gcpId = json['gcpId'] as String?;
 
 Map<String, dynamic> _$FileUploadResponseToJson(FileUploadResponse instance) =>
     <String, dynamic>{
@@ -23,4 +23,5 @@ Map<String, dynamic> _$FileUploadResponseToJson(FileUploadResponse instance) =>
       'errorCode': instance.errorCode,
       'errorMessages': instance.errorResponse,
       'data': instance.data,
+      'gcpId': instance.gcpId,
     };

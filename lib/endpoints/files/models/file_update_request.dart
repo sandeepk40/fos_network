@@ -17,3 +17,22 @@ class FileUpdateRequest {
 
   Map<String, dynamic> toJson() => _$FileUpdateRequestToJson(this);
 }
+
+// This will be used as Combined document Upload request.
+class DocumentUpdateRequest {
+  String? content;
+  String? newDocumentName;
+  String? dmsId;
+  String? gcpId;
+  String? documentId;
+  String? documentName;
+
+  DocumentUpdateRequest({
+    this.content,
+    this.newDocumentName,
+    this.dmsId,
+    this.gcpId,
+    this.documentId,
+    this.documentName,
+  });
+}

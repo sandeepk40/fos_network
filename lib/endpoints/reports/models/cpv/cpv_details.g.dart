@@ -125,10 +125,14 @@ CPVDocs _$CPVDocsFromJson(Map<String, dynamic> json) => CPVDocs(
       documentName: json['documentName'] as String?,
       documentTitle: json['documentTitle'] as String?,
       docId: json['docId'] as String?,
+      gcpId: json['gcpId'] as String?,
+      dmsId: json['dmsId'] as String?,
     );
 
 Map<String, dynamic> _$CPVDocsToJson(CPVDocs instance) => <String, dynamic>{
       'documentName': instance.documentName,
       'documentTitle': instance.documentTitle,
       'docId': instance.docId,
+      'gcpId': instance.gcpId,
+      'dmsId': instance.dmsId,
     };

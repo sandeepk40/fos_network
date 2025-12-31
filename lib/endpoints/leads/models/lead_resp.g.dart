@@ -918,6 +918,8 @@ LeadFields _$LeadFieldsFromJson(Map<String, dynamic> json) => LeadFields(
       path: json['path'] as String?,
       minValue: json['minValue'] as String?,
       epdfStatus: json['epdfStatus'] as String?,
+      dmsId: json['dmsId'] as String?,
+      gcpId: json['gcpId'] as String?,
     );
 
 Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
@@ -957,6 +959,8 @@ Map<String, dynamic> _$LeadFieldsToJson(LeadFields instance) =>
       'path': instance.path,
       'minValue': instance.minValue,
       'epdfStatus': instance.epdfStatus,
+      'dmsId': instance.dmsId,
+      'gcpId': instance.gcpId,
     };
 
 LeadTabs _$LeadTabsFromJson(Map<String, dynamic> json) => LeadTabs(
@@ -1124,10 +1128,14 @@ OfferDeviationsData _$OfferDeviationsDataFromJson(Map<String, dynamic> json) =>
       (json['deviations'] as List<dynamic>?)
           ?.map((e) => DeviationsData.fromJson(e as Map<String, dynamic>))
           .toList(),
+      (json['docIdsMapping'] as List<dynamic>?)
+          ?.map((e) => e == null
+              ? null
+              : DeviationConditionsDocumentModel.fromJson(
+                  e as Map<String, dynamic>))
+          .toList(),
     )
       ..remarks = json['remarks'] as String?
-      ..docId =
-          (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList()
       ..deferrals = (json['deferrals'] as List<dynamic>?)
           ?.map((e) => DeferralsData.fromJson(e as Map<String, dynamic>))
           .toList();
@@ -1139,10 +1147,26 @@ Map<String, dynamic> _$OfferDeviationsDataToJson(
       'personaName': instance.personaName,
       'customerId': instance.customerId,
       'remarks': instance.remarks,
-      'docIds': instance.docId,
+      'docIdsMapping': instance.docIdsMapping,
       'deviationPersona': instance.deviationPersona,
       'deviations': instance.deviations,
       'deferrals': instance.deferrals,
+    };
+
+DeviationConditionsDocumentModel _$DeviationConditionsDocumentModelFromJson(
+        Map<String, dynamic> json) =>
+    DeviationConditionsDocumentModel(
+      docId: json['docId'] as String?,
+      gcpId: json['gcpId'] as String?,
+      dmsId: json['dmsId'] as String?,
+    );
+
+Map<String, dynamic> _$DeviationConditionsDocumentModelToJson(
+        DeviationConditionsDocumentModel instance) =>
+    <String, dynamic>{
+      'docId': instance.docId,
+      'gcpId': instance.gcpId,
+      'dmsId': instance.dmsId,
     };
 
 DeviationsData _$DeviationsDataFromJson(Map<String, dynamic> json) =>
@@ -1194,7 +1218,12 @@ ConditionsData _$ConditionsDataFromJson(Map<String, dynamic> json) =>
       json['conditionKey'] as String,
       json['conditionValue'] as String,
       json['remarks'] as String?,
-      (json['docIds'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      (json['docIdsMapping'] as List<dynamic>?)
+          ?.map((e) => e == null
+              ? null
+              : DeviationConditionsDocumentModel.fromJson(
+                  e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$ConditionsDataToJson(ConditionsData instance) =>
@@ -1202,7 +1231,7 @@ Map<String, dynamic> _$ConditionsDataToJson(ConditionsData instance) =>
       'conditionKey': instance.conditionKey,
       'conditionValue': instance.conditionValue,
       'remarks': instance.remarks,
-      'docIds': instance.docId,
+      'docIdsMapping': instance.docIdsMapping,
     };
 
 PrimaryInsurerData _$PrimaryInsurerDataFromJson(Map<String, dynamic> json) =>

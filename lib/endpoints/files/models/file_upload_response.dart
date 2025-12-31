@@ -1,6 +1,7 @@
 import "package:json_annotation/json_annotation.dart";
 import "../../common/error_response.dart";
 part "file_upload_response.g.dart";
+
 @JsonSerializable()
 class FileUploadResponse {
   @JsonKey(name: "status")
@@ -11,6 +12,9 @@ class FileUploadResponse {
   ErrorResponse? errorResponse;
   @JsonKey(name: "data")
   String? data;
+  //Added for returning GCP Id
+  String? gcpId;
+
   FileUploadResponse(
       {required this.status,
       required this.data,

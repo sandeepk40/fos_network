@@ -23,6 +23,7 @@ PayoutDetailsRequest _$PayoutDetailsRequestFromJson(
           ? null
           : PayoutDetailsRequest.fromJson(
               json['secondaryPayout'] as Map<String, dynamic>),
+      docId: json['docId'] as String?,
     );
 
 Map<String, dynamic> _$PayoutDetailsRequestToJson(
@@ -36,6 +37,7 @@ Map<String, dynamic> _$PayoutDetailsRequestToJson(
       'ploughBack': instance.ploughBack,
       'salesmanPayout': instance.salesmanPayout,
       'secondaryPayout': instance.secondaryPayoutDetails,
+      'docId': instance.docId,
     };
 
 SalesmanPayoutReqModel _$SalesmanPayoutReqModelFromJson(

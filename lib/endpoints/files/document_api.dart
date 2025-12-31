@@ -1,7 +1,10 @@
 import "package:dio/dio.dart";
+import "package:retrofit/http.dart";
 import "package:retrofit/retrofit.dart";
 
 import "models/delete_epdf_documents_res.dart";
+import "models/dmsdocumentrequest.dart";
+import "models/dmsdocumentresponse.dart";
 import "models/document_checklist_response.dart";
 import "models/document_defer_response.dart";
 import "models/document_download_response.dart";
@@ -24,13 +27,19 @@ part "document_api.g.dart";
 abstract class DocumentApi {
   factory DocumentApi(Dio dio) = _DocumentApi;
 
-  @GET("customer/api/v1/documents/{documentId}")
-  Future<DocumentDownloadResponse> downloadFile(
-      {@Path("documentId") required String documentId});
+  // @GET("customer/api/v1/documents/{documentId}")
+  // Future<DocumentDownloadResponse> downloadFile(
+  //     {@Path("documentId") required String documentId});
 
   @GET("document/api/v1/documents/{documentId}/download")
-  Future<DocumentDownloadResponse> genericDownloadFile(
-      {@Path("documentId") required String documentId});
+  Future<DocumentDownloadResponse> genericDownloadFile({
+    @Path("documentId") required String documentId,
+  });
+
+  @POST("getDocumentJSON")
+  Future<DmsDocumentResponse?> getDocumentFileFromDMS({
+    @Body() required DmsDocumentRequest fetchDocumentRequest,
+  });
 
   @GET(
       "document/api/v1/documents?leadId={leadId}&applicationNo={applicationId}&customerId={customerId}&isPersonaWiseFetchDoc={isPersonaWiseFetchDoc}")
@@ -98,5 +107,6 @@ abstract class DocumentApi {
   });
 
   @POST("fos/api/v1/doc-upload/status")
-  Future<MandatoryDocsUploadStatusRes> mandatoryDocsUploadStatus(@Body() MandatoryDocsUploadStatusReq mandatoryDocsUploadStatusReq);
+  Future<MandatoryDocsUploadStatusRes> mandatoryDocsUploadStatus(
+      @Body() MandatoryDocsUploadStatusReq mandatoryDocsUploadStatusReq);
 }
