@@ -694,6 +694,37 @@ class _LeadsApi implements LeadsApi {
     return _value;
   }
 
+  @override
+  Future<VerifyMobileNumberResp> verifyMobileNumberApi(
+    Map<String, dynamic> verifyMobileMap,
+    String applicantId,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'applicantId': applicantId};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(verifyMobileMap);
+    final _options = _setStreamType<VerifyMobileNumberResp>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'consent/api/v1/mnrl/mobileNumber-verify',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late VerifyMobileNumberResp _value;
+    try {
+      _value = VerifyMobileNumberResp.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

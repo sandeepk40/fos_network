@@ -5,6 +5,7 @@ import "package:retrofit/http.dart";
 import "models/consent_link_resp.dart";
 import "models/consent_manual_resp.dart";
 import "models/get_document_from_url_resp.dart";
+import "models/verify_mobile_number_resp.dart";
 
 part "consent_api.g.dart";
 
@@ -23,4 +24,5 @@ abstract class ConsentApi {
   @GET("{path}")
   Future<GetUploadedDocumentResp> getManualForm(
       {@Path("path") required String path});
+
 }

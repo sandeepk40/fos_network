@@ -1,4 +1,5 @@
 import "package:dio/dio.dart";
+import "package:network/endpoints/consent/models/verify_mobile_number_resp.dart";
 import "package:retrofit/retrofit.dart";
 
 import "../common/accordion_save_resp.dart";
@@ -156,4 +157,10 @@ abstract class LeadsApi {
   @POST("fos/api/v1/sanction/qde2/proceed")
   Future<ResetAccordionCheckResModel> resetAccordionCheck(
       {@Body() required ResetAccordionCheckReqModel resetAccordionCheckReq});
+
+  @POST("consent/api/v1/mnrl/mobileNumber-verify")
+  Future<VerifyMobileNumberResp> verifyMobileNumberApi(
+      @Body() Map<String, dynamic> verifyMobileMap,
+      @Query("applicantId")  String applicantId,
+      );
 }
