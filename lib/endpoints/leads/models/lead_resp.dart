@@ -1489,7 +1489,10 @@ class LabelModel {
   @JsonKey(name: "amount")
   final String amount;
 
-  LabelModel({required this.name, required this.amount});
+  @JsonKey(name: "chargeId")
+  final String chargeId;
+
+  LabelModel({required this.name, required this.amount, required this.chargeId});
 
   factory LabelModel.fromJson(Map<String, dynamic> json) =>
       _$LabelModelFromJson(json);
