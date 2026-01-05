@@ -999,12 +999,14 @@ Map<String, dynamic> _$LeadAddOnToJson(LeadAddOn instance) => <String, dynamic>{
 LabelModel _$LabelModelFromJson(Map<String, dynamic> json) => LabelModel(
       name: json['name'] as String,
       amount: json['amount'] as String,
+      chargeId: json['chargeId'] as String,
     );
 
 Map<String, dynamic> _$LabelModelToJson(LabelModel instance) =>
     <String, dynamic>{
       'name': instance.name,
       'amount': instance.amount,
+      'chargeId': instance.chargeId,
     };
 
 SalesmanPayout _$SalesmanPayoutFromJson(Map<String, dynamic> json) =>
