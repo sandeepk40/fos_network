@@ -34,19 +34,19 @@ dependencies:
 
   storage:
     git:
-      url: git@bitbucket.org:mmfss/fos-mobile-storage.git
+      url: https://github.com/sandeepk40/fos_storage.git
       version: 1.0.0
   config:
     git:
-      url: git@bitbucket.org:mmfss/fos-mobile-config.git
+      url: https://github.com/sandeepk40/fos_config.git
       version: 1.0.2
   fos_logger:
     git:
-      url: git@bitbucket.org:mmfss/fos-mobile-logger.git
+      url: https://github.com/sandeepk40/fos_logger.git
       version: 1.0.0
   fnc:
     git:
-      url: git@bitbucket.org:mmfss/fos-mobile-fns.git
+      url: https://github.com/sandeepk40/fos_fns.git
       version: 1.0.0
 
 # Internal dependency
